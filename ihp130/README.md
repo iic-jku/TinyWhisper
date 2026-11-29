@@ -955,6 +955,24 @@ make magic-verify
 ```
 
 
+### Via Redundancy and Current Density
+
+DRC and LVS miss two failures that wear a chip out: a lone via that opens a net when it fails, and a wire or a via that carries more current than the process allows. Two checks of the SAK scripts of IIC-OSIC-TOOLS look for them in `layout/tinywhisper_top_logo_fill.gds.gz`. Both read the conductors and cuts as the KLayout LVS deck derives them, and take the cut rules and the current limits from the SG13G2 process specification and layout rules (11 years at 105 C):
+
+```sh
+make check-via-redundancy      # single cuts whose failure opens a net, a report that never fails
+make check-current-density     # DC current of every wire and cut against its limit, stops above it
+```
+
+**Via redundancy** reports the single vias and contacts that are the only connection between two parts of a net that both reach a device, a pad, a label or a black-box pin, each with a room test for a second cut. It checks the wiring of `tinywhisper_top`, every other cell is a black box of which only its pins stay.
+
+**Current density** holds the time-averaged DC current of every wire and cut against its limit: a net below the current of one contact passes, a net whose whole current fits through its narrowest wire and every single cut passes the screen, and every other net gets a resistive solve on a pixel mesh of its metal, from its pads to its loads. Its currents come from the budget [`flow/current_density/tinywhisper_top.yaml`](flow/current_density/tinywhisper_top.yaml): the logic of the chip outside the macros with the power of the LibreLane run at its fast corner, and the current views of the macros, which each macro writes with `make current-view` to `final/current/<macro>.yaml`. `riscv` takes its view from the power report of its LibreLane run at the fast corner, `iqmod` from the average supply current of [`iqmod_top_tb_current.sch`](macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch) over one baseband period at `mos_ff`, 1.65 V and 105 C. A view records a digest of the macro's GDS, so the chip check refuses a view older than the macro's layout and a chip whose copy of a macro differs from it. For each solved net the report lists the current of each pad and the current at which the metal from the pad opening through its IO cell reaches its limit, and it holds the analog pad `sg13g2_IOPadAnalog` to its ratings, 27 mA on `pad` and 0.6 mA on `padres`. The method is described in detail in the [ihp-sg13g2 template](https://github.com/iic-jku/ihp-sg13g2-ams-chip-template#via-redundancy-and-current-density).
+
+On this chip, the budget holds `VDD` and `VSS`, which carry 37.9 mA each: 21.1 mA for `iqmod`, 15.0 mA for `riscv` and 1.86 mA for the logic outside the macros. The power of the IO cells is not in the budget yet. Both pass the solve, and the worst element is an array of four TopVia1 cuts, 0.65 mA each, 0.47 of their limit. The seven `VDD` pads carry 1.5 to 10.2 mA each and could deliver 190 to 466 mA each before their IO cell reaches a limit, and the nine `VSS` pads carry 3.1 to 6.0 mA each and could deliver about 54 mA each before the Metal3 of their bond pad does. The static IR drop at `iqmod` is 8.0 mV on `VDD` and 10.2 mV on `VSS`. The check takes about 4 minutes and 7.4 GB of memory on a laptop, and the via redundancy check about 80 seconds and 4 GB. The via redundancy check reports 221 single cuts on the chip, all LibreLane signal vias without room for a second cut, and one chip wire that ends on the Metal4 of `iqmod_top` beside its pin shapes, a connection it cannot follow into the black box.
+
+The reports and marker databases go to `verification/via_redundancy/` and `verification/current_density/`. The check covers the DC average only, since the PDK publishes no limit for RMS or peak currents, and the macros check their own inside with the same targets on their views.
+
+
 ### Packaging (Bondplan Generation)
 
 Generates the bondplan fully automatically: the die placed in the package cavity, all bondwires, a pin table, and the filled EUROPRACTICE title block. Inputs are the final chip GDS (`layout/tinywhisper_top_logo_fill.gds.gz`) and the EUROPRACTICE package library, from which the QFN48 drawing sheet is extracted:
@@ -996,7 +1014,7 @@ make dashboard
 
 ### Build, Verify and Simulate All
 
-Runs `build-all` first, followed by the regular KLayout and gdscheck DRC of the final `tinywhisper_top_logo_fill`, then the chip simulations (`sim-all`) and finally generates the bondplan (`bondplan`). A violation in the DRC stops the flow, see [Design Rule Check (DRC)](#design-rule-check-drc):
+Runs `build-all` first, followed by the regular KLayout and gdscheck DRC of the final `tinywhisper_top_logo_fill`, the via redundancy and current density checks, then the chip simulations (`sim-all`) and finally generates the bondplan (`bondplan`). A violation in the DRC stops the flow, see [Design Rule Check (DRC)](#design-rule-check-drc):
 
 ```sh
 make all
@@ -1058,6 +1076,7 @@ To keep the runtime low while still covering the full toolchain, the regression 
 - The chip top-level runs `librelane-nodrc`. All DRC checks are skipped to save runtime on the large top-level assembly. The macros and IP blocks are DRC-checked individually beforehand, so this only leaves the top-level routing/fill unchecked.
 - KLayout DRC (`sak-drc.sh`) is skipped inside the LibreLane runs, but is still exercised in the bondpad, RF pad and logo IP builds, and in the iqmod `klayout-verify`.
 - Magic DRC (`sak-drc.sh -m`) runs once, as `magic-drc` of the bondpad, which passes it, so a broken Magic fails the regression. gdscheck DRC (`sak-drc.sh -g`) runs in the bondpad, RF pad and logo IP builds.
+- The via redundancy and current density run on iqmod, riscv and the chip, the current view on riscv. The iqmod current view, a transient of about 17 min, only runs in `regression-full`, and the default variant reads the committed view, which describes the same committed layout.
 - Only **one** logo (`sg13g2_ip__jku`) is regenerated. It is the only step that exercises the PNG to GDS flow. The other logos (`sg13g2_ip__jku_names`, `sg13g2_ip__ce`, `sg13g2_ip__ce_names`) use an identical toolchain and reuse their committed views.
 - Exactly **one** Xschem testbench (`iqmod_mfb_lpf_tb_ac_cl`) and **one** CACE parameter set (the AC VDD sweep `ac_params` of `iqmod_mfb_lpf.yaml`, no Monte Carlo) are run. Swap `ac_params` for `ac_mc_params` / `ac_mm_params` in the target to also exercise the Monte Carlo flow.
 - In the default `regression` the riscv macro is **not re-hardened**: `librelane-magicdrc` (the full RTL-to-GDS of the CPU, ≈2 h wall clock), the flows that depend on its fresh outputs (`copy-final`, the logic equivalence check `lec` with ≈10 min, the gate-level cocotb simulations `sim-gl-cocotb` and `sim-gl-sdf-cocotb` of the test `test_cpu_fibonacci_fast` (`GL_TESTS`), `generate-xspice`, which is called for consistency with the template but skips itself while the riscv RTL carries its stock settings, and the gate-level Xschem simulation `sim-gl-xschem`) and the Icarus RTL testbench (`sim-rtl-verilog`) only run in `regression-full` (`FULL_REGRESSION=1`). In the default variant the riscv macro is covered at RTL (lint + cocotb, which also exercises Icarus as its simulator), and the LibreLane flow itself is still exercised by the chip top-level `librelane-nodrc` run. `make -C macros/riscv sim-gl-cocotb GL_TESTS=` runs all eight tests on the netlist, 1 h 51 min on a laptop.
@@ -1082,6 +1101,8 @@ The following tools and flows are checked by both variants:
 | Verilator lint | riscv `lint-verilog-all` |
 | cocotb (RTL, Icarus as simulator) | riscv `sim-rtl-cocotb` |
 | LibreLane (OpenROAD / Yosys / KLayout streamout / Netgen LVS) | chip `librelane-nodrc` |
+| `sak-via-redundancy.py` | iqmod, riscv and chip `check-via-redundancy` |
+| `sak-current-density.py` (current view from a power report, check of a macro and of the chip) | riscv `current-view`, iqmod, riscv and chip `check-current-density` |
 
 The following flows are only covered by `regression-full`:
 
@@ -1093,19 +1114,20 @@ The following flows are only covered by `regression-full`:
 | cocotb gate-level, without and with the SDF delays | `sim-gl-cocotb`, `sim-gl-sdf-cocotb` (the test `test_cpu_fibonacci_fast`, `GL_TESTS`) |
 | `verilog2sym.py` (Xschem symbol check) + `spi2xspice.py` + `sak-pin-reorder.py` (XSPICE model) | `generate-xspice`, **skipped by its guard** while `macros/riscv/rtl/memory.sv` carries its stock settings, so these three are only exercised when the model is regenerated on purpose |
 | Xschem gate-level (ngspice + xspice) | `sim-gl-xschem` |
+| Xschem + ngspice transient of the current view (about 17 min) + `sak-current-density.py view` | `current-view` of `macros/iqmod/` |
 
 The FPGA flow (Yosys + nextpnr-ice40 + icepack, riscv `build-fpga`) is not part of either regression variant and must be run manually.
 
 
 ### Clean
 
-`make clean` deletes everything the chip top-level targets generate. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane and packaging configurations, the custom top-level LVS flow in [`verification/lvs/`](verification/lvs/) (its scripts, reference netlists and `lvs.out`), the EUROPRACTICE package library `packaging/layout/EP_PACKAGES_08022018.gds`, and `render/blender/`. Deleted are:
+`make clean` deletes everything the chip top-level targets generate. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane and packaging configurations, the current budget in `flow/current_density/`, the custom top-level LVS flow in [`verification/lvs/`](verification/lvs/) (its scripts, reference netlists and `lvs.out`), the EUROPRACTICE package library `packaging/layout/EP_PACKAGES_08022018.gds`, and `render/blender/`. Deleted are:
 
 - `flow/librelane/runs/` and `flow/final/` (LibreLane run directories and the saved views)
 - `layout/` (`tinywhisper_top.gds.gz` and `tinywhisper_top_logo_fill.gds.gz`)
 - `netlist/` (schematic, layout, PEX, PnL, NL and SPICE netlists)
 - `render/img/` (the chip renders)
-- `verification/drc/`, `verification/reports/` and the per-cell `klayout-lvs` and `magic-lvs` run folders in `verification/lvs/`
+- `verification/drc/`, `verification/via_redundancy/`, `verification/current_density/`, `verification/reports/` and the per-cell `klayout-lvs` and `magic-lvs` run folders in `verification/lvs/`
 - `schematic/xschem/simulations/`, `testbenches/xschem/simulations/` and the `plot_simulations/` outputs (`data/`, `figures/`, `__pycache__/`)
 - `testbenches/cocotb/sim_build/` and the `__pycache__` folders under `scripts/`, `packaging/scripts/` and `testbenches/cocotb/`
 - the bondplan outputs in `packaging/` (`render/`, `result.md`, and in `layout/` the generated `tinywhisper_bondplan.gds`, `tinywhisper_top_logo_TM2.gds.gz` and the extracted package footprint `OP_QFN48_A4_FIT.gds`)
