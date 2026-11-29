@@ -116,6 +116,7 @@ FLOW_FINAL_DIR 	:= flow/final
 FINAL_DIR      	:= final
 LAY_DIR        	:= final/gds
 CURRENT_DIR    	:= final/current
+CURRENT_BUDGET_DIR	:= flow/current_density
 VIA_RPT_DIR    	:= verification/via_redundancy
 CURRENT_RPT_DIR	:= verification/current_density
 
@@ -627,9 +628,10 @@ current-view: ## Write the current view final/current/<TOP>.yaml, the supply cur
 		--sta-power $(CURRENT_RPT) --supply VDD=$(CURRENT_VDD) --ground VSS
 .PHONY: current-view
 
-check-current-density: ## Check the DC current of the CELL cell's final GDS against the PDK limits from its current view, the standard cells as black boxes, a net the screen cannot clear stays unresolved (usage: make check-current-density [CELL=<cellname>])
+# From the view alone VDD and VSS stay unresolved, the budget spreads its current over the standard cells for the solve
+check-current-density: ## Check the DC current of the CELL cell's final GDS against the PDK limits from its budget flow/current_density/<CELL>.yaml, the current of its view spread over the standard cells (usage: make check-current-density [CELL=<cellname>])
 	mkdir -p $(CURRENT_RPT_DIR)
-	sak-current-density.py check -w $(CURRENT_RPT_DIR) -v $(CURRENT_DIR)/$(CELL).yaml --black-box 'sg13g2_*' $(LAY_DIR)/$(CELL).gds
+	sak-current-density.py check -w $(CURRENT_RPT_DIR) -b $(CURRENT_BUDGET_DIR)/$(CELL).yaml $(LAY_DIR)/$(CELL).gds
 .PHONY: check-current-density
 # ================================================================================================
 

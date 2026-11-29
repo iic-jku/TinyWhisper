@@ -1,24 +1,135 @@
-Current density of riscv_top in final/gds/riscv_top.gds (PDK ihp-sg13g2, 20.2 s)
+Current density of riscv_top in final/gds/riscv_top.gds (PDK ihp-sg13g2, 400.9 s)
 Limits: SG13G2 Process Specification Rev. 1.2, section 2.15 (11 years at 105 C), resistance: sg13g2_tech.lef (RPERSQ and RESISTANCE)
-Currents: final/current/riscv_top.yaml, riscv_top.yaml state default: stapostpnr_nom_fast_1p65V_m40C_power.rpt of the LibreLane run: OpenSTA total power over 1.65 V, VSS returns it
+Currents: flow/current_density/riscv_top.yaml
 Black boxes: sg13g2_*
 Floor: 0.300 mA (one Cont), a net below it passes without geometry
 
 | Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
 |---|---|---|---|---|---|
-| VDD | 15.0017 | unresolved | screen | - | its pins' current |
-| VSS | 15.0017 | unresolved | screen | - | its pins' current |
+| VDD | 15.0017 | pass | solve (0.699 um pixels, 651318 nodes) | 0.04 | stapostpnr_nom_fast_1p65V_m40C_power.rpt: total power, 24.75 mW over 1.65 V |
+| VSS | 15.0017 | pass | solve (0.606 um pixels, 661075 nodes) | 0.03 | stapostpnr_nom_fast_1p65V_m40C_power.rpt: total power, 24.75 mW over 1.65 V |
 
-Unresolved (the screen fails and the currents of the devices are not known):
-  VDD: 28715 elements cannot carry the whole 15.002 mA, and solving the net needs the current of each device
-    Metal1 narrower than 15.002 um at (349.92, 18.90)
-    Metal2 narrower than 7.501 um at (624.16, 1099.98)
-    Metal3 narrower than 7.501 um at (624.16, 1084.86)
-    Metal4 narrower than 7.501 um at (19.36, 563.22)
-    Metal5 narrower than 7.501 um at (19.36, 563.22)
-  VSS: 28913 elements cannot carry the whole 15.002 mA, and solving the net needs the current of each device
-    Metal1 narrower than 15.002 um at (349.92, 15.92)
-    Metal2 narrower than 7.501 um at (630.36, 1103.76)
-    Metal3 narrower than 7.501 um at (630.36, 1081.08)
-    Metal4 narrower than 7.501 um at (630.36, 990.36)
-    Metal5 narrower than 7.501 um at (630.36, 975.24)
+Worst element per net and layer:
+| Net | Layer | W (um) | Cuts | I avg (mA) | Limit (mA) | Ratio | At (um) |
+|---|---|---|---|---|---|---|---|
+| VDD | Metal1 | 0.440 | - | 0.0162 | 0.4400 | 0.04 | (625.61, 563.22) |
+| VDD | Via1 | - | 5 | 0.0045 | 0.4000 | 0.01 | (624.16, 374.22) |
+| VDD | Via4 | - | 5 | 0.0044 | 0.4000 | 0.01 | (624.16, 374.22) |
+| VDD | Via2 | - | 5 | 0.0044 | 0.4000 | 0.01 | (624.16, 374.22) |
+| VDD | Via3 | - | 5 | 0.0044 | 0.4000 | 0.01 | (624.16, 374.22) |
+| VDD | TopVia1 | - | 2 | 0.0109 | 1.4000 | 0.01 | (624.16, 374.22) |
+| VDD | Metal5 | 0.620 | - | 0.0043 | 1.2400 | 0.00 | (624.91, 374.22) |
+| VDD | Metal2 | 0.290 | - | 0.0002 | 0.6000 | 0.00 | (624.21, 563.22) |
+| VDD | Metal4 | 0.290 | - | 0.0000 | 0.6000 | 0.00 | (623.51, 759.78) |
+| VDD | Metal3 | 0.200 | - | 0.0000 | 0.6000 | 0.00 | (624.21, 563.22) |
+| VSS | Metal1 | 0.440 | - | 0.0140 | 0.4400 | 0.03 | (632.06, 378.00) |
+| VSS | Via1 | - | 5 | 0.0038 | 0.4000 | 0.01 | (630.36, 861.84) |
+| VSS | Via4 | - | 5 | 0.0038 | 0.4000 | 0.01 | (630.36, 861.84) |
+| VSS | Via2 | - | 5 | 0.0038 | 0.4000 | 0.01 | (630.36, 861.84) |
+| VSS | Via3 | - | 5 | 0.0038 | 0.4000 | 0.01 | (630.36, 861.84) |
+| VSS | TopVia1 | - | 2 | 0.0095 | 1.4000 | 0.01 | (630.36, 861.84) |
+| VSS | Metal5 | 0.620 | - | 0.0043 | 1.2400 | 0.00 | (176.35, 60.48) |
+| VSS | Metal2 | 0.290 | - | 0.0001 | 0.6000 | 0.00 | (101.20, 60.48) |
+| VSS | Metal4 | 0.290 | - | 0.0000 | 0.6000 | 0.00 | (176.35, 158.76) |
+| VSS | Metal3 | 0.200 | - | 0.0000 | 0.6000 | 0.00 | (176.95, 385.56) |
+
+Note on VDD: fed at its 9 pin shapes in riscv_top, each held at 0 V
+Note on VDD: pixel raised from 0.5 to 0.699 um to stay below 1000000 nodes
+Note on VSS: fed at its 9 pin shapes in riscv_top, each held at 0 V
+Note on VSS: pixel raised from 0.5 to 0.606 um to stay below 1000000 nodes
+
+Static IR drop at the loads (mV, from the sources of the net):
+  VDD sg13g2_buf_1/VDD: 0.54
+  VDD sg13g2_nor2_1/VDD: 0.54
+  VDD sg13g2_o21ai_1/VDD: 0.53
+  VDD sg13g2_xnor2_1/VDD: 0.53
+  VDD sg13g2_nand2_1/VDD: 0.53
+  VDD sg13g2_buf_4/VDD: 0.53
+  VDD sg13g2_tiehi/VDD: 0.53
+  VDD sg13g2_a21oi_1/VDD: 0.52
+  VDD sg13g2_inv_1/VDD: 0.51
+  VDD sg13g2_dlygate4sd3_1/VDD: 0.50
+  VDD sg13g2_dfrbpq_1/VDD: 0.50
+  VDD sg13g2_nor4_2/VDD: 0.50
+  VDD sg13g2_nor3_1/VDD: 0.50
+  VDD sg13g2_or2_1/VDD: 0.49
+  VDD sg13g2_and2_1/VDD: 0.49
+  VDD sg13g2_nand3b_1/VDD: 0.49
+  VDD sg13g2_xor2_1/VDD: 0.49
+  VDD sg13g2_buf_2/VDD: 0.48
+  VDD sg13g2_buf_8/VDD: 0.47
+  VDD sg13g2_nand3_1/VDD: 0.47
+  VDD sg13g2_a22oi_1/VDD: 0.47
+  VDD sg13g2_a21o_1/VDD: 0.46
+  VDD sg13g2_mux2_1/VDD: 0.45
+  VDD sg13g2_nor4_1/VDD: 0.45
+  VDD sg13g2_a221oi_1/VDD: 0.45
+  VSS sg13g2_buf_1/VSS: 0.44
+  VSS sg13g2_nor2_1/VSS: 0.44
+  VSS sg13g2_o21ai_1/VSS: 0.44
+  VSS sg13g2_dlygate4sd3_1/VSS: 0.44
+  VDD sg13g2_nand4_1/VDD: 0.44
+  VSS sg13g2_nor3_1/VSS: 0.44
+  VDD sg13g2_or4_1/VDD: 0.44
+  VDD sg13g2_or3_1/VDD: 0.44
+  VSS sg13g2_inv_1/VSS: 0.43
+  VSS sg13g2_xnor2_1/VSS: 0.43
+  VDD sg13g2_nand2b_1/VDD: 0.43
+  VSS sg13g2_nand2_1/VSS: 0.43
+  VSS sg13g2_a21o_1/VSS: 0.43
+  VSS sg13g2_a21oi_1/VSS: 0.43
+  VSS sg13g2_a22oi_1/VSS: 0.43
+  VSS sg13g2_nor4_1/VSS: 0.43
+  VSS sg13g2_xor2_1/VSS: 0.43
+  VSS sg13g2_tiehi/VSS: 0.43
+  VSS sg13g2_dfrbpq_1/VSS: 0.43
+  VSS sg13g2_buf_4/VSS: 0.43
+  VSS sg13g2_buf_8/VSS: 0.43
+  VSS sg13g2_nand3_1/VSS: 0.43
+  VSS sg13g2_or2_1/VSS: 0.42
+  VDD sg13g2_and3_1/VDD: 0.42
+  VSS sg13g2_nand3b_1/VSS: 0.42
+  VDD sg13g2_a21oi_2/VDD: 0.42
+  VDD sg13g2_nor2_2/VDD: 0.42
+  VDD sg13g2_nor2b_1/VDD: 0.41
+  VSS sg13g2_and2_1/VSS: 0.41
+  VSS sg13g2_buf_2/VSS: 0.41
+  VSS sg13g2_nand2b_1/VSS: 0.40
+  VSS sg13g2_or4_1/VSS: 0.40
+  VSS sg13g2_mux2_1/VSS: 0.40
+  VSS sg13g2_and3_1/VSS: 0.40
+  VSS sg13g2_nor2b_1/VSS: 0.40
+  VSS sg13g2_a221oi_1/VSS: 0.40
+  VSS sg13g2_or3_1/VSS: 0.40
+  VSS sg13g2_a21oi_2/VSS: 0.39
+  VSS sg13g2_nand2_2/VSS: 0.39
+  VSS sg13g2_nor4_2/VSS: 0.38
+  VSS sg13g2_nand4_1/VSS: 0.38
+  VDD sg13g2_a21o_2/VDD: 0.38
+  VDD sg13g2_and4_1/VDD: 0.38
+  VDD sg13g2_nand2_2/VDD: 0.36
+  VSS sg13g2_nor2_2/VSS: 0.35
+  VDD sg13g2_mux4_1/VDD: 0.35
+  VDD sg13g2_buf_16/VDD: 0.35
+  VSS sg13g2_and4_1/VSS: 0.34
+  VSS sg13g2_a21o_2/VSS: 0.34
+  VSS sg13g2_buf_16/VSS: 0.33
+  VDD sg13g2_nor3_2/VDD: 0.31
+  VDD sg13g2_mux2_2/VDD: 0.30
+  VSS sg13g2_mux2_2/VSS: 0.30
+  VSS sg13g2_nor3_2/VSS: 0.29
+  VSS sg13g2_mux4_1/VSS: 0.28
+  VSS sg13g2_antennanp/VSS: 0.27
+  VSS sg13g2_and3_2/VSS: 0.26
+  VDD sg13g2_antennanp/VDD: 0.25
+  VDD sg13g2_inv_2/VDD: 0.24
+  VDD sg13g2_and3_2/VDD: 0.24
+  VDD sg13g2_nand2b_2/VDD: 0.24
+  VDD sg13g2_nor2b_2/VDD: 0.23
+  VSS sg13g2_nand2b_2/VSS: 0.22
+  VSS sg13g2_inv_2/VSS: 0.21
+  VSS sg13g2_and2_2/VSS: 0.21
+  VDD sg13g2_or2_2/VDD: 0.20
+  VDD sg13g2_and2_2/VDD: 0.20
+  VSS sg13g2_or2_2/VSS: 0.19
+  VSS sg13g2_nor2b_2/VSS: 0.19

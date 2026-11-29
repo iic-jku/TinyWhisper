@@ -708,7 +708,7 @@ LibreLane has an equivalence step of its own (`Yosys.EQY`, enabled with `RUN_EQY
 
 ### Via Redundancy and Current Density
 
-The same checks as in the iqmod macro, see [Via Redundancy and Current Density](../../README.md#via-redundancy-and-current-density) in the chip README. `make check-via-redundancy` reports the single cuts whose failure opens a net of the final GDS. The standard cells are black boxes, since their contacts are the library's, so the report covers the routing of LibreLane, which joins signal wires with single vias: 206381 cuts, none with room for a second one, of which the report file and the marker database keep 5000. `make current-view` writes `final/current/riscv_top.yaml` from the power report of the LibreLane run at the fast corner and 1.65 V (`verification/stapostpnr_nom_fast_1p65V_m40C_power.rpt`), the worst case of the current limits, as the total power divided by 1.65 V into `VDD` and out of `VSS`, 15.0 mA. `make check-current-density` checks the final GDS from that view, with the standard cells as black boxes:
+The same checks as in the iqmod macro, see [Via Redundancy and Current Density](../../README.md#via-redundancy-and-current-density) in the chip README. `make check-via-redundancy` reports the single cuts whose failure opens a net of the final GDS. The standard cells are black boxes, since their contacts are the library's, so the report covers the routing of LibreLane, which joins signal wires with single vias: 206381 cuts, none with room for a second one, of which the report file and the marker database keep 5000. `make current-view` writes `final/current/riscv_top.yaml` from the power report of the LibreLane run at the fast corner and 1.65 V (`verification/stapostpnr_nom_fast_1p65V_m40C_power.rpt`), the worst case of the current limits, as the total power divided by 1.65 V into `VDD` and out of `VSS`, 15.0 mA. The chip check reads the view at the macro's pins. `make check-current-density` checks the grid inside the macro from the budget [`flow/current_density/riscv_top.yaml`](flow/current_density/riscv_top.yaml), which spreads the same 15.0 mA evenly over the standard cells (without fill and decap cells), read as black boxes. `VDD` and `VSS` have no pad in the macro, so the solve feeds them at the nine `TopMetal1` pin stripes of each net, where the chip's grid joins them. Update the budget together with the view when the macro is hardened again:
 
 ```sh
 make check-via-redundancy
@@ -716,7 +716,7 @@ make current-view
 make check-current-density
 ```
 
-The check leaves `VDD` and `VSS` unresolved: 15 mA do not fit through the Metal1 rails of the cell rows, and solving the power grid needs the current of each cell, which the view does not hold. The chip check reads the view at the macro's pins, so the grid inside the macro is not checked yet.
+Both nets pass the solve. The worst element is a 0.44 um Metal1 rail with 16 uA (0.04 of its limit), and the static IR drop is 0.54 mV. An even spread does not see local hot spots such as clock buffers, but a rail drawing 25 times its average current would still pass. The check takes about 7 minutes and 2.4 GB.
 
 
 ### Lint, Build, Verify and Simulate All
@@ -767,7 +767,7 @@ The committed model predates this target and does not match its output. Its head
 
 ### Clean
 
-`make clean` deletes all generated files and folders. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane and FPGA configurations, and `render/blender/`. Deleted are:
+`make clean` deletes all generated files and folders. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane and FPGA configurations, the current budget in `flow/current_density/`, and `render/blender/`. Deleted are:
 
 - `flow/librelane/runs/` and `flow/final/` (LibreLane run directories and the saved views)
 - `final/` (GDS, LEF, Liberty, NL, PNL, SPEF and Verilog header deliverables)

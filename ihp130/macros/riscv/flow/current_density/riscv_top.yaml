@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2025-2026 The TinyWhisper Team
+# SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+#
+# Current budget of riscv_top for make check-current-density (sak-current-density.py check -b).
+# The time-averaged current per load in mA, into the load positive.
+# Each load names where its number comes from, rerun that source when the design changes.
+
+# The standard cells are read only by their pin shapes. VDD and VSS have no pad, so the check feeds them at the
+# TopMetal1 pin stripes of riscv_top, where the chip's grid joins them.
+black_box:
+  - "sg13g2_*"
+
+# The current of the view final/current/riscv_top.yaml, spread evenly over the standard cells that draw it, so update
+# both from the same power report.
+nets:
+  VDD:
+    loads:
+      - cells: ["sg13g2_*"]
+        exclude: ["sg13g2_fill_*", "sg13g2_decap_*"]
+        pin: VDD
+        current_ma: 15.0017
+        source: "stapostpnr_nom_fast_1p65V_m40C_power.rpt: total power, 24.75 mW over 1.65 V"
+  VSS:
+    loads:
+      - cells: ["sg13g2_*"]
+        exclude: ["sg13g2_fill_*", "sg13g2_decap_*"]
+        pin: VSS
+        current_ma: -15.0017
+        source: "stapostpnr_nom_fast_1p65V_m40C_power.rpt: total power, 24.75 mW over 1.65 V"
