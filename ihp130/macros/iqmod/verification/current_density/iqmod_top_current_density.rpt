@@ -1,0 +1,408 @@
+Current density of iqmod_top in layout/iqmod_top.gds (PDK ihp-sg13g2, 2.2 s)
+Limits: SG13G2 Process Specification Rev. 1.2, section 2.15 (11 years at 105 C), resistance: sg13g2_tech.lef (RPERSQ and RESISTANCE)
+Currents: final/current/iqmod_top.yaml, iqmod_top.yaml state default: testbenches/xschem/iqmod_top_tb_current.sch: average over one baseband period of a transient at mos_ff, 1.65 V and 105 C
+Floor: 0.300 mA (one Cont), a net below it passes without geometry
+
+| Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
+|---|---|---|---|---|---|
+| VDD | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| VSS | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_ds_I_n | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_ds_I_p | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_ds_Q_n | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_ds_Q_p | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,di_tg_ctrl_n,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,voutp | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,voutp | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,voutp | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl,voutp | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl_n,do_spdt_ctrl_n | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl_n,do_spdt_ctrl_n | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl_n,do_spdt_ctrl_n | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl_n,do_spdt_ctrl_n | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl_n,voutn | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl_n,voutn | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl_n,voutn | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| di_tg_ctrl_n,voutn | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_a,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_a,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_a,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_a,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_a,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_a,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_a,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_a,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_b,vin | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_b,vin | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_b,vin | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_b,vin | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_b,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_b,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_b,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_b,vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_c,vin | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_c,vin | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_c,vin | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_c,vin | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_c,vinn | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_c,vinn | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_c,vinp | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| v_c,vinp | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vin,vout | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinn,vinp_ota | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinn,vinp_ota | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinn_I | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinn_IF,voutn | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinn_IF,voutn | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinn_Q | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinp,vinp_ota | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinp,vinp_ota | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinp_I | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinp_IF,voutp | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinp_IF,voutp | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vinp_Q | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| voutn_I_RF | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| voutn_Q_RF | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| voutp_I_RF | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| voutp_Q_RF | 21.0718 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+
+Unresolved (the screen fails and the currents of the devices are not known):
+  vin,vout: 184 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (250.62, 84.84)
+    Metal2 narrower than 10.536 um at (250.62, 89.92)
+    Metal3 narrower than 10.536 um at (252.70, 86.88)
+    one Cont at (250.62, 85.80)
+    one Cont at (251.64, 85.80)
+  vin,vout: 546 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (264.88, 84.84)
+    Metal2 narrower than 10.536 um at (256.72, 89.92)
+    Metal3 narrower than 10.536 um at (261.86, 86.88)
+    one Cont at (288.14, 89.09)
+    one Cont at (256.72, 85.80)
+  voutn_I_RF: 2667 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (299.50, 87.84)
+    Metal2 narrower than 10.536 um at (318.37, 87.84)
+    Metal3 narrower than 10.536 um at (323.44, 90.88)
+    one Cont at (308.68, 96.73)
+    one Cont at (309.69, 96.73)
+  v_b,vin: 120 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (234.36, 100.38)
+    Metal2 narrower than 10.536 um at (234.36, 95.30)
+    Metal3 narrower than 10.536 um at (236.44, 98.34)
+    one Cont at (236.40, 100.95)
+    one Cont at (236.40, 100.56)
+  vin,vout: 184 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (250.62, 100.38)
+    Metal2 narrower than 10.536 um at (250.62, 100.38)
+    Metal3 narrower than 10.536 um at (252.70, 98.34)
+    one Cont at (250.62, 100.95)
+    one Cont at (251.64, 100.95)
+  vin,vout: 546 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (256.72, 100.38)
+    Metal2 narrower than 10.536 um at (256.72, 100.38)
+    Metal3 narrower than 10.536 um at (261.86, 98.34)
+    one Cont at (256.72, 100.56)
+    one Cont at (256.72, 100.95)
+  v_b,vin: 120 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (241.47, 111.64)
+    Metal2 narrower than 10.536 um at (234.36, 107.39)
+    Metal3 narrower than 10.536 um at (236.44, 109.44)
+    one Cont at (234.36, 107.59)
+    one Cont at (235.38, 107.59)
+  vin,vout: 184 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (252.66, 107.39)
+    Metal2 narrower than 10.536 um at (251.64, 107.39)
+    Metal3 narrower than 10.536 um at (252.70, 109.44)
+    one Cont at (250.62, 107.59)
+    one Cont at (251.64, 107.59)
+  vin,vout: 546 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (282.19, 109.23)
+    Metal2 narrower than 10.536 um at (258.75, 107.39)
+    Metal3 narrower than 10.536 um at (261.86, 109.44)
+    one Cont at (288.14, 109.23)
+    one Cont at (288.14, 111.64)
+  vin,vout: 120 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (235.38, 122.94)
+    Metal2 narrower than 10.536 um at (236.40, 122.94)
+    Metal3 narrower than 10.536 um at (236.44, 120.89)
+    one Cont at (234.36, 124.28)
+    one Cont at (235.38, 124.28)
+  vin,vout: 184 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (250.62, 117.86)
+    Metal2 narrower than 10.536 um at (250.62, 117.86)
+    Metal3 narrower than 10.536 um at (252.70, 120.89)
+    one Cont at (251.64, 124.28)
+    one Cont at (252.66, 124.28)
+  vin,vout: 546 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (282.19, 118.69)
+    Metal2 narrower than 10.536 um at (256.72, 117.86)
+    Metal3 narrower than 10.536 um at (261.86, 120.89)
+    one Cont at (288.14, 118.69)
+    one Cont at (288.14, 121.11)
+  voutp_I_RF: 2667 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (299.50, 119.94)
+    Metal2 narrower than 10.536 um at (318.37, 119.94)
+    Metal3 narrower than 10.536 um at (323.44, 116.89)
+    one Cont at (299.50, 122.20)
+    one Cont at (300.51, 122.20)
+  vin,vout: 120 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (234.36, 84.84)
+    Metal2 narrower than 10.536 um at (234.36, 89.92)
+    Metal3 narrower than 10.536 um at (236.44, 86.88)
+    one Cont at (234.36, 85.80)
+    one Cont at (235.38, 85.80)
+  v_b,vin: 120 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (234.36, 41.91)
+    Metal2 narrower than 10.536 um at (234.36, 46.98)
+    Metal3 narrower than 10.536 um at (236.44, 43.95)
+    one Cont at (240.28, 46.16)
+    one Cont at (240.62, 46.16)
+  vin,vout: 184 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (250.62, 41.91)
+    Metal2 narrower than 10.536 um at (250.62, 46.98)
+    Metal3 narrower than 10.536 um at (252.70, 43.95)
+    one Cont at (258.25, 43.73)
+    one Cont at (258.25, 46.16)
+  vin,vout: 546 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (256.72, 41.91)
+    Metal2 narrower than 10.536 um at (256.72, 46.98)
+    Metal3 narrower than 10.536 um at (261.86, 43.95)
+    one Cont at (288.14, 43.73)
+    one Cont at (288.14, 46.16)
+  voutp_Q_RF: 2667 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (299.50, 22.34)
+    Metal2 narrower than 10.536 um at (318.37, 22.34)
+    Metal3 narrower than 10.536 um at (323.44, 25.39)
+    one Cont at (299.50, 32.77)
+    one Cont at (300.51, 32.77)
+  v_b,vin: 120 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (236.40, 34.88)
+    Metal2 narrower than 10.536 um at (234.36, 34.88)
+    Metal3 narrower than 10.536 um at (236.44, 32.84)
+    one Cont at (234.36, 34.69)
+    one Cont at (235.38, 34.69)
+  vin,vout: 184 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (260.80, 30.64)
+    Metal2 narrower than 10.536 um at (250.62, 34.88)
+    Metal3 narrower than 10.536 um at (252.70, 32.84)
+    one Cont at (250.62, 34.69)
+    one Cont at (251.64, 34.69)
+  vin,vout: 546 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (282.19, 30.64)
+    Metal2 narrower than 10.536 um at (258.75, 29.80)
+    Metal3 narrower than 10.536 um at (261.86, 32.84)
+    one Cont at (288.14, 33.05)
+    one Cont at (288.14, 30.64)
+  vin,vout: 120 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (234.36, 52.37)
+    Metal2 narrower than 10.536 um at (234.36, 57.45)
+    Metal3 narrower than 10.536 um at (236.44, 55.41)
+    one Cont at (234.36, 56.48)
+    one Cont at (235.38, 56.48)
+  vin,vout: 184 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (250.62, 57.45)
+    Metal2 narrower than 10.536 um at (250.62, 57.45)
+    Metal3 narrower than 10.536 um at (252.70, 55.41)
+    one Cont at (250.62, 56.48)
+    one Cont at (251.64, 56.48)
+  vin,vout: 546 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (282.19, 53.20)
+    Metal2 narrower than 10.536 um at (260.80, 57.45)
+    Metal3 narrower than 10.536 um at (261.86, 55.41)
+    one Cont at (288.14, 53.20)
+    one Cont at (288.14, 55.62)
+  voutn_Q_RF: 2667 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (299.50, 54.45)
+    Metal2 narrower than 10.536 um at (318.37, 54.45)
+    Metal3 narrower than 10.536 um at (323.44, 51.41)
+    one Cont at (299.50, 58.45)
+    one Cont at (300.51, 58.45)
+  vin,vout: 120 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (241.47, 23.59)
+    Metal2 narrower than 10.536 um at (235.38, 19.34)
+    Metal3 narrower than 10.536 um at (236.44, 21.39)
+    one Cont at (236.40, 24.78)
+    one Cont at (236.40, 24.07)
+  vin,vout: 184 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (260.80, 21.18)
+    Metal2 narrower than 10.536 um at (250.62, 24.43)
+    Metal3 narrower than 10.536 um at (252.70, 21.39)
+    one Cont at (258.25, 23.59)
+    one Cont at (258.25, 21.18)
+  vin,vout: 546 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (282.19, 23.59)
+    Metal2 narrower than 10.536 um at (259.77, 24.43)
+    Metal3 narrower than 10.536 um at (261.86, 21.39)
+    one Cont at (288.14, 21.18)
+    one Cont at (288.14, 23.59)
+  v_a,vin,vout: 182 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (230.30, 100.38)
+    Metal2 narrower than 10.536 um at (230.30, 95.30)
+    Metal3 narrower than 10.536 um at (231.36, 98.34)
+    Metal4 narrower than 10.536 um at (232.32, 92.61)
+    one Cont at (230.30, 100.56)
+  vin,vout: 168 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (240.46, 100.38)
+    Metal2 narrower than 10.536 um at (246.56, 89.92)
+    Metal3 narrower than 10.536 um at (249.18, 97.34)
+    Metal4 narrower than 10.536 um at (248.58, 92.61)
+    one Cont at (240.46, 101.73)
+  v_b,vin,vout: 996 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (182.80, 113.66)
+    Metal2 narrower than 10.536 um at (183.81, 113.66)
+    Metal3 narrower than 10.536 um at (175.50, 96.16)
+    Metal4 narrower than 10.536 um at (166.47, 103.89)
+    one Cont at (171.99, 100.34)
+  v_a,vin,vout: 2148 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (182.28, 113.66)
+    Metal2 narrower than 10.536 um at (190.12, 113.66)
+    Metal3 narrower than 10.536 um at (201.14, 96.16)
+    Metal4 narrower than 10.536 um at (187.37, 103.89)
+    one Cont at (182.28, 100.34)
+  v_a,vin,vout: 182 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (230.30, 117.86)
+    Metal2 narrower than 10.536 um at (230.30, 117.86)
+    Metal3 narrower than 10.536 um at (231.36, 109.44)
+    Metal4 narrower than 10.536 um at (232.32, 115.17)
+    one Cont at (230.30, 124.28)
+  vin,vout: 168 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (251.64, 109.23)
+    Metal2 narrower than 10.536 um at (246.56, 122.94)
+    Metal3 narrower than 10.536 um at (249.18, 110.44)
+    Metal4 narrower than 10.536 um at (248.58, 115.17)
+    one Cont at (250.44, 111.64)
+  di_tg_ctrl,di_tg_ctrl_n,vout: 116 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (19.21, 101.53)
+    Metal2 narrower than 10.536 um at (24.29, 90.78)
+    Metal3 narrower than 10.536 um at (24.29, 90.78)
+    Metal4 narrower than 10.536 um at (21.17, 92.81)
+    one Cont at (14.64, 100.34)
+  v_c,vinp: 333 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (18.19, 113.66)
+    Metal2 narrower than 10.536 um at (18.19, 107.08)
+    Metal3 narrower than 10.536 um at (30.38, 123.65)
+    Metal4 narrower than 10.536 um at (29.04, 116.35)
+    one Cont at (31.87, 123.65)
+  di_tg_ctrl_n,do_spdt_ctrl_n: 176 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (183.81, 90.78)
+    Metal2 narrower than 10.536 um at (183.81, 90.78)
+    Metal3 narrower than 10.536 um at (49.41, 101.53)
+    Metal4 narrower than 10.536 um at (44.97, 94.59)
+    one Cont at (183.31, 90.78)
+  di_ds_I_n: 156 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (22.76, 94.11)
+    Metal2 narrower than 10.536 um at (25.09, 96.16)
+    Metal3 narrower than 10.536 um at (27.01, 96.54)
+    Metal4 narrower than 10.536 um at (15.77, 96.54)
+    one Cont at (22.76, 100.34)
+  vinp_I: 156 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (17.68, 113.66)
+    Metal2 narrower than 10.536 um at (18.90, 111.62)
+    Metal3 narrower than 10.536 um at (17.30, 109.12)
+    Metal4 narrower than 10.536 um at (10.83, 108.12)
+    one Cont at (17.68, 115.44)
+  v_a,vin,vout: 1308 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (74.28, 113.66)
+    Metal2 narrower than 10.536 um at (57.45, 113.66)
+    Metal3 narrower than 10.536 um at (64.37, 96.16)
+    Metal4 narrower than 10.536 um at (71.25, 103.89)
+    one Cont at (57.45, 100.34)
+  v_b,vin,vout: 1928 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (138.97, 107.91)
+    Metal2 narrower than 10.536 um at (73.78, 107.08)
+    Metal3 narrower than 10.536 um at (81.66, 96.16)
+    Metal4 narrower than 10.536 um at (121.42, 103.89)
+    one Cont at (73.78, 100.34)
+  di_ds_I_p: 156 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (22.76, 113.66)
+    Metal2 narrower than 10.536 um at (25.09, 111.62)
+    Metal3 narrower than 10.536 um at (27.01, 111.23)
+    Metal4 narrower than 10.536 um at (15.77, 111.23)
+    one Cont at (22.76, 115.08)
+  v_c,vin: 758 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (106.59, 107.91)
+    Metal2 narrower than 10.536 um at (43.31, 107.08)
+    Metal3 narrower than 10.536 um at (91.39, 109.12)
+    Metal4 narrower than 10.536 um at (73.03, 110.31)
+    one Cont at (118.31, 107.91)
+  di_tg_ctrl,di_tg_ctrl_n,vout: 116 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (44.34, 101.53)
+    Metal2 narrower than 10.536 um at (49.41, 90.78)
+    Metal3 narrower than 10.536 um at (49.41, 90.78)
+    Metal4 narrower than 10.536 um at (46.30, 91.75)
+    one Cont at (39.77, 100.34)
+  v_c,vinn: 333 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (19.21, 94.11)
+    Metal2 narrower than 10.536 um at (18.19, 100.70)
+    Metal3 narrower than 10.536 um at (30.38, 84.12)
+    Metal4 narrower than 10.536 um at (29.04, 91.42)
+    one Cont at (18.19, 100.34)
+  v_c,vin: 758 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (48.40, 94.11)
+    Metal2 narrower than 10.536 um at (43.31, 100.70)
+    Metal3 narrower than 10.536 um at (91.39, 98.66)
+    Metal4 narrower than 10.536 um at (73.03, 97.46)
+    one Cont at (43.31, 100.34)
+  vinn_I: 156 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (19.72, 94.11)
+    Metal2 narrower than 10.536 um at (18.90, 96.16)
+    Metal3 narrower than 10.536 um at (17.30, 98.66)
+    Metal4 narrower than 10.536 um at (10.83, 99.66)
+    one Cont at (17.68, 100.34)
+  di_tg_ctrl,di_tg_ctrl_n,vin,vout: 124 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (24.29, 101.53)
+    Metal2 narrower than 10.536 um at (19.21, 90.78)
+    Metal3 narrower than 10.536 um at (24.29, 101.53)
+    Metal4 narrower than 10.536 um at (19.19, 100.91)
+    one Cont at (10.58, 100.34)
+  di_tg_ctrl,di_tg_ctrl_n,vin,vout: 124 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (10.58, 113.66)
+    Metal2 narrower than 10.536 um at (19.21, 116.98)
+    Metal3 narrower than 10.536 um at (24.29, 106.25)
+    Metal4 narrower than 10.536 um at (19.19, 106.86)
+    one Cont at (18.02, 116.98)
+  di_tg_ctrl_n,do_spdt_ctrl_n: 176 elements cannot carry the whole 21.072 mA, and solving the net needs the current of each device
+    Metal1 narrower than 21.072 um at (183.81, 116.98)
+    Metal2 narrower than 10.536 um at (183.81, 116.98)
+    Metal3 narrower than 10.536 um at (49.41, 106.25)
+    Metal4 narrower than 10.536 um at (44.97, 113.19)
+    one Cont at (183.31, 116.98)
+  and 48 more unresolved nets

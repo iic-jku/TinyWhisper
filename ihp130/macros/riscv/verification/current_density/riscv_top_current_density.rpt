@@ -1,0 +1,24 @@
+Current density of riscv_top in final/gds/riscv_top.gds (PDK ihp-sg13g2, 20.2 s)
+Limits: SG13G2 Process Specification Rev. 1.2, section 2.15 (11 years at 105 C), resistance: sg13g2_tech.lef (RPERSQ and RESISTANCE)
+Currents: final/current/riscv_top.yaml, riscv_top.yaml state default: stapostpnr_nom_fast_1p65V_m40C_power.rpt of the LibreLane run: OpenSTA total power over 1.65 V, VSS returns it
+Black boxes: sg13g2_*
+Floor: 0.300 mA (one Cont), a net below it passes without geometry
+
+| Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
+|---|---|---|---|---|---|
+| VDD | 15.0017 | unresolved | screen | - | its pins' current |
+| VSS | 15.0017 | unresolved | screen | - | its pins' current |
+
+Unresolved (the screen fails and the currents of the devices are not known):
+  VDD: 28715 elements cannot carry the whole 15.002 mA, and solving the net needs the current of each device
+    Metal1 narrower than 15.002 um at (349.92, 18.90)
+    Metal2 narrower than 7.501 um at (624.16, 1099.98)
+    Metal3 narrower than 7.501 um at (624.16, 1084.86)
+    Metal4 narrower than 7.501 um at (19.36, 563.22)
+    Metal5 narrower than 7.501 um at (19.36, 563.22)
+  VSS: 28913 elements cannot carry the whole 15.002 mA, and solving the net needs the current of each device
+    Metal1 narrower than 15.002 um at (349.92, 15.92)
+    Metal2 narrower than 7.501 um at (630.36, 1103.76)
+    Metal3 narrower than 7.501 um at (630.36, 1081.08)
+    Metal4 narrower than 7.501 um at (630.36, 990.36)
+    Metal5 narrower than 7.501 um at (630.36, 975.24)
