@@ -20,21 +20,32 @@ views:
   - {view: ../../macros/riscv/final/current/riscv_top.yaml}
   - {view: ../../macros/iqmod/final/current/iqmod_top.yaml}
 
-# The logic of the chip outside the macros from the power report of the LibreLane run at its fast corner, over its
-# 1.65 V. The report's Pad group (the IO cells, most of it on IOVDD) is not in the budget yet, so IOVDD and IOVSS are
-# listed as pad nets without a current.
+# The cells of the chip outside the macros at the fast corner, over 1.65 V: the leakage of the decap cells and 25 hold
+# buffers. The chip's LibreLane power report cannot give them, since its STA reads the netlist of riscv, whose cells
+# fill the sequential, combinational and clock groups. The report's Pad group (the IO cells, most of it on IOVDD) is not
+# in the budget yet, so IOVDD and IOVSS are listed as pad nets without a current.
 nets:
   VDD:
     loads:
-      - cells: ["sg13g2_[a-z]*"]
-        exclude: ["sg13g2_fill_*", "sg13g2_decap_*"]
+      - cells: ["sg13g2_decap_*"]
         pin: VDD
-        current_ma: 1.86
-        source: "stapostpnr_nom_fast_1p65V_m40C_power.rpt: sequential, combinational and clock, 3.07 mW over 1.65 V"
+        current_ma: 0.4093
+        source: "netlist/nl/tinywhisper_top.nl.v: 56083 sg13g2_decap_8 at 11.97 nW and 680 sg13g2_decap_4 at 5.98 nW
+          (cell_leakage_power, fast 1.65 V library), 675.3 uW over 1.65 V"
+      - cells: ["sg13g2_dlygate4sd3_*"]
+        pin: VDD
+        current_ma: 0.0042
+        source: "OpenSTA report_power of netlist/nl/tinywhisper_top.nl.v, fast 1.65 V library, macros as Liberty cells,
+          default activity: the 25 hold buffers, 6.96 uW over 1.65 V"
   VSS:
     loads:
-      - cells: ["sg13g2_[a-z]*"]
-        exclude: ["sg13g2_fill_*", "sg13g2_decap_*"]
+      - cells: ["sg13g2_decap_*"]
         pin: VSS
-        current_ma: -1.86
-        source: "stapostpnr_nom_fast_1p65V_m40C_power.rpt: sequential, combinational and clock, 3.07 mW over 1.65 V"
+        current_ma: -0.4093
+        source: "netlist/nl/tinywhisper_top.nl.v: 56083 sg13g2_decap_8 at 11.97 nW and 680 sg13g2_decap_4 at 5.98 nW
+          (cell_leakage_power, fast 1.65 V library), 675.3 uW over 1.65 V"
+      - cells: ["sg13g2_dlygate4sd3_*"]
+        pin: VSS
+        current_ma: -0.0042
+        source: "OpenSTA report_power of netlist/nl/tinywhisper_top.nl.v, fast 1.65 V library, macros as Liberty cells,
+          default activity: the 25 hold buffers, 6.96 uW over 1.65 V"

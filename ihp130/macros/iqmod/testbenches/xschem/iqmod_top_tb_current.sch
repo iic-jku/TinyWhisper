@@ -140,8 +140,9 @@ lock=false
 only_toplevel=true 
 value="
 * Current view of iqmod_top (make current-view): the average VDD current over the second
-* baseband period, the window the transient bench integrates PDD over, at the worst case of
-* the current limits, fast MOS at 1.65 V and 105 C, with the schematic of the macro
+* baseband period, the window the transient bench integrates PDD over, with fast MOS at 1.65 V
+* and 105 C (the worst case of the current limits) and typical resistors and capacitors, with the
+* schematic of the macro
 .param VDD=1.65
 .param Vcm=VDD/2
 .temp 105
@@ -151,8 +152,7 @@ value="
 .csparam fsig=fsig
 .param flo=28e6
 .csparam flo=flo
-* KLU (option klu) did not converge on the old Magic full-RC PEX netlist with ngspice-47. On the KPEX 0.9.0 netlist KLU and Sparse 1.3 both converge
-.options savecurrents method=gear reltol=1e-3 abstol=1e-12 gmin=1e-12 rshunt=1e12
+.options method=gear reltol=1e-3 abstol=1e-12 gmin=1e-12 rshunt=1e12
 .control
 
 save all

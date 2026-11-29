@@ -1,4 +1,4 @@
-Via redundancy of tinywhisper_top_logo_fill in layout/tinywhisper_top_logo_fill.gds.gz (PDK ihp-sg13g2, 80.7 s)
+Via redundancy of tinywhisper_top_logo_fill in layout/tinywhisper_top_logo_fill.gds.gz (PDK ihp-sg13g2, 157.2 s)
 Black boxes: *, kept: VIA_* tinywhisper_top
 Nets checked: 78, cuts: 62723, black-box instances: 57688
 Net-opening single cuts: 221 (0 with room for a second cut, 221 without)
@@ -14,7 +14,7 @@ By cell that draws the cut (room / no room):
   VIA_Via4_YX: 0 / 17
   VIA_Via1_YY: 0 / 7
   VIA_Via4_XX: 0 / 1
-Parent metal on black boxes outside their pin shapes, a connection the black box drops (keep the cells or extend their pins): iqmod_top 1
+Parent metal on black boxes outside their pin shapes, a connection the black box drops (keep the cells or extend their pins): iqmod_top 1 (first at (1259.52, 1068.17) on Metal4)
 Cuts (221 of 221):
   Via1 at (1146.24, 609.42) on riscv_top/ds_Q_p_i, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (1146.24, 621.18) on riscv_top/ds_Q_p_i, Metal1 to Metal2, no room, drawn in VIA_Via1_YY

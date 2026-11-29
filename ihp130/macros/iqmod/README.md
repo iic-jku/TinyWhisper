@@ -666,7 +666,7 @@ make check-via-redundancy
 make check-via-redundancy CELL=<cellname>
 ```
 
-**Current view** writes `final/current/iqmod_top.yaml`, the average current into each pin, from a transient of [`iqmod_top_tb_current.sch`](testbenches/xschem/iqmod_top_tb_current.sch) at the worst case of the current limits: fast MOS at 1.65 V and 105 C, the PWM bitstreams at the full 1.65 V, and the schematic of the macro. The average runs over the second baseband period, the window over which `iqmod_top_tb_tran.sch` integrates the power, and the transient takes about 17 minutes. The chip's current budget reads the view. The view records a digest of `layout/iqmod_top.gds`, so the chip check refuses it once the layout changes. `CELL=<cellname>` writes the view of another cell from its testbench `<cellname>_tb_current.sch` (`CURRENT_TB`), and `CURRENT_SOURCE` names its conditions in the view:
+**Current view** writes `final/current/iqmod_top.yaml`, the average current into each pin, from a transient of [`iqmod_top_tb_current.sch`](testbenches/xschem/iqmod_top_tb_current.sch) with fast MOS at 1.65 V and 105 C, the worst case of the current limits, typical resistors and capacitors, the PWM bitstreams at the full 1.65 V, and the schematic of the macro. The average runs over the second baseband period, the window over which `iqmod_top_tb_tran.sch` integrates the power, and the transient takes about 17 minutes. The chip's current budget reads the view. The view records a digest of `layout/iqmod_top.gds`, so the chip check refuses it once the layout changes. `CELL=<cellname>` writes the view of another cell from its testbench `<cellname>_tb_current.sch` (`CURRENT_TB`), and `CURRENT_SOURCE` names its conditions in the view:
 
 ```sh
 make current-view

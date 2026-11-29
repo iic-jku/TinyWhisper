@@ -31,6 +31,12 @@
    <categories>
    </categories>
   </category>
+  <category>
+   <name>parent metal on a black box outside its pins</name>
+   <description/>
+   <categories>
+   </categories>
+  </category>
  </categories>
  <cells>
   <cell>
@@ -2913,6 +2919,19 @@
    <values>
     <value>box: (352.705,683.665;352.895,683.855)</value>
     <value>text: 'net sg13g2_IOPadInOut30mA/p2c, Metal4 to Metal5, drawn in VIA_Via4_YX'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'parent metal on a black box outside its pins'</category>
+   <cell>tinywhisper_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (1259.02,1067.67;1260.02,1068.67)</value>
+    <value>text: 'Metal4 of the parent on iqmod_top'</value>
    </values>
   </item>
  </items>

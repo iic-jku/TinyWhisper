@@ -1,4 +1,4 @@
-Current density of riscv_top in final/gds/riscv_top.gds (PDK ihp-sg13g2, 400.9 s)
+Current density of riscv_top in final/gds/riscv_top.gds (PDK ihp-sg13g2, 85.8 s)
 Limits: SG13G2 Process Specification Rev. 1.2, section 2.15 (11 years at 105 C), resistance: sg13g2_tech.lef (RPERSQ and RESISTANCE)
 Currents: flow/current_density/riscv_top.yaml
 Black boxes: sg13g2_*
@@ -6,8 +6,8 @@ Floor: 0.300 mA (one Cont), a net below it passes without geometry
 
 | Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
 |---|---|---|---|---|---|
-| VDD | 15.0017 | pass | solve (0.699 um pixels, 651318 nodes) | 0.04 | stapostpnr_nom_fast_1p65V_m40C_power.rpt: total power, 24.75 mW over 1.65 V |
-| VSS | 15.0017 | pass | solve (0.606 um pixels, 661075 nodes) | 0.03 | stapostpnr_nom_fast_1p65V_m40C_power.rpt: total power, 24.75 mW over 1.65 V |
+| VDD | 15.0017 | pass | solve (0.699 um pixels, 651318 nodes) | 0.04 | riscv_top.yaml state default: stapostpnr_nom_fast_1p65V_m40C_power.rpt of the LibreLane run: OpenSTA total power over 1.65 V, VSS returns it |
+| VSS | 15.0017 | pass | solve (0.606 um pixels, 661075 nodes) | 0.03 | riscv_top.yaml state default: stapostpnr_nom_fast_1p65V_m40C_power.rpt of the LibreLane run: OpenSTA total power over 1.65 V, VSS returns it |
 
 Worst element per net and layer:
 | Net | Layer | W (um) | Cuts | I avg (mA) | Limit (mA) | Ratio | At (um) |
@@ -57,7 +57,7 @@ Static IR drop at the loads (mV, from the sources of the net):
   VDD sg13g2_nand3b_1/VDD: 0.49
   VDD sg13g2_xor2_1/VDD: 0.49
   VDD sg13g2_buf_2/VDD: 0.48
-  VDD sg13g2_buf_8/VDD: 0.47
+  VDD sg13g2_buf_8/VDD: 0.48
   VDD sg13g2_nand3_1/VDD: 0.47
   VDD sg13g2_a22oi_1/VDD: 0.47
   VDD sg13g2_a21o_1/VDD: 0.46
@@ -72,7 +72,7 @@ Static IR drop at the loads (mV, from the sources of the net):
   VSS sg13g2_nor3_1/VSS: 0.44
   VDD sg13g2_or4_1/VDD: 0.44
   VDD sg13g2_or3_1/VDD: 0.44
-  VSS sg13g2_inv_1/VSS: 0.43
+  VSS sg13g2_inv_1/VSS: 0.44
   VSS sg13g2_xnor2_1/VSS: 0.43
   VDD sg13g2_nand2b_1/VDD: 0.43
   VSS sg13g2_nand2_1/VSS: 0.43
@@ -91,7 +91,7 @@ Static IR drop at the loads (mV, from the sources of the net):
   VSS sg13g2_nand3b_1/VSS: 0.42
   VDD sg13g2_a21oi_2/VDD: 0.42
   VDD sg13g2_nor2_2/VDD: 0.42
-  VDD sg13g2_nor2b_1/VDD: 0.41
+  VDD sg13g2_nor2b_1/VDD: 0.42
   VSS sg13g2_and2_1/VSS: 0.41
   VSS sg13g2_buf_2/VSS: 0.41
   VSS sg13g2_nand2b_1/VSS: 0.40
@@ -119,9 +119,7 @@ Static IR drop at the loads (mV, from the sources of the net):
   VSS sg13g2_mux2_2/VSS: 0.30
   VSS sg13g2_nor3_2/VSS: 0.29
   VSS sg13g2_mux4_1/VSS: 0.28
-  VSS sg13g2_antennanp/VSS: 0.27
   VSS sg13g2_and3_2/VSS: 0.26
-  VDD sg13g2_antennanp/VDD: 0.25
   VDD sg13g2_inv_2/VDD: 0.24
   VDD sg13g2_and3_2/VDD: 0.24
   VDD sg13g2_nand2b_2/VDD: 0.24
