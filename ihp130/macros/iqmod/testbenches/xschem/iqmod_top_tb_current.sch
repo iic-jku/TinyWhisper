@@ -142,7 +142,8 @@ value="
 * Current view of iqmod_top (make current-view): the average VDD current over the second
 * baseband period, the window the transient bench integrates PDD over, with fast MOS at 1.65 V
 * and 105 C (the worst case of the current limits) and typical resistors and capacitors, with the
-* schematic of the macro
+* schematic of the macro. The four joined RF outputs drive 50 Ohm through a DC block, the worst case
+* of the board, whose bandpass presents about 1 kOhm (x3 and R1 are left out)
 .param VDD=1.65
 .param Vcm=VDD/2
 .temp 105
@@ -153,9 +154,48 @@ value="
 .param flo=28e6
 .csparam flo=flo
 .options method=gear reltol=1e-3 abstol=1e-12 gmin=1e-12 rshunt=1e12
+Vrf vout_RF rf_blk 0
+* 10 nF settle in 0.5 us with 50 Ohm, long before the window, and are 0.6 Ohm at the LO
+Cblk rf_blk rf_load 10n
+Rrf rf_load GND 50
 .control
 
 save all
+save @c1[i]
+save @n.x5.x1.x3.x1.x8.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x11.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x8.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x11.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x8.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x11.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x2.x3.x3.x8.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x11.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x8.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x11.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x8.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x11.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x2.x3.x1.x8.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x11.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x8.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x11.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x5.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x6.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x3.x1.x13.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x14.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x5.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x6.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x13.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x14.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x2.x3.x1.x5.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x6.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x13.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x14.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x5.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x6.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x2.x3.x3.x13.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x14.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x5.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x6.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x13.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x14.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x1.x3.x3.x5.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x6.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x13.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x14.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x5.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x6.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x2.x3.x1.x13.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x14.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x5.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x6.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x13.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x14.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x1.x3.x1.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x4.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x7.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x10.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x2.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x3.x3.x4.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x7.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x10.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x4.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x2.x3.x1.x7.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x10.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x4.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x7.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x2.x3.x3.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x10.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x4.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x7.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x1.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x1.x3.x1.x10.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x4.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x7.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x10.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x2.x3.x1.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x4.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x7.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x10.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x2.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x2.x3.x3.x4.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x7.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x10.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x9.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x1.x12.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x3.x3.x9.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x3.x3.x12.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x9.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x1.x12.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x9.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x3.x12.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x3.x1.x9.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x1.x12.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x9.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x3.x12.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x9.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x1.x12.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x2.x3.x3.x9.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x3.x12.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x6.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x7.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x11.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x12.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x1.x1.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x3.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x6.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x7.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x11.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x12.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x2.x1.x1.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x3.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x6.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x7.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x11.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x12.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x1.x1.x1.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x3.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x6.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x7.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x11.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x12.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x2.x1.x1.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x3.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x9.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x10.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x9.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x10.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x1.x1.x9.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x10.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x9.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x10.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x5.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x1.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x1.x1.x4.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x13.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x8.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x14.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x5.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x1.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x2.x1.x1.x4.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x13.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x8.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x14.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x5.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x1.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x1.x1.x1.x4.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x13.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x8.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x14.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x5.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x1.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x2.x1.x1.x4.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x13.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x8.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x14.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x16.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x16.x2.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x1.x1.x17.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x17.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x16.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x16.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x17.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x17.x2.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x1.x1.x16.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x16.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x17.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x17.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x16.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x16.x2.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x2.x1.x1.x17.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x1.x1.x17.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x1.x1.x16.x4.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x1.x1.x17.x4.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x16.x4.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x1.x1.x17.x4.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x5.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x5.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x6.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x6.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x5.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x5.x2.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x2.x6.x1.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x6.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x1.x5.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x5.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x6.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x6.x2.xm1.nsg13_lv_nmos[ids]
+save @n.x5.x2.x5.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x5.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x6.x1.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x6.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x2.xm2.nsg13_lv_pmos[ids]
+save @n.x5.x1.x3.x4.xm1.nsg13_lv_nmos[ids] @n.x5.x1.x3.x4.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x2.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x2.xm2.nsg13_lv_pmos[ids] @n.x5.x2.x3.x4.xm1.nsg13_lv_nmos[ids] @n.x5.x2.x3.x4.xm2.nsg13_lv_pmos[ids]
 
 let tstart = 1/fsig
 let tstop = 2/fsig
@@ -171,6 +211,263 @@ let ivss = -ivdd
 echo VDD $&ivdd > ../plot_simulations/data/iqmod_top_tb_current.txt
 echo VSS $&ivss >> ../plot_simulations/data/iqmod_top_tb_current.txt
 print ivdd
+
+* for the budget of the macro (flow/current_density/iqmod_top.yaml): the average current of each leaf cell type
+* into VDD and out of VSS, summed over the drain currents of its MOS on that rail, and the RMS current of each RF
+* pin, from the mixer TG that drives it (ids is the magnitude of a channel current, and both MOS of a TG carry
+* its current the same way, so their sum is its magnitude)
+let i_iqmod_mfb_lpf_ota_core_inv_nf10_vdd = @n.x5.x1.x1.x1.x9.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf10_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf10_vdd + @n.x5.x1.x1.x1.x10.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf10_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf10_vdd + @n.x5.x2.x1.x1.x9.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf10_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf10_vdd + @n.x5.x2.x1.x1.x10.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_mfb_lpf_ota_core_inv_nf10_vdd AVG i_iqmod_mfb_lpf_ota_core_inv_nf10_vdd from=$&tstart to=$&tstop
+echo iqmod_mfb_lpf_ota_core_inv_nf10 VDD $&a_iqmod_mfb_lpf_ota_core_inv_nf10_vdd > ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mfb_lpf_ota_core_inv_nf10_vss = @n.x5.x1.x1.x1.x9.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf10_vss = i_iqmod_mfb_lpf_ota_core_inv_nf10_vss + @n.x5.x1.x1.x1.x10.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf10_vss = i_iqmod_mfb_lpf_ota_core_inv_nf10_vss + @n.x5.x2.x1.x1.x9.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf10_vss = i_iqmod_mfb_lpf_ota_core_inv_nf10_vss + @n.x5.x2.x1.x1.x10.xm1.nsg13_lv_nmos[ids]
+meas tran a_iqmod_mfb_lpf_ota_core_inv_nf10_vss AVG i_iqmod_mfb_lpf_ota_core_inv_nf10_vss from=$&tstart to=$&tstop
+echo iqmod_mfb_lpf_ota_core_inv_nf10 VSS $&a_iqmod_mfb_lpf_ota_core_inv_nf10_vss >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = @n.x5.x1.x1.x1.x6.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x1.x1.x1.x7.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x1.x1.x1.x11.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x1.x1.x1.x12.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x1.x1.x1.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x1.x1.x1.x3.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x2.x1.x1.x6.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x2.x1.x1.x7.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x2.x1.x1.x11.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x2.x1.x1.x12.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x2.x1.x1.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd + @n.x5.x2.x1.x1.x3.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_mfb_lpf_ota_core_inv_nf20_vdd AVG i_iqmod_mfb_lpf_ota_core_inv_nf20_vdd from=$&tstart to=$&tstop
+echo iqmod_mfb_lpf_ota_core_inv_nf20 VDD $&a_iqmod_mfb_lpf_ota_core_inv_nf20_vdd >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = @n.x5.x1.x1.x1.x6.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x1.x1.x1.x7.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x1.x1.x1.x11.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x1.x1.x1.x12.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x1.x1.x1.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x1.x1.x1.x3.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x2.x1.x1.x6.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x2.x1.x1.x7.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x2.x1.x1.x11.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x2.x1.x1.x12.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x2.x1.x1.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf20_vss = i_iqmod_mfb_lpf_ota_core_inv_nf20_vss + @n.x5.x2.x1.x1.x3.xm1.nsg13_lv_nmos[ids]
+meas tran a_iqmod_mfb_lpf_ota_core_inv_nf20_vss AVG i_iqmod_mfb_lpf_ota_core_inv_nf20_vss from=$&tstart to=$&tstop
+echo iqmod_mfb_lpf_ota_core_inv_nf20 VSS $&a_iqmod_mfb_lpf_ota_core_inv_nf20_vss >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = @n.x5.x1.x1.x1.x5.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x1.x1.x1.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x1.x1.x1.x4.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x1.x1.x1.x13.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x1.x1.x1.x8.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x1.x1.x1.x14.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x2.x1.x1.x5.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x2.x1.x1.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x2.x1.x1.x4.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x2.x1.x1.x13.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x2.x1.x1.x8.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd = i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd + @n.x5.x2.x1.x1.x14.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_mfb_lpf_ota_core_inv_nf6_vdd AVG i_iqmod_mfb_lpf_ota_core_inv_nf6_vdd from=$&tstart to=$&tstop
+echo iqmod_mfb_lpf_ota_core_inv_nf6 VDD $&a_iqmod_mfb_lpf_ota_core_inv_nf6_vdd >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = @n.x5.x1.x1.x1.x5.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x1.x1.x1.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x1.x1.x1.x4.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x1.x1.x1.x13.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x1.x1.x1.x8.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x1.x1.x1.x14.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x2.x1.x1.x5.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x2.x1.x1.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x2.x1.x1.x4.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x2.x1.x1.x13.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x2.x1.x1.x8.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_inv_nf6_vss = i_iqmod_mfb_lpf_ota_core_inv_nf6_vss + @n.x5.x2.x1.x1.x14.xm1.nsg13_lv_nmos[ids]
+meas tran a_iqmod_mfb_lpf_ota_core_inv_nf6_vss AVG i_iqmod_mfb_lpf_ota_core_inv_nf6_vss from=$&tstart to=$&tstop
+echo iqmod_mfb_lpf_ota_core_inv_nf6 VSS $&a_iqmod_mfb_lpf_ota_core_inv_nf6_vss >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd = @n.x5.x1.x1.x1.x16.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd + @n.x5.x1.x1.x1.x16.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd + @n.x5.x1.x1.x1.x17.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd + @n.x5.x1.x1.x1.x17.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd + @n.x5.x2.x1.x1.x16.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd + @n.x5.x2.x1.x1.x16.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd + @n.x5.x2.x1.x1.x17.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd + @n.x5.x2.x1.x1.x17.x2.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd AVG i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd from=$&tstart to=$&tstop
+echo iqmod_mfb_lpf_ota_core_spdt_switch_inv VDD $&a_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vdd >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss = @n.x5.x1.x1.x1.x16.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss + @n.x5.x1.x1.x1.x16.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss + @n.x5.x1.x1.x1.x17.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss + @n.x5.x1.x1.x1.x17.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss + @n.x5.x2.x1.x1.x16.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss + @n.x5.x2.x1.x1.x16.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss + @n.x5.x2.x1.x1.x17.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss = i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss + @n.x5.x2.x1.x1.x17.x2.xm1.nsg13_lv_nmos[ids]
+meas tran a_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss AVG i_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss from=$&tstart to=$&tstop
+echo iqmod_mfb_lpf_ota_core_spdt_switch_inv VSS $&a_iqmod_mfb_lpf_ota_core_spdt_switch_inv_vss >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd = @n.x5.x1.x1.x1.x16.x4.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd + @n.x5.x1.x1.x1.x17.x4.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd + @n.x5.x2.x1.x1.x16.x4.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd = i_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd + @n.x5.x2.x1.x1.x17.x4.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd AVG i_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd from=$&tstart to=$&tstop
+echo iqmod_mfb_lpf_ota_core_spdt_switch_tg VDD $&a_iqmod_mfb_lpf_ota_core_spdt_switch_tg_vdd >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mixer_se2diff_inv_nf18_vdd = @n.x5.x1.x3.x1.x8.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vdd = i_iqmod_mixer_se2diff_inv_nf18_vdd + @n.x5.x1.x3.x1.x11.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vdd = i_iqmod_mixer_se2diff_inv_nf18_vdd + @n.x5.x1.x3.x3.x8.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vdd = i_iqmod_mixer_se2diff_inv_nf18_vdd + @n.x5.x1.x3.x3.x11.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vdd = i_iqmod_mixer_se2diff_inv_nf18_vdd + @n.x5.x2.x3.x1.x8.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vdd = i_iqmod_mixer_se2diff_inv_nf18_vdd + @n.x5.x2.x3.x1.x11.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vdd = i_iqmod_mixer_se2diff_inv_nf18_vdd + @n.x5.x2.x3.x3.x8.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vdd = i_iqmod_mixer_se2diff_inv_nf18_vdd + @n.x5.x2.x3.x3.x11.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_mixer_se2diff_inv_nf18_vdd AVG i_iqmod_mixer_se2diff_inv_nf18_vdd from=$&tstart to=$&tstop
+echo iqmod_mixer_se2diff_inv_nf18 VDD $&a_iqmod_mixer_se2diff_inv_nf18_vdd >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mixer_se2diff_inv_nf18_vss = @n.x5.x1.x3.x1.x8.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vss = i_iqmod_mixer_se2diff_inv_nf18_vss + @n.x5.x1.x3.x1.x11.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vss = i_iqmod_mixer_se2diff_inv_nf18_vss + @n.x5.x1.x3.x3.x8.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vss = i_iqmod_mixer_se2diff_inv_nf18_vss + @n.x5.x1.x3.x3.x11.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vss = i_iqmod_mixer_se2diff_inv_nf18_vss + @n.x5.x2.x3.x1.x8.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vss = i_iqmod_mixer_se2diff_inv_nf18_vss + @n.x5.x2.x3.x1.x11.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vss = i_iqmod_mixer_se2diff_inv_nf18_vss + @n.x5.x2.x3.x3.x8.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf18_vss = i_iqmod_mixer_se2diff_inv_nf18_vss + @n.x5.x2.x3.x3.x11.xm1.nsg13_lv_nmos[ids]
+meas tran a_iqmod_mixer_se2diff_inv_nf18_vss AVG i_iqmod_mixer_se2diff_inv_nf18_vss from=$&tstart to=$&tstop
+echo iqmod_mixer_se2diff_inv_nf18 VSS $&a_iqmod_mixer_se2diff_inv_nf18_vss >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = @n.x5.x1.x3.x1.x5.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x1.x3.x1.x6.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x1.x3.x1.x13.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x1.x3.x1.x14.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x1.x3.x3.x5.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x1.x3.x3.x6.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x1.x3.x3.x13.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x1.x3.x3.x14.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x2.x3.x1.x5.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x2.x3.x1.x6.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x2.x3.x1.x13.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x2.x3.x1.x14.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x2.x3.x3.x5.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x2.x3.x3.x6.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x2.x3.x3.x13.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vdd = i_iqmod_mixer_se2diff_inv_nf2_vdd + @n.x5.x2.x3.x3.x14.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_mixer_se2diff_inv_nf2_vdd AVG i_iqmod_mixer_se2diff_inv_nf2_vdd from=$&tstart to=$&tstop
+echo iqmod_mixer_se2diff_inv_nf2 VDD $&a_iqmod_mixer_se2diff_inv_nf2_vdd >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mixer_se2diff_inv_nf2_vss = @n.x5.x1.x3.x1.x5.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x1.x3.x1.x6.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x1.x3.x1.x13.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x1.x3.x1.x14.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x1.x3.x3.x5.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x1.x3.x3.x6.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x1.x3.x3.x13.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x1.x3.x3.x14.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x2.x3.x1.x5.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x2.x3.x1.x6.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x2.x3.x1.x13.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x2.x3.x1.x14.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x2.x3.x3.x5.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x2.x3.x3.x6.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x2.x3.x3.x13.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf2_vss = i_iqmod_mixer_se2diff_inv_nf2_vss + @n.x5.x2.x3.x3.x14.xm1.nsg13_lv_nmos[ids]
+meas tran a_iqmod_mixer_se2diff_inv_nf2_vss AVG i_iqmod_mixer_se2diff_inv_nf2_vss from=$&tstart to=$&tstop
+echo iqmod_mixer_se2diff_inv_nf2 VSS $&a_iqmod_mixer_se2diff_inv_nf2_vss >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mixer_se2diff_inv_nf54_vdd = @n.x5.x1.x3.x1.x9.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vdd = i_iqmod_mixer_se2diff_inv_nf54_vdd + @n.x5.x1.x3.x1.x12.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vdd = i_iqmod_mixer_se2diff_inv_nf54_vdd + @n.x5.x1.x3.x3.x9.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vdd = i_iqmod_mixer_se2diff_inv_nf54_vdd + @n.x5.x1.x3.x3.x12.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vdd = i_iqmod_mixer_se2diff_inv_nf54_vdd + @n.x5.x2.x3.x1.x9.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vdd = i_iqmod_mixer_se2diff_inv_nf54_vdd + @n.x5.x2.x3.x1.x12.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vdd = i_iqmod_mixer_se2diff_inv_nf54_vdd + @n.x5.x2.x3.x3.x9.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vdd = i_iqmod_mixer_se2diff_inv_nf54_vdd + @n.x5.x2.x3.x3.x12.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_mixer_se2diff_inv_nf54_vdd AVG i_iqmod_mixer_se2diff_inv_nf54_vdd from=$&tstart to=$&tstop
+echo iqmod_mixer_se2diff_inv_nf54 VDD $&a_iqmod_mixer_se2diff_inv_nf54_vdd >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mixer_se2diff_inv_nf54_vss = @n.x5.x1.x3.x1.x9.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vss = i_iqmod_mixer_se2diff_inv_nf54_vss + @n.x5.x1.x3.x1.x12.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vss = i_iqmod_mixer_se2diff_inv_nf54_vss + @n.x5.x1.x3.x3.x9.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vss = i_iqmod_mixer_se2diff_inv_nf54_vss + @n.x5.x1.x3.x3.x12.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vss = i_iqmod_mixer_se2diff_inv_nf54_vss + @n.x5.x2.x3.x1.x9.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vss = i_iqmod_mixer_se2diff_inv_nf54_vss + @n.x5.x2.x3.x1.x12.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vss = i_iqmod_mixer_se2diff_inv_nf54_vss + @n.x5.x2.x3.x3.x9.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf54_vss = i_iqmod_mixer_se2diff_inv_nf54_vss + @n.x5.x2.x3.x3.x12.xm1.nsg13_lv_nmos[ids]
+meas tran a_iqmod_mixer_se2diff_inv_nf54_vss AVG i_iqmod_mixer_se2diff_inv_nf54_vss from=$&tstart to=$&tstop
+echo iqmod_mixer_se2diff_inv_nf54 VSS $&a_iqmod_mixer_se2diff_inv_nf54_vss >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = @n.x5.x1.x3.x1.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x1.x3.x1.x4.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x1.x3.x1.x7.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x1.x3.x1.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x1.x3.x1.x10.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x1.x3.x3.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x1.x3.x3.x4.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x1.x3.x3.x7.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x1.x3.x3.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x1.x3.x3.x10.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x1.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x1.x4.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x1.x7.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x1.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x1.x10.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x3.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x3.x4.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x3.x7.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x3.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vdd = i_iqmod_mixer_se2diff_inv_nf6_vdd + @n.x5.x2.x3.x3.x10.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_mixer_se2diff_inv_nf6_vdd AVG i_iqmod_mixer_se2diff_inv_nf6_vdd from=$&tstart to=$&tstop
+echo iqmod_mixer_se2diff_inv_nf6 VDD $&a_iqmod_mixer_se2diff_inv_nf6_vdd >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_mixer_se2diff_inv_nf6_vss = @n.x5.x1.x3.x1.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x1.x3.x1.x4.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x1.x3.x1.x7.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x1.x3.x1.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x1.x3.x1.x10.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x1.x3.x3.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x1.x3.x3.x4.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x1.x3.x3.x7.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x1.x3.x3.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x1.x3.x3.x10.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x1.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x1.x4.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x1.x7.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x1.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x1.x10.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x3.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x3.x4.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x3.x7.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x3.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_mixer_se2diff_inv_nf6_vss = i_iqmod_mixer_se2diff_inv_nf6_vss + @n.x5.x2.x3.x3.x10.xm1.nsg13_lv_nmos[ids]
+meas tran a_iqmod_mixer_se2diff_inv_nf6_vss AVG i_iqmod_mixer_se2diff_inv_nf6_vss from=$&tstart to=$&tstop
+echo iqmod_mixer_se2diff_inv_nf6 VSS $&a_iqmod_mixer_se2diff_inv_nf6_vss >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_spdt_switch_inv_vdd = @n.x5.x1.x5.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_spdt_switch_inv_vdd = i_iqmod_spdt_switch_inv_vdd + @n.x5.x1.x5.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_spdt_switch_inv_vdd = i_iqmod_spdt_switch_inv_vdd + @n.x5.x1.x6.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_spdt_switch_inv_vdd = i_iqmod_spdt_switch_inv_vdd + @n.x5.x1.x6.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_spdt_switch_inv_vdd = i_iqmod_spdt_switch_inv_vdd + @n.x5.x2.x5.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_spdt_switch_inv_vdd = i_iqmod_spdt_switch_inv_vdd + @n.x5.x2.x5.x2.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_spdt_switch_inv_vdd = i_iqmod_spdt_switch_inv_vdd + @n.x5.x2.x6.x1.xm2.nsg13_lv_pmos[ids]
+let i_iqmod_spdt_switch_inv_vdd = i_iqmod_spdt_switch_inv_vdd + @n.x5.x2.x6.x2.xm2.nsg13_lv_pmos[ids]
+meas tran a_iqmod_spdt_switch_inv_vdd AVG i_iqmod_spdt_switch_inv_vdd from=$&tstart to=$&tstop
+echo iqmod_spdt_switch_inv VDD $&a_iqmod_spdt_switch_inv_vdd >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_iqmod_spdt_switch_inv_vss = @n.x5.x1.x5.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_spdt_switch_inv_vss = i_iqmod_spdt_switch_inv_vss + @n.x5.x1.x5.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_spdt_switch_inv_vss = i_iqmod_spdt_switch_inv_vss + @n.x5.x1.x6.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_spdt_switch_inv_vss = i_iqmod_spdt_switch_inv_vss + @n.x5.x1.x6.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_spdt_switch_inv_vss = i_iqmod_spdt_switch_inv_vss + @n.x5.x2.x5.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_spdt_switch_inv_vss = i_iqmod_spdt_switch_inv_vss + @n.x5.x2.x5.x2.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_spdt_switch_inv_vss = i_iqmod_spdt_switch_inv_vss + @n.x5.x2.x6.x1.xm1.nsg13_lv_nmos[ids]
+let i_iqmod_spdt_switch_inv_vss = i_iqmod_spdt_switch_inv_vss + @n.x5.x2.x6.x2.xm1.nsg13_lv_nmos[ids]
+meas tran a_iqmod_spdt_switch_inv_vss AVG i_iqmod_spdt_switch_inv_vss from=$&tstart to=$&tstop
+echo iqmod_spdt_switch_inv VSS $&a_iqmod_spdt_switch_inv_vss >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_voutp_I_RF = @n.x5.x1.x3.x2.xm1.nsg13_lv_nmos[ids] + @n.x5.x1.x3.x2.xm2.nsg13_lv_pmos[ids]
+meas tran r_voutp_I_RF RMS i_voutp_I_RF from=$&tstart to=$&tstop
+echo voutp_I_RF RMS $&r_voutp_I_RF >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_voutn_I_RF = @n.x5.x1.x3.x4.xm1.nsg13_lv_nmos[ids] + @n.x5.x1.x3.x4.xm2.nsg13_lv_pmos[ids]
+meas tran r_voutn_I_RF RMS i_voutn_I_RF from=$&tstart to=$&tstop
+echo voutn_I_RF RMS $&r_voutn_I_RF >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_voutp_Q_RF = @n.x5.x2.x3.x2.xm1.nsg13_lv_nmos[ids] + @n.x5.x2.x3.x2.xm2.nsg13_lv_pmos[ids]
+meas tran r_voutp_Q_RF RMS i_voutp_Q_RF from=$&tstart to=$&tstop
+echo voutp_Q_RF RMS $&r_voutp_Q_RF >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+let i_voutn_Q_RF = @n.x5.x2.x3.x4.xm1.nsg13_lv_nmos[ids] + @n.x5.x2.x3.x4.xm2.nsg13_lv_pmos[ids]
+meas tran r_voutn_Q_RF RMS i_voutn_Q_RF from=$&tstart to=$&tstop
+echo voutn_Q_RF RMS $&r_voutn_Q_RF >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+meas tran r_load RMS i(Vrf) from=$&tstart to=$&tstop
+echo load RMS $&r_load >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
+* cross-check: if the four outputs took strict turns, the RMS of their summed current would be the root of the sum of their squares
+let i_pins = i(Vrf) + @c1[i]
+meas tran r_pins RMS i_pins from=$&tstart to=$&tstop
+echo pins RMS $&r_pins >> ../plot_simulations/data/iqmod_top_tb_current_cells.txt
 
 .endc
 "}
@@ -279,7 +576,7 @@ C {devices/lab_pin.sym} 1660 -2020 2 0 {name=l41 sig_type=std_logic lab=Vcm}
 C {devices/lab_wire.sym} 1540 -720 0 1 {name=l37 sig_type=std_logic lab=vout_RF_filt}
 C {devices/lab_wire.sym} 1040 -760 0 1 {name=l21 sig_type=std_logic lab=vout_RF}
 C {devices/gnd.sym} 1220 -540 0 0 {name=l36 lab=GND}
-C {res.sym} 1480 -630 0 0 {name=R1
+C {res.sym} 1480 -630 0 0 {name=R1 spice_ignore=true
 value=\{Rload\}
 footprint=1206
 device=resistor
@@ -291,7 +588,7 @@ value=\{Cload\}
 footprint=1206
 device="ceramic capacitor"}
 C {devices/gnd.sym} 1040 -540 0 0 {name=l43 lab=GND}
-C {coupled_resonator_lc_bpf_1k_1k.sym} 1220 -720 0 0 {name=x3}
+C {coupled_resonator_lc_bpf_1k_1k.sym} 1220 -720 0 0 {name=x3 spice_ignore=true}
 C {vsource.sym} 1390 -720 3 1 {name=Vmeas value=0 savecurrent=false}
 C {iqmod_top.sym} 3860 -1580 0 0 {name=x1
 spice_ignore=true}

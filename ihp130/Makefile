@@ -630,7 +630,7 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(MACROS_DIR)/iqmod klayout-verify CELL=iqmod_top EXT_MODE=2
 	$(MAKE) -C $(MACROS_DIR)/iqmod magic-verify CELL=iqmod_top
 	$(MAKE) -C $(MACROS_DIR)/iqmod build-top
-# 	Via redundancy, and the current view and current density of the iqmod_top layout. The view's transient takes about 17 min, the regression without it reads the committed view of the same layout.
+# 	Via redundancy, and the current view and current density of the iqmod_top layout. The view's transient takes about 30 min, the regression without it reads the committed view of the same layout.
 	$(MAKE) -C $(MACROS_DIR)/iqmod check-via-redundancy
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/iqmod current-view)
 	$(MAKE) -C $(MACROS_DIR)/iqmod check-current-density

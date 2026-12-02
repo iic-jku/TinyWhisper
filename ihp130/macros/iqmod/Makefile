@@ -35,7 +35,7 @@ CURRENT_TB ?= $(CELL)_tb_current
 
 # Where the currents of the view come from, written into it (the conditions of CURRENT_TB)
 # Override with: make current-view CURRENT_SOURCE="<text>"
-CURRENT_SOURCE ?= $(XSCHEM_TB_DIR)/$(CURRENT_TB).sch: average over one baseband period of a transient at mos_ff, 1.65 V and 105 C
+CURRENT_SOURCE ?= $(XSCHEM_TB_DIR)/$(CURRENT_TB).sch: average over one baseband period of a transient at mos_ff, 1.65 V and 105 C, the RF outputs into 50 Ohm
 
 # PEX mode (1 = C-decoupled, 2 = C-coupled, 3 = full-RC)
 # Override with: make <target> EXT_MODE=<1|2|3>
@@ -109,6 +109,7 @@ GDS_DIR         := final/gds
 CURRENT_DIR     := final/current
 VIA_RPT_DIR     := verification/via_redundancy
 CURRENT_RPT_DIR := verification/current_density
+CURRENT_BUDGET_DIR := flow/current_density
 LEF_DIR         := final/lef
 LIB_DIR         := final/lib
 VH_DIR          := final/vh
@@ -500,9 +501,10 @@ current-view: ## Write the current view final/current/<CELL>.yaml, the average c
 		--data $(SIM_PLOT_DIR)/data/$(CURRENT_TB).txt
 .PHONY: current-view
 
-check-current-density: ## Check the DC current of the CELL cell against the PDK limits from its current view, a net the screen cannot clear stays unresolved (usage: make check-current-density [CELL=<cellname>])
+# From the view alone VDD, VSS and the RF outputs stay unresolved, the budget gives each leaf cell type its current from CURRENT_TB
+check-current-density: ## Check the DC current of the CELL cell against the PDK limits from its budget flow/current_density/<CELL>.yaml, the currents of its leaf cells and RF outputs (usage: make check-current-density [CELL=<cellname>])
 	mkdir -p $(CURRENT_RPT_DIR)
-	sak-current-density.py check -w $(CURRENT_RPT_DIR) -v $(CURRENT_DIR)/$(CELL).yaml $(LAY_DIR)/$(CELL).$(_GDS_EXT)
+	sak-current-density.py check -w $(CURRENT_RPT_DIR) -b $(CURRENT_BUDGET_DIR)/$(CELL).yaml $(LAY_DIR)/$(CELL).$(_GDS_EXT)
 .PHONY: check-current-density
 # ================================================================================================
 
