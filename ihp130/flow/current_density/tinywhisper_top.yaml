@@ -49,6 +49,33 @@ nets:
         current_ma: -0.0042
         source: "OpenSTA report_power of netlist/nl/tinywhisper_top.nl.v, fast 1.65 V library, macros as Liberty cells,
           default activity: the 25 hold buffers, 6.96 uW over 1.65 V"
+  # The RF outputs of iqmod_top on their pads (padbare): the RMS current of each into 50 Ohm through a DC block, the
+  # worst case of the board, held against the DC limits as a bound. The PDK publishes no limit for an alternating
+  # current, whose average here is zero.
+  "analog_PAD[2]":
+    loads:
+      - cells: [iqmod_top]
+        pin: voutp_Q_RF
+        current_ma: 0.9097
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_Q_RF into 50 Ohm"
+  "analog_PAD[3]":
+    loads:
+      - cells: [iqmod_top]
+        pin: voutn_Q_RF
+        current_ma: 0.9397
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_Q_RF into 50 Ohm"
+  "analog_PAD[4]":
+    loads:
+      - cells: [iqmod_top]
+        pin: voutn_I_RF
+        current_ma: 0.8946
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_I_RF into 50 Ohm"
+  "analog_PAD[5]":
+    loads:
+      - cells: [iqmod_top]
+        pin: voutp_I_RF
+        current_ma: 0.9496
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_I_RF into 50 Ohm"
 
 # The static IR drop on the chip at each load, the drop on VDD plus the rise on VSS. The package and the board drop more.
 # The chip check takes riscv_top as ideal inside, its own budget holds the 5 mV left there.
