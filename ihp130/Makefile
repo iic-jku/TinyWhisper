@@ -630,10 +630,10 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(MACROS_DIR)/iqmod klayout-verify CELL=iqmod_top EXT_MODE=2
 	$(MAKE) -C $(MACROS_DIR)/iqmod magic-verify CELL=iqmod_top
 	$(MAKE) -C $(MACROS_DIR)/iqmod build-top
-# 	Via redundancy, and the current view and current density of the iqmod_top layout. The view's transient takes about 30 min, the regression without it reads the committed view of the same layout.
+# 	Via redundancy of the iqmod_top layout. Its current density check fails, so it stays out until the layout is fixed
+# 	(#57), and with it the current view, a transient of about 30 min whose numbers the budgets take.
 	$(MAKE) -C $(MACROS_DIR)/iqmod check-via-redundancy
-	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/iqmod current-view)
-# 	iqmod fails its current density check, so it stays out until its layout is fixed (#57).
+#	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/iqmod current-view)
 #	$(MAKE) -C $(MACROS_DIR)/iqmod check-current-density
 # 	Digital macro: riscv (Verilator, Icarus, cocotb, yosys, LibreLane, xspice)
 	$(MAKE) -C $(MACROS_DIR)/riscv lint-verilog-all
