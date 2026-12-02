@@ -49,3 +49,10 @@ nets:
         current_ma: -0.0042
         source: "OpenSTA report_power of netlist/nl/tinywhisper_top.nl.v, fast 1.65 V library, macros as Liberty cells,
           default activity: the 25 hold buffers, 6.96 uW over 1.65 V"
+
+# The static IR drop on the chip at each load, the drop on VDD plus the rise on VSS. The package and the board drop more.
+# The chip check takes riscv_top as ideal inside, its own budget holds the 5 mV left there.
+ir_drop:
+  - {supply: VDD, ground: VSS, max_mv: 75, source: "doc/specifications.md: 5 % of the 1.5 V core supply"}
+  - {supply: VDD, ground: VSS, cells: [riscv_top], max_mv: 70,
+     source: "doc/specifications.md: the 75 mV less the 5 mV inside riscv_top"}

@@ -716,7 +716,7 @@ make current-view
 make check-current-density
 ```
 
-Both nets pass the solve. The worst element is a 0.44 um Metal1 rail with 16 uA (0.04 of its limit), and the static IR drop from the stripes is 0.54 mV. An even spread does not see local hot spots such as clock buffers, but a rail drawing 25 times its average current would still pass. The solve holds the stripes at 0 V and the chip check joins them into one node, so neither judges the current along a stripe itself: all 15 mA in one 2.2 um `TopMetal1` stripe would be 0.45 of its 33 mA. The check takes about 1.5 minutes and 2.4 GB.
+Both nets pass the solve. The worst element is a 0.44 um Metal1 rail with 16 uA (0.04 of its limit), and the static IR drop from the stripes is 0.54 mV on `VDD` and 0.44 mV on `VSS`, 0.97 mV together against the 5 mV that the budget gives the macro of the chip's 75 mV, since the chip check holds the other 70 mV up to the pins. An even spread does not see local hot spots such as clock buffers, but a rail drawing 25 times its average current would still pass. The solve holds the stripes at 0 V and the chip check joins them into one node, so neither judges the current along a stripe itself: all 15 mA in one 2.2 um `TopMetal1` stripe would be 0.45 of its 33 mA. The check takes about 1.5 minutes and 2.4 GB.
 
 
 ### Lint, Build, Verify and Simulate All

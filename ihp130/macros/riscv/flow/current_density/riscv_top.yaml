@@ -25,3 +25,8 @@ nets:
         exclude: ["sg13g2_fill_*", "sg13g2_decap_*", "sg13g2_antennanp"]
         pin: VSS
         view: ../../final/current/riscv_top.yaml
+
+# The static IR drop from the pin stripes to each cell, the drop on VDD plus the rise on VSS: the share of riscv_top in
+# the 75 mV of the chip, whose check holds the other 70 mV up to the pins.
+ir_drop:
+  - {supply: VDD, ground: VSS, max_mv: 5, source: "doc/specifications.md of the chip: 5 mV of its 75 mV"}

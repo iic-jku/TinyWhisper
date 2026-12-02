@@ -1,4 +1,4 @@
-Current density of tinywhisper_top_logo_fill in layout/tinywhisper_top_logo_fill.gds.gz (PDK ihp-sg13g2, 493.9 s)
+Current density of tinywhisper_top_logo_fill in layout/tinywhisper_top_logo_fill.gds.gz (PDK ihp-sg13g2, 374.8 s)
 Limits: SG13G2 Process Specification Rev. 1.2, section 2.15 (11 years at 105 C), resistance: sg13g2_tech.lef (RPERSQ and RESISTANCE)
 Currents: flow/current_density/tinywhisper_top.yaml
 Black boxes: sg13g2_[a-z]* sealring riscv_top iqmod_top, kept: sg13g2_io_* sg13g2_ip__*
@@ -39,25 +39,25 @@ Worst element per net and layer:
 | VSS | Via1 | - | 5 | 0.0101 | 0.4000 | 0.03 | (1594.68, 1084.86) |
 | VSS | Metal5 | 12.728 | - | 0.5614 | 25.4558 | 0.02 | (357.89, 1691.00) |
 
-Pads of the solved nets (current from the solve, limit: the pad's current when the worst element between its opening and the far side of its IO cell reaches its limit):
-| Net | Pad at (um) | IO cell | I (mA) | Worst from opening to cell | Ratio | Limit (mA) |
-|---|---|---|---|---|---|---|
-| VDD | (105.00, 856.00) | sg13g2_IOPadVdd | 9.7184 | Metal5 at (289.00, 893.80) | 0.02 | 452.2 |
-| VDD | (1895.00, 1336.00) | sg13g2_IOPadVdd | 9.1224 | Metal5 at (1711.00, 1295.76) | 0.02 | 458.0 |
-| VDD | (1895.00, 664.00) | sg13g2_IOPadVdd | 8.9407 | Metal5 at (1711.00, 704.25) | 0.02 | 414.5 |
-| VDD | (568.00, 1895.00) | sg13g2_IOPadVdd | 3.1117 | Metal5 at (527.78, 1711.00) | 0.02 | 190.1 |
-| VDD | (568.00, 105.00) | sg13g2_IOPadVdd | 2.5415 | Metal5 at (529.42, 289.00) | 0.01 | 192.0 |
-| VDD | (1144.00, 1895.00) | sg13g2_IOPadVdd | 1.5626 | Metal5 at (1181.38, 1711.00) | 0.01 | 219.7 |
-| VDD | (1144.00, 105.00) | sg13g2_IOPadVdd | 1.4898 | Metal5 at (1181.38, 289.00) | 0.01 | 211.8 |
-| VSS | (105.00, 760.00) | sg13g2_IOPadVss | 5.6863 | Metal3 at (135.75, 792.97) | 0.11 | 53.7 |
-| VSS | (1895.00, 1240.00) | sg13g2_IOPadVss | 4.6315 | Metal3 at (1865.25, 1272.96) | 0.08 | 55.0 |
-| VSS | (1895.00, 760.00) | sg13g2_IOPadVss | 4.5953 | Metal3 at (1865.25, 792.97) | 0.08 | 54.8 |
-| VSS | (1895.00, 1432.00) | sg13g2_IOPadVss | 4.3105 | Metal3 at (1865.25, 1464.96) | 0.08 | 54.8 |
-| VSS | (1895.00, 568.00) | sg13g2_IOPadVss | 4.2865 | Metal3 at (1865.25, 600.97) | 0.08 | 54.8 |
-| VSS | (664.00, 1895.00) | sg13g2_IOPadVss | 3.5818 | Metal3 at (696.97, 1865.25) | 0.06 | 55.4 |
-| VSS | (664.00, 105.00) | sg13g2_IOPadVss | 3.3477 | Metal3 at (696.97, 135.75) | 0.06 | 54.0 |
-| VSS | (1240.00, 1895.00) | sg13g2_IOPadVss | 3.0738 | Metal3 at (1272.96, 1865.25) | 0.06 | 54.9 |
-| VSS | (1240.00, 105.00) | sg13g2_IOPadVss | 2.9736 | Metal3 at (1272.96, 135.75) | 0.06 | 53.9 |
+Pads of the solved nets (current from the solve, drop: the largest IR drop between its opening and the far side of its IO cell, limit: the pad's current when the worst element there reaches its limit):
+| Net | Pad at (um) | IO cell | I (mA) | Drop (mV) | Worst from opening to cell | Ratio | Limit (mA) |
+|---|---|---|---|---|---|---|---|
+| VDD | (105.00, 856.00) | sg13g2_IOPadVdd | 9.7184 | 0.74 | Metal5 at (289.00, 893.80) | 0.02 | 452.2 |
+| VDD | (1895.00, 1336.00) | sg13g2_IOPadVdd | 9.1224 | 0.69 | Metal5 at (1711.00, 1295.76) | 0.02 | 458.0 |
+| VDD | (1895.00, 664.00) | sg13g2_IOPadVdd | 8.9407 | 0.69 | Metal5 at (1711.00, 704.25) | 0.02 | 414.5 |
+| VDD | (568.00, 1895.00) | sg13g2_IOPadVdd | 3.1117 | 0.30 | Metal5 at (527.78, 1711.00) | 0.02 | 190.1 |
+| VDD | (568.00, 105.00) | sg13g2_IOPadVdd | 2.5415 | 0.24 | Metal5 at (529.42, 289.00) | 0.01 | 192.0 |
+| VDD | (1144.00, 1895.00) | sg13g2_IOPadVdd | 1.5626 | 0.14 | Metal5 at (1181.38, 1711.00) | 0.01 | 219.7 |
+| VDD | (1144.00, 105.00) | sg13g2_IOPadVdd | 1.4898 | 0.14 | Metal5 at (1181.38, 289.00) | 0.01 | 211.8 |
+| VSS | (105.00, 760.00) | sg13g2_IOPadVss | 5.6863 | 3.50 | Metal3 at (135.75, 792.97) | 0.11 | 53.7 |
+| VSS | (1895.00, 1240.00) | sg13g2_IOPadVss | 4.6315 | 2.97 | Metal3 at (1865.25, 1272.96) | 0.08 | 55.0 |
+| VSS | (1895.00, 760.00) | sg13g2_IOPadVss | 4.5953 | 2.98 | Metal3 at (1865.25, 792.97) | 0.08 | 54.8 |
+| VSS | (1895.00, 1432.00) | sg13g2_IOPadVss | 4.3105 | 2.75 | Metal3 at (1865.25, 1464.96) | 0.08 | 54.8 |
+| VSS | (1895.00, 568.00) | sg13g2_IOPadVss | 4.2865 | 2.75 | Metal3 at (1865.25, 600.97) | 0.08 | 54.8 |
+| VSS | (664.00, 1895.00) | sg13g2_IOPadVss | 3.5818 | 2.20 | Metal3 at (696.97, 1865.25) | 0.06 | 55.4 |
+| VSS | (664.00, 105.00) | sg13g2_IOPadVss | 3.3477 | 2.05 | Metal3 at (696.97, 135.75) | 0.06 | 54.0 |
+| VSS | (1240.00, 1895.00) | sg13g2_IOPadVss | 3.0738 | 1.84 | Metal3 at (1272.96, 1865.25) | 0.06 | 54.9 |
+| VSS | (1240.00, 105.00) | sg13g2_IOPadVss | 2.9736 | 1.78 | Metal3 at (1272.96, 135.75) | 0.06 | 53.9 |
 
 IO cell pins with a published rating (sg13g2_io.v, cell_description of sg13g2_IOPadAnalog):
 | Pin | At (um) | Net | I (mA) | Rating (mA) | Ratio |
@@ -83,6 +83,12 @@ Note on VDD: pixel raised from 0.5 to 1.634 um to stay below 1000000 nodes
 Note on VDD: 30963 cuts to device layers (contacts) fail the screen and are not in the solve, so they are not judged
 Note on VSS: pixel raised from 0.5 to 1.763 um to stay below 1000000 nodes
 Note on VSS: 24504 cuts to device layers (contacts) fail the screen and are not in the solve, so they are not judged
+
+IR drop against the limits (at the worst load instance, the drop on the supply plus the rise on the ground):
+| Supply | Ground | Cells | Worst at | Supply (mV) | Ground (mV) | Sum (mV) | Limit (mV) | Ratio | Verdict | Source of the limit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| VDD | VSS | all | iqmod_top at (1383.86, 1003.54) | 7.91 | 10.05 | 17.95 | 75.00 | 0.24 | pass | doc/specifications.md: 5 % of the 1.5 V core supply |
+| VDD | VSS | riscv_top | riscv_top at (759.86, 998.22) | 2.99 | 5.38 | 8.37 | 70.00 | 0.12 | pass | doc/specifications.md: the 75 mV less the 5 mV inside riscv_top |
 
 Static IR drop at the loads (mV, from the sources of the net):
   VSS iqmod_top/VSS: 10.05

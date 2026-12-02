@@ -1,4 +1,4 @@
-Current density of riscv_top in final/gds/riscv_top.gds (PDK ihp-sg13g2, 85.8 s)
+Current density of riscv_top in final/gds/riscv_top.gds (PDK ihp-sg13g2, 74.2 s)
 Limits: SG13G2 Process Specification Rev. 1.2, section 2.15 (11 years at 105 C), resistance: sg13g2_tech.lef (RPERSQ and RESISTANCE)
 Currents: flow/current_density/riscv_top.yaml
 Black boxes: sg13g2_*
@@ -37,6 +37,11 @@ Note on VDD: fed at its 9 pin shapes in riscv_top, each held at 0 V
 Note on VDD: pixel raised from 0.5 to 0.699 um to stay below 1000000 nodes
 Note on VSS: fed at its 9 pin shapes in riscv_top, each held at 0 V
 Note on VSS: pixel raised from 0.5 to 0.606 um to stay below 1000000 nodes
+
+IR drop against the limits (at the worst load instance, the drop on the supply plus the rise on the ground):
+| Supply | Ground | Cells | Worst at | Supply (mV) | Ground (mV) | Sum (mV) | Limit (mV) | Ratio | Verdict | Source of the limit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| VDD | VSS | all | sg13g2_nor2_1 at (690.72, 376.11) | 0.54 | 0.44 | 0.97 | 5.00 | 0.19 | pass | doc/specifications.md of the chip: 5 mV of its 75 mV |
 
 Static IR drop at the loads (mV, from the sources of the net):
   VDD sg13g2_buf_1/VDD: 0.54
