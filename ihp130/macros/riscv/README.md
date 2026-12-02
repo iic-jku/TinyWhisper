@@ -42,7 +42,8 @@
 │  └─ 📁 vh/
 │     └─ riscv_top.vh
 ├─ 📁 flow/
-│  ├─ 📁 eqy/                 # .gitignore'd: EQY script and work folder of make lec
+│  ├─ 📁 eqy/                 # EQY script of make lec, its links, mutant netlists and work folder are .gitignore'd
+│  │  └─ riscv_top.eqy
 │  └─ 📁 librelane/
 │     ├─ config.yaml
 │     ├─ impl.sdc
@@ -671,27 +672,25 @@ A gate-level simulation checks the netlist only for the stimuli of its testbench
 ```sh
 make lec                               # final/nl/riscv_top.nl.v against the RTL
 make lec LEC_NETLIST=<netlist>         # another netlist, e.g. the synthesis netlist of a run
-make lec LEC_TIMEOUT=<seconds>         # another time limit per partition (default: 300)
-make lec LEC_SCORR_TIMEOUT=<seconds>   # another time limit of the second strategy (default: 3600)
 make lec LEC_JOBS=<n>                  # partitions proved in parallel (default: 4)
 make lec-mutant                        # check that lec catches a difference
 ```
 
-`lec` writes an [EQY](https://github.com/YosysHQ/eqy) script to `flow/eqy/riscv_top.eqy` and runs it in `flow/eqy/work/`. EQY pairs the registers of both designs by name, splits the design into partitions, proves each of them, and exits with 0 only when all of them are equivalent. On the committed netlist, it proves all 584 partitions in about 8 minutes with 4 jobs. The script is the one of the counter macro in the chip templates, and its four details matter here too:
+`lec` runs the [EQY](https://github.com/YosysHQ/eqy) script `flow/eqy/riscv_top.eqy` in `flow/eqy/work/`. The script reads the netlist as `gate.nl.v` and the Liberty file of the PDK as `stdcell.lib.gz`, two links that `lec` sets next to it, so after a first `make lec` the command `eqy -j 4 -f -d work riscv_top.eqy` in `flow/eqy/` runs it by hand. It lists the RTL files itself, so a file added to `MODULES_SYNTH` goes into its `read_slang` line too. EQY pairs the registers of both designs by name, splits the design into partitions, proves each of them, and exits with 0 only when all of them are equivalent. On the committed netlist, it proves all 584 partitions in about 8 minutes with 4 jobs. The script is the one of the counter macro in the chip templates, and its four details matter here too:
 
-- The RTL is read with the other front end than synthesis: yosys-slang while `USE_SLANG` is off in `flow/librelane/config.yaml`, and Yosys' own `read_verilog -sv` when it is on. With the same front end on both sides, a front end that misreads the RTL would produce the same mistake in the netlist and prove it equivalent.
+- The RTL is read with the other front end than synthesis: yosys-slang, since `USE_SLANG` is off in `flow/librelane/config.yaml`. With the same front end on both sides, a front end that misreads the RTL would produce the same mistake in the netlist and prove it equivalent. When `USE_SLANG` is turned on, the script has to read the RTL with Yosys' own `read_verilog -sv` instead.
 - The functions of the standard cells come from the Liberty file of the PDK, not from its Verilog models. `-ignore_miss_func` skips the cells without a function (e.g. the clock gate `sg13g2_lgcp_1`), and `hierarchy -check` together with `select -assert-none t:sg13g2_*` makes the run fail if the netlist uses a cell without a model, instead of treating it as an empty box that proves trivially.
 - `clk2fflogic` on both sides makes the clock an input of the proof. Without it, EQY's own SBY script assumes one clock, and a flop on the wrong clock net still proves equivalent. The CPU also uses both clock edges, which SBY refuses without it.
-- Each partition is proved with SBY and the ABC engine `pdr`, which needs no depth bound. A partition that runs into `LEC_TIMEOUT`, and here also into `LEC_SCORR_TIMEOUT` of the second strategy below, counts as not proved, so `lec` fails instead of running on.
+- Each partition is proved with SBY and the ABC engine `pdr`, which needs no depth bound. A partition that runs into the `timeout` of the script (300 s), and here also into the 3600 s of the second strategy below, counts as not proved, so `lec` fails instead of running on.
 
-The CPU needs five additions, the first in the RTL and the others in the `Makefile`, plus a fallback:
+The CPU needs five additions, the first in the RTL and the others in the script, plus a fallback:
 
 - The FSM state registers carry `(* fsm_encoding = "none" *)` in the RTL. Yosys would otherwise re-encode them one-hot under their RTL names, and a match by name would compare one-hot bits with binary ones.
 - `memory_map` on the RTL, because EQY cannot partition the memory that yosys-slang keeps for the register file, and `splitnets`, because the netlist keeps single-bit register names. `sram_sim.sv` stays out, since it is a simulation model.
-- Both sides start after four cycles of `reset` (`LEC_RESET`). EQY lets the uninitialized registers of the netlist start from any value (`formalff -ff2anyinit`), but not those of the RTL, so without a common start the partition of `memory_i.sram_master.index` fails. The reset of the CORDIC is two registers behind `reset`, and Yosys' `sim` needs one more cycle to clear the `X` it propagates through the gate cells of the delta-sigma modulators. The proof then covers every state the chip reaches after `reset` was low for at least four rising clock edges.
+- Both sides start after four cycles of `reset` (`sim -clock clk -resetn reset -rstlen 4 -n 4 -w`). EQY lets the uninitialized registers of the netlist start from any value (`formalff -ff2anyinit`), but not those of the RTL, so without a common start the partition of `memory_i.sram_master.index` fails. The reset of the CORDIC is two registers behind `reset`, and Yosys' `sim` needs one more cycle to clear the `X` it propagates through the gate cells of the delta-sigma modulators. The proof then covers every state the chip reaches after `reset` was low for at least four rising clock edges.
 - Synthesis merged registers into the one with the same next state: `en_scl` into `busy` and `rw` into `addr[0]` of `i2c_master_mc`, `gpio_in_sync[0]` into `csr_i.intr_ext_sync`, `lo_enable` of the frequency generator into `dsmod_cos.i_ena_mod`, and the sign copies `data_step_r[37:33]` of both delta-sigma modulators into `data_step_r[32]`. `gold-match` pairs them, and EQY proves each pair, so a wrong pair fails.
-- Yosys turned the `atan_value` table of the CORDIC into a ROM (`memory_bmux2rom`) and merged the `shift_value` register into its read port (`memory_dff`), so the netlist registers the table output. `LEC_COLLECT` proves `Z_o` in one partition with `shift_value`, which keeps that register consistent with its address.
-- A second strategy, `engine abc scorr; pdr`, which EQY runs only on the partitions that ran into `LEC_TIMEOUT`. No partition of the committed netlist needs it. It catches a partition that runs into the time limit on a busy machine, as the CPU core partition (`regs.registers.0.0`, the register file with the logic around it) did while the FSM enums were 32 bits wide: ABC's `scorr` merges the registers it proves equal by induction, and PDR then proves the rest at once.
+- Yosys turned the `atan_value` table of the CORDIC into a ROM (`memory_bmux2rom`) and merged the `shift_value` register into its read port (`memory_dff`), so the netlist registers the table output. A `group` rule under `[collect riscv_top]` proves `Z_o` in one partition with `shift_value`, which keeps that register consistent with its address.
+- A second strategy, `engine abc scorr; pdr`, which EQY runs only on the partitions that ran into the time limit of the first. On a compute host no partition of the committed netlist needs it. On a laptop busy with another job, `memory_i.freq_inst.cordic.shift_value.0` ran into the 300 s of the first strategy, and `scorr` proved it in 30 s. It also proved the CPU core partition (`regs.registers.0.0`, the register file with the logic around it) while the FSM enums were 32 bits wide: ABC's `scorr` merges the registers it proves equal by induction, and PDR then proves the rest at once.
 
 A rule that matches nothing makes EQY warn `Cannot find entity`, so check the log after an RTL change to these registers.
 
@@ -703,7 +702,7 @@ A rule that matches nothing makes EQY warn `Cannot find entity`, so check the lo
 - A register the RTL leaves unknown (`X`) matches any netlist, because EQY takes an `X` in the RTL as don't-care.
 - It pairs registers by name, so a register that synthesis renames, merges or re-encodes fails on a correct netlist until it gets a rule like the ones above.
 
-LibreLane has an equivalence step of its own (`Yosys.EQY`, enabled with `RUN_EQY`), but it skips every PDK other than sky130A, which is why the macro runs EQY from its Makefile. `lec` was tested with IIC-OSIC-TOOLS 2026.10 and the nightly of 2026-11-12 (`443bb609a0bc`).
+LibreLane has an equivalence step of its own (`Yosys.EQY`, enabled with `RUN_EQY`), but it skips every PDK other than sky130A, which is why the macro runs EQY from its Makefile. `lec` was tested with IIC-OSIC-TOOLS 2026.11.
 
 
 ### Lint, Build, Verify and Simulate All
