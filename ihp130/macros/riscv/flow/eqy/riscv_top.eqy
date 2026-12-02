@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2025-2026 The TinyWhisper Team
+# SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+# Description: Equivalence check of riscv_top: its RTL (gold) against the netlist gate.nl.v (gate).
+# make lec links gate.nl.v to LEC_NETLIST and stdcell.lib.gz to the typical Liberty file of the PDK,
+# then runs in this folder:
+# eqy -j 4 -f -d work riscv_top.eqy
+
+[gold]
+# Synthesis reads the RTL with read_verilog -sv (USE_SLANG is off in config.yaml), and gold with yosys-slang,
+# so that a front end that misreads the RTL cannot do so on both sides
+plugin -i slang
+# constants.sv and the files of MODULES_SYNTH (not the simulation model sram_sim.sv),
+# --single-unit keeps the defines of constants.sv visible in the other files
+read_slang --single-unit --top riscv_top ../../rtl/constants.sv ../../rtl/uart_tx.v ../../rtl/uart_rx.v ../../rtl/i2c_master.sv ../../rtl/i2c_master_mc.sv ../../rtl/spi_master.sv ../../rtl/dsmod.v ../../rtl/cordic_slice.v ../../rtl/cordic_iterative.v ../../rtl/lo_gen.v ../../rtl/freq_generator.sv ../../rtl/memory.sv ../../rtl/regs.sv ../../rtl/alu.sv ../../rtl/control.sv ../../rtl/instructioncounter.sv ../../rtl/csr.sv ../../rtl/imm_gen.sv ../../rtl/riscv_top.sv
+hierarchy -check -top riscv_top
+proc
+# EQY cannot partition the memory slang keeps for the register file
+memory_map
+flatten -noscopeinfo
+# The netlist keeps single-bit register names, and EQY pairs registers by name
+splitnets -format []
+# Both sides start after four reset cycles,
+# since EQY lets only the netlist's uninitialized registers start from any value
+sim -clock clk -resetn reset -rstlen 4 -n 4 -w
+# Makes the clock an input of the proof: EQY's own SBY script assumes one clock,
+# so a flop on the wrong clock net would pass, and the design uses both clock edges
+clk2fflogic
+
+[gate]
+# The cell functions come from the Liberty file,
+# -ignore_miss_func skips the cells without one (sg13g2_lgcp_1)
+read_liberty -ignore_miss_func stdcell.lib.gz
+read_verilog gate.nl.v
+hierarchy -check -top riscv_top
+flatten -noscopeinfo
+# Fails if a cell had no model and stayed a black box
+select -assert-none t:sg13g2_*
+# The same reset start as gold
+sim -clock clk -resetn reset -rstlen 4 -n 4 -w
+clk2fflogic
+
+[match riscv_top]
+# Registers that synthesis merged into one with the same next state, so EQY cannot pair them by name.
+# EQY proves every pair it is given, so a wrong pair fails.
+gold-match memory_i.i2c_master_mc.en_scl memory_i.i2c_master_mc.busy
+gold-match memory_i.i2c_master_mc.rw memory_i.i2c_master_mc.addr[0]
+gold-match memory_i.gpio_in_sync[0] csr_i.intr_ext_sync
+gold-match memory_i.freq_inst.lo_enable memory_i.freq_inst.dsmod_cos.i_ena_mod
+# The sign copies of both delta-sigma modulators
+gold-match memory_i.freq_inst.dsmod_cos.data_step_r[33] memory_i.freq_inst.dsmod_cos.data_step_r[32]
+gold-match memory_i.freq_inst.dsmod_cos.data_step_r[34] memory_i.freq_inst.dsmod_cos.data_step_r[32]
+gold-match memory_i.freq_inst.dsmod_cos.data_step_r[35] memory_i.freq_inst.dsmod_cos.data_step_r[32]
+gold-match memory_i.freq_inst.dsmod_cos.data_step_r[36] memory_i.freq_inst.dsmod_cos.data_step_r[32]
+gold-match memory_i.freq_inst.dsmod_cos.data_step_r[37] memory_i.freq_inst.dsmod_cos.data_step_r[32]
+gold-match memory_i.freq_inst.dsmod_sin.data_step_r[33] memory_i.freq_inst.dsmod_sin.data_step_r[32]
+gold-match memory_i.freq_inst.dsmod_sin.data_step_r[34] memory_i.freq_inst.dsmod_sin.data_step_r[32]
+gold-match memory_i.freq_inst.dsmod_sin.data_step_r[35] memory_i.freq_inst.dsmod_sin.data_step_r[32]
+gold-match memory_i.freq_inst.dsmod_sin.data_step_r[36] memory_i.freq_inst.dsmod_sin.data_step_r[32]
+gold-match memory_i.freq_inst.dsmod_sin.data_step_r[37] memory_i.freq_inst.dsmod_sin.data_step_r[32]
+
+[collect riscv_top]
+# Yosys turned the CORDIC's atan_value table into a ROM with shift_value in its read port,
+# so Z_o is proved together with shift_value
+group /memory_i\.freq_inst\.(Z_o|cordic\.shift_value)\[\d+\]/
+
+[strategy sby]
+use sby
+# Seconds per partition, a partition that runs into it counts as not proved
+timeout 300
+engine abc pdr
+
+[strategy scorr]
+# EQY runs it only on the partitions the first strategy left unproved, a fallback for a busy machine
+use sby
+timeout 3600
+engine abc scorr; pdr

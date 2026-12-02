@@ -43,7 +43,8 @@ tb/a.out
 /sky130/testbenches/simulations
 /ihp130/flow/final
 /ihp130/macros/*/flow/final
-/ihp130/macros/*/flow/eqy
+/ihp130/macros/*/flow/eqy/*
+!/ihp130/macros/*/flow/eqy/*.eqy
 /ihp130/flow/artistic
 # Top-level LVS: the KLayout database (190 to 300 MB) and both extracted netlists, rebuilt by make klayout-lvs and magic-lvs
 /ihp130/verification/lvs/*.klayout.lvs/*.lvsdb

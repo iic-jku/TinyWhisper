@@ -35,6 +35,7 @@ Inside a macro, folders exist only where the macro kind needs them:
 | `testbenches/cocotb/<cell>/`, `testbenches/verilog/<cell>/`, `testbenches/xschem/` | cocotb runners `<cell>_tb.py`, Icarus testbenches, Xschem testbenches with `plot_simulations/` |
 | `netlist/` | `nl`, `pnl`, `spice`, `xspice` (riscv) or `schematic`, `layout`, `pex` (iqmod) |
 | `flow/librelane/`, `final/` | LibreLane config and SDC, and the views the chip integrates (`gds`, `lef`, `lib`, `vh`, plus `nl`, `pnl`, `spef` for riscv) |
+| `flow/eqy/` | EQY script of `make lec` (riscv) |
 | `verification/` | Flow reports, DRC and LVS run folders, CACE datasheets (iqmod) |
 | `scripts/`, `render/`, `fpga/` | Helper scripts, renders, FPGA emulation (riscv) |
 
@@ -78,7 +79,7 @@ make regression                                     # tool/flow smoke test, reus
 
 - Digital RTL lives in `ihp130/macros/riscv/rtl/` (mixed `.sv` and `.v`) and the chip top in `ihp130/rtl/`. The files do not share one naming scheme, so match the file you edit (`riscv_top.sv` uses `clk`, an active-low `reset` and `UPPER_SNAKE` parameters).
 - Defines in use: `USE_POWER_PINS` (power ports for LibreLane), `FPGA` (FPGA build, set in `macros/riscv/fpga/fpga.mk`), `SIM` (Icarus runs, set by `sim-rtl-verilog` and the cocotb runners).
-- Adding or removing a riscv RTL file means updating every source list: `MODULES_SYNTH` and `MODULES_SIM` in `macros/riscv/Makefile`, `VERILOG_FILES` in `macros/riscv/flow/librelane/config.yaml`, `DUT_SRCS` in `macros/riscv/fpga/dut.mk`, and the `sources` in `riscv_top_tb.py` and `ihp130/testbenches/cocotb/tinywhisper_top_tb.py`. `constants.sv` compiles first.
+- Adding or removing a riscv RTL file means updating every source list: `MODULES_SYNTH` and `MODULES_SIM` in `macros/riscv/Makefile`, `VERILOG_FILES` in `macros/riscv/flow/librelane/config.yaml`, `DUT_SRCS` in `macros/riscv/fpga/dut.mk`, the `sources` in `riscv_top_tb.py` and `ihp130/testbenches/cocotb/tinywhisper_top_tb.py`, and `read_slang` in `macros/riscv/flow/eqy/riscv_top.eqy`. `constants.sv` compiles first.
 - Keep `make -C macros/riscv lint-verilog-all` clean. It runs `verilator --lint-only` and is part of the regression.
 - Give a new riscv FSM a sized enum (`typedef enum logic [N:0]`) and `(* fsm_encoding = "none" *)` on its state register, like the existing ones. Yosys otherwise may re-encode the register one-hot under its RTL name, which `make lec` cannot pair with the RTL, and an unsized enum is 32 bits wide.
 - Xschem testbenches run headless with `ngspice -b`, so `plot` commands in a `.control` block do nothing. Export results with `wrdata` to `testbenches/xschem/plot_simulations/data/` and plot them with a script in `plot_simulations/` (`make sim-view-xschem SCRIPT=<script>`).
