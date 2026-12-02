@@ -81,14 +81,6 @@ DSMOD_TARGET_SIM_ALL ?= all_runs
 # Override with: make lec LEC_NETLIST=<netlist>
 LEC_NETLIST ?= final/nl/$(TOP).nl.v
 
-# Time limit of lec per partition in seconds, a partition that runs into it counts as not proved
-# Override with: make lec LEC_TIMEOUT=<seconds>
-LEC_TIMEOUT ?= 300
-
-# Time limit in seconds of the second strategy, which lec runs only on the partitions the first left unproved
-# Override with: make lec LEC_SCORR_TIMEOUT=<seconds>
-LEC_SCORR_TIMEOUT ?= 3600
-
 # Partitions lec proves in parallel
 # Override with: make lec LEC_JOBS=<n>
 LEC_JOBS ?= 4
@@ -176,7 +168,7 @@ help: ## Show this help message
 	@echo 'KPEX_REDUCE defaults to ticer. Sets the RC network reduction of klayout-pex in EXT_MODE=3 (none|floating|ticer).'
 	@echo 'WAVEFORM_VIEWER defaults to gtkwave. Use surfer to launch Surfer instead.'
 	@echo 'SIM selects the simulator of sim-rtl-cocotb, icarus (default) or verilator, and the waveform that sim-view-cocotb opens. The gate-level runs need icarus.'
-	@echo 'GL_TESTS selects the cocotb tests of sim-gl-cocotb and sim-gl-sdf-cocotb by a regular expression (default: $(GL_TESTS)).'
+	@echo 'GL_TESTS selects the cocotb tests of sim-gl-cocotb, sim-gl-sdf-cocotb and sim-gl-power-cocotb by a regular expression (default: $(GL_TESTS)).'
 	@echo 'SDF_CORNER selects the LibreLane corner of the SDF file for sim-gl-sdf-cocotb (default: $(SDF_CORNER)).'
 	@echo 'SDF_TRIPLE selects the min, typ or max value of each SDF delay for sim-gl-sdf-cocotb (default: typ).'
 	@echo 'TB selects the Xschem testbench for sim-gl-xschem (default: <CELL>_tb_tran).'
@@ -184,8 +176,6 @@ help: ## Show this help message
 	@echo 'DSMOD_TARGET_SIM_ALL is the same for sim-all and all (default all_runs = every order/OSR figure, takes hours).'
 	@echo 'OPEN_ARGS passes extra options to sak-open.py for the open target (e.g. --all).'
 	@echo 'LEC_NETLIST selects the netlist for lec (default: final/nl/$(TOP).nl.v).'
-	@echo 'LEC_TIMEOUT sets the time limit of lec per partition in seconds (default: 300).'
-	@echo 'LEC_SCORR_TIMEOUT sets the time limit of the slower second strategy of lec in seconds (default: 3600).'
 	@echo 'LEC_JOBS sets the partitions lec proves in parallel (default: 4).'
 	@echo 'FORCE=1 lets symbol-gl overwrite an existing symbol instead of refusing.'
 	@echo 'REQUIRED_PDK defaults to $(REQUIRED_PDK). Every target except help and clean aborts if $$PDK differs.'
@@ -265,6 +255,28 @@ sim-gl-sdf-cocotb: ## Run timed gate-level simulation of CELL cell with cocotb a
 	cd $(COCOTB_DIR)/$(CELL) && GL=1 SDF=1 SDF_CORNER=$(SDF_CORNER) SDF_TRIPLE=$(SDF_TRIPLE) COCOTB_TEST_FILTER='$(GL_TESTS)' python3 $(CELL)_tb.py
 .PHONY: sim-gl-sdf-cocotb
 
+# Inputs of sim-gl-power-cocotb: the final views at DEFAULT_CORNER of flow/librelane/config.yaml (nom_typ_1p50V_25C)
+POWER_LIBS        := $(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p50V_25C.lib.gz
+POWER_NETLISTS    := $(FINAL_DIR)/nl/$(TOP).nl.v
+POWER_MACRO_SPEFS :=
+POWER_SPEF        := $(FINAL_DIR)/spef/nom/$(TOP).nom.spef
+POWER_SDC         := $(FINAL_DIR)/sdc/$(TOP).sdc
+POWER_RPT         := $(REPORT_DIR)/sim_gl_power_cocotb.rpt
+
+sim-gl-power-cocotb: ## Estimate the power of the final netlist with OpenSTA from the switching activity of the gate-level cocotb simulation (usage: make sim-gl-power-cocotb [GL_TESTS=<regex>])
+	@if [ ! -f $(POWER_SDC) ]; then \
+		echo "No SDC $(POWER_SDC) found. Run 'make build-top' (or 'make copy-final') first."; \
+		exit 1; \
+	fi
+	$(MAKE) sim-gl-cocotb CELL=$(TOP)
+	fst2vcd -f $(COCOTB_DIR)/$(TOP)/sim_build/$(TOP).fst -o $(COCOTB_DIR)/$(TOP)/sim_build/$(TOP).vcd
+	mkdir -p $(REPORT_DIR)
+	POWER_TOP=$(TOP) POWER_LIBS="$(POWER_LIBS)" POWER_NETLISTS="$(POWER_NETLISTS)" POWER_MACRO_SPEFS="$(POWER_MACRO_SPEFS)" \
+	POWER_SPEF=$(POWER_SPEF) POWER_SDC=$(POWER_SDC) POWER_VCD=$(COCOTB_DIR)/$(TOP)/sim_build/$(TOP).vcd POWER_RPT=$(POWER_RPT) \
+		sta -no_init -no_splash -exit $(SCRIPTS_DIR)/sim_gl_power.tcl
+	cat $(POWER_RPT)
+.PHONY: sim-gl-power-cocotb
+
 sim-view-cocotb: ## View CELL cell cocotb simulation waveforms (usage: make sim-view-cocotb [CELL=<cellname>] [WAVEFORM_VIEWER=<gtkwave|surfer>] [SIM=<icarus|verilator>])
 	@if [ "$(WAVEFORM_VIEWER)" = "gtkwave" ]; then \
 		$(WAVEFORM_VIEWER) $(_COCOTB_FST) $(COCOTB_DIR)/$(CELL)/$(CELL)_tb.gtkw; \
@@ -287,13 +299,14 @@ sim-gl-xschem: ## Run gate-level simulation of CELL cell with Xschem in batch mo
 	cd $(XSCHEM_TB_DIR)/simulations && ngspice -b $(TB).spice
 .PHONY: sim-gl-xschem
 
-sim-all: ## Simulate the macro (RTL Verilog + RTL/GL/timed GL cocotb + GL Xschem for riscv_top)
+sim-all: ## Simulate the macro (RTL Verilog + RTL/GL/timed GL cocotb + GL cocotb power + GL Xschem for riscv_top)
 	$(MAKE) sim-rtl-verilog CELL=dsmod
 	$(MAKE) sim-rtl-cocotb CELL=dsmod DSMOD_TARGET=$(DSMOD_TARGET_SIM_ALL)
 	$(MAKE) sim-rtl-verilog
 	$(MAKE) sim-rtl-cocotb
 	$(MAKE) sim-gl-cocotb
 	$(MAKE) sim-gl-sdf-cocotb
+	$(MAKE) sim-gl-power-cocotb
 	$(MAKE) sim-gl-xschem
 .PHONY: sim-all
 # ================================================================================================
@@ -352,7 +365,7 @@ copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, DRC, LVS and manufact
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-misc-reportmanufacturability/manufacturability.rpt $(REPORT_DIR)/manufacturability.rpt
 .PHONY: copy-reports
 
-copy-final: ## Copy final output gds, lef, lib, nl, pnl, sdf, spef, and vh folders from the last LibreLane run to final/
+copy-final: ## Copy final output gds, lef, lib, nl, pnl, sdc, sdf, spef, and vh folders from the last LibreLane run to final/
 	rm -rf $(FINAL_DIR)/
 	mkdir -p $(FINAL_DIR)/
 	cp -r $(FLOW_FINAL_DIR)/gds  $(FINAL_DIR)/gds
@@ -360,6 +373,7 @@ copy-final: ## Copy final output gds, lef, lib, nl, pnl, sdf, spef, and vh folde
 	cp -r $(FLOW_FINAL_DIR)/lib  $(FINAL_DIR)/lib
 	cp -r $(FLOW_FINAL_DIR)/nl   $(FINAL_DIR)/nl
 	cp -r $(FLOW_FINAL_DIR)/pnl  $(FINAL_DIR)/pnl
+	cp -r $(FLOW_FINAL_DIR)/sdc  $(FINAL_DIR)/sdc
 	cp -r $(FLOW_FINAL_DIR)/sdf  $(FINAL_DIR)/sdf
 	cp -r $(FLOW_FINAL_DIR)/spef $(FINAL_DIR)/spef
 	cp -r $(FLOW_FINAL_DIR)/vh   $(FINAL_DIR)/vh
@@ -514,81 +528,20 @@ magic-pex: ## Run Parasitic Extraction with Magic on the final GDS (usage: make 
 LEC_DIR := flow/eqy
 LEC_LIB := $(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib.gz
 
-# Read the RTL with the other front end than synthesis (USE_SLANG in config.yaml),
-# so that a front end that misreads the RTL cannot do so on both sides
-ifneq ($(shell grep -Eis '^[[:space:]]*USE_SLANG:[[:space:]]*true' $(LIBRELANE_DIR)/config.yaml),)
-LEC_GOLD_READ := 'read_verilog -sv $(abspath $(SRC_DIR)/constants.sv $(MODULES_SYNTH))'
-else
-LEC_GOLD_READ := 'plugin -i slang' 'read_slang --single-unit --top $(TOP) $(abspath $(SRC_DIR)/constants.sv $(MODULES_SYNTH))'
-endif
-
-# Registers that synthesis merged into one with the same next state, so EQY cannot pair them by name.
-# EQY proves every pair it is given, so a wrong pair fails.
-LEC_MATCH := 'gold-match memory_i.i2c_master_mc.en_scl memory_i.i2c_master_mc.busy' \
-	'gold-match memory_i.i2c_master_mc.rw memory_i.i2c_master_mc.addr[0]' \
-	'gold-match memory_i.gpio_in_sync[0] csr_i.intr_ext_sync' \
-	'gold-match memory_i.freq_inst.lo_enable memory_i.freq_inst.dsmod_cos.i_ena_mod' \
-	$(foreach d,cos sin,$(foreach b,33 34 35 36 37, \
-		'gold-match memory_i.freq_inst.dsmod_$(d).data_step_r[$(b)] memory_i.freq_inst.dsmod_$(d).data_step_r[32]'))
-
-# Yosys turned the CORDIC's atan_value table into a ROM with shift_value in its read port, so Z_o is proved together with shift_value.
-LEC_COLLECT := 'group /memory_i\.freq_inst\.(Z_o|cordic\.shift_value)\[\d+\]/'
-
-# Both sides start after four reset cycles, since EQY lets only the netlist's uninitialized registers start from any value.
-LEC_RESET := 'sim -clock clk -resetn reset -rstlen 4 -n 4 -w'
-
-# memory_map because EQY cannot partition the memory slang keeps for the register file.
-# splitnets because the netlist keeps single-bit register names, and EQY pairs registers by name.
-# clk2fflogic on both sides makes the clock an input of the proof: EQY's own SBY script assumes one clock,
-# so without it a flop on the wrong clock net would pass, and the design uses both clock edges.
-# EQY runs the second strategy only where the first timed out, a fallback for a busy machine.
-lec: ## Prove the gate-level netlist equivalent to the RTL with EQY (usage: make lec [LEC_NETLIST=<netlist>] [LEC_TIMEOUT=<seconds>] [LEC_SCORR_TIMEOUT=<seconds>] [LEC_JOBS=<n>])
+# $(TOP).eqy reads the netlist and the Liberty file under fixed names, so lec links them next to it
+lec: ## Prove the gate-level netlist equivalent to the RTL with EQY (usage: make lec [LEC_NETLIST=<netlist>] [LEC_JOBS=<n>])
 	@if [ ! -f $(LEC_NETLIST) ]; then \
 		echo "No netlist $(LEC_NETLIST) found. Run 'make build-top' (or 'make copy-final') first."; \
 		exit 1; \
 	fi
+#	Deleted before eqy starts, so that lec-mutant never reads the verdicts of an earlier run
 	rm -rf $(LEC_DIR)/work
-	mkdir -p $(LEC_DIR)
-	@printf '%s\n' \
-		'[gold]' \
-		$(LEC_GOLD_READ) \
-		'hierarchy -check -top $(TOP)' \
-		'proc' \
-		'memory_map' \
-		'flatten -noscopeinfo' \
-		'splitnets -format []' \
-		$(LEC_RESET) \
-		'clk2fflogic' \
-		'' \
-		'[gate]' \
-		'read_liberty -ignore_miss_func $(LEC_LIB)' \
-		'read_verilog $(abspath $(LEC_NETLIST))' \
-		'hierarchy -check -top $(TOP)' \
-		'flatten -noscopeinfo' \
-		'select -assert-none t:sg13g2_*' \
-		$(LEC_RESET) \
-		'clk2fflogic' \
-		'' \
-		'[match $(TOP)]' \
-		$(LEC_MATCH) \
-		'' \
-		'[collect $(TOP)]' \
-		$(LEC_COLLECT) \
-		'' \
-		'[strategy sby]' \
-		'use sby' \
-		'timeout $(LEC_TIMEOUT)' \
-		'engine abc pdr' \
-		'' \
-		'[strategy scorr]' \
-		'use sby' \
-		'timeout $(LEC_SCORR_TIMEOUT)' \
-		'engine abc scorr; pdr' > $(LEC_DIR)/$(TOP).eqy
-	cd $(LEC_DIR) && eqy -j $(LEC_JOBS) -f $(TOP).eqy -d work
+	ln -sf $(abspath $(LEC_NETLIST)) $(LEC_DIR)/gate.nl.v
+	ln -sf $(LEC_LIB) $(LEC_DIR)/stdcell.lib.gz
+	cd $(LEC_DIR) && eqy -j $(LEC_JOBS) -f -d work $(TOP).eqy
 .PHONY: lec
 
 lec-mutant: ## Check that lec catches a difference: change one cell and one clock pin in copies of the netlist and expect lec to fail on each
-	mkdir -p $(LEC_DIR)
 	sed '0,/sg13g2_nand2_1 /s//sg13g2_nor2_1 /' $(LEC_NETLIST) > $(LEC_DIR)/mutant_cell.nl.v
 	sed '0,/\.CLK([^)]*)/s//.CLK(rx)/' $(LEC_NETLIST) > $(LEC_DIR)/mutant_clock.nl.v
 #	Only a partition's own FAIL counts: lec also exits non-zero when it never ran a proof
@@ -605,6 +558,8 @@ lec-mutant: ## Check that lec catches a difference: change one cell and one cloc
 			exit 1; \
 		fi; \
 	done
+#	Points gate.nl.v back at LEC_NETLIST for an eqy run by hand
+	ln -sf $(abspath $(LEC_NETLIST)) $(LEC_DIR)/gate.nl.v
 .PHONY: lec-mutant
 # ================================================================================================
 
@@ -657,7 +612,7 @@ all: ## Lint, build, verify and simulate the macro
 
 # Clean Target
 clean: ## Delete all generated files and folders (LibreLane runs, final, netlists, render, reports, simulation and FPGA outputs)
-	rm -rf $(LIBRELANE_DIR)/runs $(FLOW_FINAL_DIR) $(LEC_DIR)
+	rm -rf $(LIBRELANE_DIR)/runs $(FLOW_FINAL_DIR) $(LEC_DIR)/work $(LEC_DIR)/gate.nl.v $(LEC_DIR)/stdcell.lib.gz $(LEC_DIR)/mutant_*.nl.v
 	rm -rf $(FINAL_DIR)
 	rm -rf $(NET_NL_DIR) $(NET_PNL_DIR) $(NET_SPICE_DIR) $(NET_PEX_DIR)
 #	rm -rf $(XSPICE_DIR)
