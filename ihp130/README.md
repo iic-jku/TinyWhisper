@@ -780,7 +780,7 @@ make klayout-lvs CELL=tinywhisper_top_logo_fill  # the same on the delivery GDS 
 make magic-lvs CELL=tinywhisper_top_logo_fill
 ```
 
-`make all` runs both on `tinywhisper_top_logo_fill` after the DRC. On a laptop with the `2026.11` image and other runs in parallel, KLayout took 8 min at 1.4 GB on `tinywhisper_top` and 59 min at 2.8 GB on `tinywhisper_top_logo_fill`, Magic + Netgen 33 min at 1.8 GB and 35 min at 3.1 GB.
+`make all` runs KLayout on `tinywhisper_top` and both engines on `tinywhisper_top_logo_fill` after the DRC. On a laptop with the `2026.11` image and other runs in parallel, KLayout took 8 min at 1.4 GB on `tinywhisper_top` and 59 min at 2.8 GB on `tinywhisper_top_logo_fill`, Magic + Netgen 33 min at 1.8 GB and 35 min at 3.1 GB.
 
 **Reference netlist.** `klayout-lvs-netlist` and `magic-lvs-netlist` build it with [`scripts/lvs_top.py`](scripts/lvs_top.py) from the netlists the GDS was made from, listed in [`flow/lvs/config.yaml`](flow/lvs/config.yaml), and write it to `netlist/schematic/<CELL>_klayout.cdl` and `netlist/schematic/<CELL>_magic.spice`:
 
@@ -806,7 +806,9 @@ The script turns the Verilog into subcircuit calls with the pins mapped by name 
 
 The header of each reference netlist lists every change and the MD5 of every input, so the netlist can be read and checked on its own.
 
-**KLayout** runs `sak-lvs.sh -k`, the PDK's `run_lvs.py` in deep mode with `--disable_tap_extraction`. **Magic + Netgen** runs `lvs_top.py magic`: Magic extracts the GDS hierarchically, because a flat comparison of the chip does not finish, and Netgen compares it with the PDK setup plus the lines `lvs_top.py` adds (`mm_ok` deleted, layout cells without devices ignored by their exact name, `netgen_setup` from `config.yaml`).
+**Reference and schematic.** The reference is digital on top: it starts from the netlist LibreLane placed and routed, so it holds every cell of the layout. The Xschem schematic [`schematic/xschem/tinywhisper_top.sch`](schematic/xschem/tinywhisper_top.sch) is drawn by hand for the simulations (`sim-gl-xschem`) and the documentation and is no LVS reference. It holds every pad and both macros, but not the cells LibreLane adds: delay cells of the hold repair, antenna diodes, decaps and fillers. No check compares it with the chip, so a change of the top-level connections starts in `rtl/` and the schematic follows by hand.
+
+**KLayout** runs `sak-lvs.sh -k`, the PDK's `run_lvs.py` in deep mode with `--disable_tap_extraction`. **Magic + Netgen** runs `lvs_top.py magic`: Magic extracts the GDS hierarchically, because a flat comparison of the chip does not finish, and Netgen compares it with the PDK setup plus the lines `lvs_top.py` adds (`mm_ok` deleted, layout cells without devices ignored by their exact name, `netgen_setup` from `config.yaml`). Both engines compare every cell at device level, the chip has no black box.
 
 **Delivery GDS.** `tinywhisper_top_logo_fill` holds `tinywhisper_top` next to the fill cells and has no labels of its own. The KLayout reference writes the chip under the wrapper's name, and the comparer flattens the layout `tinywhisper_top` into the wrapper. Magic gives `tinywhisper_top` its pins from its labels, so the Netgen reference calls `tinywhisper_top` from a wrapper without pins. Under that wrapper Netgen matches the pins of `tinywhisper_top` by their connections, so swapped pad labels pass the Magic + Netgen run of the wrapper.
 
