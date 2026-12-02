@@ -9,7 +9,7 @@ When adding or reorganizing a macro, mirror the template layout and its per-macr
 
 ## Environment
 
-- Run every flow inside the IIC-OSIC-TOOLS container (https://github.com/iic-jku/IIC-OSIC-TOOLS), tag `2026.11` or later (`README.md`). CI uses `hpretl/iic-osic-tools:latest`.
+- Run every flow inside the IIC-OSIC-TOOLS container (https://github.com/iic-jku/IIC-OSIC-TOOLS), tag `2026.12` or later (`README.md`). CI uses `hpretl/iic-osic-tools:latest`.
 - The PDK is `ihp-sg13g2`. `.designinit` exports `PDK` and the related variables, and `sak-pdk ihp-sg13g2` switches a running shell.
 - The chip, macro and IP Makefiles check `$PDK` when they are parsed: every target except `help` and the clean targets aborts if it is not `ihp-sg13g2`. Fix the PDK instead of passing `REQUIRED_PDK=`. A new target that does not read the PDK goes into `PDK_FREE_GOALS`, every other target inherits the guard.
 - After cloning, run `make init-submodules` in `ihp130/`. It fetches `ihp130/flow/artistic` (ArtistIC) and the two submodules under `software/c_toolchain/`.
@@ -56,9 +56,11 @@ Run from `ihp130/`. These are the narrow targets for checking a change. The risc
 make help                                           # targets of the chip Makefile
 make sim-rtl-cocotb                                 # chip RTL simulation (cocotb, Icarus)
 make sim-gl-cocotb                                  # chip gate-level simulation
+make sim-gl-power-cocotb                            # OpenSTA power of the chip from the gate-level cocotb waveform
 make -C macros/riscv lint-verilog-all               # Verilator lint of the riscv RTL
 make -C macros/riscv sim-rtl-cocotb                 # riscv RTL simulation
 make -C macros/riscv lec                            # EQY proof of the committed riscv netlist against the RTL, about 10 min
+make -C macros/riscv sim-gl-power-cocotb            # OpenSTA power of the final riscv netlist from the gate-level cocotb waveform
 make -C macros/iqmod sim-xschem TB=iqmod_mfb_lpf_tb_ac_cl   # one Xschem/ngspice testbench
 make -C macros/iqmod klayout-verify CELL=iqmod_top  # KLayout DRC, LVS, PEX
 make -C macros/iqmod magic-verify CELL=iqmod_top    # Netgen LVS, Magic PEX, its DRC is commented out

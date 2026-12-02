@@ -41,7 +41,7 @@ format:
 ---
 
 ::: {.callout-important}
-This repository requires the [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) container with tag `2026.11` or later. All commands below run inside the container, from the `ihp130/` folder of the repository unless a command names another folder. `2026.11` is the first image with the `sak-pex.sh -k` and the kpex 0.10.0 that `klayout-pex` uses, see @sec-requirements.
+This repository requires the [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) container with tag `2026.12` or later. All commands below run inside the container, from the `ihp130/` folder of the repository unless a command names another folder. `2026.11` is the first image with the `sak-pex.sh -k` and the kpex 0.10.0 that `klayout-pex` uses, see @sec-requirements.
 :::
 
 ::: {.callout-note}
@@ -247,7 +247,7 @@ Everything runs inside the [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-
 
 | Component | Version | Needed for |
 | :--- | :--- | :--- |
-| IIC-OSIC-TOOLS | `2026.11` or later | every target |
+| IIC-OSIC-TOOLS | `2026.12` or later | every target |
 | PDK | `ihp-sg13g2`, set by `.designinit` or `sak-pdk ihp-sg13g2` | every target except `help` and the clean targets |
 | `sak-pex.sh -k`, kpex | kpex 0.10.0 or later, both in the image from `2026.11` on | `klayout-pex` |
 | Git submodules | `make init-submodules` | the ArtistIC logo in `flow/artistic/`, the firmware libraries in `software/c_toolchain/` |
