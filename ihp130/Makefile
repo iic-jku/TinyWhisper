@@ -699,10 +699,11 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(IP_DIR)/sg13g2_ip__jku all
 # 	librelane-nodrc: full RTL-to-GDS. DRC is skipped for runtime.
 	$(MAKE) librelane-nodrc
-# 	Via redundancy and current density of the committed chip GDS (librelane-nodrc leaves it), from the macros' views.
+# 	Via redundancy and current density of the committed chip GDS (librelane-nodrc leaves it), the latter from the view
+# 	of riscv and the leaf-cell currents of iqmod in the budget.
 # 	With FULL_REGRESSION the chip check refuses it, since its copy of riscv is not the one hardened above.
 	$(MAKE) check-via-redundancy
-# 	The RF pads fail the chip current density check, so it stays out until the layout is fixed (#57).
+# 	The chip fails the current density check, so it stays out until its layout is fixed (#57).
 #	$(MAKE) check-current-density
 .PHONY: regression
 
