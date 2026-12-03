@@ -48,7 +48,7 @@
 - [ ] update changes from `ihp-sg13g2-ams-chip-template` to `TinyWhisper`
 - [ ] find a better way of linking `xschemrc` files and `.designinit` --> see ihp-sg13g2-ams-chip-template
 - [ ] clean up top-level LVS (Magic + Netgen) --> see ihp-sg13g2-ams-chip-template
-- [ ] Custom LibreLane steps --> see ihp-sg13g2-ams-chip-template
+- [x] Custom LibreLane steps --> see ihp-sg13g2-ams-chip-template
     - flow without filler (GDS streamout + DRC check) --> default
     - add logo with ArtistIC --> custom
     - add filler structures --> custom

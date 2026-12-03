@@ -670,7 +670,7 @@ The committed chip in `layout/`, `netlist/` and `verification/reports/` integrat
 
 ## Logo and Fill
 
-`make add-logo-fill`, the last step of `build-top` before the render, places the TinyWhisper logo on TopMetal2 over the core and adds the fill structures that the density rules require. The logo comes from a PNG through [ArtistIC](https://github.com/pulp-platform/artistic) [@Benz_2025], and the fill distances are set per chip to meet the IHP density rules. The JKU and CE logos and the name plates in the corners are IP blocks of their own in `ip/`.
+Two steps of the chip LibreLane flow, `ChipFinish.Logo` and `ChipFinish.Fill` from the plugin `ihp130/flow/librelane/plugins/librelane_plugin_chip_finish.py`, place the TinyWhisper logo on TopMetal2 over the core and add the fill structures that the density rules require. The logo comes from a PNG through [ArtistIC](https://github.com/pulp-platform/artistic) [@Benz_2025], and the fill distances are set per chip to meet the IHP density rules. The JKU and CE logos and the name plates in the corners are IP blocks of their own in `ip/`.
 
 ::: {#fig-renders layout-ncol=2}
 ![All layers.](fig/tinywhisper_top_black.png){#fig-render-black}
