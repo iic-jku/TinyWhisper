@@ -657,9 +657,32 @@ make magic-verify-all
 ```
 
 
+### Via Redundancy and Current Density
+
+**Via redundancy** (`sak-via-redundancy.py`) reports the single cuts whose failure opens a net of a cell, each with a room test for a second cut, see [Via Redundancy and Current Density](../../README.md#via-redundancy-and-current-density) in the chip README. It is a report and never stops a flow. The report and the marker database go to `verification/via_redundancy/`:
+
+```sh
+make check-via-redundancy
+make check-via-redundancy CELL=<cellname>
+```
+
+**Current view** writes `final/current/iqmod_top.yaml`, the average current into each pin, from a transient of [`iqmod_top_tb_current.sch`](testbenches/xschem/iqmod_top_tb_current.sch) with fast MOS at 1.65 V and 105 C, the worst case of the current limits, typical resistors and capacitors, the PWM bitstreams at the full 1.65 V, the four joined RF outputs into 50 Ohm through a DC block (the worst case of the board, whose bandpass presents about 1 kOhm) beside the 10 pF `C1` (`Cload`) of the transient bench, which takes part of their current, and the schematic of the macro. The average runs over the second baseband period, the window over which `iqmod_top_tb_tran.sch` integrates the power, and the transient takes about 30 minutes. The bench also writes the average current of each leaf cell type on `VDD` and `VSS` and the RMS current of each RF output to `plot_simulations/data/iqmod_top_tb_current_cells.txt`, the numbers of the macro's budget. The chip's current budget takes the same leaf-cell currents instead of the view, so that the chip check solves iqmod down to its leaf cells. The view keeps the current of each pin with a digest of `layout/iqmod_top.gds`. `CELL=<cellname>` writes the view of another cell from its testbench `<cellname>_tb_current.sch` (`CURRENT_TB`), and `CURRENT_SOURCE` names its conditions in the view:
+
+```sh
+make current-view
+```
+
+**Current density** (`sak-current-density.py check -b`) checks the macro against the limits of the process from its budget [`flow/current_density/iqmod_top.yaml`](flow/current_density/iqmod_top.yaml), since from the view alone `VDD`, `VSS` and the RF outputs stay unresolved. The budget gives each leaf cell type (inverters, transmission gates, switches) its average current on `VDD` and `VSS`, and each RF output its RMS current, held against the DC limits as a bound, since the PDK publishes no limit for an alternating current. The leaf cells are black boxes whose pins are all the metal of their net inside the cell (`net_pins`): their labels sit on stubs, while their rails join the parent and the abutting cells. So the check judges the wiring from the macro's pins to the leaf cells, not the rails inside a cell, and a row of abutting cells, as the inverters of the filter OTAs, becomes one node whose rails carry no current in the check. On their `v_b` side the RF outputs carry their current inside the output transmission gates of the mixer, whose metal reaches the macro pins, so their traces to the pads are judged by the chip check. On their `v_a` side the same current flows from the outputs of the low-pass filters (`vinp_IF` and `vinn_IF` of each half) to the transmission gates, nets whose current comes from black boxes, so no budget can feed them, and neither their 1.5 and 2 um Metal4, about 0.3 of the limit by hand, nor their via stacks are judged. `VDD` and `VSS` fail: their wiring between the macro pins and the leaf cells carries up to 2.6 times its limit. The chip check, which solves `iqmod` down to its leaf cells, finds 77.4 mV of IR drop at its filter OTAs, above the chip's limit of 75 mV. The report and the marker database go to `verification/current_density/`:
+
+```sh
+make check-current-density
+make check-current-density CELL=<cellname>
+```
+
+
 ### Verify, Build and Simulate All
 
-Runs the full flow in sequence: KLayout verification, gdscheck DRC, Magic verification, top-level build deliverables, and simulations (`klayout-verify-all`, `gdscheck-drc-all`, `magic-verify-all`, `build-top`, `sim-all`):
+Runs the full flow in sequence: KLayout verification, gdscheck DRC, Magic verification, top-level build deliverables, simulations, and the via redundancy, current view and current density (`klayout-verify-all`, `gdscheck-drc-all`, `magic-verify-all`, `build-top`, `sim-all`, `check-via-redundancy`, `current-view`, `check-current-density`):
 
 ```sh
 make all
@@ -672,10 +695,10 @@ Verification runs first because DRC/LVS/PEX produce the fresh, pin-reordered PEX
 
 `make clean` deletes all generated files and folders. The sources stay untouched: the schematics, symbols and testbenches, the layout in `layout/`, the scripts, the CACE configuration and templates, and `render/blender/`. Deleted are:
 
-- `final/` (GDS, LEF, Liberty and Verilog stub deliverables)
+- `final/` (GDS, LEF, Liberty, Verilog stub and current view deliverables)
 - `netlist/` (schematic, layout and PEX netlists)
 - `render/img/` (the layout renders)
-- `verification/drc/` and `verification/lvs/` (DRC and LVS reports)
+- `verification/drc/`, `verification/lvs/`, `verification/via_redundancy/` and `verification/current_density/` (DRC, LVS, via redundancy and current density reports)
 - `schematic/xschem/simulations/`, `testbenches/xschem/simulations/` and the `plot_simulations/` outputs (`data/`, `figures/`, `__pycache__/`)
 - the CACE outputs under `verification/cace/` (`_runs/`, `_docs/`, `netlist/`, `results/`, `templates/simulations/`)
 

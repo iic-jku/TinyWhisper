@@ -1,0 +1,331 @@
+Current density of tinywhisper_top_logo_fill in layout/tinywhisper_top_logo_fill.gds.gz (PDK ihp-sg13g2, 928.8 s)
+Limits: SG13G2 Process Specification Rev. 1.2, section 2.15 (11 years at 105 C), resistance: sg13g2_tech.lef (RPERSQ and RESISTANCE)
+Currents: flow/current_density/tinywhisper_top.yaml
+Black boxes: sg13g2_[a-z]* sealring iqmod_mfb_lpf_ota_core_inv_NF10 iqmod_mfb_lpf_ota_core_inv_NF10$* iqmod_mfb_lpf_ota_core_inv_NF20 iqmod_mfb_lpf_ota_core_inv_NF20$* iqmod_mfb_lpf_ota_core_inv_NF6 iqmod_mfb_lpf_ota_core_inv_NF6$* iqmod_mfb_lpf_ota_core_spdt_switch_inv* iqmod_mfb_lpf_ota_core_spdt_switch_tg* iqmod_mfb_lpf_ota_core_tg* iqmod_mixer_se2diff_inv_NF18 iqmod_mixer_se2diff_inv_NF18$* iqmod_mixer_se2diff_inv_NF2 iqmod_mixer_se2diff_inv_NF2$* iqmod_mixer_se2diff_inv_NF54 iqmod_mixer_se2diff_inv_NF54$* iqmod_mixer_se2diff_inv_NF6 iqmod_mixer_se2diff_inv_NF6$* iqmod_mixer_se2diff_tg_* iqmod_mixer_tg* spdt_switch_inv* spdt_switch_tg* riscv_top, kept: sg13g2_io_* sg13g2_ip__*, pins as whole nets: iqmod_mfb_lpf_ota_core_inv_NF10 iqmod_mfb_lpf_ota_core_inv_NF10$* iqmod_mfb_lpf_ota_core_inv_NF20 iqmod_mfb_lpf_ota_core_inv_NF20$* iqmod_mfb_lpf_ota_core_inv_NF6 iqmod_mfb_lpf_ota_core_inv_NF6$* iqmod_mfb_lpf_ota_core_spdt_switch_inv* iqmod_mfb_lpf_ota_core_spdt_switch_tg* iqmod_mfb_lpf_ota_core_tg* iqmod_mixer_se2diff_inv_NF18 iqmod_mixer_se2diff_inv_NF18$* iqmod_mixer_se2diff_inv_NF2 iqmod_mixer_se2diff_inv_NF2$* iqmod_mixer_se2diff_inv_NF54 iqmod_mixer_se2diff_inv_NF54$* iqmod_mixer_se2diff_inv_NF6 iqmod_mixer_se2diff_inv_NF6$* iqmod_mixer_se2diff_tg_* iqmod_mixer_tg* spdt_switch_inv* spdt_switch_tg*
+Floor: 0.300 mA (one Cont), a net below it passes without geometry
+[WARNING] ir_drop entry 1: 8 loads sit on only one of VDD and VSS, so their sum holds that net alone: iqmod_mfb_lpf_ota_core_spdt_switch_tg$3/VDD
+
+| Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
+|---|---|---|---|---|---|
+| VDD | 36.5402 | fail | solve (1.653 um pixels, 627986 nodes) | 2.61 | riscv_top.yaml state default: stapostpnr_nom_fast_1p65V_m40C_power.rpt of the LibreLane run: OpenSTA total power over 1.65 V, VSS returns it; netlist/nl/tinywhisper_top.nl.v: 56083 sg13g2_decap_8 at 11.97 nW and 680 sg13g2_decap_4 at 5.98 nW (cell_leakage_power, fast 1.65 V library), 675.3 uW over 1.65 V; OpenSTA report_power of netlist/nl/tinywhisper_top.nl.v, fast 1.65 V library, macros as Liberty cells, default activity: the 25 hold buffers, 6.96 uW over 1.65 V; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf20 on VDD; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf10 on VDD; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf6 on VDD; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_inv on VDD; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_tg on VDD; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf2 on VDD; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf6 on VDD; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf18 on VDD; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf54 on VDD; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_spdt_switch_inv on VDD |
+| VSS | 36.4383 | fail | solve (1.774 um pixels, 517171 nodes) | 2.67 | riscv_top.yaml state default: stapostpnr_nom_fast_1p65V_m40C_power.rpt of the LibreLane run: OpenSTA total power over 1.65 V, VSS returns it; netlist/nl/tinywhisper_top.nl.v: 56083 sg13g2_decap_8 at 11.97 nW and 680 sg13g2_decap_4 at 5.98 nW (cell_leakage_power, fast 1.65 V library), 675.3 uW over 1.65 V; OpenSTA report_power of netlist/nl/tinywhisper_top.nl.v, fast 1.65 V library, macros as Liberty cells, default activity: the 25 hold buffers, 6.96 uW over 1.65 V; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf20 on VSS; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf10 on VSS; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf6 on VSS; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_inv on VSS; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf2 on VSS; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf6 on VSS; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf18 on VSS; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf54 on VSS; macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_spdt_switch_inv on VSS |
+| analog_PAD[2] | 0.9097 | fail | solve (0.500 um pixels, 36906 nodes) | 1.52 | macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_Q_RF into 50 Ohm |
+| analog_PAD[3] | 0.9397 | fail | solve (0.500 um pixels, 36239 nodes) | 1.57 | macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_Q_RF into 50 Ohm |
+| analog_PAD[4] | 0.8946 | fail | solve (0.500 um pixels, 36195 nodes) | 1.49 | macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_I_RF into 50 Ohm |
+| analog_PAD[5] | 0.9496 | fail | solve (0.500 um pixels, 36704 nodes) | 1.58 | macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_I_RF into 50 Ohm |
+
+Above the limit (63):
+| Net | Layer | W (um) | Cuts | I avg (mA) | Limit (mA) | Ratio | At (um) |
+|---|---|---|---|---|---|---|---|
+| VSS | Metal5 | 2.000 | - | 10.6814 | 4.0000 | 2.67 | (1541.61, 1036.29) |
+| VDD | Metal3 | 1.000 | - | 5.2299 | 2.0000 | 2.61 | (1441.42, 1058.35) |
+| VDD | Metal3 | 1.000 | - | 5.2299 | 2.0000 | 2.61 | (1436.39, 1056.27) |
+| VDD | Metal3 | 1.000 | - | 5.2299 | 2.0000 | 2.61 | (1439.76, 1058.35) |
+| VDD | Metal3 | 1.000 | - | 5.1858 | 2.0000 | 2.59 | (1436.39, 955.43) |
+| VDD | Metal3 | 1.000 | - | 5.1858 | 2.0000 | 2.59 | (1443.07, 948.74) |
+| VDD | Metal3 | 1.000 | - | 5.1858 | 2.0000 | 2.59 | (1439.76, 948.74) |
+| VSS | Metal5 | 2.000 | - | 10.3417 | 4.0000 | 2.59 | (1550.48, 970.80) |
+| VDD | Metal3 | 1.000 | - | 5.0666 | 2.0000 | 2.53 | (1436.39, 986.84) |
+| VDD | Metal3 | 1.000 | - | 5.0666 | 2.0000 | 2.53 | (1438.11, 992.86) |
+| VDD | Metal3 | 1.000 | - | 5.0666 | 2.0000 | 2.53 | (1441.42, 992.86) |
+| VDD | Metal3 | 1.000 | - | 5.0224 | 2.0000 | 2.51 | (1436.39, 1019.90) |
+| VDD | Metal3 | 1.000 | - | 5.0224 | 2.0000 | 2.51 | (1441.42, 1014.23) |
+| VDD | Metal3 | 1.000 | - | 5.0224 | 2.0000 | 2.51 | (1438.11, 1014.23) |
+| VSS | Metal5 | 2.000 | - | 8.1256 | 4.0000 | 2.03 | (1538.06, 1036.29) |
+| VSS | Metal5 | 2.000 | - | 7.8692 | 4.0000 | 1.97 | (1538.06, 970.80) |
+| VSS | TopVia1 | - | 4 | 2.6937 | 1.4000 | 1.92 | (1551.26, 1036.29) |
+| VSS | TopVia1 | - | 4 | 2.6084 | 1.4000 | 1.86 | (1551.26, 970.80) |
+| VDD | Metal3 | 1.500 | - | 5.0224 | 3.0000 | 1.67 | (1434.80, 1021.75) |
+| VSS | Metal3 | 1.420 | - | 4.7123 | 2.8400 | 1.66 | (1513.70, 961.51) |
+| VSS | Metal3 | 1.420 | - | 4.6942 | 2.8400 | 1.65 | (1513.70, 1044.89) |
+| VSS | Metal3 | 1.420 | - | 4.5201 | 2.8400 | 1.59 | (1513.70, 1027.15) |
+| analog_PAD[5] | Metal3 | 0.200 | - | 0.9496 | 0.6000 | 1.58 | (1545.00, 1047.90) |
+| analog_PAD[3] | Metal3 | 0.200 | - | 0.9397 | 0.6000 | 1.57 | (1544.50, 980.28) |
+| analog_PAD[3] | Metal3 | 0.200 | - | 0.9397 | 0.6000 | 1.57 | (1680.00, 960.54) |
+| analog_PAD[3] | Metal3 | 0.200 | - | 0.9397 | 0.6000 | 1.57 | (1679.50, 960.54) |
+| analog_PAD[2] | Metal3 | 0.200 | - | 0.9097 | 0.6000 | 1.52 | (1680.00, 866.46) |
+| analog_PAD[2] | Metal3 | 0.200 | - | 0.9097 | 0.6000 | 1.52 | (1544.50, 959.70) |
+| analog_PAD[4] | Metal3 | 0.200 | - | 0.8946 | 0.6000 | 1.49 | (1680.00, 1035.30) |
+| analog_PAD[4] | Metal3 | 0.200 | - | 0.8946 | 0.6000 | 1.49 | (1679.00, 1035.30) |
+| analog_PAD[4] | Metal3 | 0.200 | - | 0.8946 | 0.6000 | 1.49 | (1544.50, 1028.16) |
+| VSS | Metal3 | 1.420 | - | 4.1032 | 2.8400 | 1.44 | (1513.70, 981.02) |
+| analog_PAD[5] | Metal3 | 0.290 | - | 0.8109 | 0.6000 | 1.35 | (1680.14, 1131.00) |
+| analog_PAD[2] | Metal3 | 0.290 | - | 0.7777 | 0.6000 | 1.30 | (1680.14, 866.00) |
+| analog_PAD[4] | Metal3 | 0.290 | - | 0.7217 | 0.6000 | 1.20 | (1680.14, 1035.50) |
+| analog_PAD[5] | Via2 | - | 2 | 0.4783 | 0.4000 | 1.20 | (1545.60, 1048.11) |
+| analog_PAD[5] | Via3 | - | 2 | 0.4766 | 0.4000 | 1.19 | (1680.14, 1130.42) |
+| analog_PAD[5] | Via4 | - | 2 | 0.4756 | 0.4000 | 1.19 | (1673.76, 1130.42) |
+| analog_PAD[5] | Via3 | - | 2 | 0.4752 | 0.4000 | 1.19 | (1673.76, 1045.16) |
+| analog_PAD[5] | Via4 | - | 2 | 0.4751 | 0.4000 | 1.19 | (1680.00, 1130.42) |
+| analog_PAD[5] | Via2 | - | 2 | 0.4749 | 0.4000 | 1.19 | (1546.56, 1045.59) |
+| analog_PAD[3] | Via3 | - | 2 | 0.4729 | 0.4000 | 1.18 | (1545.12, 980.49) |
+| analog_PAD[3] | Via3 | - | 2 | 0.4708 | 0.4000 | 1.18 | (1678.56, 981.33) |
+| analog_PAD[3] | Via3 | - | 2 | 0.4702 | 0.4000 | 1.18 | (1547.04, 980.49) |
+| analog_PAD[3] | Via3 | - | 2 | 0.4698 | 0.4000 | 1.17 | (1678.56, 960.75) |
+| analog_PAD[2] | Via3 | - | 2 | 0.4578 | 0.4000 | 1.14 | (1545.60, 959.90) |
+| analog_PAD[2] | Via3 | - | 2 | 0.4556 | 0.4000 | 1.14 | (1592.16, 958.64) |
+| analog_PAD[2] | Via3 | - | 2 | 0.4556 | 0.4000 | 1.14 | (1585.44, 959.90) |
+| analog_PAD[2] | Via3 | - | 2 | 0.4554 | 0.4000 | 1.14 | (1548.00, 959.90) |
+| analog_PAD[2] | Via3 | - | 2 | 0.4549 | 0.4000 | 1.14 | (1679.52, 866.66) |
+| analog_PAD[2] | Via3 | - | 2 | 0.4549 | 0.4000 | 1.14 | (1678.08, 958.23) |
+| analog_PAD[2] | Via4 | - | 2 | 0.4549 | 0.4000 | 1.14 | (1592.16, 958.23) |
+| analog_PAD[2] | Via4 | - | 2 | 0.4548 | 0.4000 | 1.14 | (1585.92, 958.23) |
+| analog_PAD[4] | Via3 | - | 2 | 0.4506 | 0.4000 | 1.13 | (1678.56, 1035.51) |
+| analog_PAD[4] | Via3 | - | 2 | 0.4505 | 0.4000 | 1.13 | (1545.12, 1028.37) |
+| VSS | Metal1 | 2.000 | - | 2.2413 | 2.0000 | 1.12 | (1435.88, 965.06) |
+| analog_PAD[4] | Via3 | - | 2 | 0.4479 | 0.4000 | 1.12 | (1585.44, 1027.53) |
+| analog_PAD[4] | Via4 | - | 2 | 0.4477 | 0.4000 | 1.12 | (1678.56, 1026.68) |
+| analog_PAD[4] | Via4 | - | 2 | 0.4476 | 0.4000 | 1.12 | (1585.44, 1026.68) |
+| analog_PAD[4] | Via3 | - | 2 | 0.4476 | 0.4000 | 1.12 | (1548.00, 1027.53) |
+| VSS | Metal1 | 2.000 | - | 2.1403 | 2.0000 | 1.07 | (1435.88, 1030.69) |
+| VSS | Metal5 | 2.200 | - | 4.5869 | 4.4000 | 1.04 | (1550.48, 933.50) |
+| VSS | Metal5 | 2.200 | - | 4.5869 | 4.4000 | 1.04 | (1539.83, 933.50) |
+
+Between 0.5 and 1 of the limit (53):
+| Net | Layer | W (um) | Cuts | I avg (mA) | Limit (mA) | Ratio | At (um) |
+|---|---|---|---|---|---|---|---|
+| analog_PAD[3] | Metal3 | 0.290 | - | 0.5984 | 0.6000 | 1.00 | (1680.14, 960.00) |
+| VSS | Metal1 | 2.000 | - | 1.9454 | 2.0000 | 0.97 | (1435.88, 1041.34) |
+| VDD | Metal5 | 2.200 | - | 4.1446 | 4.4000 | 0.94 | (1451.33, 937.70) |
+| VDD | Metal5 | 2.200 | - | 4.1446 | 4.4000 | 0.94 | (1439.76, 937.70) |
+| VDD | Metal5 | 2.200 | - | 4.1341 | 4.4000 | 0.94 | (1451.33, 1069.38) |
+| VDD | Metal5 | 2.200 | - | 4.1341 | 4.4000 | 0.94 | (1438.11, 1069.38) |
+| analog_PAD[3] | Metal3 | 0.290 | - | 0.5545 | 0.6000 | 0.92 | (1680.14, 959.50) |
+| VSS | Metal5 | 2.200 | - | 3.9056 | 4.4000 | 0.89 | (1546.93, 1073.58) |
+| VSS | Metal5 | 2.200 | - | 3.9056 | 4.4000 | 0.89 | (1538.06, 1073.58) |
+| VSS | TopVia1 | - | 4 | 1.1593 | 1.4000 | 0.83 | (1551.24, 933.48) |
+| VDD | TopVia1 | - | 4 | 1.1516 | 1.4000 | 0.82 | (1512.88, 937.70) |
+| VDD | TopVia1 | - | 4 | 1.1417 | 1.4000 | 0.82 | (1512.88, 1069.38) |
+| analog_PAD[5] | Metal3 | 0.200 | - | 0.4713 | 0.6000 | 0.79 | (1545.60, 1048.00) |
+| analog_PAD[3] | Metal3 | 0.210 | - | 0.4668 | 0.6000 | 0.78 | (1545.12, 980.50) |
+| analog_PAD[2] | Metal3 | 0.210 | - | 0.4519 | 0.6000 | 0.75 | (1545.60, 960.00) |
+| analog_PAD[4] | Metal3 | 0.210 | - | 0.4441 | 0.6000 | 0.74 | (1545.12, 1028.50) |
+| analog_PAD[4] | Metal3 | 0.210 | - | 0.4440 | 0.6000 | 0.74 | (1678.56, 1035.50) |
+| VDD | Metal3 | 1.000 | - | 1.4092 | 2.0000 | 0.70 | (1517.45, 1058.35) |
+| VSS | TopVia1 | - | 4 | 0.9777 | 1.4000 | 0.70 | (1551.24, 1073.61) |
+| VDD | Metal3 | 1.000 | - | 1.3662 | 2.0000 | 0.68 | (1515.80, 948.74) |
+| VSS | TopVia2 | - | 1 | 6.7180 | 10.0000 | 0.67 | (1551.26, 991.26) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (1396.79, 1050.66) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (1400.09, 1050.66) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (1400.09, 1021.90) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (1398.44, 1021.90) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (1398.44, 985.18) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (1400.09, 985.18) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (1396.79, 956.41) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (1400.09, 956.41) |
+| VSS | Metal1 | 3.600 | - | 2.3011 | 3.6000 | 0.64 | (1401.46, 1036.29) |
+| VSS | Metal1 | 3.600 | - | 2.3011 | 3.6000 | 0.64 | (1397.91, 1036.29) |
+| VSS | Metal1 | 3.600 | - | 2.2715 | 3.6000 | 0.63 | (1399.69, 970.80) |
+| VSS | Metal1 | 3.600 | - | 2.2715 | 3.6000 | 0.63 | (1401.46, 970.80) |
+| VSS | TopVia1 | - | 4 | 0.8470 | 1.4000 | 0.60 | (1519.08, 933.50) |
+| VSS | TopVia2 | - | 1 | 5.8126 | 10.0000 | 0.58 | (1551.26, 1066.86) |
+| VDD | Metal3 | 1.000 | - | 1.1524 | 2.0000 | 0.58 | (1520.76, 1058.35) |
+| VDD | Metal5 | 1.000 | - | 1.1250 | 2.0000 | 0.56 | (1507.54, 1058.35) |
+| VDD | Metal5 | 1.000 | - | 1.1216 | 2.0000 | 0.56 | (1507.54, 948.74) |
+| VDD | Metal3 | 1.000 | - | 1.1131 | 2.0000 | 0.56 | (1520.76, 948.74) |
+| VSS | Metal2 | 2.000 | - | 2.2058 | 4.0000 | 0.55 | (1435.88, 1043.11) |
+| VDD | Metal1 | 0.300 | - | 0.1971 | 0.3600 | 0.55 | (1396.79, 976.71) |
+| VDD | Metal1 | 0.300 | - | 0.1971 | 0.3600 | 0.55 | (1400.09, 976.71) |
+| VDD | TopVia1 | - | 4 | 0.7630 | 1.4000 | 0.55 | (1437.28, 937.70) |
+| VDD | TopVia1 | - | 4 | 0.7626 | 1.4000 | 0.54 | (1437.28, 1069.38) |
+| analog_PAD[4] | Metal3 | 0.290 | - | 0.3249 | 0.6000 | 0.54 | (1680.14, 1040.00) |
+| VSS | Via4 | - | 12 | 0.2156 | 0.4000 | 0.54 | (1540.52, 1036.29) |
+| VSS | Metal3 | 8.560 | - | 9.2143 | 17.1200 | 0.54 | (1515.00, 1036.29) |
+| VSS | Metal1 | 0.300 | - | 0.1918 | 0.3600 | 0.53 | (1397.91, 1041.02) |
+| VSS | Metal1 | 0.300 | - | 0.1918 | 0.3600 | 0.53 | (1401.46, 1041.02) |
+| VSS | Via4 | - | 12 | 0.2081 | 0.4000 | 0.52 | (1540.52, 970.80) |
+| VSS | Metal2 | 2.000 | - | 2.0718 | 4.0000 | 0.52 | (1435.88, 977.47) |
+| VSS | Metal3 | 8.560 | - | 8.8155 | 17.1200 | 0.51 | (1515.00, 970.80) |
+| VSS | TopVia1 | - | 4 | 0.7179 | 1.4000 | 0.51 | (1519.08, 1073.58) |
+
+Worst element per net and layer:
+| Net | Layer | W (um) | Cuts | I avg (mA) | Limit (mA) | Ratio | At (um) |
+|---|---|---|---|---|---|---|---|
+| VDD | Metal3 | 1.000 | - | 5.2299 | 2.0000 | 2.61 | (1441.42, 1058.35) |
+| VDD | Metal5 | 2.200 | - | 4.1446 | 4.4000 | 0.94 | (1451.33, 937.70) |
+| VDD | TopVia1 | - | 4 | 1.1516 | 1.4000 | 0.82 | (1512.88, 937.70) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (1396.79, 1050.66) |
+| VDD | Metal2 | 1.500 | - | 1.2915 | 3.0000 | 0.43 | (1398.44, 1050.82) |
+| VDD | Via4 | - | 6 | 0.1060 | 0.4000 | 0.26 | (1510.67, 1058.35) |
+| VDD | TopVia2 | - | 1 | 1.8867 | 10.0000 | 0.19 | (1547.06, 1060.66) |
+| VDD | Metal4 | 1.110 | - | 0.3390 | 2.2200 | 0.15 | (1538.47, 1014.94) |
+| VDD | Via3 | - | 6 | 0.0514 | 0.4000 | 0.13 | (1510.67, 1058.35) |
+| VDD | TopMetal1 | 2.200 | - | 3.8595 | 33.0000 | 0.12 | (1512.88, 922.37) |
+| VDD | TopMetal2 | 2.200 | - | 2.9536 | 35.2000 | 0.08 | (1581.92, 1060.66) |
+| VDD | Via1 | - | 5 | 0.0143 | 0.4000 | 0.04 | (1512.88, 922.32) |
+| VDD | Via2 | - | 5 | 0.0142 | 0.4000 | 0.04 | (1512.88, 922.32) |
+| VSS | Metal5 | 2.000 | - | 10.6814 | 4.0000 | 2.67 | (1541.61, 1036.29) |
+| VSS | TopVia1 | - | 4 | 2.6937 | 1.4000 | 1.92 | (1551.26, 1036.29) |
+| VSS | Metal3 | 1.420 | - | 4.7123 | 2.8400 | 1.66 | (1513.70, 961.51) |
+| VSS | Metal1 | 2.000 | - | 2.2413 | 2.0000 | 1.12 | (1435.88, 965.06) |
+| VSS | TopVia2 | - | 1 | 6.7180 | 10.0000 | 0.67 | (1551.26, 991.26) |
+| VSS | Metal2 | 2.000 | - | 2.2058 | 4.0000 | 0.55 | (1435.88, 1043.11) |
+| VSS | Via4 | - | 12 | 0.2156 | 0.4000 | 0.54 | (1540.52, 1036.29) |
+| VSS | Metal4 | 1.110 | - | 0.7651 | 2.2200 | 0.34 | (1520.02, 977.47) |
+| VSS | TopMetal1 | 2.200 | - | 9.7182 | 33.0000 | 0.29 | (1551.26, 1046.66) |
+| VSS | Via3 | - | 12 | 0.1113 | 0.4000 | 0.28 | (1540.52, 1036.29) |
+| VSS | TopMetal2 | 2.200 | - | 5.0336 | 35.2000 | 0.14 | (1554.02, 991.26) |
+| VSS | Via1 | - | 5 | 0.0125 | 0.4000 | 0.03 | (1519.08, 1084.86) |
+| VSS | Via2 | - | 5 | 0.0124 | 0.4000 | 0.03 | (1519.08, 1084.86) |
+| analog_PAD[2] | Metal3 | 0.200 | - | 0.9097 | 0.6000 | 1.52 | (1680.00, 866.46) |
+| analog_PAD[2] | Via3 | - | 2 | 0.4578 | 0.4000 | 1.14 | (1545.60, 959.90) |
+| analog_PAD[2] | Via4 | - | 2 | 0.4549 | 0.4000 | 1.14 | (1592.16, 958.23) |
+| analog_PAD[2] | Metal4 | 1.350 | - | 0.9097 | 2.7000 | 0.34 | (1678.08, 955.00) |
+| analog_PAD[2] | Metal5 | 1.350 | - | 0.9097 | 2.7000 | 0.34 | (1590.00, 958.02) |
+| analog_PAD[2] | Metal2 | 1.000 | - | 0.3396 | 2.0000 | 0.17 | (1680.50, 858.50) |
+| analog_PAD[2] | Via2 | - | 60 | 0.0668 | 0.4000 | 0.17 | (1680.14, 854.49) |
+| analog_PAD[2] | sg13g2_IOPadAnalog/pad | - | - | 0.9097 | 27.0000 | 0.03 | (1680.50, 854.49) |
+| analog_PAD[2] | Metal1 | 0.620 | - | 0.0077 | 0.6200 | 0.01 | (1782.00, 866.57) |
+| analog_PAD[2] | Via1 | - | 3 | 0.0018 | 0.4000 | 0.00 | (1799.54, 845.43) |
+| analog_PAD[2] | TopVia1 | - | 312 | 0.0049 | 1.4000 | 0.00 | (1895.00, 856.00) |
+| analog_PAD[2] | TopVia2 | - | 167 | 0.0074 | 10.0000 | 0.00 | (1893.23, 856.00) |
+| analog_PAD[2] | TopMetal1 | 4.070 | - | 0.0318 | 61.0500 | 0.00 | (1886.00, 823.03) |
+| analog_PAD[2] | TopMetal2 | 70.000 | - | 0.2465 | 1120.0000 | 0.00 | (1860.00, 856.00) |
+| analog_PAD[3] | Metal3 | 0.200 | - | 0.9397 | 0.6000 | 1.57 | (1544.50, 980.28) |
+| analog_PAD[3] | Via3 | - | 2 | 0.4729 | 0.4000 | 1.18 | (1545.12, 980.49) |
+| analog_PAD[3] | Metal4 | 1.350 | - | 0.9397 | 2.7000 | 0.35 | (1546.50, 980.28) |
+| analog_PAD[3] | Metal2 | 1.000 | - | 0.3388 | 2.0000 | 0.17 | (1680.50, 954.50) |
+| analog_PAD[3] | Via2 | - | 60 | 0.0511 | 0.4000 | 0.13 | (1680.14, 950.49) |
+| analog_PAD[3] | sg13g2_IOPadAnalog/pad | - | - | 0.9397 | 27.0000 | 0.03 | (1680.50, 950.49) |
+| analog_PAD[3] | Metal1 | 0.620 | - | 0.0078 | 0.6200 | 0.01 | (1782.00, 962.57) |
+| analog_PAD[3] | Via4 | - | 640 | 0.0027 | 0.4000 | 0.01 | (1895.00, 952.00) |
+| analog_PAD[3] | Via1 | - | 3 | 0.0018 | 0.4000 | 0.00 | (1799.54, 941.43) |
+| analog_PAD[3] | TopVia1 | - | 312 | 0.0051 | 1.4000 | 0.00 | (1895.00, 952.00) |
+| analog_PAD[3] | Metal5 | 4.070 | - | 0.0193 | 8.1400 | 0.00 | (1867.00, 919.03) |
+| analog_PAD[3] | TopVia2 | - | 167 | 0.0076 | 10.0000 | 0.00 | (1893.23, 952.00) |
+| analog_PAD[3] | TopMetal1 | 4.070 | - | 0.0328 | 61.0500 | 0.00 | (1886.00, 919.03) |
+| analog_PAD[3] | TopMetal2 | 70.000 | - | 0.2546 | 1120.0000 | 0.00 | (1859.00, 952.00) |
+| analog_PAD[4] | Metal3 | 0.200 | - | 0.8946 | 0.6000 | 1.49 | (1680.00, 1035.30) |
+| analog_PAD[4] | Via3 | - | 2 | 0.4506 | 0.4000 | 1.13 | (1678.56, 1035.51) |
+| analog_PAD[4] | Via4 | - | 2 | 0.4477 | 0.4000 | 1.12 | (1678.56, 1026.68) |
+| analog_PAD[4] | Metal4 | 1.350 | - | 0.8946 | 2.7000 | 0.33 | (1678.56, 1028.00) |
+| analog_PAD[4] | Metal5 | 1.350 | - | 0.8946 | 2.7000 | 0.33 | (1678.00, 1026.48) |
+| analog_PAD[4] | Metal2 | 1.000 | - | 0.3327 | 2.0000 | 0.17 | (1680.50, 1042.50) |
+| analog_PAD[4] | Via2 | - | 60 | 0.0586 | 0.4000 | 0.15 | (1680.14, 1046.49) |
+| analog_PAD[4] | sg13g2_IOPadAnalog/pad | - | - | 0.8946 | 27.0000 | 0.03 | (1680.50, 1046.49) |
+| analog_PAD[4] | Metal1 | 0.620 | - | 0.0075 | 0.6200 | 0.01 | (1782.00, 1037.43) |
+| analog_PAD[4] | Via1 | - | 3 | 0.0021 | 0.4000 | 0.01 | (1799.54, 1037.43) |
+| analog_PAD[4] | TopVia1 | - | 312 | 0.0048 | 1.4000 | 0.00 | (1895.00, 1048.00) |
+| analog_PAD[4] | TopVia2 | - | 167 | 0.0073 | 10.0000 | 0.00 | (1893.23, 1048.00) |
+| analog_PAD[4] | TopMetal1 | 4.070 | - | 0.0314 | 61.0500 | 0.00 | (1886.00, 1015.03) |
+| analog_PAD[4] | TopMetal2 | 70.000 | - | 0.2423 | 1120.0000 | 0.00 | (1859.00, 1048.00) |
+| analog_PAD[5] | Metal3 | 0.200 | - | 0.9496 | 0.6000 | 1.58 | (1545.00, 1047.90) |
+| analog_PAD[5] | Via2 | - | 2 | 0.4783 | 0.4000 | 1.20 | (1545.60, 1048.11) |
+| analog_PAD[5] | Via3 | - | 2 | 0.4766 | 0.4000 | 1.19 | (1680.14, 1130.42) |
+| analog_PAD[5] | Via4 | - | 2 | 0.4756 | 0.4000 | 1.19 | (1673.76, 1130.42) |
+| analog_PAD[5] | Metal2 | 1.350 | - | 0.9496 | 2.7000 | 0.35 | (1545.60, 1047.50) |
+| analog_PAD[5] | Metal4 | 1.350 | - | 0.9496 | 2.7000 | 0.35 | (1673.76, 1046.00) |
+| analog_PAD[5] | Metal5 | 1.350 | - | 0.9496 | 2.7000 | 0.35 | (1677.00, 1130.22) |
+| analog_PAD[5] | sg13g2_IOPadAnalog/pad | - | - | 0.9496 | 27.0000 | 0.04 | (1680.50, 1142.49) |
+| analog_PAD[5] | Metal1 | 0.620 | - | 0.0080 | 0.6200 | 0.01 | (1782.00, 1133.43) |
+| analog_PAD[5] | Via1 | - | 3 | 0.0022 | 0.4000 | 0.01 | (1799.54, 1133.43) |
+| analog_PAD[5] | TopVia1 | - | 312 | 0.0052 | 1.4000 | 0.00 | (1895.00, 1144.00) |
+| analog_PAD[5] | TopVia2 | - | 167 | 0.0077 | 10.0000 | 0.00 | (1893.23, 1144.00) |
+| analog_PAD[5] | TopMetal1 | 4.070 | - | 0.0333 | 61.0500 | 0.00 | (1886.00, 1111.04) |
+| analog_PAD[5] | TopMetal2 | 70.000 | - | 0.2573 | 1120.0000 | 0.00 | (1862.00, 1144.00) |
+
+Pads of the solved nets (current from the solve, drop: the largest IR drop between its opening and the far side of its IO cell, limit: the pad's current when the worst element there reaches its limit):
+| Net | Pad at (um) | IO cell | I (mA) | Drop (mV) | Worst from opening to cell | Ratio | Limit (mA) |
+|---|---|---|---|---|---|---|---|
+| VDD | (1895.00, 1336.00) | sg13g2_IOPadVdd | 9.4198 | 0.72 | Metal5 at (1711.00, 1297.61) | 0.02 | 450.3 |
+| VDD | (105.00, 856.00) | sg13g2_IOPadVdd | 9.3355 | 0.72 | Metal5 at (289.00, 895.93) | 0.02 | 463.8 |
+| VDD | (1895.00, 664.00) | sg13g2_IOPadVdd | 9.2512 | 0.72 | Metal5 at (1711.00, 704.18) | 0.02 | 408.1 |
+| VDD | (568.00, 1895.00) | sg13g2_IOPadVdd | 3.0046 | 0.29 | Metal5 at (530.61, 1711.00) | 0.02 | 186.3 |
+| VDD | (568.00, 105.00) | sg13g2_IOPadVdd | 2.4565 | 0.24 | Metal5 at (530.61, 289.00) | 0.01 | 188.1 |
+| VDD | (1144.00, 1895.00) | sg13g2_IOPadVdd | 1.5717 | 0.15 | Metal5 at (1181.89, 1711.00) | 0.01 | 217.5 |
+| VDD | (1144.00, 105.00) | sg13g2_IOPadVdd | 1.5009 | 0.14 | Metal5 at (1181.89, 289.00) | 0.01 | 210.0 |
+| VSS | (105.00, 760.00) | sg13g2_IOPadVss | 5.4006 | 3.32 | Metal3 at (134.82, 792.97) | 0.10 | 54.9 |
+| VSS | (1895.00, 1240.00) | sg13g2_IOPadVss | 4.8456 | 3.11 | Metal3 at (1864.47, 1272.96) | 0.09 | 53.6 |
+| VSS | (1895.00, 760.00) | sg13g2_IOPadVss | 4.7776 | 3.08 | Metal3 at (1864.47, 792.97) | 0.09 | 53.5 |
+| VSS | (1895.00, 1432.00) | sg13g2_IOPadVss | 4.4133 | 2.80 | Metal3 at (1864.47, 1464.96) | 0.08 | 53.5 |
+| VSS | (1895.00, 568.00) | sg13g2_IOPadVss | 4.3567 | 2.78 | Metal3 at (1864.47, 600.97) | 0.08 | 53.5 |
+| VSS | (664.00, 1895.00) | sg13g2_IOPadVss | 3.4555 | 2.12 | Metal3 at (696.97, 1864.47) | 0.06 | 53.6 |
+| VSS | (664.00, 105.00) | sg13g2_IOPadVss | 3.2204 | 1.97 | Metal3 at (696.97, 134.82) | 0.06 | 55.0 |
+| VSS | (1240.00, 1895.00) | sg13g2_IOPadVss | 3.0417 | 1.82 | Metal3 at (1272.96, 1864.47) | 0.06 | 53.5 |
+| VSS | (1240.00, 105.00) | sg13g2_IOPadVss | 2.9270 | 1.75 | Metal3 at (1272.96, 134.82) | 0.05 | 55.1 |
+| analog_PAD[2] | (1895.00, 856.00) | sg13g2_IOPadAnalog | 0.9097 | 14.38 | Metal3 at (1680.00, 866.46) | 1.52 | 0.6 |
+| analog_PAD[3] | (1895.00, 952.00) | sg13g2_IOPadAnalog | 0.9397 | 2.73 | Metal3 at (1680.00, 960.54) | 1.57 | 0.6 |
+| analog_PAD[4] | (1895.00, 1048.00) | sg13g2_IOPadAnalog | 0.8946 | 2.82 | Metal3 at (1680.00, 1035.30) | 1.49 | 0.6 |
+| analog_PAD[5] | (1895.00, 1144.00) | sg13g2_IOPadAnalog | 0.9496 | 22.16 | Metal3 at (1680.14, 1131.00) | 1.35 | 0.7 |
+
+IO cell pins with a published rating (sg13g2_io.v, cell_description of sg13g2_IOPadAnalog):
+| Pin | At (um) | Net | I (mA) | Rating (mA) | Ratio |
+|---|---|---|---|---|---|
+| sg13g2_IOPadAnalog/pad | (1680.50, 374.49) | analog_PAD[0] | no current in the budget | 27.0 | - |
+| sg13g2_IOPadAnalog/pad | (1680.50, 470.49) | analog_PAD[1] | no current in the budget | 27.0 | - |
+| sg13g2_IOPadAnalog/pad | (1680.50, 854.49) | analog_PAD[2] | 0.9097 | 27.0 | 0.03 |
+| sg13g2_IOPadAnalog/pad | (1680.50, 950.49) | analog_PAD[3] | 0.9397 | 27.0 | 0.03 |
+| sg13g2_IOPadAnalog/pad | (1680.50, 1046.49) | analog_PAD[4] | 0.8946 | 27.0 | 0.03 |
+| sg13g2_IOPadAnalog/pad | (1680.50, 1142.49) | analog_PAD[5] | 0.9496 | 27.0 | 0.04 |
+| sg13g2_IOPadAnalog/pad | (1680.50, 1526.49) | analog_PAD[6] | no current in the budget | 27.0 | - |
+| sg13g2_IOPadAnalog/pad | (1680.50, 1622.49) | analog_PAD[7] | no current in the budget | 27.0 | - |
+| sg13g2_IOPadAnalog/padres | (1696.41, 393.61) | padres,vinp_Q | no current in the budget | 0.6 | - |
+| sg13g2_IOPadAnalog/padres | (1696.41, 489.61) | padres,vinn_Q | no current in the budget | 0.6 | - |
+| sg13g2_IOPadAnalog/padres | (1696.41, 873.61) | padres | no current in the budget | 0.6 | - |
+| sg13g2_IOPadAnalog/padres | (1696.41, 969.61) | padres | no current in the budget | 0.6 | - |
+| sg13g2_IOPadAnalog/padres | (1696.41, 1065.61) | padres | no current in the budget | 0.6 | - |
+| sg13g2_IOPadAnalog/padres | (1696.41, 1161.61) | padres | no current in the budget | 0.6 | - |
+| sg13g2_IOPadAnalog/padres | (1696.41, 1545.61) | padres,vinn_I | no current in the budget | 0.6 | - |
+| sg13g2_IOPadAnalog/padres | (1696.41, 1641.61) | padres,vinp_I | no current in the budget | 0.6 | - |
+
+Note on VDD: pixel raised from 0.5 to 1.653 um to stay below 1000000 nodes
+Note on VDD: 30963 cuts to device layers (contacts) fail the screen and are not in the solve, so they are not judged
+Note on VSS: pixel raised from 0.5 to 1.774 um to stay below 1000000 nodes
+Note on VSS: 29480 cuts to device layers (contacts) fail the screen and are not in the solve, so they are not judged
+Note on analog_PAD[2]: 1485 cuts to device layers (contacts) fail the screen and are not in the solve, so they are not judged
+Note on analog_PAD[2]: the worst element (Metal3 at (1680.00, 866.46), ratio 1.52) lies in a pad or IO cell sg13g2_IOPadAnalog, whose metal the chip cannot change: add a pad of this net
+Note on analog_PAD[3]: 1485 cuts to device layers (contacts) fail the screen and are not in the solve, so they are not judged
+Note on analog_PAD[3]: the worst element (Metal3 at (1680.00, 960.54), ratio 1.57) lies in a pad or IO cell sg13g2_IOPadAnalog, whose metal the chip cannot change: add a pad of this net
+Note on analog_PAD[4]: 1485 cuts to device layers (contacts) fail the screen and are not in the solve, so they are not judged
+Note on analog_PAD[4]: the worst element (Metal3 at (1680.00, 1035.30), ratio 1.49) lies in a pad or IO cell sg13g2_IOPadAnalog, whose metal the chip cannot change: add a pad of this net
+Note on analog_PAD[5]: 1485 cuts to device layers (contacts) fail the screen and are not in the solve, so they are not judged
+Note on analog_PAD[5]: the worst element (Metal3 at (1680.14, 1131.00), ratio 1.35) lies in a pad or IO cell sg13g2_IOPadAnalog, whose metal the chip cannot change: add a pad of this net
+
+IR drop against the limits (at the worst load instance, the drop on the supply plus the rise on the ground):
+| Supply | Ground | Cells | Worst at | Supply (mV) | Ground (mV) | Sum (mV) | Limit (mV) | Ratio | Verdict | Source of the limit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| VDD | VSS | all | iqmod_mfb_lpf_ota_core_inv_NF10$2 at (1278.33, 978.44) | 24.71 | 52.65 | 77.36 | 75.00 | 1.03 | fail | doc/specifications.md: 5 % of the 1.5 V core supply |
+| VDD | VSS | riscv_top | riscv_top at (759.86, 998.22) | 2.86 | 5.08 | 7.95 | 70.00 | 0.11 | pass | doc/specifications.md: the 75 mV less the 5 mV inside riscv_top |
+
+Static IR drop at the loads (mV, from the sources of the net):
+  analog_PAD[2] iqmod_mixer_tg$2/v_b: 92.53
+  analog_PAD[5] iqmod_mixer_tg$2/v_b: 77.12
+  analog_PAD[4] iqmod_mixer_tg$2/v_b: 67.72
+  analog_PAD[3] iqmod_mixer_tg$2/v_b: 52.80
+  VSS iqmod_mfb_lpf_ota_core_inv_NF10$2/VSS: 52.65
+  VSS spdt_switch_inv/VSS: 52.62
+  VSS iqmod_mfb_lpf_ota_core_spdt_switch_inv$3/VSS: 52.62
+  VSS iqmod_mfb_lpf_ota_core_inv_NF20$2/VSS: 52.59
+  VSS iqmod_mfb_lpf_ota_core_inv_NF6$2/VSS: 52.59
+  VSS iqmod_mixer_se2diff_inv_NF2$9/VSS: 51.23
+  VSS iqmod_mixer_se2diff_inv_NF2$8/VSS: 51.23
+  VSS iqmod_mixer_se2diff_inv_NF6$9/VSS: 51.23
+  VSS iqmod_mixer_se2diff_inv_NF6$8/VSS: 51.23
+  VSS iqmod_mixer_se2diff_inv_NF18$9/VSS: 51.23
+  VSS iqmod_mixer_se2diff_inv_NF18$8/VSS: 51.23
+  VSS iqmod_mixer_se2diff_inv_NF54$9/VSS: 51.23
+  VSS iqmod_mixer_se2diff_inv_NF54$8/VSS: 51.23
+  VDD spdt_switch_inv/VDD: 24.74
+  VDD iqmod_mfb_lpf_ota_core_spdt_switch_inv$3/VDD: 24.74
+  VDD iqmod_mfb_lpf_ota_core_spdt_switch_tg$3/VDD: 24.74
+  VDD iqmod_mfb_lpf_ota_core_inv_NF10$2/VDD: 24.74
+  VDD iqmod_mfb_lpf_ota_core_inv_NF20$2/VDD: 24.70
+  VDD iqmod_mfb_lpf_ota_core_inv_NF6$2/VDD: 24.70
+  VDD iqmod_mixer_se2diff_inv_NF2$9/VDD: 16.48
+  VDD iqmod_mixer_se2diff_inv_NF6$9/VDD: 16.48
+  VDD iqmod_mixer_se2diff_inv_NF18$9/VDD: 16.48
+  VDD iqmod_mixer_se2diff_inv_NF54$9/VDD: 16.48
+  VDD iqmod_mixer_se2diff_inv_NF2$8/VDD: 15.30
+  VDD iqmod_mixer_se2diff_inv_NF6$8/VDD: 15.30
+  VDD iqmod_mixer_se2diff_inv_NF18$8/VDD: 15.30
+  VDD iqmod_mixer_se2diff_inv_NF54$8/VDD: 15.30
+  VSS sg13g2_decap_8/VSS: 6.70
+  VSS sg13g2_decap_4/VSS: 6.18
+  VDD sg13g2_decap_8/VDD: 5.13
+  VSS riscv_top/VSS: 5.08
+  VDD sg13g2_decap_4/VDD: 4.23
+  VSS sg13g2_dlygate4sd3_1/VSS: 4.01
+  VDD riscv_top/VDD: 2.86
+  VDD sg13g2_dlygate4sd3_1/VDD: 1.67
+
+Pad nets without a current in the budget (not checked): IOVDD, IOVSS, analog_PAD[0], analog_PAD[1], analog_PAD[6], analog_PAD[7], bidir_PAD[0], bidir_PAD[1], bidir_PAD[2], bidir_PAD[3], bidir_PAD[4], bidir_PAD[5], bidir_PAD[6], bidir_PAD[7], bidir_PAD[8], clk_PAD, input_PAD[0], input_PAD[1], input_PAD[2], input_PAD[3], input_PAD[4], input_PAD[5], output_PAD[0], output_PAD[1], output_PAD[2], output_PAD[3], output_PAD[4], output_PAD[5], output_PAD[6], output_PAD[7], output_PAD[8], rst_n_PAD

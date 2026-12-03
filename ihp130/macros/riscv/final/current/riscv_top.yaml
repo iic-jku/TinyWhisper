@@ -1,0 +1,11 @@
+# Current view of riscv_top: the average current into each pin (mA) per state.
+# Written by sak-current-density.py view, do not edit, write it again instead.
+cell: riscv_top
+gds: ../gds/riscv_top.gds
+gds_digest: 612f0b23ea1dfa7c66125aace6c209b2b9e8379a4a1e4dc6ee7d62b4008ca35a
+states:
+  default:
+    source: 'stapostpnr_nom_fast_1p65V_m40C_power.rpt of the LibreLane run: OpenSTA total power over 1.65 V, VSS returns it'
+    pins_ma:
+      VDD: 15.0017
+      VSS: -15.0017

@@ -1,0 +1,143 @@
+# SPDX-FileCopyrightText: 2025-2026 The TinyWhisper Team
+# SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+#
+# Current budget of iqmod_top for make check-current-density (sak-current-density.py check -b).
+# The time-averaged current per load in mA, into the load positive. Paths are relative to this file.
+
+# The leaf cells (inverters, transmission gates and switches) are black boxes, so the check judges the wiring of the
+# macro from its pins to those cells, not inside a cell. Their labels sit on stubs, and their rails join the parent
+# and the abutting cells, so each pin is all the metal of its net inside the cell (net_pins). VDD, VSS and the RF
+# outputs have no pad, so the check feeds them at the pin shapes of iqmod_top.
+net_pins:
+  - "iqmod_mfb_lpf_ota_core_inv_NF10"
+  - "iqmod_mfb_lpf_ota_core_inv_NF10$*"
+  - "iqmod_mfb_lpf_ota_core_inv_NF20"
+  - "iqmod_mfb_lpf_ota_core_inv_NF20$*"
+  - "iqmod_mfb_lpf_ota_core_inv_NF6"
+  - "iqmod_mfb_lpf_ota_core_inv_NF6$*"
+  - "iqmod_mfb_lpf_ota_core_spdt_switch_inv*"
+  - "iqmod_mfb_lpf_ota_core_spdt_switch_tg*"
+  - "iqmod_mfb_lpf_ota_core_tg*"
+  - "iqmod_mixer_se2diff_inv_NF18"
+  - "iqmod_mixer_se2diff_inv_NF18$*"
+  - "iqmod_mixer_se2diff_inv_NF2"
+  - "iqmod_mixer_se2diff_inv_NF2$*"
+  - "iqmod_mixer_se2diff_inv_NF54"
+  - "iqmod_mixer_se2diff_inv_NF54$*"
+  - "iqmod_mixer_se2diff_inv_NF6"
+  - "iqmod_mixer_se2diff_inv_NF6$*"
+  - "iqmod_mixer_se2diff_tg_*"
+  - "iqmod_mixer_tg*"
+  - "spdt_switch_inv*"
+  - "spdt_switch_tg*"
+
+# Each leaf cell type draws the average of the drain currents of its MOS on VDD and on VSS in the current bench, with
+# the RF outputs into 50 Ohm through a DC block, spread evenly over its cells. The RF loads are the RMS current of
+# each output, from the drain currents of the mixer TG that drives it, held against the DC limits as a bound: the
+# PDK publishes no limit for an alternating current, whose average here is zero. The TG's own metal reaches the
+# macro pin, so inside the macro that current stays in the black box, and the chip check judges the traces to the pads.
+nets:
+  VDD:
+    loads:
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF20", "iqmod_mfb_lpf_ota_core_inv_NF20$*"]
+        pin: VDD
+        current_ma: 13.9645
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf20 on VDD"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF10", "iqmod_mfb_lpf_ota_core_inv_NF10$*"]
+        pin: VDD
+        current_ma: 1.6587
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf10 on VDD"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF6", "iqmod_mfb_lpf_ota_core_inv_NF6$*"]
+        pin: VDD
+        current_ma: 4.8631
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf6 on VDD"
+      - cells: ["iqmod_mfb_lpf_ota_core_spdt_switch_inv*"]
+        pin: VDD
+        current_ma: 0.0016
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_inv on VDD"
+      - cells: ["iqmod_mfb_lpf_ota_core_spdt_switch_tg*"]
+        pin: VDD
+        current_ma: 0.0006
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_tg on VDD"
+      - cells: ["iqmod_mixer_se2diff_inv_NF2", "iqmod_mixer_se2diff_inv_NF2$*"]
+        pin: VDD
+        current_ma: 0.0354
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf2 on VDD"
+      - cells: ["iqmod_mixer_se2diff_inv_NF6", "iqmod_mixer_se2diff_inv_NF6$*"]
+        pin: VDD
+        current_ma: 0.1143
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf6 on VDD"
+      - cells: ["iqmod_mixer_se2diff_inv_NF18", "iqmod_mixer_se2diff_inv_NF18$*"]
+        pin: VDD
+        current_ma: 0.1769
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf18 on VDD"
+      - cells: ["iqmod_mixer_se2diff_inv_NF54", "iqmod_mixer_se2diff_inv_NF54$*"]
+        pin: VDD
+        current_ma: 0.2937
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf54 on VDD"
+      - cells: ["spdt_switch_inv*"]
+        pin: VDD
+        current_ma: 0.0162
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_spdt_switch_inv on VDD"
+  VSS:
+    loads:
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF20", "iqmod_mfb_lpf_ota_core_inv_NF20$*"]
+        pin: VSS
+        current_ma: -13.9580
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf20 on VSS"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF10", "iqmod_mfb_lpf_ota_core_inv_NF10$*"]
+        pin: VSS
+        current_ma: -2.7343
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf10 on VSS"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF6", "iqmod_mfb_lpf_ota_core_inv_NF6$*"]
+        pin: VSS
+        current_ma: -3.6800
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf6 on VSS"
+      - cells: ["iqmod_mfb_lpf_ota_core_spdt_switch_inv*"]
+        pin: VSS
+        current_ma: -0.0359
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_inv on VSS"
+      - cells: ["iqmod_mixer_se2diff_inv_NF2", "iqmod_mixer_se2diff_inv_NF2$*"]
+        pin: VSS
+        current_ma: -0.0363
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf2 on VSS"
+      - cells: ["iqmod_mixer_se2diff_inv_NF6", "iqmod_mixer_se2diff_inv_NF6$*"]
+        pin: VSS
+        current_ma: -0.1081
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf6 on VSS"
+      - cells: ["iqmod_mixer_se2diff_inv_NF18", "iqmod_mixer_se2diff_inv_NF18$*"]
+        pin: VSS
+        current_ma: -0.1712
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf18 on VSS"
+      - cells: ["iqmod_mixer_se2diff_inv_NF54", "iqmod_mixer_se2diff_inv_NF54$*"]
+        pin: VSS
+        current_ma: -0.2619
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf54 on VSS"
+      - cells: ["spdt_switch_inv*"]
+        pin: VSS
+        current_ma: -0.0374
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: iqmod_spdt_switch_inv on VSS"
+  voutp_I_RF:
+    loads:
+      - cells: ["iqmod_mixer_tg*"]
+        pin: v_b
+        current_ma: 0.9496
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_I_RF"
+  voutn_I_RF:
+    loads:
+      - cells: ["iqmod_mixer_tg*"]
+        pin: v_b
+        current_ma: 0.8946
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_I_RF"
+  voutp_Q_RF:
+    loads:
+      - cells: ["iqmod_mixer_tg*"]
+        pin: v_b
+        current_ma: 0.9097
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_Q_RF"
+  voutn_Q_RF:
+    loads:
+      - cells: ["iqmod_mixer_tg*"]
+        pin: v_b
+        current_ma: 0.9397
+        source: "testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_Q_RF"

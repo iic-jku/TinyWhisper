@@ -132,8 +132,11 @@ PACKAGING_RENDER_DIR	:= packaging/render
 PACKAGE_NAME    		:= $(shell sed -n 's/^PACKAGE_NAME:[[:space:]]*//p' packaging/config.yaml)
 LVS_RPT_DIR     		:= verification/lvs
 DRC_RPT_DIR     		:= verification/drc
+VIA_RPT_DIR     		:= verification/via_redundancy
+CURRENT_RPT_DIR 		:= verification/current_density
 REPORT_DIR      		:= verification/reports
 LIBRELANE_DIR   		:= flow/librelane
+CURRENT_DIR     		:= flow/current_density
 FLOW_FINAL_DIR  		:= flow/final
 
 
@@ -577,6 +580,20 @@ magic-verify: ## Verify CELL cell with Magic, LVS and PEX (usage: make magic-ver
 # ================================================================================================
 
 
+# Via Redundancy and Current Density Targets
+# Every cell but the chip's own wiring (TOP and its VIA_* cells) is a black box, the macros, IPs and library cells have checks of their own
+check-via-redundancy: ## Report the single cuts whose failure opens a net in the wiring of the TOP cell with logo and filler, a report that never fails
+	mkdir -p $(VIA_RPT_DIR)
+	sak-via-redundancy.py -w $(VIA_RPT_DIR) -b '*' -k 'VIA_*' -k '$(TOP)' $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
+.PHONY: check-via-redundancy
+
+check-current-density: ## Check the DC current of every wire and cut of the TOP cell with logo and filler against the PDK limits, from the current budget flow/current_density/<TOP>.yaml
+	mkdir -p $(CURRENT_RPT_DIR)
+	sak-current-density.py check -w $(CURRENT_RPT_DIR) -b $(CURRENT_DIR)/$(TOP).yaml $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
+.PHONY: check-current-density
+# ================================================================================================
+
+
 # Packaging Target
 bondplan: ## Generate the bondplan (die in package + bondwires + pin table) in packaging/ (usage: make bondplan [VERSION=<version>])
 	cd $(PACKAGING_DIR) && python3 scripts/run_bondplan.py config.yaml VERSION=$(VERSION)
@@ -599,6 +616,8 @@ all: ## Build, verify, simulate and package the whole chip
 #	$(MAKE) magic-drc CELL=$(TOP)_logo_fill
 	$(MAKE) klayout-drc-regular
 	$(MAKE) gdscheck-drc-regular
+	$(MAKE) check-via-redundancy
+	$(MAKE) check-current-density
 #	$(MAKE) klayout-verify
 #	$(MAKE) magic-verify
 #	$(MAKE) sim-all
@@ -646,6 +665,11 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(MACROS_DIR)/iqmod klayout-verify CELL=iqmod_top EXT_MODE=2
 	$(MAKE) -C $(MACROS_DIR)/iqmod magic-verify CELL=iqmod_top
 	$(MAKE) -C $(MACROS_DIR)/iqmod build-top
+# 	Via redundancy of the iqmod_top layout. Its current density check fails, so it stays out until the layout is fixed
+# 	(#57), and with it the current view, a transient of about 30 min whose numbers the budgets take.
+	$(MAKE) -C $(MACROS_DIR)/iqmod check-via-redundancy
+#	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/iqmod current-view)
+#	$(MAKE) -C $(MACROS_DIR)/iqmod check-current-density
 # 	Digital macro: riscv (Verilator, Icarus, cocotb, yosys, LibreLane, xspice)
 	$(MAKE) -C $(MACROS_DIR)/riscv lint-verilog-all
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/riscv sim-rtl-verilog)
@@ -662,6 +686,10 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/riscv sim-gl-power-cocotb)
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/riscv generate-xspice)
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/riscv sim-gl-xschem)
+# 	Via redundancy, and the current view and current density of the final GDS, whose view the chip check below reads.
+	$(MAKE) -C $(MACROS_DIR)/riscv check-via-redundancy
+	$(MAKE) -C $(MACROS_DIR)/riscv current-view
+	$(MAKE) -C $(MACROS_DIR)/riscv check-current-density
 # 	Top-level assembly
 	$(MAKE) init-submodules
 	$(MAKE) build-bondpad
@@ -671,6 +699,12 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(IP_DIR)/sg13g2_ip__jku all
 # 	librelane-nodrc: full RTL-to-GDS. DRC is skipped for runtime.
 	$(MAKE) librelane-nodrc
+# 	Via redundancy and current density of the committed chip GDS (librelane-nodrc leaves it), the latter from the view
+# 	of riscv and the leaf-cell currents of iqmod in the budget.
+# 	With FULL_REGRESSION the chip check refuses it, since its copy of riscv is not the one hardened above.
+	$(MAKE) check-via-redundancy
+# 	The chip fails the current density check, so it stays out until its layout is fixed (#57).
+#	$(MAKE) check-current-density
 .PHONY: regression
 
 regression-full: ## Full regression test target for CI (usage: make regression-full)
@@ -687,7 +721,7 @@ clean: ## Delete all generated chip top-level files and folders (LibreLane runs,
 	rm -rf $(LAY_DIR)
 	rm -rf $(NET_SCH_DIR) $(NET_LAY_DIR) $(NET_PEX_DIR) $(NET_PNL_DIR) $(NET_NL_DIR) $(NET_SPICE_DIR) $(NET_SPEF_DIR) $(NET_SDC_DIR)
 	rm -rf $(RENDER_IMG_DIR)
-	rm -rf $(DRC_RPT_DIR) $(LVS_RPT_DIR)/*.magic.lvs $(LVS_RPT_DIR)/*.klayout.lvs $(REPORT_DIR)
+	rm -rf $(DRC_RPT_DIR) $(LVS_RPT_DIR)/*.magic.lvs $(LVS_RPT_DIR)/*.klayout.lvs $(VIA_RPT_DIR) $(CURRENT_RPT_DIR) $(REPORT_DIR)
 	rm -rf $(XSCHEM_SCH_DIR)/simulations $(XSCHEM_TB_DIR)/simulations
 	rm -rf $(SIM_PLOT_DIR)/data $(SIM_PLOT_DIR)/figures $(SIM_PLOT_DIR)/__pycache__
 	rm -rf $(COCOTB_DIR)/sim_build

@@ -1,0 +1,697 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description/>
+ <original-file/>
+ <generator/>
+ <top-cell>iqmod_top</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>above the limit</name>
+   <description/>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>between 0.5 and 1 of the limit</name>
+   <description/>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>iqmod_top</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (334.875,102.885;335.125,104.885)</value>
+    <value>text: 'net VSS, Metal5, I 10.5128 mA, limit 4.0000 mA, ratio 2.63'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (327.375,37.395;327.625,39.395)</value>
+    <value>text: 'net VSS, Metal5, I 10.5103 mA, limit 4.0000 mA, ratio 2.63'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (220.535,119.375;221.535,119.625)</value>
+    <value>text: 'net VDD, Metal3, I 5.1993 mA, limit 2.0000 mA, ratio 2.60'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (220.535,119.875;221.535,120.125)</value>
+    <value>text: 'net VDD, Metal3, I 5.1993 mA, limit 2.0000 mA, ratio 2.60'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (221.875,125.445;222.125,126.445)</value>
+    <value>text: 'net VDD, Metal3, I 5.1993 mA, limit 2.0000 mA, ratio 2.60'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (220.535,22.875;221.535,23.125)</value>
+    <value>text: 'net VDD, Metal3, I 5.1841 mA, limit 2.0000 mA, ratio 2.59'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (220.535,19.375;221.535,19.625)</value>
+    <value>text: 'net VDD, Metal3, I 5.1841 mA, limit 2.0000 mA, ratio 2.59'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (221.875,15.835;222.125,16.835)</value>
+    <value>text: 'net VDD, Metal3, I 5.1841 mA, limit 2.0000 mA, ratio 2.59'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (220.535,54.375;221.535,54.625)</value>
+    <value>text: 'net VDD, Metal3, I 5.0682 mA, limit 2.0000 mA, ratio 2.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (224.375,59.955;224.625,60.955)</value>
+    <value>text: 'net VDD, Metal3, I 5.0682 mA, limit 2.0000 mA, ratio 2.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (220.535,86.875;221.535,87.125)</value>
+    <value>text: 'net VDD, Metal3, I 5.0531 mA, limit 2.0000 mA, ratio 2.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (227.875,81.325;228.125,82.325)</value>
+    <value>text: 'net VDD, Metal3, I 5.0531 mA, limit 2.0000 mA, ratio 2.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (335.27,103.255;336.53,104.515)</value>
+    <value>text: 'net VSS, TopVia1, I 2.6650 mA, limit 1.4000 mA, ratio 1.90'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (335.27,37.765;336.53,39.025)</value>
+    <value>text: 'net VSS, TopVia1, I 2.6646 mA, limit 1.4000 mA, ratio 1.90'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (219.875,117.665;220.125,119.165)</value>
+    <value>text: 'net VDD, Metal3, I 5.1993 mA, limit 3.0000 mA, ratio 1.73'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (218.875,117.665;219.125,119.165)</value>
+    <value>text: 'net VDD, Metal3, I 5.1993 mA, limit 3.0000 mA, ratio 1.73'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (220.375,23.115;220.625,24.615)</value>
+    <value>text: 'net VDD, Metal3, I 5.1841 mA, limit 3.0000 mA, ratio 1.73'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (218.875,23.115;219.125,24.615)</value>
+    <value>text: 'net VDD, Metal3, I 5.1841 mA, limit 3.0000 mA, ratio 1.73'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (218.875,52.175;219.125,53.675)</value>
+    <value>text: 'net VDD, Metal3, I 5.0682 mA, limit 3.0000 mA, ratio 1.69'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (220.375,52.175;220.625,53.675)</value>
+    <value>text: 'net VDD, Metal3, I 5.0682 mA, limit 3.0000 mA, ratio 1.69'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (219.375,88.605;219.625,90.105)</value>
+    <value>text: 'net VDD, Metal3, I 5.0531 mA, limit 3.0000 mA, ratio 1.68'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (297.635,98.875;299.055,99.125)</value>
+    <value>text: 'net VSS, Metal3, I 4.5325 mA, limit 2.8400 mA, ratio 1.60'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (297.635,33.875;299.055,34.125)</value>
+    <value>text: 'net VSS, Metal3, I 4.5283 mA, limit 2.8400 mA, ratio 1.59'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (297.635,44.875;299.055,45.125)</value>
+    <value>text: 'net VSS, Metal3, I 4.4925 mA, limit 2.8400 mA, ratio 1.58'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (297.635,113.875;299.055,114.125)</value>
+    <value>text: 'net VSS, Metal3, I 4.4904 mA, limit 2.8400 mA, ratio 1.58'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (319.375,102.885;319.625,104.885)</value>
+    <value>text: 'net VSS, Metal5, I 6.1184 mA, limit 4.0000 mA, ratio 1.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (317.375,37.395;317.625,39.395)</value>
+    <value>text: 'net VSS, Metal5, I 6.1169 mA, limit 4.0000 mA, ratio 1.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (219.515,43.875;221.515,44.125)</value>
+    <value>text: 'net VSS, Metal1, I 2.0909 mA, limit 2.0000 mA, ratio 1.05'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (219.515,108.875;221.515,109.125)</value>
+    <value>text: 'net VSS, Metal1, I 2.0895 mA, limit 2.0000 mA, ratio 1.04'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (219.515,32.875;221.515,33.125)</value>
+    <value>text: 'net VSS, Metal1, I 2.0517 mA, limit 2.0000 mA, ratio 1.03'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'above the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (219.515,97.375;221.515,97.625)</value>
+    <value>text: 'net VSS, Metal1, I 2.0512 mA, limit 2.0000 mA, ratio 1.03'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (185.375,88.605;185.625,90.405)</value>
+    <value>text: 'net VDD, Metal1, I 1.1824 mA, limit 1.8000 mA, ratio 0.66'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (181.375,117.365;181.625,119.165)</value>
+    <value>text: 'net VDD, Metal1, I 1.1824 mA, limit 1.8000 mA, ratio 0.66'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (182.375,23.115;182.625,24.915)</value>
+    <value>text: 'net VDD, Metal1, I 1.1824 mA, limit 1.8000 mA, ratio 0.66'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (185.375,51.875;185.625,53.675)</value>
+    <value>text: 'net VDD, Metal1, I 1.1824 mA, limit 1.8000 mA, ratio 0.66'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (181.375,36.595;181.625,40.195)</value>
+    <value>text: 'net VSS, Metal1, I 2.2870 mA, limit 3.6000 mA, ratio 0.64'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (182.375,102.085;182.625,105.685)</value>
+    <value>text: 'net VSS, Metal1, I 2.2857 mA, limit 3.6000 mA, ratio 0.63'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (236.875,15.835;237.125,16.835)</value>
+    <value>text: 'net VDD, Metal5, I 1.1623 mA, limit 2.0000 mA, ratio 0.58'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (236.875,125.445;237.125,126.445)</value>
+    <value>text: 'net VDD, Metal5, I 1.1619 mA, limit 2.0000 mA, ratio 0.58'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (324.65,103.175;325.66,104.595)</value>
+    <value>text: 'net VSS, Via4, I 0.2220 mA, limit 0.4000 mA, ratio 0.56'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (324.65,37.685;325.66,39.105)</value>
+    <value>text: 'net VSS, Via4, I 0.2219 mA, limit 0.4000 mA, ratio 0.55'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (181.375,42.975;181.625,43.275)</value>
+    <value>text: 'net VSS, Metal1, I 0.1906 mA, limit 0.3600 mA, ratio 0.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (181.375,99.005;181.625,99.305)</value>
+    <value>text: 'net VSS, Metal1, I 0.1905 mA, limit 0.3600 mA, ratio 0.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (299.375,99.605;299.625,108.165)</value>
+    <value>text: 'net VSS, Metal3, I 9.0229 mA, limit 17.1200 mA, ratio 0.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (299.875,99.605;300.125,108.165)</value>
+    <value>text: 'net VSS, Metal3, I 9.0229 mA, limit 17.1200 mA, ratio 0.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (299.875,34.115;300.125,42.675)</value>
+    <value>text: 'net VSS, Metal3, I 9.0207 mA, limit 17.1200 mA, ratio 0.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (299.375,34.115;299.625,42.675)</value>
+    <value>text: 'net VSS, Metal3, I 9.0207 mA, limit 17.1200 mA, ratio 0.53'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (297.875,125.445;298.125,126.445)</value>
+    <value>text: 'net VDD, Metal3, I 1.0386 mA, limit 2.0000 mA, ratio 0.52'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (300.375,125.445;300.625,126.445)</value>
+    <value>text: 'net VDD, Metal3, I 1.0386 mA, limit 2.0000 mA, ratio 0.52'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (301.875,15.835;302.125,16.835)</value>
+    <value>text: 'net VDD, Metal3, I 1.0361 mA, limit 2.0000 mA, ratio 0.52'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'between 0.5 and 1 of the limit'</category>
+   <cell>iqmod_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (297.875,15.835;298.125,16.835)</value>
+    <value>text: 'net VDD, Metal3, I 1.0361 mA, limit 2.0000 mA, ratio 0.52'</value>
+   </values>
+  </item>
+ </items>
+</report-database>

@@ -58,7 +58,7 @@ SPDX-FileCopyrightText = "2025-2026 The TinyWhisper Team"
 SPDX-License-Identifier = "Apache-2.0 WITH SHL-2.1"
 
 [[annotations]]
-path = ["ihp130/macros/*/verification/drc/**", "ihp130/macros/*/verification/lvs/**", "ihp130/macros/*/verification/cace/results/**", "ihp130/macros/*/verification/cace/templates/**", "ihp130/macros/*/verification/cace/scripts/*.csv"]
+path = ["ihp130/macros/*/verification/drc/**", "ihp130/macros/*/verification/lvs/**", "ihp130/macros/*/verification/via_redundancy/**", "ihp130/macros/*/verification/current_density/**", "ihp130/macros/*/verification/cace/results/**", "ihp130/macros/*/verification/cace/templates/**", "ihp130/macros/*/verification/cace/scripts/*.csv"]
 SPDX-FileCopyrightText = "2025-2026 The TinyWhisper Team"
 SPDX-License-Identifier = "Apache-2.0 WITH SHL-2.1"
 

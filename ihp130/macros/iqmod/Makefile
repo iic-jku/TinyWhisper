@@ -29,6 +29,14 @@ endif
 # Override with: make <target> CELL=<cellname>
 CELL ?= $(TOP)
 
+# Testbench that writes the pin currents of the current view of the CELL cell (current-view)
+# Override with: make current-view CURRENT_TB=<testbenchname>
+CURRENT_TB ?= $(CELL)_tb_current
+
+# Where the currents of the view come from, written into it (the conditions of CURRENT_TB)
+# Override with: make current-view CURRENT_SOURCE="<text>"
+CURRENT_SOURCE ?= $(XSCHEM_TB_DIR)/$(CURRENT_TB).sch: average over one baseband period of a transient at mos_ff, 1.65 V and 105 C, the RF outputs into 50 Ohm
+
 # PEX mode (1 = C-decoupled, 2 = C-coupled, 3 = full-RC)
 # Override with: make <target> EXT_MODE=<1|2|3>
 EXT_MODE ?= 3
@@ -98,6 +106,10 @@ LAY_DIR         := layout
 SCRIPTS_DIR     := scripts
 SIM_PLOT_DIR    := testbenches/xschem/plot_simulations
 GDS_DIR         := final/gds
+CURRENT_DIR     := final/current
+VIA_RPT_DIR     := verification/via_redundancy
+CURRENT_RPT_DIR := verification/current_density
+CURRENT_BUDGET_DIR := flow/current_density
 LEF_DIR         := final/lef
 LIB_DIR         := final/lib
 VH_DIR          := final/vh
@@ -475,6 +487,28 @@ magic-verify-all: ## Verify all main subcells with Magic (LVS, PEX)
 # ================================================================================================
 
 
+# Via Redundancy and Current Density Targets
+check-via-redundancy: ## Report the single cuts whose failure opens a net of the CELL cell, a report that never fails (usage: make check-via-redundancy [CELL=<cellname>])
+	mkdir -p $(VIA_RPT_DIR)
+	sak-via-redundancy.py -w $(VIA_RPT_DIR) $(LAY_DIR)/$(CELL).$(_GDS_EXT)
+.PHONY: check-via-redundancy
+
+current-view: ## Write the current view final/current/<CELL>.yaml, the average current into each pin, from the testbench CURRENT_TB (usage: make current-view [CELL=<cellname>])
+	$(MAKE) sim-xschem TB=$(CURRENT_TB)
+	mkdir -p $(CURRENT_DIR)
+	sak-current-density.py view -o $(CURRENT_DIR)/$(CELL).yaml --gds $(LAY_DIR)/$(CELL).$(_GDS_EXT) \
+		--source "$(CURRENT_SOURCE)" \
+		--data $(SIM_PLOT_DIR)/data/$(CURRENT_TB).txt
+.PHONY: current-view
+
+# From the view alone VDD, VSS and the RF outputs stay unresolved, the budget gives each leaf cell type its current from CURRENT_TB
+check-current-density: ## Check the DC current of the CELL cell against the PDK limits from its budget flow/current_density/<CELL>.yaml, the currents of its leaf cells and RF outputs (usage: make check-current-density [CELL=<cellname>])
+	mkdir -p $(CURRENT_RPT_DIR)
+	sak-current-density.py check -w $(CURRENT_RPT_DIR) -b $(CURRENT_BUDGET_DIR)/$(CELL).yaml $(LAY_DIR)/$(CELL).$(_GDS_EXT)
+.PHONY: check-current-density
+# ================================================================================================
+
+
 # Verify, Build and Simulate All Target
 all: ## Verify, build and simulate the TOP cell
 	$(MAKE) klayout-verify-all
@@ -482,16 +516,19 @@ all: ## Verify, build and simulate the TOP cell
 	$(MAKE) magic-verify-all
 	$(MAKE) build-top
 	$(MAKE) sim-all
+	$(MAKE) check-via-redundancy
+	$(MAKE) current-view
+	$(MAKE) check-current-density
 .PHONY: all
 # ================================================================================================
 
 
 # Clean Target
 clean: ## Delete all generated files and folders (final, netlists, render, DRC/LVS reports, simulation and CACE outputs)
-	rm -rf $(GDS_DIR) $(LEF_DIR) $(LIB_DIR) $(VH_DIR)
+	rm -rf $(GDS_DIR) $(LEF_DIR) $(LIB_DIR) $(VH_DIR) $(CURRENT_DIR)
 	rm -rf $(NET_SCH_DIR) $(NET_LAY_DIR) $(NET_PEX_DIR)
 	rm -rf $(RENDER_IMG_DIR)
-	rm -rf $(DRC_RPT_DIR) $(LVS_RPT_DIR)
+	rm -rf $(DRC_RPT_DIR) $(LVS_RPT_DIR) $(VIA_RPT_DIR) $(CURRENT_RPT_DIR)
 	rm -rf $(XSCHEM_SCH_DIR)/simulations $(XSCHEM_TB_DIR)/simulations
 	rm -rf $(SIM_PLOT_DIR)/data $(SIM_PLOT_DIR)/figures $(SIM_PLOT_DIR)/__pycache__
 	rm -rf $(CACE_DIR)/_runs $(CACE_DIR)/_docs $(CACE_DIR)/netlist $(CACE_DIR)/results

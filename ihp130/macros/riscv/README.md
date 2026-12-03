@@ -725,6 +725,19 @@ A rule that matches nothing makes EQY warn `Cannot find entity`, so check the lo
 LibreLane has an equivalence step of its own (`Yosys.EQY`, enabled with `RUN_EQY`), but it skips every PDK other than sky130A, which is why the macro runs EQY from its Makefile. `lec` was tested with IIC-OSIC-TOOLS 2026.11.
 
 
+### Via Redundancy and Current Density
+
+The same checks as in the iqmod macro, see [Via Redundancy and Current Density](../../README.md#via-redundancy-and-current-density) in the chip README. `make check-via-redundancy` reports the single cuts whose failure opens a net of the final GDS. The standard cells are black boxes, since their contacts are the library's, so the report covers the routing of LibreLane, which joins signal wires with single vias: 206381 cuts, none with room for a second one, of which the report file and the marker database keep 5000. `make current-view` writes `final/current/riscv_top.yaml` from the power report of the LibreLane run at the fast corner and 1.65 V (`verification/stapostpnr_nom_fast_1p65V_m40C_power.rpt`), the worst case of the current limits, as the total power divided by 1.65 V into `VDD` and out of `VSS`, 15.0 mA. The chip check reads the view at the macro's pins. `make check-current-density` checks the grid inside the macro from the budget [`flow/current_density/riscv_top.yaml`](flow/current_density/riscv_top.yaml), which takes the current from the view and spreads it evenly over the standard cells (without fill, decap and antenna cells), read as black boxes. The check refuses a view written for another GDS, so after a new LibreLane run `current-view` comes first. `VDD` and `VSS` have no pad in the macro, so the solve feeds them at the nine `TopMetal1` pin stripes of each net, where the chip's grid joins them:
+
+```sh
+make check-via-redundancy
+make current-view
+make check-current-density
+```
+
+Both nets pass the solve. The worst element is a 0.44 um Metal1 rail with 16 uA (0.04 of its limit), and the static IR drop from the stripes is 0.54 mV on `VDD` and 0.44 mV on `VSS`, 0.97 mV together against the 5 mV that the budget gives the macro of the chip's 75 mV, since the chip check holds the other 70 mV up to the pins. An even spread does not see local hot spots such as clock buffers, but a rail drawing 25 times its average current would still pass. The solve holds the stripes at 0 V and the chip check joins them into one node, so neither judges the current along a stripe itself, nor its drop (about 0.01 mV, since the chip feeds each stripe at 15 points 75.6 um apart): all 15 mA in one 2.2 um `TopMetal1` stripe would be 0.45 of its 33 mA. The check takes about 1.5 minutes and 2.4 GB.
+
+
 ### Lint, Build, Verify and Simulate All
 
 Lints, builds, verifies and simulates the whole macro:
@@ -736,6 +749,9 @@ Lints, builds, verifies and simulates the whole macro:
 - `lec-mutant`
 - `magic-pex` (currently disabled in the `Makefile`, see below)
 - `sim-all`
+- `check-via-redundancy`
+- `current-view`
+- `check-current-density`
 
 Linting runs first to fail fast on structural RTL issues. `lec` proves the netlist of this build equivalent to the RTL, and `lec-mutant` checks that this proof can fail. The simulations run **after** the build, so `sim-gl-cocotb`, `sim-gl-sdf-cocotb` and `sim-gl-power-cocotb` run on the netlist and the SDF, SPEF and SDC files produced by this build, not on those of a previous one. `sim-gl-xschem` reads the XSPICE model, which `build-top` regenerates only when the RTL enables it and otherwise leaves as committed, see [Generate XSPICE File](#generate-xspice-file). `magic-pex` and `klayout-pex` are commented out in the recipe: a full-RC extraction of the whole RISC-V macro takes hours and no testbench in this macro consumes the result, so run it by hand when a post-layout netlist is needed (see [Parasitic Extraction (PEX)](#parasitic-extraction-pex)). The DRC and LVS verification is done within the LibreLane flow.
 
@@ -770,7 +786,7 @@ The committed model predates this target and does not match its output. Its head
 
 ### Clean
 
-`make clean` deletes all generated files and folders. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane and FPGA configurations, and `render/blender/`. Deleted are:
+`make clean` deletes all generated files and folders. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane and FPGA configurations, the current budget in `flow/current_density/`, and `render/blender/`. Deleted are:
 
 - `flow/librelane/runs/` and `flow/final/` (LibreLane run directories and the saved views)
 - `final/` (GDS, LEF, Liberty, NL, PNL, SPEF and Verilog header deliverables)
