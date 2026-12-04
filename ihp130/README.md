@@ -659,7 +659,7 @@ make build-top
 Internally this executes (in order): `librelane-nodrc` -> `copy-reports` -> `copy-gds` -> `copy-netlist` -> `copy-render` -> `render-gds`.
 
 > [!NOTE]
-> `build-top` runs `librelane-nodrc` on purpose: the [DRC targets](#design-rule-check-drc) check `tinywhisper_top` and `tinywhisper_top_logo_fill` afterwards, with KLayout, gdscheck or Magic.
+> `build-top` runs `librelane-nodrc` on purpose: the flow's KLayout DRC trips on IHP's `metal1_pin_offgrid` rule on the pad ring ([IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683#issuecomment-4065791975)), and the [DRC targets](#design-rule-check-drc) check the GDS afterwards, with KLayout, gdscheck or Magic.
 
 
 ### Build All
@@ -682,7 +682,7 @@ This is useful if you want to rebuild the chip from scratch. Clone the repositor
 The LibreLane flow adds the TinyWhisper logo and the fill structures itself, with two steps from the plugin [`flow/librelane/plugins/librelane_plugin_chip_finish.py`](flow/librelane/plugins/librelane_plugin_chip_finish.py) in place of `KLayout.Filler`, after the seal ring:
 
 - `ChipFinish.Logo` draws `flow/logo/tinywhisper_logo_mono.png` with [ArtistIC](https://github.com/pulp-platform/artistic) on TopMetal2 and adds nofill rectangles (`134/23`, `126/23`) 20 µm around it.
-- `ChipFinish.Fill` adds the fill with the tool in `FILLER`, checks it and adds the die outline on `189/0` for the density checks. The step fails when fill lies on a layer's drawing, its nofill datatype or `NoMetFiller`, or outside the seal ring, and when `klayout` or `magic` leave a fill layer empty. `gdsfill` skips a layer that already meets its density target, so for it an empty layer is a warning.
+- `ChipFinish.Fill` adds the fill with the tool in `FILLER`, checks it and adds the die outline on `189/0` for the density checks. The step fails when fill lies on a layer's drawing or its nofill datatype, metal fill on `NoMetFiller`, or fill outside the seal ring, and when `klayout` or `magic` leave a fill layer empty. `gdsfill` skips a layer that already meets its density target, so for it an empty layer is a warning.
 
 Both steps write `tinywhisper_top_logo_fill.gds`, whose top cell `tinywhisper_top_logo_fill` holds `tinywhisper_top`, the logo and the fill. The GDS of the flow stays `tinywhisper_top.gds` without logo and fill, and `make copy-gds` copies both into `layout/`. The `CHIP_FINISH_*` variables in `flow/librelane/config.yaml` set the logo image, its position relative to `CORE_AREA`, the fill layers with their keep-outs and the KLayout fill distances.
 
@@ -701,7 +701,13 @@ make add-logo-fill
 make add-logo-fill FILLER=gdsfill
 ```
 
-This reruns `ChipFinish.Logo` and `ChipFinish.Fill` on the state of the last LibreLane run in `flow/librelane/runs/`, which has to be a complete run of a `librelane*` target, and copies `tinywhisper_top_logo_fill.gds.gz` into `layout/`.
+This reruns `ChipFinish.Logo` and `ChipFinish.Fill` on the state of the last LibreLane run in `flow/librelane/runs/`, which has to be a complete run of a `librelane*` target, and copies `tinywhisper_top_logo_fill.gds.gz` into `layout/`. Without such a run, for example on the committed GDS, the two steps run on a given GDS in a new run, which writes `tinywhisper_top_logo_fill.gds` into its `*-chipfinish-fill` step folder:
+
+```sh
+gzip -dc layout/tinywhisper_top.gds.gz > /tmp/tinywhisper_top.gds
+PYTHONPATH=flow/librelane/plugins librelane flow/librelane/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk \
+    -c CHIP_FINISH_FILLER=klayout --from ChipFinish.Logo --to ChipFinish.Fill -e gds=/tmp/tinywhisper_top.gds
+```
 
 
 ### Design Rule Check (DRC)

@@ -764,7 +764,7 @@ The demo and its loader were written for the pico-ice FPGA prototype. Its consta
 
 # Regression and Continuous Integration {#sec-ci}
 
-`make regression` is the smoke test of the tools and the flow in the IIC-OSIC-TOOLS environment, not a design sign-off. It exercises every tool once with the shortest runtime: the iqmod testbench `iqmod_mfb_lpf_tb_ac_cl`, one CACE parameter set, `klayout-verify` and `magic-verify` of `iqmod_top`, the lint and RTL cocotb tests of the CPU, the bondpad, RF pad and one logo, and the chip LibreLane run, which integrates the committed CPU views. `make regression-full` adds the 2 h hardening of the CPU and its gate-level flows.
+`make regression` is the smoke test of the tools and the flow in the IIC-OSIC-TOOLS environment, not a design sign-off. It exercises every tool once with the shortest runtime: the iqmod testbench `iqmod_mfb_lpf_tb_ac_cl`, one CACE parameter set, `klayout-verify` and `magic-verify` of `iqmod_top`, the lint and RTL cocotb tests of the CPU, the bondpad, RF pad and one logo, and the chip LibreLane run, which integrates the committed CPU views and whose two GDS overwrite the committed ones in `ihp130/layout/`. `make regression-full` adds the 2 h hardening of the CPU and its gate-level flows.
 
 | Workflow | Trigger | What it runs |
 | :--- | :--- | :--- |

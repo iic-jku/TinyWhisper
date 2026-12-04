@@ -162,7 +162,7 @@ FP_SIZING: absolute
 DIE_AREA: [0, 0, 2000, 2000]
 CORE_AREA: [365, 365, 1635, 1635]
 
-# Chip logo (ChipFinish.Logo), drawn on TopMetal2
+# Chip logo (ChipFinish.Logo), drawn on TopMetal2. LibreLane checks CHIP_FINISH_ARTISTIC_DIR when it loads this file, so every run needs make init-submodules first
 CHIP_FINISH_ARTISTIC_DIR: dir::../artistic/scripts
 CHIP_FINISH_LOGO_IMAGE: dir::../logo/tinywhisper_logo_mono.png
 CHIP_FINISH_LOGO_LAYER: "134/0"
