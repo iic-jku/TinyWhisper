@@ -55,7 +55,7 @@
         - 0.75, 0.75, 0.75, 0.75, 0.75, 2.0, 2.0 (M1 - TM2)
         - KLayout & Magic Filler: https://librelane.readthedocs.io/en/stable/reference/step_config_vars.html
         - GDSFiller: https://github.com/aesc-silicon/gdsfill 
-    - GDS streamout + DRC check --> custom
+    - GDS streamout + DRC check --> custom (left out: the DRC targets check the filled GDS afterwards)
 - [ ] add sg13g2_Filler2000_novdd to split VDD_CORE & VDD_ANA --> see ihp-sg13g2-ams-chip-template
 - [ ] add sg13g2_io_custom to iic-jku/IHP-Open-PDK --> see ihp-sg13g2-ams-chip-template
 - [ ] simulate with VACASK

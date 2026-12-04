@@ -18,7 +18,7 @@ When adding or reorganizing a macro, mirror the template layout and its per-macr
 
 | Path | Contents |
 | --- | --- |
-| `ihp130/` | The chip: `Makefile`, `README.md` (documents every target), `rtl/` (pad ring `tinywhisper_top.sv`, `tinywhisper_core.sv`), `flow/librelane/`, `layout/`, `netlist/`, `schematic/xschem/`, `testbenches/`, `verification/`, `packaging/` (bondplan), `release/v.<version>/` |
+| `ihp130/` | The chip: `Makefile`, `README.md` (documents every target), `rtl/` (pad ring `tinywhisper_top.sv`, `tinywhisper_core.sv`), `flow/librelane/` (with `plugins/librelane_plugin_chip_finish.py`, the steps `ChipFinish.Logo` and `ChipFinish.Fill`, which write `tinywhisper_top_logo_fill.gds` next to the unfilled `tinywhisper_top.gds`), `layout/`, `netlist/`, `schematic/xschem/`, `testbenches/`, `verification/`, `packaging/` (bondplan), `release/v.<version>/` |
 | `ihp130/macros/<name>/` | One macro per folder: `riscv` (digital), `iqmod` (analog), `coupled_resonator_lc_bpf` (schematic-only). `ihp130/macros/README.md` compares them. |
 | `ihp130/ip/<name>/` | Bondpad, RF pad and logo blocks, each with `Makefile` and `README.md`, plus the third-party pad cells in `sg13g2_io_custom/` |
 | `software/` | C toolchain for the RISC-V core and the Python WSPR reference (`software/README.md`) |
@@ -34,7 +34,7 @@ Inside a macro, folders exist only where the macro kind needs them:
 | `schematic/xschem/`, `layout/` | Schematics and symbols, hand-drawn GDS (iqmod) |
 | `testbenches/cocotb/<cell>/`, `testbenches/verilog/<cell>/`, `testbenches/xschem/` | cocotb runners `<cell>_tb.py`, Icarus testbenches, Xschem testbenches with `plot_simulations/` |
 | `netlist/` | `nl`, `pnl`, `spice`, `xspice` (riscv) or `schematic`, `layout`, `pex` (iqmod) |
-| `flow/librelane/`, `final/` | LibreLane config and SDC, and the views the chip integrates (`gds`, `lef`, `lib`, `vh`, plus `nl`, `pnl`, `spef` for riscv). The chip's `flow/librelane/plugins/librelane_plugin_chip_finish.py` holds the steps `ChipFinish.Logo` and `ChipFinish.Fill`, which write `tinywhisper_top_logo_fill.gds` next to the unfilled `tinywhisper_top.gds` |
+| `flow/librelane/`, `final/` | LibreLane config and SDC, and the views the chip integrates (`gds`, `lef`, `lib`, `vh`, plus `nl`, `pnl`, `spef` for riscv) |
 | `flow/eqy/` | EQY script of `make lec` (riscv) |
 | `verification/` | Flow reports, DRC and LVS run folders, CACE datasheets (iqmod) |
 | `scripts/`, `render/`, `fpga/` | Helper scripts, renders, FPGA emulation (riscv) |
@@ -67,7 +67,7 @@ make -C macros/iqmod magic-verify CELL=iqmod_top    # Netgen LVS, Magic PEX, its
 make -C macros/iqmod gdscheck-drc CELL=iqmod_top    # gdscheck DRC
 make build-top                                      # chip LibreLane run with logo and fill, copy-back of both GDS, render
 make add-logo-fill FILLER=gdsfill                   # redo only logo and fill on the last LibreLane run (FILLER: klayout, magic or gdsfill)
-make regression                                     # tool/flow smoke test, reuses the committed riscv views
+make regression                                     # tool/flow smoke test, reuses the committed riscv views, overwrites the committed chip GDS
 ```
 
 ## CI
@@ -91,7 +91,7 @@ make regression                                     # tool/flow smoke test, reus
 - Most build outputs are committed (GDS, netlists, reports, renders, `final/` views). Targets overwrite them, and `make clean` and `make clean-all` delete them. Check `git status` after a run, commit only what the change needs, and `git restore` the rest.
 - `make release` defaults to `VERSION=2.0.0` and overwrites the committed `ihp130/release/v.2.0.0/`. Never run it without an explicit new `VERSION`.
 - `ihp130/macros/riscv/netlist/xspice/riscv_top.xspice` is a committed source that no target rebuilds from the stock RTL. `generate-xspice` skips itself while `freq_status[1:0] <= 2'b11;` is commented out in `rtl/memory.sv`. Leave that guard alone.
-- `build-top` runs `librelane-nodrc` on purpose, and the flow leaves out its density check, since its own GDS carries no fill. Run DRC separately with `make magic-drc`, `make klayout-drc-regular` or the matching `gdscheck-drc-*` targets. `DRC_JOBS=<n>` caps the KLayout processes and sets the gdscheck threads (default 4 and every CPU). More than 4 only pays off for the full chip on a server.
+- `build-top` runs `librelane-nodrc` on purpose: the flow's KLayout DRC trips on IHP's `metal1_pin_offgrid` rule on the pad ring (IHP-Open-PDK#683). The flow also leaves out its density check, since its own GDS carries no fill. Run DRC separately with `make magic-drc`, `make klayout-drc-regular` or the matching `gdscheck-drc-*` targets. `DRC_JOBS=<n>` caps the KLayout processes and sets the gdscheck threads (default 4 and every CPU). More than 4 only pays off for the full chip on a server.
 - KLayout is the sign-off DRC. Magic and gdscheck flag IHP's own cells (the nBuLay ring of the `pmos` guard ring PCell, IHP-Open-PDK#954, fixed in gdscheck after 0.2.0, and, for Magic, the IO pads read hierarchically), so the flows leave the Magic DRC out until the upstream fixes are in the image: its lines are commented out in `magic-verify`, in the IP `all` and in `make all`. gdscheck stays in and stops `make build-all` and `make all`. Fix such a report upstream, not with make's `-` prefix in a flow. Keep `-f` patterns for Magic away from the top cell: `sak-drc.sh` refuses one that matches it, because Magic would check an empty cell.
 - `build-all` does not rebuild the macros. The chip integrates the committed views in `macros/riscv/final/` and `macros/iqmod/final/`.
 - `klayout-pex` runs the 2.5D engine of `kpex` through `sak-pex.sh -k`, which the image ships from `2026.11` on (with kpex 0.10.0). A full-RC extraction of `iqmod_mixer_tg` takes about 1 min and `EXT_MODE=2` on `iqmod_top` 8 min, where Magic takes seconds, so use `magic-pex` for a quick netlist. On `riscv_top` even a C-coupled extraction had not finished after 5 h, so verify `riscv_top` with its gate-level simulations and the LibreLane STA, not with a PEX netlist.
