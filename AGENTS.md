@@ -20,7 +20,7 @@ When adding or reorganizing a macro, mirror the template layout and its per-macr
 | --- | --- |
 | `ihp130/` | The chip: `Makefile`, `README.md` (documents every target), `rtl/` (pad ring `tinywhisper_top.sv`, `tinywhisper_core.sv`), `flow/librelane/`, `layout/`, `netlist/`, `schematic/xschem/`, `testbenches/`, `verification/`, `packaging/` (bondplan), `release/v.<version>/` |
 | `ihp130/macros/<name>/` | One macro per folder: `riscv` (digital), `iqmod` (analog), `coupled_resonator_lc_bpf` (schematic-only). `ihp130/macros/README.md` compares them. |
-| `ihp130/ip/<name>/` | Bondpad, RF pad and logo blocks, each with `Makefile` and `README.md`, plus the third-party pad cells in `sg13g2_io_custom/` |
+| `ihp130/ip/<name>/` | Bondpad, RF pad and logo blocks, each with `Makefile` and `README.md` |
 | `software/` | C toolchain for the RISC-V core and the Python WSPR reference (`software/README.md`) |
 | `doc/` | Quarto documentation site |
 | `sky130/` | Legacy sky130 test chip, kept for reference and not maintained |
@@ -94,7 +94,7 @@ make regression                                     # tool/flow smoke test, reus
 - KLayout is the sign-off DRC. Magic and gdscheck flag IHP's own cells (the nBuLay ring of the `pmos` guard ring PCell, IHP-Open-PDK#954, fixed in gdscheck after 0.2.0, and, for Magic, the IO pads read hierarchically), so the flows leave the Magic DRC out until the upstream fixes are in the image: its lines are commented out in `magic-verify`, in the IP `all` and in `make all`. gdscheck stays in and stops `make build-all` and `make all`. Fix such a report upstream, not with make's `-` prefix in a flow. Keep `-f` patterns for Magic away from the top cell: `sak-drc.sh` refuses one that matches it, because Magic would check an empty cell.
 - `build-all` does not rebuild the macros. The chip integrates the committed views in `macros/riscv/final/` and `macros/iqmod/final/`.
 - `klayout-pex` runs the 2.5D engine of `kpex` through `sak-pex.sh -k`, which the image ships from `2026.11` on (with kpex 0.10.0). A full-RC extraction of `iqmod_mixer_tg` takes about 1 min and `EXT_MODE=2` on `iqmod_top` 8 min, where Magic takes seconds, so use `magic-pex` for a quick netlist. On `riscv_top` even a C-coupled extraction had not finished after 5 h, so verify `riscv_top` with its gate-level simulations and the LibreLane STA, not with a PEX netlist.
-- Third-party files keep their own license (see `REUSE.toml`): `ihp130/ip/sg13g2_io_custom/`, `ihp130/testbenches/xschem/models/`, the IHP cell netlists `sg13g2_io.spi` and `sg13g2_stdcell.spice` in `ihp130/verification/lvs/`, and the EUROPRACTICE package GDS in `ihp130/packaging/layout/`.
+- Third-party files keep their own license (see `REUSE.toml`): `ihp130/testbenches/xschem/models/`, the IHP cell netlists `sg13g2_io.spi` and `sg13g2_stdcell.spice` in `ihp130/verification/lvs/`, and the EUROPRACTICE package GDS in `ihp130/packaging/layout/`.
 
 ## License headers
 
