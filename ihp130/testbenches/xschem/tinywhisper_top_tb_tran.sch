@@ -306,7 +306,7 @@ value="
 .csparam fsig=fsig
 .param flo=fclk/2
 .csparam flo=flo
-.options klu method=gear reltol=3e-3 vntol=1e-5 abstol=1e-11 chgtol=1e-11 cshunt=100f rshunt=1e15
+* .options klu reltol=1e-3 abstol=1e-12 gmin=1e-12 rshunt=1e12
 .control
 
 set num_threads=32
@@ -406,7 +406,7 @@ value="
 .lib cornerHBT.lib hbt_typ
 .lib cornerRES.lib res_typ
 .lib cornerCAP.lib cap_typ
-.lib ../models/cornerDIO_custom.lib dio_tt
+.lib cornerDIO.lib dio_tt
 "}
 C {devices/vsource.sym} 2380 -2010 0 0 {name=VDD value=\{VDD\}}
 C {devices/gnd.sym} 2380 -1940 0 0 {name=l3 lab=GND}
