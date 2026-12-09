@@ -292,7 +292,7 @@ Most build outputs are committed: GDS files, netlists, reports, renders, simulat
 | :--- | :--- |
 | `ihp130/` | the chip: `Makefile`, `README.md`, the pad ring and core RTL in `rtl/`, `flow/librelane/`, `layout/`, `netlist/`, `schematic/xschem/`, `testbenches/`, `verification/`, `packaging/`, `release/` |
 | `ihp130/macros/` | one folder per macro: `riscv/`, the digital macro with RTL, LibreLane flow, testbenches, FPGA emulation and `final/` views, `iqmod/`, the analog macro with schematics, hand-drawn layout, testbenches, CACE datasheets, design scripts and `final/` views, and `coupled_resonator_lc_bpf/`, the schematic-only models of the off-chip LC band-pass filter |
-| `ihp130/ip/` | bondpad, RF pad and logo blocks, and the third-party IO cells in `sg13g2_io_custom/` |
+| `ihp130/ip/` | bondpad, RF pad and logo blocks |
 | `ihp130/doc/` | specifications, floorplan, pinout notes, the errata sheet and tool cheatsheets |
 | `software/` | the C toolchain for the CPU and the Python WSPR reference |
 | `doc/` | this documentation and the chip dashboard |
