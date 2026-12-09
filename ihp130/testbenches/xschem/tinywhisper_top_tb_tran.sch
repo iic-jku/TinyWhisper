@@ -306,7 +306,7 @@ value="
 .csparam fsig=fsig
 .param flo=fclk/2
 .csparam flo=flo
-* .options klu reltol=1e-3 abstol=1e-12 gmin=1e-12 rshunt=1e12
+.options klu method=gear reltol=3e-3 vntol=1e-5 abstol=1e-11 chgtol=1e-11 cshunt=100f rshunt=1e15
 .control
 
 set num_threads=32
