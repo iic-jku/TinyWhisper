@@ -304,7 +304,7 @@ The whole flow is driven by Makefiles. The top-level `Makefile` builds the chip,
 At the top level, `make all` runs four steps in this order:
 
 1. `build-all` initialises the submodules and builds every component by calling its own `all` target: bondpad, RF pad, logos, macros, and finally the chip assembly with `build-top` (LibreLane, copy-back of all artifacts, logo and fill insertion, final GDS render).
-2. `klayout-drc-regular` (the sign-off deck) and `gdscheck-drc-regular` run the DRC of the final `tinywhisper_top_logo_fill` GDS. A violation stops `make all`, and gdscheck reports violations on this chip (see [Design Rule Check (DRC)](#design-rule-check-drc)). `magic-drc` is left out until IHP's IO pads are clean in Magic.
+2. `klayout-drc-regular` (the sign-off deck) and `gdscheck-drc-regular` run the DRC of the final `tinywhisper_top_logo_fill` GDS. A violation stops `make all`, and gdscheck reports violations on this chip (see [Design Rule Check (DRC)](#design-rule-check-drc)). `magic-drc` is left out until its findings on the chip are resolved.
 3. `sim-all` runs the top-level RTL and gate-level simulations on the netlists produced by this build.
 4. `bondplan` generates the bonding diagram, the bondwires, and the pin table.
 
@@ -738,7 +738,7 @@ make klayout-drc CELL=tinywhisper_top
 make klayout-drc CELL=tinywhisper_top DRC_LEVEL=regular
 ```
 
-**Magic DRC** runs Magic's full DRC on the layout (`sak-drc.sh -m`), hierarchically and without flattening any cell:
+**Magic DRC** runs Magic's full DRC on the layout (`sak-drc.sh -m -p`), hierarchically except for the cells whose names match the IO and SRAM lists of the PDK (`libs.tech/magic/read_*_gds.tcl`). Read hierarchically, those cells report false errors, so Magic flattens them, as LibreLane's `Magic.DRC` does with `MAGIC_GDS_FLATGLOB`:
 
 ```sh
 make magic-drc
@@ -773,7 +773,7 @@ make gdscheck-drc CELL=tinywhisper_top_logo_fill GDSCHECK_DECKS=metal1,via1
 >
 > - The `SG13_dev` `pmos` PCell draws an nBuLay ring under its n+ tap ring when `guardRingType` is `nwell`, as in `iqmod`. Magic reports `NBL.f` between that ring and the PMOS diffusion inside it, and gdscheck 0.2.0 reports `NBL.f` (26 in `iqmod_mfb_lpf`, 36 in `iqmod_mixer`, 140 in `iqmod_top`). The KLayout deck checks `NBL.f` only against P+ Activ in PWell, as IHP aligned it with the commercial deck in [IHP-Open-PDK#700](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/700). Which reading is right is open in [IHP-Open-PDK#954](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/954). gdscheck reads `NBL.f` like the KLayout deck since [aesc-silicon/gdscheck#51](https://github.com/aesc-silicon/gdscheck/pull/51), which came after 0.2.0.
 > - Magic also reports 144 `MIM.e`, 16 `NBL.e` and 8 `pSD.e/f` on `iqmod_top`, which the KLayout deck does not report even at `regular`. Their cause is not traced yet.
-> - Read hierarchically, Magic reports "This layer can't abut or partially overlap between subcells" in IHP's IO pads.
+> - Read hierarchically, Magic reports "This layer can't abut or partially overlap between subcells" in IHP's IO pads, which `magic-drc` avoids by flattening the subcells the PDK lists ([iic-jku/IHP-Open-PDK#89](https://github.com/iic-jku/IHP-Open-PDK/pull/89)).
 > - On `tinywhisper_top_logo_fill`, gdscheck 0.2.1's `main` suite reports 175 hits: 12 `NBL.f`, 128 `TV1.a` and 32 `TV1.b`, all inside `iqmod_top`, and 3 `TM2.b` in the pad ring east of it. None of them is traced yet.
 >
 > A flow stops on a violation of any engine it calls, so the flows leave the Magic DRC out until the fixes are in the container: its lines are commented out in `magic-verify`, in the IP `all` and in `make all`, and `magic-drc` still runs it on its own. gdscheck stays in, so it stops `make all` at the chip hits above, and the `make all` of `iqmod` at its cells. To continue meanwhile, run the later steps directly (`bondplan`). Upstream calls gdscheck experimental, so a clean gdscheck run is no sign-off on its own.
