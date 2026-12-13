@@ -809,7 +809,7 @@ The script turns the Verilog into subcircuit calls with the pins mapped by name 
 
 - `no_devices`: the bondpads and the logos `sg13g2_ip__ce`, `sg13g2_ip__ce_names`, `sg13g2_ip__jku` and `sg13g2_ip__jku_names` hold metal, passivation openings and labels only, so they are left out by their exact name.
 - Taps: the IO cells tie their wells with `ptap1` cards to a global `sub!`. KLayout runs with `--disable_tap_extraction` and Magic extracts no tap devices, so the script removes each tap card and merges its two nets.
-- `pin_alias`: `padbare` of `sg13g2_IOPadAnalog` is the bond pad metal of `pad` and is missing from the PDK netlists.
+- `pin_alias`: `padbare` of `sg13g2_IOPadAnalog` is the bond pad metal of `pad`. The PDK CDL has no such pin, and the PDK SPICE joins it to `pad` with a 1 mΩ resistor that the layout does not draw, so the script leaves the resistor out.
 - `join`: `VSS` and `IOVSS` are one net in the layout, joined through the substrate.
 - `flatten`: the IO clamps, diodes and three pad types split a net into pieces that only their parent joins. These cells are expanded into their callers, so that the comparer flattens their layout twins too.
 - `magic_flatten`, Netgen only: five small cells inside the IO cells get the implant of a shared diffusion from a neighboring cell. Magic extracts each cell on its own and would short the output enable of the bidir pads to `vdd`, so it reads these cells flat (`sak-lvs.sh -F`).
