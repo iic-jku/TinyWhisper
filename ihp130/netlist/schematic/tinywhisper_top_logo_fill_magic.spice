@@ -1,7 +1,7 @@
 * Reference netlist of the top-level LVS of tinywhisper_top_logo_fill for Netgen, written by scripts/lvs_top.py
 * Inputs (MD5):
 *   171065b4a55aa94354e2c1bf63bfa46b $PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice
-*   f6ba2e12788d6cf078e2c4db41f6cc57 $PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_io/spice/sg13g2_io.spice
+*   9bf6332724e5557f75fd4b6e7e816eb6 $PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_io/spice/sg13g2_io.spice
 *   d07af200d55353c739c6cfda4077dfd6 macros/iqmod/netlist/schematic/iqmod_top_magic.spice
 *   231696c31f371bf552d602ef21f6001f netlist/pnl/tinywhisper_top.pnl.v
 *   54e6485cb2c7ec9336763623cbfdf472 macros/riscv/final/pnl/riscv_top.pnl.v
@@ -35,7 +35,8 @@
 *   tap merge: sg13g2_Filler200, 2 tap cards removed, ports vdd iovss iovdd
 *   tap merge: sg13g2_Clamp_P20N0D, 1 tap cards removed, ports iovdd iovss pad
 *   tap merge: sg13g2_Clamp_N20N0D, 1 tap cards removed, ports iovss pad
-*   tap merge: sg13g2_IOPadAnalog, 2 tap cards removed, ports pad padres vdd iovss iovdd
+*   tap merge: sg13g2_IOPadAnalog, 2 tap cards removed, ports pad padres vdd iovss iovdd padbare
+*   pin alias: sg13g2_IOPadAnalog joins padbare to pad, the card Rpadbare pad padbare 1m left out
 *   substrate: tinywhisper_top joins IOVSS and VSS
 *   join: VSS, IOVSS are one net in the layout, the substrate's
 *   flatten: in sg13g2_IOPadIOVss, 1 x sg13g2_DCNDiode, 1 x sg13g2_DCPDiode
@@ -48,7 +49,6 @@
 *   flatten: in sg13g2_IOPadIn, 1 x sg13g2_DCNDiode, 1 x sg13g2_DCPDiode
 *   flatten: in sg13g2_IOPadAnalog, 1 x sg13g2_Clamp_N20N0D, 1 x sg13g2_Clamp_P20N0D, 1 x sg13g2_DCNDiode, 1 x sg13g2_DCPDiode
 *   flatten: in tinywhisper_top, 8 x sg13g2_IOPadAnalog, 9 x sg13g2_IOPadInOut30mA, 9 x sg13g2_IOPadOut30mA
-*   diodes: 135 diode cards get the longer side as w, as lvs_top.py magic writes the layout netlist
 *   copy under the GDS name: in iqmod_mfb_lpf, 1 x iqmod_mfb_lpf_ota_core_hybrid_bm called as iqmod_mfb_lpf_ota_core_hybrid_bm$1
 *   copy under the GDS name: in riscv_top, 283 x sg13g2_a21o_1 called as sg13g2_a21o_1$1
 *   copy under the GDS name: in riscv_top, 2 x sg13g2_a21o_2 called as sg13g2_a21o_2$1
@@ -103,7 +103,7 @@
 
 .SUBCKT sg13g2_antennanp A VDD VSS
 XD1 VSS A dantenna l=780n w=780n m=1
-XD0 A VDD dpantenna l=1.05u w=1.34u m=1
+XD0 A VDD dpantenna l=1.34u w=1.05u m=1
 .ENDS
 
 .SUBCKT sg13g2_decap_8 VDD VSS
@@ -118,8 +118,8 @@ XP0 VDD VSS VDD VDD sg13_lv_pmos w=1.000u l=1.000u ng=1 ad=3.4e-13 as=3.4e-13 pd
 
 .SUBCKT sg13g2_SecondaryProtection core minus pad plus
 XR0 pad core minus rppd R=586.899 l=2u w=1u
-XD1 minus core dantenna l=640n w=3.1u m=1
-XD0 core plus dpantenna l=640n w=4.98u m=1
+XD1 minus core dantenna l=3.1u w=640n m=1
+XD0 core plus dpantenna l=4.98u w=640n m=1
 .ENDS
 
 .SUBCKT sg13g2_LevelDown core pad iovdd vss vdd
@@ -165,10 +165,10 @@ XI5.N0 net2 en I5.net1 vss sg13_lv_nmos w=3.93u l=130.00n ng=1 ad=1.336e-12 as=1
 .ENDS
 
 .SUBCKT sg13g2_IOPadIn pad p2c vdd iovss iovdd
-XI2.D1 iovss pad dantenna l=1.26u w=27.78u m=1
-XI2.D0 iovss pad dantenna l=1.26u w=27.78u m=1
-XI1.D1 pad iovdd dpantenna l=1.26u w=27.78u m=1
-XI1.D0 pad iovdd dpantenna l=1.26u w=27.78u m=1
+XI2.D1 iovss pad dantenna l=27.78u w=1.26u m=1
+XI2.D0 iovss pad dantenna l=27.78u w=1.26u m=1
+XI1.D1 pad iovdd dpantenna l=27.78u w=1.26u m=1
+XI1.D0 pad iovdd dpantenna l=27.78u w=1.26u m=1
 XI0 p2c pad iovdd iovss vdd sg13g2_LevelDown
 .ENDS
 
@@ -398,7 +398,7 @@ x2 di_ds_Q_p di_spdt_ctrl_Q di_ds_Q_n di_lo_Q di_lo_Qx voutp_Q_RF vinp_Q vinn_Q 
 
 .SUBCKT sg13g2_antennanp$1 A VDD VSS
 XD1 VSS A dantenna l=780n w=780n m=1
-XD0 A VDD dpantenna l=1.05u w=1.34u m=1
+XD0 A VDD dpantenna l=1.34u w=1.05u m=1
 .ENDS
 
 .SUBCKT sg13g2_decap_8$1 VDD VSS
@@ -56590,10 +56590,10 @@ XI2 net4 net1 vss iovdd sg13g2_RCClampInverter
 .ENDS
 
 .SUBCKT sg13g2_IOPadIOVss vdd iovss iovdd
-XI3.D1 iovss iovss dantenna l=1.26u w=27.78u m=1
-XI3.D0 iovss iovss dantenna l=1.26u w=27.78u m=1
-XI2.D1 iovss iovdd dpantenna l=1.26u w=27.78u m=1
-XI2.D0 iovss iovdd dpantenna l=1.26u w=27.78u m=1
+XI3.D1 iovss iovss dantenna l=27.78u w=1.26u m=1
+XI3.D0 iovss iovss dantenna l=27.78u w=1.26u m=1
+XI2.D1 iovss iovdd dpantenna l=27.78u w=1.26u m=1
+XI2.D0 iovss iovdd dpantenna l=27.78u w=1.26u m=1
 .ENDS
 
 .SUBCKT sg13g2_LevelUpInv o i iovdd vdd vss
@@ -56816,164 +56816,164 @@ XI3 net3 net1 vss vdd sg13g2_RCClampInverter
 .ENDS
 
 .SUBCKT sg13g2_IOPadVss vdd vss iovdd
-XI1.D1 vss vss dantenna l=1.26u w=27.78u m=1
-XI1.D0 vss vss dantenna l=1.26u w=27.78u m=1
-XI2.D1 vss iovdd dpantenna l=1.26u w=27.78u m=1
-XI2.D0 vss iovdd dpantenna l=1.26u w=27.78u m=1
+XI1.D1 vss vss dantenna l=27.78u w=1.26u m=1
+XI1.D0 vss vss dantenna l=27.78u w=1.26u m=1
+XI2.D1 vss iovdd dpantenna l=27.78u w=1.26u m=1
+XI2.D0 vss iovdd dpantenna l=27.78u w=1.26u m=1
 .ENDS
 
 .SUBCKT tinywhisper_top clk_PAD rst_n_PAD IOVDD VSS VDD analog_PAD[7] analog_PAD[6] analog_PAD[5] analog_PAD[4] analog_PAD[3] analog_PAD[2] analog_PAD[1] analog_PAD[0] bidir_PAD[8] bidir_PAD[7] bidir_PAD[6] bidir_PAD[5] bidir_PAD[4] bidir_PAD[3] bidir_PAD[2] bidir_PAD[1] bidir_PAD[0] input_PAD[5] input_PAD[4] input_PAD[3] input_PAD[2] input_PAD[1] input_PAD[0] output_PAD[8] output_PAD[7] output_PAD[6] output_PAD[5] output_PAD[4] output_PAD[3] output_PAD[2] output_PAD[1] output_PAD[0]
 Xanalogs[0].analog_pad.I0.P1 analog_PAD[0] analogs[0].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[0].analog_pad.I0.P0 analog_PAD[0] analogs[0].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[0].analog_pad.I0.R0 analogs[0].analog_pad.I0.net2 IOVDD IOVDD rppd R=6.768K l=12.9u w=500n
-Xanalogs[0].analog_pad.I5.D1 VSS analog_PAD[0] dantenna l=1.26u w=27.78u m=1
-Xanalogs[0].analog_pad.I5.D0 VSS analog_PAD[0] dantenna l=1.26u w=27.78u m=1
-Xanalogs[0].analog_pad.I2.D1 analog_PAD[0] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xanalogs[0].analog_pad.I2.D0 analog_PAD[0] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xanalogs[0].analog_pad.I5.D1 VSS analog_PAD[0] dantenna l=27.78u w=1.26u m=1
+Xanalogs[0].analog_pad.I5.D0 VSS analog_PAD[0] dantenna l=27.78u w=1.26u m=1
+Xanalogs[0].analog_pad.I2.D1 analog_PAD[0] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xanalogs[0].analog_pad.I2.D0 analog_PAD[0] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xanalogs[0].analog_pad.I4.N0 analog_PAD[0] analogs[0].analog_pad.I4.net2 VSS VSS sg13_hv_nmos w=88.000u l=600.0n ng=20 ad=1.672e-11 as=1.804e-11 pd=9.56e-05 ps=0.000105 m=1
 Xanalogs[0].analog_pad.I4.R0 VSS analogs[0].analog_pad.I4.net2 VSS rppd R=1.959K l=3.54u w=500n
 Xanalogs[1].analog_pad.I0.P1 analog_PAD[1] analogs[1].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[1].analog_pad.I0.P0 analog_PAD[1] analogs[1].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[1].analog_pad.I0.R0 analogs[1].analog_pad.I0.net2 IOVDD IOVDD rppd R=6.768K l=12.9u w=500n
-Xanalogs[1].analog_pad.I5.D1 VSS analog_PAD[1] dantenna l=1.26u w=27.78u m=1
-Xanalogs[1].analog_pad.I5.D0 VSS analog_PAD[1] dantenna l=1.26u w=27.78u m=1
-Xanalogs[1].analog_pad.I2.D1 analog_PAD[1] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xanalogs[1].analog_pad.I2.D0 analog_PAD[1] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xanalogs[1].analog_pad.I5.D1 VSS analog_PAD[1] dantenna l=27.78u w=1.26u m=1
+Xanalogs[1].analog_pad.I5.D0 VSS analog_PAD[1] dantenna l=27.78u w=1.26u m=1
+Xanalogs[1].analog_pad.I2.D1 analog_PAD[1] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xanalogs[1].analog_pad.I2.D0 analog_PAD[1] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xanalogs[1].analog_pad.I4.N0 analog_PAD[1] analogs[1].analog_pad.I4.net2 VSS VSS sg13_hv_nmos w=88.000u l=600.0n ng=20 ad=1.672e-11 as=1.804e-11 pd=9.56e-05 ps=0.000105 m=1
 Xanalogs[1].analog_pad.I4.R0 VSS analogs[1].analog_pad.I4.net2 VSS rppd R=1.959K l=3.54u w=500n
 Xanalogs[2].analog_pad.I0.P1 analog_PAD[2] analogs[2].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[2].analog_pad.I0.P0 analog_PAD[2] analogs[2].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[2].analog_pad.I0.R0 analogs[2].analog_pad.I0.net2 IOVDD IOVDD rppd R=6.768K l=12.9u w=500n
-Xanalogs[2].analog_pad.I5.D1 VSS analog_PAD[2] dantenna l=1.26u w=27.78u m=1
-Xanalogs[2].analog_pad.I5.D0 VSS analog_PAD[2] dantenna l=1.26u w=27.78u m=1
-Xanalogs[2].analog_pad.I2.D1 analog_PAD[2] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xanalogs[2].analog_pad.I2.D0 analog_PAD[2] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xanalogs[2].analog_pad.I5.D1 VSS analog_PAD[2] dantenna l=27.78u w=1.26u m=1
+Xanalogs[2].analog_pad.I5.D0 VSS analog_PAD[2] dantenna l=27.78u w=1.26u m=1
+Xanalogs[2].analog_pad.I2.D1 analog_PAD[2] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xanalogs[2].analog_pad.I2.D0 analog_PAD[2] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xanalogs[2].analog_pad.I4.N0 analog_PAD[2] analogs[2].analog_pad.I4.net2 VSS VSS sg13_hv_nmos w=88.000u l=600.0n ng=20 ad=1.672e-11 as=1.804e-11 pd=9.56e-05 ps=0.000105 m=1
 Xanalogs[2].analog_pad.I4.R0 VSS analogs[2].analog_pad.I4.net2 VSS rppd R=1.959K l=3.54u w=500n
 Xanalogs[3].analog_pad.I0.P1 analog_PAD[3] analogs[3].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[3].analog_pad.I0.P0 analog_PAD[3] analogs[3].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[3].analog_pad.I0.R0 analogs[3].analog_pad.I0.net2 IOVDD IOVDD rppd R=6.768K l=12.9u w=500n
-Xanalogs[3].analog_pad.I5.D1 VSS analog_PAD[3] dantenna l=1.26u w=27.78u m=1
-Xanalogs[3].analog_pad.I5.D0 VSS analog_PAD[3] dantenna l=1.26u w=27.78u m=1
-Xanalogs[3].analog_pad.I2.D1 analog_PAD[3] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xanalogs[3].analog_pad.I2.D0 analog_PAD[3] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xanalogs[3].analog_pad.I5.D1 VSS analog_PAD[3] dantenna l=27.78u w=1.26u m=1
+Xanalogs[3].analog_pad.I5.D0 VSS analog_PAD[3] dantenna l=27.78u w=1.26u m=1
+Xanalogs[3].analog_pad.I2.D1 analog_PAD[3] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xanalogs[3].analog_pad.I2.D0 analog_PAD[3] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xanalogs[3].analog_pad.I4.N0 analog_PAD[3] analogs[3].analog_pad.I4.net2 VSS VSS sg13_hv_nmos w=88.000u l=600.0n ng=20 ad=1.672e-11 as=1.804e-11 pd=9.56e-05 ps=0.000105 m=1
 Xanalogs[3].analog_pad.I4.R0 VSS analogs[3].analog_pad.I4.net2 VSS rppd R=1.959K l=3.54u w=500n
 Xanalogs[4].analog_pad.I0.P1 analog_PAD[4] analogs[4].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[4].analog_pad.I0.P0 analog_PAD[4] analogs[4].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[4].analog_pad.I0.R0 analogs[4].analog_pad.I0.net2 IOVDD IOVDD rppd R=6.768K l=12.9u w=500n
-Xanalogs[4].analog_pad.I5.D1 VSS analog_PAD[4] dantenna l=1.26u w=27.78u m=1
-Xanalogs[4].analog_pad.I5.D0 VSS analog_PAD[4] dantenna l=1.26u w=27.78u m=1
-Xanalogs[4].analog_pad.I2.D1 analog_PAD[4] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xanalogs[4].analog_pad.I2.D0 analog_PAD[4] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xanalogs[4].analog_pad.I5.D1 VSS analog_PAD[4] dantenna l=27.78u w=1.26u m=1
+Xanalogs[4].analog_pad.I5.D0 VSS analog_PAD[4] dantenna l=27.78u w=1.26u m=1
+Xanalogs[4].analog_pad.I2.D1 analog_PAD[4] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xanalogs[4].analog_pad.I2.D0 analog_PAD[4] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xanalogs[4].analog_pad.I4.N0 analog_PAD[4] analogs[4].analog_pad.I4.net2 VSS VSS sg13_hv_nmos w=88.000u l=600.0n ng=20 ad=1.672e-11 as=1.804e-11 pd=9.56e-05 ps=0.000105 m=1
 Xanalogs[4].analog_pad.I4.R0 VSS analogs[4].analog_pad.I4.net2 VSS rppd R=1.959K l=3.54u w=500n
 Xanalogs[5].analog_pad.I0.P1 analog_PAD[5] analogs[5].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[5].analog_pad.I0.P0 analog_PAD[5] analogs[5].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[5].analog_pad.I0.R0 analogs[5].analog_pad.I0.net2 IOVDD IOVDD rppd R=6.768K l=12.9u w=500n
-Xanalogs[5].analog_pad.I5.D1 VSS analog_PAD[5] dantenna l=1.26u w=27.78u m=1
-Xanalogs[5].analog_pad.I5.D0 VSS analog_PAD[5] dantenna l=1.26u w=27.78u m=1
-Xanalogs[5].analog_pad.I2.D1 analog_PAD[5] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xanalogs[5].analog_pad.I2.D0 analog_PAD[5] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xanalogs[5].analog_pad.I5.D1 VSS analog_PAD[5] dantenna l=27.78u w=1.26u m=1
+Xanalogs[5].analog_pad.I5.D0 VSS analog_PAD[5] dantenna l=27.78u w=1.26u m=1
+Xanalogs[5].analog_pad.I2.D1 analog_PAD[5] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xanalogs[5].analog_pad.I2.D0 analog_PAD[5] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xanalogs[5].analog_pad.I4.N0 analog_PAD[5] analogs[5].analog_pad.I4.net2 VSS VSS sg13_hv_nmos w=88.000u l=600.0n ng=20 ad=1.672e-11 as=1.804e-11 pd=9.56e-05 ps=0.000105 m=1
 Xanalogs[5].analog_pad.I4.R0 VSS analogs[5].analog_pad.I4.net2 VSS rppd R=1.959K l=3.54u w=500n
 Xanalogs[6].analog_pad.I0.P1 analog_PAD[6] analogs[6].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[6].analog_pad.I0.P0 analog_PAD[6] analogs[6].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[6].analog_pad.I0.R0 analogs[6].analog_pad.I0.net2 IOVDD IOVDD rppd R=6.768K l=12.9u w=500n
-Xanalogs[6].analog_pad.I5.D1 VSS analog_PAD[6] dantenna l=1.26u w=27.78u m=1
-Xanalogs[6].analog_pad.I5.D0 VSS analog_PAD[6] dantenna l=1.26u w=27.78u m=1
-Xanalogs[6].analog_pad.I2.D1 analog_PAD[6] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xanalogs[6].analog_pad.I2.D0 analog_PAD[6] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xanalogs[6].analog_pad.I5.D1 VSS analog_PAD[6] dantenna l=27.78u w=1.26u m=1
+Xanalogs[6].analog_pad.I5.D0 VSS analog_PAD[6] dantenna l=27.78u w=1.26u m=1
+Xanalogs[6].analog_pad.I2.D1 analog_PAD[6] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xanalogs[6].analog_pad.I2.D0 analog_PAD[6] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xanalogs[6].analog_pad.I4.N0 analog_PAD[6] analogs[6].analog_pad.I4.net2 VSS VSS sg13_hv_nmos w=88.000u l=600.0n ng=20 ad=1.672e-11 as=1.804e-11 pd=9.56e-05 ps=0.000105 m=1
 Xanalogs[6].analog_pad.I4.R0 VSS analogs[6].analog_pad.I4.net2 VSS rppd R=1.959K l=3.54u w=500n
 Xanalogs[7].analog_pad.I0.P1 analog_PAD[7] analogs[7].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[7].analog_pad.I0.P0 analog_PAD[7] analogs[7].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[7].analog_pad.I0.R0 analogs[7].analog_pad.I0.net2 IOVDD IOVDD rppd R=6.768K l=12.9u w=500n
-Xanalogs[7].analog_pad.I5.D1 VSS analog_PAD[7] dantenna l=1.26u w=27.78u m=1
-Xanalogs[7].analog_pad.I5.D0 VSS analog_PAD[7] dantenna l=1.26u w=27.78u m=1
-Xanalogs[7].analog_pad.I2.D1 analog_PAD[7] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xanalogs[7].analog_pad.I2.D0 analog_PAD[7] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xanalogs[7].analog_pad.I5.D1 VSS analog_PAD[7] dantenna l=27.78u w=1.26u m=1
+Xanalogs[7].analog_pad.I5.D0 VSS analog_PAD[7] dantenna l=27.78u w=1.26u m=1
+Xanalogs[7].analog_pad.I2.D1 analog_PAD[7] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xanalogs[7].analog_pad.I2.D0 analog_PAD[7] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xanalogs[7].analog_pad.I4.N0 analog_PAD[7] analogs[7].analog_pad.I4.net2 VSS VSS sg13_hv_nmos w=88.000u l=600.0n ng=20 ad=1.672e-11 as=1.804e-11 pd=9.56e-05 ps=0.000105 m=1
 Xanalogs[7].analog_pad.I4.R0 VSS analogs[7].analog_pad.I4.net2 VSS rppd R=1.959K l=3.54u w=500n
-Xbidirs[0].bidir_pad.I1.D1 bidir_PAD[0] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xbidirs[0].bidir_pad.I1.D0 bidir_PAD[0] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xbidirs[0].bidir_pad.I1.D1 bidir_PAD[0] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xbidirs[0].bidir_pad.I1.D0 bidir_PAD[0] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xbidirs[0].bidir_pad.I0.D0 bidirs[0].bidir_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xbidirs[0].bidir_pad.I0.P1 bidir_PAD[0] bidirs[0].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xbidirs[0].bidir_pad.I0.P0 bidir_PAD[0] bidirs[0].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
-Xbidirs[0].bidir_pad.I5.D1 VSS bidir_PAD[0] dantenna l=1.26u w=27.78u m=1
-Xbidirs[0].bidir_pad.I5.D0 VSS bidir_PAD[0] dantenna l=1.26u w=27.78u m=1
+Xbidirs[0].bidir_pad.I5.D1 VSS bidir_PAD[0] dantenna l=27.78u w=1.26u m=1
+Xbidirs[0].bidir_pad.I5.D0 VSS bidir_PAD[0] dantenna l=27.78u w=1.26u m=1
 Xbidirs[0].bidir_pad.I3.N0 bidir_PAD[0] bidirs[0].bidir_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xbidirs[0].bidir_pad.I3.D0 VSS bidirs[0].bidir_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xbidirs[1].bidir_pad.I1.D1 bidir_PAD[1] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xbidirs[1].bidir_pad.I1.D0 bidir_PAD[1] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xbidirs[1].bidir_pad.I1.D1 bidir_PAD[1] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xbidirs[1].bidir_pad.I1.D0 bidir_PAD[1] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xbidirs[1].bidir_pad.I0.D0 bidirs[1].bidir_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xbidirs[1].bidir_pad.I0.P1 bidir_PAD[1] bidirs[1].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xbidirs[1].bidir_pad.I0.P0 bidir_PAD[1] bidirs[1].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
-Xbidirs[1].bidir_pad.I5.D1 VSS bidir_PAD[1] dantenna l=1.26u w=27.78u m=1
-Xbidirs[1].bidir_pad.I5.D0 VSS bidir_PAD[1] dantenna l=1.26u w=27.78u m=1
+Xbidirs[1].bidir_pad.I5.D1 VSS bidir_PAD[1] dantenna l=27.78u w=1.26u m=1
+Xbidirs[1].bidir_pad.I5.D0 VSS bidir_PAD[1] dantenna l=27.78u w=1.26u m=1
 Xbidirs[1].bidir_pad.I3.N0 bidir_PAD[1] bidirs[1].bidir_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xbidirs[1].bidir_pad.I3.D0 VSS bidirs[1].bidir_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xbidirs[2].bidir_pad.I1.D1 bidir_PAD[2] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xbidirs[2].bidir_pad.I1.D0 bidir_PAD[2] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xbidirs[2].bidir_pad.I1.D1 bidir_PAD[2] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xbidirs[2].bidir_pad.I1.D0 bidir_PAD[2] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xbidirs[2].bidir_pad.I0.D0 bidirs[2].bidir_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xbidirs[2].bidir_pad.I0.P1 bidir_PAD[2] bidirs[2].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xbidirs[2].bidir_pad.I0.P0 bidir_PAD[2] bidirs[2].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
-Xbidirs[2].bidir_pad.I5.D1 VSS bidir_PAD[2] dantenna l=1.26u w=27.78u m=1
-Xbidirs[2].bidir_pad.I5.D0 VSS bidir_PAD[2] dantenna l=1.26u w=27.78u m=1
+Xbidirs[2].bidir_pad.I5.D1 VSS bidir_PAD[2] dantenna l=27.78u w=1.26u m=1
+Xbidirs[2].bidir_pad.I5.D0 VSS bidir_PAD[2] dantenna l=27.78u w=1.26u m=1
 Xbidirs[2].bidir_pad.I3.N0 bidir_PAD[2] bidirs[2].bidir_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xbidirs[2].bidir_pad.I3.D0 VSS bidirs[2].bidir_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xbidirs[3].bidir_pad.I1.D1 bidir_PAD[3] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xbidirs[3].bidir_pad.I1.D0 bidir_PAD[3] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xbidirs[3].bidir_pad.I1.D1 bidir_PAD[3] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xbidirs[3].bidir_pad.I1.D0 bidir_PAD[3] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xbidirs[3].bidir_pad.I0.D0 bidirs[3].bidir_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xbidirs[3].bidir_pad.I0.P1 bidir_PAD[3] bidirs[3].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xbidirs[3].bidir_pad.I0.P0 bidir_PAD[3] bidirs[3].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
-Xbidirs[3].bidir_pad.I5.D1 VSS bidir_PAD[3] dantenna l=1.26u w=27.78u m=1
-Xbidirs[3].bidir_pad.I5.D0 VSS bidir_PAD[3] dantenna l=1.26u w=27.78u m=1
+Xbidirs[3].bidir_pad.I5.D1 VSS bidir_PAD[3] dantenna l=27.78u w=1.26u m=1
+Xbidirs[3].bidir_pad.I5.D0 VSS bidir_PAD[3] dantenna l=27.78u w=1.26u m=1
 Xbidirs[3].bidir_pad.I3.N0 bidir_PAD[3] bidirs[3].bidir_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xbidirs[3].bidir_pad.I3.D0 VSS bidirs[3].bidir_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xbidirs[4].bidir_pad.I1.D1 bidir_PAD[4] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xbidirs[4].bidir_pad.I1.D0 bidir_PAD[4] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xbidirs[4].bidir_pad.I1.D1 bidir_PAD[4] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xbidirs[4].bidir_pad.I1.D0 bidir_PAD[4] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xbidirs[4].bidir_pad.I0.D0 bidirs[4].bidir_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xbidirs[4].bidir_pad.I0.P1 bidir_PAD[4] bidirs[4].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xbidirs[4].bidir_pad.I0.P0 bidir_PAD[4] bidirs[4].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
-Xbidirs[4].bidir_pad.I5.D1 VSS bidir_PAD[4] dantenna l=1.26u w=27.78u m=1
-Xbidirs[4].bidir_pad.I5.D0 VSS bidir_PAD[4] dantenna l=1.26u w=27.78u m=1
+Xbidirs[4].bidir_pad.I5.D1 VSS bidir_PAD[4] dantenna l=27.78u w=1.26u m=1
+Xbidirs[4].bidir_pad.I5.D0 VSS bidir_PAD[4] dantenna l=27.78u w=1.26u m=1
 Xbidirs[4].bidir_pad.I3.N0 bidir_PAD[4] bidirs[4].bidir_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xbidirs[4].bidir_pad.I3.D0 VSS bidirs[4].bidir_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xbidirs[5].bidir_pad.I1.D1 bidir_PAD[5] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xbidirs[5].bidir_pad.I1.D0 bidir_PAD[5] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xbidirs[5].bidir_pad.I1.D1 bidir_PAD[5] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xbidirs[5].bidir_pad.I1.D0 bidir_PAD[5] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xbidirs[5].bidir_pad.I0.D0 bidirs[5].bidir_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xbidirs[5].bidir_pad.I0.P1 bidir_PAD[5] bidirs[5].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xbidirs[5].bidir_pad.I0.P0 bidir_PAD[5] bidirs[5].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
-Xbidirs[5].bidir_pad.I5.D1 VSS bidir_PAD[5] dantenna l=1.26u w=27.78u m=1
-Xbidirs[5].bidir_pad.I5.D0 VSS bidir_PAD[5] dantenna l=1.26u w=27.78u m=1
+Xbidirs[5].bidir_pad.I5.D1 VSS bidir_PAD[5] dantenna l=27.78u w=1.26u m=1
+Xbidirs[5].bidir_pad.I5.D0 VSS bidir_PAD[5] dantenna l=27.78u w=1.26u m=1
 Xbidirs[5].bidir_pad.I3.N0 bidir_PAD[5] bidirs[5].bidir_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xbidirs[5].bidir_pad.I3.D0 VSS bidirs[5].bidir_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xbidirs[6].bidir_pad.I1.D1 bidir_PAD[6] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xbidirs[6].bidir_pad.I1.D0 bidir_PAD[6] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xbidirs[6].bidir_pad.I1.D1 bidir_PAD[6] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xbidirs[6].bidir_pad.I1.D0 bidir_PAD[6] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xbidirs[6].bidir_pad.I0.D0 bidirs[6].bidir_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xbidirs[6].bidir_pad.I0.P1 bidir_PAD[6] bidirs[6].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xbidirs[6].bidir_pad.I0.P0 bidir_PAD[6] bidirs[6].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
-Xbidirs[6].bidir_pad.I5.D1 VSS bidir_PAD[6] dantenna l=1.26u w=27.78u m=1
-Xbidirs[6].bidir_pad.I5.D0 VSS bidir_PAD[6] dantenna l=1.26u w=27.78u m=1
+Xbidirs[6].bidir_pad.I5.D1 VSS bidir_PAD[6] dantenna l=27.78u w=1.26u m=1
+Xbidirs[6].bidir_pad.I5.D0 VSS bidir_PAD[6] dantenna l=27.78u w=1.26u m=1
 Xbidirs[6].bidir_pad.I3.N0 bidir_PAD[6] bidirs[6].bidir_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xbidirs[6].bidir_pad.I3.D0 VSS bidirs[6].bidir_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xbidirs[7].bidir_pad.I1.D1 bidir_PAD[7] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xbidirs[7].bidir_pad.I1.D0 bidir_PAD[7] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xbidirs[7].bidir_pad.I1.D1 bidir_PAD[7] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xbidirs[7].bidir_pad.I1.D0 bidir_PAD[7] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xbidirs[7].bidir_pad.I0.D0 bidirs[7].bidir_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xbidirs[7].bidir_pad.I0.P1 bidir_PAD[7] bidirs[7].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xbidirs[7].bidir_pad.I0.P0 bidir_PAD[7] bidirs[7].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
-Xbidirs[7].bidir_pad.I5.D1 VSS bidir_PAD[7] dantenna l=1.26u w=27.78u m=1
-Xbidirs[7].bidir_pad.I5.D0 VSS bidir_PAD[7] dantenna l=1.26u w=27.78u m=1
+Xbidirs[7].bidir_pad.I5.D1 VSS bidir_PAD[7] dantenna l=27.78u w=1.26u m=1
+Xbidirs[7].bidir_pad.I5.D0 VSS bidir_PAD[7] dantenna l=27.78u w=1.26u m=1
 Xbidirs[7].bidir_pad.I3.N0 bidir_PAD[7] bidirs[7].bidir_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xbidirs[7].bidir_pad.I3.D0 VSS bidirs[7].bidir_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xbidirs[8].bidir_pad.I1.D1 bidir_PAD[8] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xbidirs[8].bidir_pad.I1.D0 bidir_PAD[8] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xbidirs[8].bidir_pad.I1.D1 bidir_PAD[8] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xbidirs[8].bidir_pad.I1.D0 bidir_PAD[8] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xbidirs[8].bidir_pad.I0.D0 bidirs[8].bidir_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xbidirs[8].bidir_pad.I0.P1 bidir_PAD[8] bidirs[8].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xbidirs[8].bidir_pad.I0.P0 bidir_PAD[8] bidirs[8].bidir_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
-Xbidirs[8].bidir_pad.I5.D1 VSS bidir_PAD[8] dantenna l=1.26u w=27.78u m=1
-Xbidirs[8].bidir_pad.I5.D0 VSS bidir_PAD[8] dantenna l=1.26u w=27.78u m=1
+Xbidirs[8].bidir_pad.I5.D1 VSS bidir_PAD[8] dantenna l=27.78u w=1.26u m=1
+Xbidirs[8].bidir_pad.I5.D0 VSS bidir_PAD[8] dantenna l=27.78u w=1.26u m=1
 Xbidirs[8].bidir_pad.I3.N0 bidir_PAD[8] bidirs[8].bidir_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xbidirs[8].bidir_pad.I3.D0 VSS bidirs[8].bidir_pad.net2 dantenna l=780.00n w=780.00n m=1
 Xoutputs[0].output_pad.I1.D0 outputs[0].output_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
@@ -56981,82 +56981,82 @@ Xoutputs[0].output_pad.I1.P1 output_PAD[0] outputs[0].output_pad.net1 IOVDD IOVD
 Xoutputs[0].output_pad.I1.P0 output_PAD[0] outputs[0].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[0].output_pad.I3.N0 output_PAD[0] outputs[0].output_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xoutputs[0].output_pad.I3.D0 VSS outputs[0].output_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xoutputs[0].output_pad.I4.D1 VSS output_PAD[0] dantenna l=1.26u w=27.78u m=1
-Xoutputs[0].output_pad.I4.D0 VSS output_PAD[0] dantenna l=1.26u w=27.78u m=1
-Xoutputs[0].output_pad.I0.D1 output_PAD[0] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xoutputs[0].output_pad.I0.D0 output_PAD[0] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xoutputs[0].output_pad.I4.D1 VSS output_PAD[0] dantenna l=27.78u w=1.26u m=1
+Xoutputs[0].output_pad.I4.D0 VSS output_PAD[0] dantenna l=27.78u w=1.26u m=1
+Xoutputs[0].output_pad.I0.D1 output_PAD[0] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xoutputs[0].output_pad.I0.D0 output_PAD[0] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xoutputs[1].output_pad.I1.D0 outputs[1].output_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xoutputs[1].output_pad.I1.P1 output_PAD[1] outputs[1].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[1].output_pad.I1.P0 output_PAD[1] outputs[1].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[1].output_pad.I3.N0 output_PAD[1] outputs[1].output_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xoutputs[1].output_pad.I3.D0 VSS outputs[1].output_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xoutputs[1].output_pad.I4.D1 VSS output_PAD[1] dantenna l=1.26u w=27.78u m=1
-Xoutputs[1].output_pad.I4.D0 VSS output_PAD[1] dantenna l=1.26u w=27.78u m=1
-Xoutputs[1].output_pad.I0.D1 output_PAD[1] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xoutputs[1].output_pad.I0.D0 output_PAD[1] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xoutputs[1].output_pad.I4.D1 VSS output_PAD[1] dantenna l=27.78u w=1.26u m=1
+Xoutputs[1].output_pad.I4.D0 VSS output_PAD[1] dantenna l=27.78u w=1.26u m=1
+Xoutputs[1].output_pad.I0.D1 output_PAD[1] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xoutputs[1].output_pad.I0.D0 output_PAD[1] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xoutputs[2].output_pad.I1.D0 outputs[2].output_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xoutputs[2].output_pad.I1.P1 output_PAD[2] outputs[2].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[2].output_pad.I1.P0 output_PAD[2] outputs[2].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[2].output_pad.I3.N0 output_PAD[2] outputs[2].output_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xoutputs[2].output_pad.I3.D0 VSS outputs[2].output_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xoutputs[2].output_pad.I4.D1 VSS output_PAD[2] dantenna l=1.26u w=27.78u m=1
-Xoutputs[2].output_pad.I4.D0 VSS output_PAD[2] dantenna l=1.26u w=27.78u m=1
-Xoutputs[2].output_pad.I0.D1 output_PAD[2] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xoutputs[2].output_pad.I0.D0 output_PAD[2] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xoutputs[2].output_pad.I4.D1 VSS output_PAD[2] dantenna l=27.78u w=1.26u m=1
+Xoutputs[2].output_pad.I4.D0 VSS output_PAD[2] dantenna l=27.78u w=1.26u m=1
+Xoutputs[2].output_pad.I0.D1 output_PAD[2] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xoutputs[2].output_pad.I0.D0 output_PAD[2] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xoutputs[3].output_pad.I1.D0 outputs[3].output_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xoutputs[3].output_pad.I1.P1 output_PAD[3] outputs[3].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[3].output_pad.I1.P0 output_PAD[3] outputs[3].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[3].output_pad.I3.N0 output_PAD[3] outputs[3].output_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xoutputs[3].output_pad.I3.D0 VSS outputs[3].output_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xoutputs[3].output_pad.I4.D1 VSS output_PAD[3] dantenna l=1.26u w=27.78u m=1
-Xoutputs[3].output_pad.I4.D0 VSS output_PAD[3] dantenna l=1.26u w=27.78u m=1
-Xoutputs[3].output_pad.I0.D1 output_PAD[3] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xoutputs[3].output_pad.I0.D0 output_PAD[3] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xoutputs[3].output_pad.I4.D1 VSS output_PAD[3] dantenna l=27.78u w=1.26u m=1
+Xoutputs[3].output_pad.I4.D0 VSS output_PAD[3] dantenna l=27.78u w=1.26u m=1
+Xoutputs[3].output_pad.I0.D1 output_PAD[3] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xoutputs[3].output_pad.I0.D0 output_PAD[3] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xoutputs[4].output_pad.I1.D0 outputs[4].output_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xoutputs[4].output_pad.I1.P1 output_PAD[4] outputs[4].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[4].output_pad.I1.P0 output_PAD[4] outputs[4].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[4].output_pad.I3.N0 output_PAD[4] outputs[4].output_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xoutputs[4].output_pad.I3.D0 VSS outputs[4].output_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xoutputs[4].output_pad.I4.D1 VSS output_PAD[4] dantenna l=1.26u w=27.78u m=1
-Xoutputs[4].output_pad.I4.D0 VSS output_PAD[4] dantenna l=1.26u w=27.78u m=1
-Xoutputs[4].output_pad.I0.D1 output_PAD[4] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xoutputs[4].output_pad.I0.D0 output_PAD[4] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xoutputs[4].output_pad.I4.D1 VSS output_PAD[4] dantenna l=27.78u w=1.26u m=1
+Xoutputs[4].output_pad.I4.D0 VSS output_PAD[4] dantenna l=27.78u w=1.26u m=1
+Xoutputs[4].output_pad.I0.D1 output_PAD[4] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xoutputs[4].output_pad.I0.D0 output_PAD[4] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xoutputs[5].output_pad.I1.D0 outputs[5].output_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xoutputs[5].output_pad.I1.P1 output_PAD[5] outputs[5].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[5].output_pad.I1.P0 output_PAD[5] outputs[5].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[5].output_pad.I3.N0 output_PAD[5] outputs[5].output_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xoutputs[5].output_pad.I3.D0 VSS outputs[5].output_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xoutputs[5].output_pad.I4.D1 VSS output_PAD[5] dantenna l=1.26u w=27.78u m=1
-Xoutputs[5].output_pad.I4.D0 VSS output_PAD[5] dantenna l=1.26u w=27.78u m=1
-Xoutputs[5].output_pad.I0.D1 output_PAD[5] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xoutputs[5].output_pad.I0.D0 output_PAD[5] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xoutputs[5].output_pad.I4.D1 VSS output_PAD[5] dantenna l=27.78u w=1.26u m=1
+Xoutputs[5].output_pad.I4.D0 VSS output_PAD[5] dantenna l=27.78u w=1.26u m=1
+Xoutputs[5].output_pad.I0.D1 output_PAD[5] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xoutputs[5].output_pad.I0.D0 output_PAD[5] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xoutputs[6].output_pad.I1.D0 outputs[6].output_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xoutputs[6].output_pad.I1.P1 output_PAD[6] outputs[6].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[6].output_pad.I1.P0 output_PAD[6] outputs[6].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[6].output_pad.I3.N0 output_PAD[6] outputs[6].output_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xoutputs[6].output_pad.I3.D0 VSS outputs[6].output_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xoutputs[6].output_pad.I4.D1 VSS output_PAD[6] dantenna l=1.26u w=27.78u m=1
-Xoutputs[6].output_pad.I4.D0 VSS output_PAD[6] dantenna l=1.26u w=27.78u m=1
-Xoutputs[6].output_pad.I0.D1 output_PAD[6] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xoutputs[6].output_pad.I0.D0 output_PAD[6] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xoutputs[6].output_pad.I4.D1 VSS output_PAD[6] dantenna l=27.78u w=1.26u m=1
+Xoutputs[6].output_pad.I4.D0 VSS output_PAD[6] dantenna l=27.78u w=1.26u m=1
+Xoutputs[6].output_pad.I0.D1 output_PAD[6] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xoutputs[6].output_pad.I0.D0 output_PAD[6] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xoutputs[7].output_pad.I1.D0 outputs[7].output_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xoutputs[7].output_pad.I1.P1 output_PAD[7] outputs[7].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[7].output_pad.I1.P0 output_PAD[7] outputs[7].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[7].output_pad.I3.N0 output_PAD[7] outputs[7].output_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xoutputs[7].output_pad.I3.D0 VSS outputs[7].output_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xoutputs[7].output_pad.I4.D1 VSS output_PAD[7] dantenna l=1.26u w=27.78u m=1
-Xoutputs[7].output_pad.I4.D0 VSS output_PAD[7] dantenna l=1.26u w=27.78u m=1
-Xoutputs[7].output_pad.I0.D1 output_PAD[7] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xoutputs[7].output_pad.I0.D0 output_PAD[7] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xoutputs[7].output_pad.I4.D1 VSS output_PAD[7] dantenna l=27.78u w=1.26u m=1
+Xoutputs[7].output_pad.I4.D0 VSS output_PAD[7] dantenna l=27.78u w=1.26u m=1
+Xoutputs[7].output_pad.I0.D1 output_PAD[7] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xoutputs[7].output_pad.I0.D0 output_PAD[7] IOVDD dpantenna l=27.78u w=1.26u m=1
 Xoutputs[8].output_pad.I1.D0 outputs[8].output_pad.net1 IOVDD dpantenna l=780.00n w=780.00n m=1
 Xoutputs[8].output_pad.I1.P1 output_PAD[8] outputs[8].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[8].output_pad.I1.P0 output_PAD[8] outputs[8].output_pad.net1 IOVDD IOVDD sg13_hv_pmos w=99.9u l=600.0n ng=15 ad=1.998e-11 as=1.998e-11 pd=0.0001126 ps=0.0001126 m=1
 Xoutputs[8].output_pad.I3.N0 output_PAD[8] outputs[8].output_pad.net2 VSS VSS sg13_hv_nmos w=66.000u l=600.0n ng=15 ad=1.32e-11 as=1.32e-11 pd=7.64e-05 ps=7.64e-05 m=1
 Xoutputs[8].output_pad.I3.D0 VSS outputs[8].output_pad.net2 dantenna l=780.00n w=780.00n m=1
-Xoutputs[8].output_pad.I4.D1 VSS output_PAD[8] dantenna l=1.26u w=27.78u m=1
-Xoutputs[8].output_pad.I4.D0 VSS output_PAD[8] dantenna l=1.26u w=27.78u m=1
-Xoutputs[8].output_pad.I0.D1 output_PAD[8] IOVDD dpantenna l=1.26u w=27.78u m=1
-Xoutputs[8].output_pad.I0.D0 output_PAD[8] IOVDD dpantenna l=1.26u w=27.78u m=1
+Xoutputs[8].output_pad.I4.D1 VSS output_PAD[8] dantenna l=27.78u w=1.26u m=1
+Xoutputs[8].output_pad.I4.D0 VSS output_PAD[8] dantenna l=27.78u w=1.26u m=1
+Xoutputs[8].output_pad.I0.D1 output_PAD[8] IOVDD dpantenna l=27.78u w=1.26u m=1
+Xoutputs[8].output_pad.I0.D0 output_PAD[8] IOVDD dpantenna l=27.78u w=1.26u m=1
 XANTENNA_1 bidir_PAD2CORE[4] VDD VSS sg13g2_antennanp
 XANTENNA_2 bidir_PAD2CORE[4] VDD VSS sg13g2_antennanp
 XANTENNA_3 bidir_PAD2CORE[7] VDD VSS sg13g2_antennanp
