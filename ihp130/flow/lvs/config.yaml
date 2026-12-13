@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 The TinyWhisper Team
 # SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
 
-# Inputs of the top-level LVS and the changes scripts/lvs_top.py makes to them, see "Top-Level Layout Versus Schematic (LVS)" in README.md.
+# Inputs of the top-level LVS, the changes scripts/lvs_top.py makes to them and the sak-lvs.sh options it passes on, see "Top-Level Layout Versus Schematic (LVS)" in README.md.
 # Paths are relative to ihp130/, pdk_dir:: paths relative to $PDK_ROOT/$PDK.
 # Each change states why the input netlists cannot match the layout without it.
 
@@ -74,7 +74,7 @@ flatten:
     - sg13g2_io_nor2_x1
     - sg13g2_io_tie
 
-# Magic only: cells Magic flattens when it reads the GDS.
+# Magic only (sak-lvs.sh -F): cells Magic flattens when it reads the GDS.
 # The small cells inside the IO cells' GateDecode get the pSD implant of a shared diffusion from a neighboring cell.
 # Magic extracts each cell on its own, reads that diffusion as an N-well tap and so shorts the input of sg13g2_io_inv_x1, the output enable of the bidir pads, to vdd.
 magic_flatten:
@@ -84,9 +84,7 @@ magic_flatten:
   - sg13g2_io_nor2_x1
   - sg13g2_io_tie
 
-# Netgen only: Magic writes w and l of a diode in the order of its orientation in the layout, so both netlists get the longer side as w.
+# Netgen only (sak-lvs.sh -D): Magic writes w and l of a diode in the order of its orientation in the layout, so both netlists get the longer side as w.
 diode_wl: [dantenna, dpantenna]
 
-# Netgen only: setup lines after the PDK setup. The IO SPICE writes R next to w and l of a poly resistor, Magic writes w and l only.
-netgen_setup:
-  - 'foreach d {rppd rsil rhigh} { catch {property "-circuit2 $d" delete r} }'
+# Netgen only: the setup lines after the PDK setup are in netgen_setup.tcl (sak-lvs.sh -N).
