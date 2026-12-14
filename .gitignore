@@ -46,11 +46,12 @@ tb/a.out
 /ihp130/macros/*/flow/eqy/*
 !/ihp130/macros/*/flow/eqy/*.eqy
 /ihp130/flow/artistic
-# Top-level LVS: the KLayout database (190 to 300 MB), both extracted netlists and the reference copy that Netgen reads, rebuilt by make klayout-lvs and magic-lvs
+# Top-level LVS: the KLayout database (190 to 300 MB), both extracted netlists, the reference copy that Netgen reads and the Netgen setup that sak-lvs.sh writes, rebuilt by make klayout-lvs and magic-lvs
 /ihp130/verification/lvs/*.klayout.lvs/*.lvsdb
 /ihp130/verification/lvs/*.klayout.lvs/*_extracted.cir
 /ihp130/verification/lvs/*.magic.lvs/*.ext.spc
 /ihp130/verification/lvs/*.magic.lvs/*_netgen.spice
+/ihp130/verification/lvs/*.magic.lvs/netgen_setup_*.tcl
 /ihp130/doc/AMS
 /ihp130/doc/klayout/pex.zip
 /ihp130/doc/klayout/ue_dcic_part2_v12.pdf
