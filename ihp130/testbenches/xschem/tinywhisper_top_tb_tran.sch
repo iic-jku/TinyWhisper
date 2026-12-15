@@ -473,7 +473,7 @@ C {devices/lab_wire.sym} 380 -1300 3 1 {name=p8 sig_type=std_logic lab=VIO}
 C {devices/lab_wire.sym} 180 -780 0 0 {name=p16 sig_type=std_logic lab=VIO}
 C {devices/lab_wire.sym} 380 -160 3 0 {name=p19 sig_type=std_logic lab=VIO}
 C {tinywhisper_top.sym} 770 -750 0 0 {name=x1}
-C {devices/code_shown.sym} 2620 -2330 0 0 {name=SAVE only_toplevel=true
+C {devices/code_shown.sym} 2620 -2140 0 0 {name=SAVE only_toplevel=true
 format="tcleval( @value )"
 value="
 .include [file rootname [file tail [xschem get schname]]].save
