@@ -57,7 +57,7 @@
         - GDSFiller: https://github.com/aesc-silicon/gdsfill 
     - GDS streamout + DRC check --> custom
 - [ ] add sg13g2_Filler2000_novdd to split VDD_CORE & VDD_ANA --> see ihp-sg13g2-ams-chip-template
-- [ ] add sg13g2_io_custom to iic-jku/IHP-Open-PDK --> see ihp-sg13g2-ams-chip-template
+- [x] add sg13g2_io_custom to iic-jku/IHP-Open-PDK --> see ihp-sg13g2-ams-chip-template
 - [ ] simulate with VACASK
     - Filter: https://codeberg.org/arpadbuermen/VACASK/src/branch/main/docs/cmd-analysis-acstb.md
     - Mixer: HB
