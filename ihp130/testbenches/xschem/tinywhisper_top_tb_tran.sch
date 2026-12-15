@@ -311,7 +311,7 @@ value="
 
 set num_threads=32
 
-* save all
+save all
 
 * User Constants
 * Increase tstop --> more FFT bins
