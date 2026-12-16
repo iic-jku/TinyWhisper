@@ -112,10 +112,8 @@
 │     ├─ riscv_top_pex.sym
 │     └─ xschemrc
 ├─ 📁 scripts/
-│  ├─ check_pex_ports.py
 │  ├─ sim_gl_power.tcl
-│  ├─ spi2xspice.py
-│  └─ verilog2sym.py
+│  └─ spi2xspice.py
 ├─ 📁 testbenches/
 │  ├─ 📁 cocotb/
 │  │  ├─ 📁 dsmod/
@@ -549,7 +547,7 @@ make symbol-gl CELL=<cellname>  # scaffold the symbol of another cell
 make symbol-gl FORCE=1          # overwrite an existing symbol
 ```
 
-`symbol-gl` reads the ports of the powered netlist `netlist/pnl/<CELL>.pnl.v` and writes a first-cut symbol with [`scripts/verilog2sym.py`](scripts/verilog2sym.py). Every port becomes a pin carrying its direction, its bus range and its `sim_pinname`:
+`symbol-gl` reads the ports of the powered netlist `netlist/pnl/<CELL>.pnl.v` and writes a first-cut symbol with `sak-verilog2sym.py` (installed in the IIC-OSIC-TOOLS container from `2027.01` on). Every port becomes a pin carrying its direction, its bus range and its `sim_pinname`:
 
 ```text
 B 5 -2.5 -82.5 2.5 -77.5 {name=VDD dir=inout sim_pinname=VDD}
@@ -568,15 +566,15 @@ What the scaffold gets right is the tedious part: the pin set, the directions, t
 #### Check the Symbol
 
 ```sh
-make symbol-check                  # check riscv_top.sym
-make symbol-check CELL=<cellname>  # check the symbol of another cell
+make symbol-check-gl                  # check riscv_top.sym
+make symbol-check-gl CELL=<cellname>  # check the symbol of another cell
 ```
 
-`symbol-check` compares the committed symbol against the same powered netlist and fails if it no longer describes the macro. It runs as the first step of `generate-xspice`, inside its guard, so a build on the stock RTL skips the symbol check together with the regeneration. Run `make symbol-check` by hand after changing a port, and it fires on its own in the build that regenerates the model.
+`symbol-check-gl` compares the committed symbol against the same powered netlist and fails if it no longer describes the macro. It runs as the first step of `generate-xspice`, inside its guard, so a build on the stock RTL skips the symbol check together with the regeneration. Run `make symbol-check-gl` by hand after changing a port, and it fires on its own in the build that regenerates the model.
 
-`sak-pin-reorder.py` already refuses to reorder what it cannot map: it fails on a pin count mismatch, on a `sim_pinname` naming a port the netlist does not have, and on two pins claiming the same port. `symbol-check` adds the case it cannot see and two it has no data for:
+`sak-pin-reorder.py` already refuses to reorder what it cannot map: it fails on a pin count mismatch, on a `sim_pinname` naming a port the netlist does not have, and on two pins claiming the same port. `symbol-check-gl` adds the case it cannot see and two it has no data for:
 
-- **A pin without `sim_pinname`.** This is the one that matters. A single pin missing the property switches `sak-pin-reorder.py` out of name matching for the whole symbol and into matching by position, which is correct only when the netlist keeps the symbol's port order. Magic sorts the ports of an extracted netlist alphabetically, so it does not. The fixed power map of the fallback expects `a_VPWR` and `a_VGND` while the netlist has `a_VDD` and `a_VSS`, so on this macro the fallback happens to abort. Take that accident away by naming the supplies anything else and the reorder exits 0 with the signal pins mapped by position, that is, wrongly. `symbol-check` makes the missing property itself the error, so the outcome no longer depends on what the supplies happen to be called.
+- **A pin without `sim_pinname`.** This is the one that matters. A single pin missing the property switches `sak-pin-reorder.py` out of name matching for the whole symbol and into matching by position, which is correct only when the netlist keeps the symbol's port order. Magic sorts the ports of an extracted netlist alphabetically, so it does not. The fixed power map of the fallback expects `a_VPWR` and `a_VGND` while the netlist has `a_VDD` and `a_VSS`, so on this macro the fallback happens to abort. Take that accident away by naming the supplies anything else and the reorder exits 0 with the signal pins mapped by position, that is, wrongly. `symbol-check-gl` makes the missing property itself the error, so the outcome no longer depends on what the supplies happen to be called.
 - **A direction that disagrees with the netlist.** Nothing downstream reads `dir=`, because a SPICE instance line is positional, so an input drawn as an output survives the whole flow and misleads every reader of the symbol.
 - **A port added to the RTL and forgotten in the symbol**, reported against the netlist before any conversion runs rather than as a pin count mismatch in the middle of one.
 
@@ -590,7 +588,7 @@ Every problem names the file, the line and the pin, and the target exits non-zer
 The script can also be run by hand on any symbol and netlist pair:
 
 ```sh
-python3 scripts/verilog2sym.py netlist/pnl/riscv_top.pnl.v schematic/xschem/riscv_top.sym --check
+sak-verilog2sym.py netlist/pnl/riscv_top.pnl.v schematic/xschem/riscv_top.sym --check
 ```
 
 
@@ -677,7 +675,7 @@ make magic-pex CELL=riscv_top EXT_MODE=3 THRESHOLD=5000 MINRES=500 MINDELAY=2
 
 The `.subckt` name in the extracted SPICE file is `<CELL>_pex`: both targets set it via the `sak-pex.sh` option `-n <CELL>_pex`.
 
-Both targets start by running `symbol-pex` (see above), so `schematic/xschem/<CELL>_pex.sym` always reflects the current cell symbol. The `.subckt` pin order in the extracted SPICE file is then reordered with `sak-pin-reorder.py` (installed in the IIC-OSIC-TOOLS container) to match that symbol's pin positions, matching by `sim_pinname` because the symbol and the layout use different pin names. Both targets finish by running [`scripts/check_pex_ports.py`](scripts/check_pex_ports.py), which verifies that every pin of the `.subckt` really reaches the circuit and fails the target otherwise. It is the same check the analog macro runs, see [`macros/iqmod/README.md`](../iqmod/README.md) for the three cases it catches.
+Both targets start by running `symbol-pex` (see above), so `schematic/xschem/<CELL>_pex.sym` always reflects the current cell symbol. The `.subckt` pin order in the extracted SPICE file is then reordered with `sak-pin-reorder.py` (installed in the IIC-OSIC-TOOLS container) to match that symbol's pin positions, matching by `sim_pinname` because the symbol and the layout use different pin names. Both targets finish by running `sak-check-pex-ports.py`, which verifies that every pin of the `.subckt` really reaches the circuit and fails the target otherwise. It is the same check the analog macro runs, see [`macros/iqmod/README.md`](../iqmod/README.md) for the three cases it catches.
 
 > [!NOTE]
 > Magic's `extresist` step is not deterministic. Two `make magic-pex` runs on the same GDS give the same transistors, but the R and C counts move by around a percent and the internal node names are renumbered, so an extracted netlist shows up as modified in `git status` after every run, even when nothing about the layout changed.
@@ -754,7 +752,7 @@ make generate-xspice
 
 This builds the XSPICE model **directly from the LibreLane-extracted SPICE netlist** in `netlist/spice/riscv_top.spice` (copied from the last run by `make copy-netlist`). Three steps do the work:
 
-1. `symbol-check` verifies that `schematic/xschem/riscv_top.sym` still describes the ports of the macro, see [Check the Symbol](#check-the-symbol). It runs first so that a symbol which no longer matches the design fails the target before anything is converted.
+1. `symbol-check-gl` verifies that `schematic/xschem/riscv_top.sym` still describes the ports of the macro, see [Check the Symbol](#check-the-symbol). It runs first so that a symbol which no longer matches the design fails the target before anything is converted.
 2. `scripts/spi2xspice.py` replaces every standard cell with an XSPICE primitive (`d_lut`, `d_dff`, …), taking the pin order from the inline black-box `.subckt` stubs in the extracted netlist and the logic functions from the Liberty file.
 3. `sak-pin-reorder.py` (installed in the IIC-OSIC-TOOLS container) reorders the resulting `.subckt` ports to match the Xschem symbol in `schematic/xschem/riscv_top.sym`. Magic sorts the top-level ports alphabetically, so the pins are mapped **by name**: every pin in the symbol carries a `sim_pinname=<netlist_name>` property.
 
