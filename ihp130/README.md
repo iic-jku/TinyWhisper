@@ -184,7 +184,6 @@
 ├─ 📁 scripts/
 │  ├─ add_logo_fill.sh
 │  ├─ add_rectangle.py
-│  ├─ check_pex_ports.py
 │  └─ sim_gl_power.tcl
 ├─ 📁 testbenches/
 │  ├─ 📁 cocotb/
@@ -845,7 +844,7 @@ The generated symbol is a copy of `<CELL>.sym` with two changes: `type=subcircui
 
 If `<CELL>.sym` does not exist, the target prints a note and does nothing, which leaves the PEX targets running without a pin reorder just as before. It fails only when `<CELL>.sym` declares neither `type=subcircuit` nor `type=primitive`.
 
-The cell symbol `<CELL>.sym` that this one is derived from is a hand-drawn source file at the chip top-level, because its pins are the pad ring and their placement is part of the drawing. The digital macro has two further targets for its own cell symbol, `symbol-gl` to scaffold one from the ports of a freshly hardened design and `symbol-check` to verify it on every build, see [Build the Xschem Symbol](macros/riscv/README.md#build-the-xschem-symbol). They are macro targets only: they key on the `sim_pinname` property that the gate-level XSPICE flow needs, and `tinywhisper_top.sym` neither carries it nor has an XSPICE model to match.
+The cell symbol `<CELL>.sym` that this one is derived from is a hand-drawn source file at the chip top-level, because its pins are the pad ring and their placement is part of the drawing. The digital macro has two further targets for its own cell symbol, `symbol-gl` to scaffold one from the ports of a freshly hardened design and `symbol-check-gl` to verify it on every build, see [Build the Xschem Symbol](macros/riscv/README.md#build-the-xschem-symbol). They are macro targets only: they key on the `sim_pinname` property that the gate-level XSPICE flow needs, and `tinywhisper_top.sym` neither carries it nor has an XSPICE model to match.
 
 > [!NOTE]
 > Every symbol in this project also carries `spectre_format="@name ( @pinlist ) @symname"`. Xschem writes that line itself whenever a symbol is built from a schematic's pin list (key `a`, `make_sym.awk`), and it is read **only** by the Spectre netlister, which is also the one that drives VACASK (`xschem.tcl` configures `vacask "$N"` as the default simulator for `netlist_type spectre`). The SPICE netlister used for ngspice ignores it, so it has no effect on any target in this Makefile.
@@ -893,17 +892,17 @@ The `.subckt` name in the extracted SPICE file is `<CELL>_pex`: both targets set
 
 Both targets start by running `symbol-pex` (see above), so `schematic/xschem/<CELL>_pex.sym` always reflects the current cell symbol. The `.subckt` pin order in the extracted SPICE file is then reordered with `sak-pin-reorder.py` (installed in the IIC-OSIC-TOOLS container) to match that symbol's pin positions. This ensures the PEX netlist can be used directly with the corresponding Xschem symbol for simulation regardless of the selected `EXT_MODE`.
 
-Both targets finish by running [`scripts/check_pex_ports.py`](scripts/check_pex_ports.py) on the netlist they just wrote. It verifies that every pin of the `.subckt` really reaches the circuit, and fails the target otherwise. Three cases are caught:
+Both targets finish by running `sak-check-pex-ports.py` (installed in the IIC-OSIC-TOOLS container from `2027.01` on) on the netlist they just wrote. It verifies that every pin of the `.subckt` really reaches the circuit, and fails the target otherwise. Three cases are caught:
 
 - A port that is declared in the `.subckt` line but referenced by no element at all. Whatever is wired to that pin from outside is then left floating.
 - A port whose net was split into `<port>.t<n>` and `<port>.n<n>` fragments by `extresist` (`EXT_MODE=3`), where none of the fragments is connected back to the port. The pin is then dangling even though the fragments themselves are wired up.
 - A port that reaches no device while nothing drives a device terminal on an internal net, for example an emitter or a bulk that the extraction cut off from its pin. A port without a device is fine by itself, such as the well or the substrate of an isolated device.
 
-All three produce a netlist that ngspice reads without a single warning while the cell behaves completely differently in simulation, so the check is worth the two seconds it costs. It can also be run by hand on any SPICE netlist:
+All three produce a netlist that ngspice reads without a single warning while the cell behaves completely differently in simulation, so the check is worth the two seconds it costs. It fails an empty extraction too, a `.subckt` with ports but no element. It can also be run by hand on any SPICE netlist:
 
 ```sh
-python3 scripts/check_pex_ports.py netlist/pex/tinywhisper_top_magic_pex_3.spice
-python3 scripts/check_pex_ports.py -v netlist/pex/*.spice     # -v also prints the size of each subcircuit
+sak-check-pex-ports.py netlist/pex/tinywhisper_top_magic_pex_1.spice
+sak-check-pex-ports.py -v netlist/pex/*.spice     # -v also prints the size of each subcircuit
 ```
 
 **KLayout PEX** uses `sak-pex.sh -k`, which extracts with the 2.5D engine of `kpex`. Both come with the image from `2026.11` on (kpex 0.10.0):
@@ -1105,7 +1104,7 @@ The following flows are only covered by `regression-full`:
 | EQY + yosys-slang (logic equivalence check of the fresh netlist against the RTL, ≈10 min) | `lec` |
 | cocotb gate-level, without and with the SDF delays | `sim-gl-cocotb`, `sim-gl-sdf-cocotb` (the test `test_cpu_fibonacci_fast`, `GL_TESTS`) |
 | `fst2vcd` + OpenSTA power from the gate-level waveform (`read_vcd`, `report_power`) | `sim-gl-power-cocotb` (the same test) |
-| `verilog2sym.py` (Xschem symbol check) + `spi2xspice.py` + `sak-pin-reorder.py` (XSPICE model) | `generate-xspice`, **skipped by its guard** while `macros/riscv/rtl/memory.sv` carries its stock settings, so these three are only exercised when the model is regenerated on purpose |
+| `sak-verilog2sym.py` (Xschem symbol check) + `spi2xspice.py` + `sak-pin-reorder.py` (XSPICE model) | `generate-xspice`, **skipped by its guard** while `macros/riscv/rtl/memory.sv` carries its stock settings, so these three are only exercised when the model is regenerated on purpose |
 | Xschem gate-level (ngspice + xspice) | `sim-gl-xschem` |
 
 The FPGA flow (Yosys + nextpnr-ice40 + icepack, riscv `build-fpga`) is not part of either regression variant and must be run manually.

@@ -315,8 +315,7 @@ The chip design itself lives in [`ihp130/`](https://github.com/iic-jku/TinyWhisp
 │  │     └─ xschemrc
 │  ├─ 📁 scripts/
 │  │  ├─ add_logo_fill.sh
-│  │  ├─ add_rectangle.py
-│  │  └─ check_pex_ports.py
+│  │  └─ add_rectangle.py
 │  ├─ 📁 testbenches/
 │  │  ├─ 📁 cocotb/
 │  │  └─ 📁 xschem/
