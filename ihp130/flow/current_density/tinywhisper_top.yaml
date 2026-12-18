@@ -1,0 +1,191 @@
+# SPDX-FileCopyrightText: 2025-2026 The TinyWhisper Team
+# SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+#
+# Current budget of the chip for make check-current-density (sak-current-density.py check -b).
+# The time-averaged current per load in mA, into the load positive. Paths are relative to this file.
+# Each load names where its number comes from, rerun that source when the design changes.
+
+# Read only by their pin shapes: the standard cells (lowercase after sg13g2_, the IO library is uppercase, except the
+# sg13g2_io_* gates inside the output pads, kept below) and the seal ring. riscv_top, the macro with a view below,
+# becomes a black box too. The leaf cells of iqmod_top (inverters, transmission gates, switches) are black boxes whose
+# pins are all the metal of their net inside the cell (net_pins), since their labels sit on stubs while their rails
+# join the parent and the abutting cells. So the check solves iqmod from the pads to its leaf cells, its pin stripes
+# and rings included, and only the rails inside a leaf cell stay unjudged. The IO cells, the IPs (bondpads, logos),
+# the fill and the rest of the wiring are read in full, so their metal is checked.
+black_box:
+  - "sg13g2_[a-z]*"
+  - "sealring"
+keep:
+  - "sg13g2_io_*"
+  - "sg13g2_ip__*"
+net_pins:
+  - "iqmod_mfb_lpf_ota_core_inv_NF10"
+  - "iqmod_mfb_lpf_ota_core_inv_NF10$*"
+  - "iqmod_mfb_lpf_ota_core_inv_NF20"
+  - "iqmod_mfb_lpf_ota_core_inv_NF20$*"
+  - "iqmod_mfb_lpf_ota_core_inv_NF6"
+  - "iqmod_mfb_lpf_ota_core_inv_NF6$*"
+  - "iqmod_mfb_lpf_ota_core_spdt_switch_inv*"
+  - "iqmod_mfb_lpf_ota_core_spdt_switch_tg*"
+  - "iqmod_mfb_lpf_ota_core_tg*"
+  - "iqmod_mixer_se2diff_inv_NF18"
+  - "iqmod_mixer_se2diff_inv_NF18$*"
+  - "iqmod_mixer_se2diff_inv_NF2"
+  - "iqmod_mixer_se2diff_inv_NF2$*"
+  - "iqmod_mixer_se2diff_inv_NF54"
+  - "iqmod_mixer_se2diff_inv_NF54$*"
+  - "iqmod_mixer_se2diff_inv_NF6"
+  - "iqmod_mixer_se2diff_inv_NF6$*"
+  - "iqmod_mixer_se2diff_tg_*"
+  - "iqmod_mixer_tg*"
+  - "spdt_switch_inv*"
+  - "spdt_switch_tg*"
+
+views:
+  - {view: ../../macros/riscv/final/current/riscv_top.yaml}
+
+# The cells of the chip outside the macros at the fast corner, over 1.65 V: the leakage of the decap cells and 25 hold
+# buffers. The chip's LibreLane power report cannot give them, since its STA reads the netlist of riscv, whose cells
+# fill the sequential, combinational and clock groups. The report's Pad group (the IO cells, most of it on IOVDD) is not
+# in the budget yet, so IOVDD and IOVSS are listed as pad nets without a current.
+# The leaf cells of iqmod_top draw the average drain current of their MOS on VDD and VSS in the current bench of
+# iqmod (mos_ff, 1.65 V, 105 C, the RF outputs into 50 Ohm), spread evenly over the cells of each type, the numbers
+# of macros/iqmod/flow/current_density/iqmod_top.yaml.
+nets:
+  VDD:
+    loads:
+      - cells: ["sg13g2_decap_*"]
+        pin: VDD
+        current_ma: 0.4093
+        source: "netlist/nl/tinywhisper_top.nl.v: 56083 sg13g2_decap_8 at 11.97 nW and 680 sg13g2_decap_4 at 5.98 nW
+          (cell_leakage_power, fast 1.65 V library), 675.3 uW over 1.65 V"
+      - cells: ["sg13g2_dlygate4sd3_*"]
+        pin: VDD
+        current_ma: 0.0042
+        source: "OpenSTA report_power of netlist/nl/tinywhisper_top.nl.v, fast 1.65 V library, macros as Liberty cells,
+          default activity: the 25 hold buffers, 6.96 uW over 1.65 V"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF20", "iqmod_mfb_lpf_ota_core_inv_NF20$*"]
+        pin: VDD
+        current_ma: 13.9645
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf20 on VDD"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF10", "iqmod_mfb_lpf_ota_core_inv_NF10$*"]
+        pin: VDD
+        current_ma: 1.6587
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf10 on VDD"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF6", "iqmod_mfb_lpf_ota_core_inv_NF6$*"]
+        pin: VDD
+        current_ma: 4.8631
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf6 on VDD"
+      - cells: ["iqmod_mfb_lpf_ota_core_spdt_switch_inv*"]
+        pin: VDD
+        current_ma: 0.0016
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch:
+          iqmod_mfb_lpf_ota_core_spdt_switch_inv on VDD"
+      - cells: ["iqmod_mfb_lpf_ota_core_spdt_switch_tg*"]
+        pin: VDD
+        current_ma: 0.0006
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_tg on VDD"
+      - cells: ["iqmod_mixer_se2diff_inv_NF2", "iqmod_mixer_se2diff_inv_NF2$*"]
+        pin: VDD
+        current_ma: 0.0354
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf2 on VDD"
+      - cells: ["iqmod_mixer_se2diff_inv_NF6", "iqmod_mixer_se2diff_inv_NF6$*"]
+        pin: VDD
+        current_ma: 0.1143
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf6 on VDD"
+      - cells: ["iqmod_mixer_se2diff_inv_NF18", "iqmod_mixer_se2diff_inv_NF18$*"]
+        pin: VDD
+        current_ma: 0.1769
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf18 on VDD"
+      - cells: ["iqmod_mixer_se2diff_inv_NF54", "iqmod_mixer_se2diff_inv_NF54$*"]
+        pin: VDD
+        current_ma: 0.2937
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf54 on VDD"
+      - cells: ["spdt_switch_inv*"]
+        pin: VDD
+        current_ma: 0.0162
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_spdt_switch_inv on VDD"
+  VSS:
+    loads:
+      - cells: ["sg13g2_decap_*"]
+        pin: VSS
+        current_ma: -0.4093
+        source: "netlist/nl/tinywhisper_top.nl.v: 56083 sg13g2_decap_8 at 11.97 nW and 680 sg13g2_decap_4 at 5.98 nW
+          (cell_leakage_power, fast 1.65 V library), 675.3 uW over 1.65 V"
+      - cells: ["sg13g2_dlygate4sd3_*"]
+        pin: VSS
+        current_ma: -0.0042
+        source: "OpenSTA report_power of netlist/nl/tinywhisper_top.nl.v, fast 1.65 V library, macros as Liberty cells,
+          default activity: the 25 hold buffers, 6.96 uW over 1.65 V"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF20", "iqmod_mfb_lpf_ota_core_inv_NF20$*"]
+        pin: VSS
+        current_ma: -13.9580
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf20 on VSS"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF10", "iqmod_mfb_lpf_ota_core_inv_NF10$*"]
+        pin: VSS
+        current_ma: -2.7343
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf10 on VSS"
+      - cells: ["iqmod_mfb_lpf_ota_core_inv_NF6", "iqmod_mfb_lpf_ota_core_inv_NF6$*"]
+        pin: VSS
+        current_ma: -3.6800
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf6 on VSS"
+      - cells: ["iqmod_mfb_lpf_ota_core_spdt_switch_inv*"]
+        pin: VSS
+        current_ma: -0.0359
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch:
+          iqmod_mfb_lpf_ota_core_spdt_switch_inv on VSS"
+      - cells: ["iqmod_mixer_se2diff_inv_NF2", "iqmod_mixer_se2diff_inv_NF2$*"]
+        pin: VSS
+        current_ma: -0.0363
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf2 on VSS"
+      - cells: ["iqmod_mixer_se2diff_inv_NF6", "iqmod_mixer_se2diff_inv_NF6$*"]
+        pin: VSS
+        current_ma: -0.1081
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf6 on VSS"
+      - cells: ["iqmod_mixer_se2diff_inv_NF18", "iqmod_mixer_se2diff_inv_NF18$*"]
+        pin: VSS
+        current_ma: -0.1712
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf18 on VSS"
+      - cells: ["iqmod_mixer_se2diff_inv_NF54", "iqmod_mixer_se2diff_inv_NF54$*"]
+        pin: VSS
+        current_ma: -0.2619
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf54 on VSS"
+      - cells: ["spdt_switch_inv*"]
+        pin: VSS
+        current_ma: -0.0374
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: iqmod_spdt_switch_inv on VSS"
+  # The RF outputs of iqmod_top on their pads (padbare): the RMS current of each into 50 Ohm through a DC block, the
+  # worst case of the board, from the output transmission gate of the mixer, held against the DC limits as a bound.
+  # The PDK publishes no limit for an alternating current, whose average here is zero.
+  "analog_PAD[2]":
+    loads:
+      - cells: ["iqmod_mixer_tg*"]
+        pin: v_b
+        current_ma: 0.9097
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_Q_RF into 50 Ohm"
+  "analog_PAD[3]":
+    loads:
+      - cells: ["iqmod_mixer_tg*"]
+        pin: v_b
+        current_ma: 0.9397
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_Q_RF into 50 Ohm"
+  "analog_PAD[4]":
+    loads:
+      - cells: ["iqmod_mixer_tg*"]
+        pin: v_b
+        current_ma: 0.8946
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_I_RF into 50 Ohm"
+  "analog_PAD[5]":
+    loads:
+      - cells: ["iqmod_mixer_tg*"]
+        pin: v_b
+        current_ma: 0.9496
+        source: "macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_I_RF into 50 Ohm"
+
+# The static IR drop on the chip at each load, the drop on VDD plus the rise on VSS. The package and the board drop more.
+# The chip check takes riscv_top as ideal inside, its own budget holds the 5 mV left there. iqmod_top is solved to
+# its leaf cells, so the 75 mV hold there in full, the rails inside the leaf cells aside.
+ir_drop:
+  - {supply: VDD, ground: VSS, max_mv: 75, source: "doc/specifications.md: 5 % of the 1.5 V core supply"}
+  - {supply: VDD, ground: VSS, cells: [riscv_top], max_mv: 70,
+     source: "doc/specifications.md: the 75 mV less the 5 mV inside riscv_top"}

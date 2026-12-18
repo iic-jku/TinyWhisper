@@ -107,6 +107,10 @@ LIBRELANE_DIR 	:= flow/librelane
 FLOW_FINAL_DIR 	:= flow/final
 FINAL_DIR      	:= final
 LAY_DIR        	:= final/gds
+CURRENT_DIR    	:= final/current
+CURRENT_BUDGET_DIR	:= flow/current_density
+VIA_RPT_DIR    	:= verification/via_redundancy
+CURRENT_RPT_DIR	:= verification/current_density
 
 # Variables for simulation and linting targets
 # constants.sv defines the shared opcode/funct localparams and must compile before any module that uses them,
@@ -560,6 +564,33 @@ lec-mutant: ## Check that lec catches a difference: change one cell and one cloc
 # ================================================================================================
 
 
+# Via Redundancy and Current Density Targets
+# The standard cells are black boxes: their single contacts are the library's, LibreLane's routing is what is checked
+check-via-redundancy: ## Report the single cuts whose failure opens a net of the CELL cell's final GDS, the standard cells as black boxes, a report that never fails (usage: make check-via-redundancy [CELL=<cellname>])
+	mkdir -p $(VIA_RPT_DIR)
+	sak-via-redundancy.py -w $(VIA_RPT_DIR) -b 'sg13g2_*' $(LAY_DIR)/$(CELL).gds
+.PHONY: check-via-redundancy
+
+# The current view takes the power of the LibreLane run at its fast corner and highest supply, the worst case of the
+# current limits, with LibreLane's default switching activity
+CURRENT_VDD := 1.65
+CURRENT_RPT := $(REPORT_DIR)/stapostpnr_nom_fast_1p65V_m40C_power.rpt
+
+current-view: ## Write the current view final/current/<TOP>.yaml, the supply current from the power report of the LibreLane run at the fast corner
+	mkdir -p $(CURRENT_DIR)
+	sak-current-density.py view -o $(CURRENT_DIR)/$(TOP).yaml --gds $(LAY_DIR)/$(TOP).gds \
+		--source "$(notdir $(CURRENT_RPT)) of the LibreLane run: OpenSTA total power over $(CURRENT_VDD) V, VSS returns it" \
+		--sta-power $(CURRENT_RPT) --supply VDD=$(CURRENT_VDD) --ground VSS
+.PHONY: current-view
+
+# From the view alone VDD and VSS stay unresolved, the budget spreads its current over the standard cells for the solve
+check-current-density: ## Check the DC current of the CELL cell's final GDS against the PDK limits from its budget flow/current_density/<CELL>.yaml, the current of its view spread over the standard cells (usage: make check-current-density [CELL=<cellname>])
+	mkdir -p $(CURRENT_RPT_DIR)
+	sak-current-density.py check -w $(CURRENT_RPT_DIR) -b $(CURRENT_BUDGET_DIR)/$(CELL).yaml $(LAY_DIR)/$(CELL).gds
+.PHONY: check-current-density
+# ================================================================================================
+
+
 # Lint, Build, Verify and Simulate All Target
 # `magic-pex` is not part of `all` yet. A full-RC extraction of the whole RISC-V macro takes hours and
 # writes a netlist far larger than the counter example of the template, so run it by hand when needed.
@@ -572,6 +603,9 @@ all: ## Lint, build, verify and simulate the macro
 #	$(MAKE) magic-pex
 #	$(MAKE) klayout-pex
 	$(MAKE) sim-all
+	$(MAKE) check-via-redundancy
+	$(MAKE) current-view
+	$(MAKE) check-current-density
 .PHONY: all
 # ================================================================================================
 
