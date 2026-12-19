@@ -126,7 +126,7 @@ All numbers are simulated, at the typical corner and 1.5 V unless the table says
 | Frequency resolution of the baseband at OSR 32 | 1.63 mHz | @sec-freqgen |
 | `riscv_top` worst setup and hold slack over five corners, 17 ns | +1.57 ns and +0.23 ns | @sec-riscv-hardening |
 | `riscv_top` power at `nom_typ_1p50V_25C` | 19.8 mW | @sec-riscv-hardening |
-| Chip worst setup and hold slack over five corners, 17 ns | +0.32 ns and +0.08 ns | @sec-top |
+| Chip worst setup and hold slack over five corners, 17 ns | +0.14 ns and +0.08 ns | @sec-top |
 
 : Simulated performance of TinyWhisper. {#tbl-glance tbl-colwidths="[50,30,20]"}
 
@@ -292,7 +292,7 @@ Most build outputs are committed: GDS files, netlists, reports, renders, simulat
 | :--- | :--- |
 | `ihp130/` | the chip: `Makefile`, `README.md`, the pad ring and core RTL in `rtl/`, `flow/librelane/`, `layout/`, `netlist/`, `schematic/xschem/`, `testbenches/`, `verification/`, `packaging/`, `release/` |
 | `ihp130/macros/` | one folder per macro: `riscv/`, the digital macro with RTL, LibreLane flow, testbenches, FPGA emulation and `final/` views, `iqmod/`, the analog macro with schematics, hand-drawn layout, testbenches, CACE datasheets, design scripts and `final/` views, and `coupled_resonator_lc_bpf/`, the schematic-only models of the off-chip LC band-pass filter |
-| `ihp130/ip/` | bondpad, RF pad and logo blocks, and the third-party IO cells in `sg13g2_io_custom/` |
+| `ihp130/ip/` | bondpad, RF pad and logo blocks |
 | `ihp130/doc/` | specifications, floorplan, pinout notes, the errata sheet and tool cheatsheets |
 | `software/` | the C toolchain for the CPU and the Python WSPR reference |
 | `doc/` | this documentation and the chip dashboard |
@@ -666,11 +666,11 @@ The pad order of `SoC4219` is the same as in this report, which `make bondplan` 
 
 The digital part sits in the west of the core and the analog part in the east, next to its pads. The four RF outputs are routed with a non-default rule of 1.35 $\mu$m width and 1.0 $\mu$m spacing, the four analog inputs with 1.35 $\mu$m and 0.5 $\mu$m, and the resizer leaves all eight nets alone. `iqmod_top` has its own power ring, and `flow/librelane/pdn_cfg.tcl` bridges the chip grid to it. The [floorplan notes](https://github.com/iic-jku/TinyWhisper/blob/main/ihp130/doc/floorplan.md) and [specifications](https://github.com/iic-jku/TinyWhisper/blob/main/ihp130/doc/specifications.md) list the details.
 
-The committed chip in `layout/`, `netlist/` and `verification/reports/` integrates the re-hardened CPU of `macros/riscv/final/`. Its STA covers the same five corners as the CPU and reports a worst setup slack of +0.32 ns at `nom_slow_1p35V_125C` and a worst hold slack of +0.08 ns at `nom_fast_1p65V_m40C`, with 18 maximum-slew violations in the slow corner. The eight LO and modulator pads get an output delay of 1 ns instead of 20 % of the period, because no off-chip receiver latches them with the clock.
+The committed chip in `layout/`, `netlist/` and `verification/reports/` integrates the re-hardened CPU of `macros/riscv/final/`. Its STA covers the same five corners as the CPU and reports a worst setup slack of +0.14 ns at `nom_slow_1p35V_125C` and a worst hold slack of +0.08 ns at `nom_fast_1p65V_m40C`, with 8 maximum-slew violations in every corner, all on the analog pads, since `sg13g2_IOPadAnalog` has only a placeholder timing arc from `pad` to `pad` with a 200 ns transition. The eight LO and modulator pads get an output delay of 1 ns instead of 20 % of the period, because no off-chip receiver latches them with the clock.
 
 ## Logo and Fill
 
-`make add-logo-fill`, the last step of `build-top` before the render, places the TinyWhisper logo on TopMetal2 over the core and adds the fill structures that the density rules require. The logo comes from a PNG through [ArtistIC](https://github.com/pulp-platform/artistic) [@Benz_2025], and the fill distances are set per chip to meet the IHP density rules. The JKU and CE logos and the name plates in the corners are IP blocks of their own in `ip/`.
+Two steps of the chip LibreLane flow, `ChipFinish.Logo` and `ChipFinish.Fill` from the plugin `ihp130/flow/librelane/plugins/librelane_plugin_chip_finish.py`, place the TinyWhisper logo on TopMetal2 over the core and add the fill structures that the density rules require. The logo comes from a PNG through [ArtistIC](https://github.com/pulp-platform/artistic) [@Benz_2025], and the fill distances are set per chip to meet the IHP density rules. The JKU and CE logos and the name plates in the corners are IP blocks of their own in `ip/`.
 
 ::: {#fig-renders layout-ncol=2}
 ![All layers.](fig/tinywhisper_top_black.png){#fig-render-black}
@@ -764,7 +764,7 @@ The demo and its loader were written for the pico-ice FPGA prototype. Its consta
 
 # Regression and Continuous Integration {#sec-ci}
 
-`make regression` is the smoke test of the tools and the flow in the IIC-OSIC-TOOLS environment, not a design sign-off. It exercises every tool once with the shortest runtime: the iqmod testbench `iqmod_mfb_lpf_tb_ac_cl`, one CACE parameter set, `klayout-verify` and `magic-verify` of `iqmod_top`, the lint and RTL cocotb tests of the CPU, the bondpad, RF pad and one logo, and the chip LibreLane run, which integrates the committed CPU views. `make regression-full` adds the 2 h hardening of the CPU and its gate-level flows.
+`make regression` is the smoke test of the tools and the flow in the IIC-OSIC-TOOLS environment, not a design sign-off. It exercises every tool once with the shortest runtime: the iqmod testbench `iqmod_mfb_lpf_tb_ac_cl`, one CACE parameter set, `klayout-verify` and `magic-verify` of `iqmod_top`, the lint and RTL cocotb tests of the CPU, the bondpad, RF pad and one logo, and the chip LibreLane run, which integrates the committed CPU views and whose two GDS overwrite the committed ones in `ihp130/layout/`. `make regression-full` adds the 2 h hardening of the CPU and its gate-level flows.
 
 | Workflow | Trigger | What it runs |
 | :--- | :--- | :--- |

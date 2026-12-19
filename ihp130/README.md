@@ -40,13 +40,14 @@
 ├─ 📁 flow/
 │  ├─ 📁 artistic/
 │  ├─ 📁 librelane/
+│  │  ├─ 📁 plugins/
+│  │  │  └─ librelane_plugin_chip_finish.py
 │  │  ├─ config.yaml
 │  │  ├─ pdn_cfg.tcl
 │  │  └─ tinywhisper_top.sdc
 │  └─ 📁 logo/
 │     └─ tinywhisper_logo_mono.png
 ├─ 📁 ip/
-│  ├─ 📁 sg13g2_io_custom/
 │  ├─ 📁 sg13g2_ip__bondpad_70x70/
 │  │  ├─ 📁 final/
 │  │  ├─ 📁 script/
@@ -183,8 +184,6 @@
 │     ├─ tinywhisper_top_pex.sym
 │     └─ xschemrc
 ├─ 📁 scripts/
-│  ├─ add_logo_fill.sh
-│  ├─ add_rectangle.py
 │  ├─ check_pex_ports.py
 │  └─ sim_gl_power.tcl
 ├─ 📁 testbenches/
@@ -282,7 +281,7 @@ Each schematic folder puts itself and its sibling testbenches folder on the libr
 | `.../cace/templates` | `.../cace/templates/simulations` |
 | anywhere else (a PDK example) | left at the value the `xschemrc` pinned |
 
-It runs twice: once while the `xschemrc` is read, using that file's own folder, and again through Xschem's `load_file_postprocess` hook for every schematic that is opened afterwards. The second call is the important one. Because the chip top-level puts the macro folders on the library path, a macro testbench can be opened from a chip top-level session, and without the hook its netlist would land in `testbenches/xschem/simulations/`. Its relative includes such as `.include ../../../netlist/pex/iqmod_top_pex.spice` are resolved by ngspice relative to the netlist file, so they would then point at the wrong tree and the simulation would abort. With the hook, the netlist always lands next to its own schematic and the includes resolve.
+It runs twice: once while the `xschemrc` is read, using that file's own folder, and again through Xschem's `load_file_postprocess` hook for every schematic that is opened afterwards. The second call is the important one. Because the chip top-level puts the macro folders on the library path, a macro testbench can be opened from a chip top-level session, and without the hook its netlist would land in `testbenches/xschem/simulations/`. Its relative includes such as `.include ../../../netlist/pex/iqmod_top_pex.spice` are resolved by ngspice relative to the netlist file, so they would then point at the wrong tree and the simulation would abort. With the hook, the netlist always lands next to its own schematic and the includes resolve. The hook acts only on a schematic loaded at the top of the hierarchy (`xschem get currsch` is 0), so descending into a macro, by hand or through `save_params` when a testbench writes its `.save` file, keeps the `netlist_dir` of the testbench.
 
 A `set netlist_dir` passed on the Xschem command line still wins, because `--command` runs after the file is loaded. The LVS netlist targets rely on this to write into `netlist/schematic/` instead.
 
@@ -650,17 +649,16 @@ All analog macros are included in `build-macros` alongside the digital macros.
 
 ### Build Top
 
-To run LibreLane for the top-level chip and copy the resulting reports, GDS, netlist, and chip render back into the source tree, then add the logo + fill structures and render the final GDS, run:
+To run LibreLane for the top-level chip, including the logo and the fill structures, copy the resulting reports, both GDS, the netlist, and the chip render back into the source tree, and render the final GDS, run:
 
 ```sh
 make build-top
 ```
 
-Internally this executes (in order): `librelane-nodrc` -> `copy-reports` -> `copy-gds` -> `copy-netlist` -> `copy-render` -> `add-logo-fill` -> `render-gds`.
+Internally this executes (in order): `librelane-nodrc` -> `copy-reports` -> `copy-gds` -> `copy-netlist` -> `copy-render` -> `render-gds`.
 
 > [!NOTE]
-> `build-top` runs `librelane-nodrc` instead of `librelane` for the same reason the DRC reports are not copied: IHP's `metal1_pin_offgrid` rule trips on the pad ring (see [IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683#issuecomment-4065791975)).
-> Once it is fixed upstream, `Makefile :: build-top` switches back to `librelane`.
+> `build-top` runs `librelane-nodrc` on purpose: the flow's KLayout DRC trips on IHP's `metal1_pin_offgrid` rule on the pad ring ([IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683#issuecomment-4065791975)), and the [DRC targets](#design-rule-check-drc) check the GDS afterwards, with KLayout, gdscheck or Magic.
 
 
 ### Build All
@@ -680,16 +678,35 @@ This is useful if you want to rebuild the chip from scratch. Clone the repositor
 
 ### Add Logo and Fill
 
-To add the TinyWhisper logo (PNG -> GDS) and the fill structures on top of the LibreLane output (so the final GDS in `layout/` includes the artwork), run:
+The LibreLane flow adds the TinyWhisper logo and the fill structures itself, with two steps from the plugin [`flow/librelane/plugins/librelane_plugin_chip_finish.py`](flow/librelane/plugins/librelane_plugin_chip_finish.py) in place of `KLayout.Filler`, after the seal ring:
+
+- `ChipFinish.Logo` draws `flow/logo/tinywhisper_logo_mono.png` with [ArtistIC](https://github.com/pulp-platform/artistic) on TopMetal2 and adds nofill rectangles (`134/23`, `126/23`) 20 µm around it.
+- `ChipFinish.Fill` adds the fill with the tool in `FILLER`, checks it and adds the die outline on `189/0` for the density checks. The step fails when fill lies on a layer's drawing or its nofill datatype, metal fill on `NoMetFiller`, or fill outside the seal ring, and when `klayout` or `magic` leave a fill layer empty. `gdsfill` skips a layer that already meets its density target, so for it an empty layer is a warning.
+
+Both steps write `tinywhisper_top_logo_fill.gds`, whose top cell `tinywhisper_top_logo_fill` holds `tinywhisper_top`, the logo and the fill. The GDS of the flow stays `tinywhisper_top.gds` without logo and fill, and `make copy-gds` copies both into `layout/`. The `CHIP_FINISH_*` variables in `flow/librelane/config.yaml` set the logo image, its position relative to `CORE_AREA`, the fill layers with their keep-outs and the KLayout fill distances.
+
+The `FILLER` parameter selects the fill tool:
+
+| `FILLER` | Tool | Notes |
+| --- | --- | --- |
+| `klayout` _(default)_ | KLayout filler macros of the PDK | Fill distances from `CHIP_FINISH_KLAYOUT_DISTANCES`, set in copies of the macros. Gives the same layout as the former `scripts/add_logo_fill.sh`. |
+| `magic` | `generate_fill.py` of the PDK | Fixed fill pattern. Needs the `generate_fill.py` of image 2026.12 or later, which carries [IHP-Open-PDK#1382](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1382): without it, the script also fills the band between the seal ring and the die edge ([IHP-Open-PDK#1381](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1381)), so the step fails. |
+| `gdsfill` | [gdsfill](https://github.com/aesc-silicon/gdsfill) | Fills towards a density target per layer (`CHIP_FINISH_GDSFILL_CONFIG`). Needs gdsfill 0.1.12 or later, which image 2026.12 ships: 0.1.11 fills the nofill layers and `NoMetFiller` ([gdsfill#56](https://github.com/aesc-silicon/gdsfill/issues/56)), so the step fails with it. |
+
+To redo only the logo and the fill on the last LibreLane run, for example with another fill tool, run:
 
 ```sh
 make add-logo-fill
+make add-logo-fill FILLER=gdsfill
 ```
 
-This calls `scripts/add_logo_fill.sh` and writes `layout/tinywhisper_top_logo_fill.gds.gz`. The step is also called from `make build-top`.
+This reruns `ChipFinish.Logo` and `ChipFinish.Fill` on the state of the last LibreLane run in `flow/librelane/runs/`, which has to be a complete run of a `librelane*` target, and copies `tinywhisper_top_logo_fill.gds.gz` into `layout/`. Without such a run, for example on the committed GDS, the two steps run on a given GDS in a new run, which writes `tinywhisper_top_logo_fill.gds` into its `*-chipfinish-fill` step folder:
 
-> [!NOTE]
-> In the future, it is planned to replace this script and Makefile target with a custom LibreLane step.
+```sh
+gzip -dc layout/tinywhisper_top.gds.gz > /tmp/tinywhisper_top.gds
+PYTHONPATH=flow/librelane/plugins librelane flow/librelane/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk \
+    -c CHIP_FINISH_FILLER=klayout --from ChipFinish.Logo --to ChipFinish.Fill -e gds=/tmp/tinywhisper_top.gds
+```
 
 
 ### Design Rule Check (DRC)
@@ -894,12 +911,13 @@ The `.subckt` name in the extracted SPICE file is `<CELL>_pex`: both targets set
 
 Both targets start by running `symbol-pex` (see above), so `schematic/xschem/<CELL>_pex.sym` always reflects the current cell symbol. The `.subckt` pin order in the extracted SPICE file is then reordered with `sak-pin-reorder.py` (installed in the IIC-OSIC-TOOLS container) to match that symbol's pin positions. This ensures the PEX netlist can be used directly with the corresponding Xschem symbol for simulation regardless of the selected `EXT_MODE`.
 
-Both targets finish by running [`scripts/check_pex_ports.py`](scripts/check_pex_ports.py) on the netlist they just wrote. It verifies that every pin of the `.subckt` really reaches the circuit, and fails the target otherwise. Two cases are caught:
+Both targets finish by running [`scripts/check_pex_ports.py`](scripts/check_pex_ports.py) on the netlist they just wrote. It verifies that every pin of the `.subckt` really reaches the circuit, and fails the target otherwise. Three cases are caught:
 
 - A port that is declared in the `.subckt` line but referenced by no element at all. Whatever is wired to that pin from outside is then left floating.
 - A port whose net was split into `<port>.t<n>` and `<port>.n<n>` fragments by `extresist` (`EXT_MODE=3`), where none of the fragments is connected back to the port. The pin is then dangling even though the fragments themselves are wired up.
+- A port that reaches no device while nothing drives a device terminal on an internal net, for example an emitter or a bulk that the extraction cut off from its pin. A port without a device is fine by itself, such as the well or the substrate of an isolated device.
 
-Both produce a netlist that ngspice reads without a single warning while the cell behaves completely differently in simulation, so the check is worth the two seconds it costs. It can also be run by hand on any SPICE netlist:
+All three produce a netlist that ngspice reads without a single warning while the cell behaves completely differently in simulation, so the check is worth the two seconds it costs. It can also be run by hand on any SPICE netlist:
 
 ```sh
 python3 scripts/check_pex_ports.py netlist/pex/tinywhisper_top_magic_pex_3.spice
@@ -1086,15 +1104,15 @@ This target also runs automatically in continuous integration: the [`regression`
 
 To keep the runtime low while still covering the full toolchain, the regression makes the following trade-offs:
 
-- The chip top-level runs `librelane-nodrc`. All DRC checks are skipped to save runtime on the large top-level assembly. The macros and IP blocks are DRC-checked individually beforehand, so this only leaves the top-level routing/fill unchecked.
+- The chip top-level runs `librelane-nodrc`, including the logo and the KLayout fill. All DRC checks are skipped to save runtime on the large top-level assembly. The macros and IP blocks are DRC-checked individually beforehand, so this only leaves the top-level routing/fill unchecked. `copy-gds` then copies both GDS of the run into `layout/`, which overwrites the committed chip GDS when the regression runs locally.
 - KLayout DRC (`sak-drc.sh`) is skipped inside the LibreLane runs, but is still exercised in the bondpad, RF pad and logo IP builds, and in the iqmod `klayout-verify`.
 - Magic DRC (`sak-drc.sh -m`) runs once, as `magic-drc` of the bondpad, which passes it, so a broken Magic fails the regression. gdscheck DRC (`sak-drc.sh -g`) runs in the bondpad, RF pad and logo IP builds.
 - The via redundancy runs on iqmod, riscv and the chip, the current view and current density on riscv. The current density checks of iqmod and the chip fail on the committed layouts and stay commented out until their layout is fixed ([#57](https://github.com/iic-jku/TinyWhisper/issues/57)), `make all` still runs them. The iqmod current view, a transient of about 30 min, is commented out with them, since only the budgets take its numbers.
-- Only **one** logo (`sg13g2_ip__jku`) is regenerated. It is the only step that exercises the PNG to GDS flow. The other logos (`sg13g2_ip__jku_names`, `sg13g2_ip__ce`, `sg13g2_ip__ce_names`) use an identical toolchain and reuse their committed views.
+- Only **one** logo IP (`sg13g2_ip__jku`) is regenerated. It is the only step that exercises the PNG to GDS script of the logo IPs. The other logos (`sg13g2_ip__jku_names`, `sg13g2_ip__ce`, `sg13g2_ip__ce_names`) use an identical toolchain and reuse their committed views.
 - Exactly **one** Xschem testbench (`iqmod_mfb_lpf_tb_ac_cl`) and **one** CACE parameter set (the AC VDD sweep `ac_params` of `iqmod_mfb_lpf.yaml`, no Monte Carlo) are run. Swap `ac_params` for `ac_mc_params` / `ac_mm_params` in the target to also exercise the Monte Carlo flow.
 - In the default `regression` the riscv macro is **not re-hardened**: `librelane-magicdrc` (the full RTL-to-GDS of the CPU, ≈2 h wall clock), the flows that depend on its fresh outputs (`copy-final`, the logic equivalence check `lec` with ≈10 min, the gate-level cocotb simulations `sim-gl-cocotb` and `sim-gl-sdf-cocotb` and the power estimate `sim-gl-power-cocotb` of the test `test_cpu_fibonacci_fast` (`GL_TESTS`), `generate-xspice`, which is called for consistency with the template but skips itself while the riscv RTL carries its stock settings, and the gate-level Xschem simulation `sim-gl-xschem`) and the Icarus RTL testbench (`sim-rtl-verilog`) only run in `regression-full` (`FULL_REGRESSION=1`). In the default variant the riscv macro is covered at RTL (lint + cocotb, which also exercises Icarus as its simulator), and the LibreLane flow itself is still exercised by the chip top-level `librelane-nodrc` run. `make -C macros/riscv sim-gl-cocotb GL_TESTS=` runs all eight tests on the netlist, 1 h 51 min on a laptop.
 
-The regression runs bottom-up: first the script tests, then the iqmod and riscv macros, then the top-level assembly (submodules, bondpad, RF pad, logo) and finally the chip top-level LibreLane run that integrates the macros and IP. In `regression-full`, `copy-final` copies the freshly hardened `flow/final/` views into `macros/riscv/final/`, so the logic equivalence check (`lec`), the gate-level flows and the chip top-level use the freshly built outputs. In the default `regression` the chip top-level integrates the committed views in `macros/riscv/final/` instead.
+The regression runs bottom-up: first the script tests, then the iqmod and riscv macros, then the top-level assembly (submodules, bondpad, RF pad, logo) and finally the chip top-level LibreLane run that integrates the macros and IP, whose two GDS `copy-gds` copies into `layout/`. In `regression-full`, `copy-final` copies the freshly hardened `flow/final/` views into `macros/riscv/final/`, so the logic equivalence check (`lec`), the gate-level flows and the chip top-level use the freshly built outputs. In the default `regression` the chip top-level integrates the committed views in `macros/riscv/final/` instead.
 
 The following tools and flows are checked by both variants:
 
@@ -1142,7 +1160,7 @@ The FPGA flow (Yosys + nextpnr-ice40 + icepack, riscv `build-fpga`) is not part 
 - `render/img/` (the chip renders)
 - `verification/drc/`, `verification/via_redundancy/`, `verification/current_density/`, `verification/reports/` and the per-cell `klayout-lvs` and `magic-lvs` run folders in `verification/lvs/`
 - `schematic/xschem/simulations/`, `testbenches/xschem/simulations/` and the `plot_simulations/` outputs (`data/`, `figures/`, `__pycache__/`)
-- `testbenches/cocotb/sim_build/` and the `__pycache__` folders under `scripts/`, `packaging/scripts/` and `testbenches/cocotb/`
+- `testbenches/cocotb/sim_build/` and the `__pycache__` folders under `scripts/`, `packaging/scripts/`, `testbenches/cocotb/` and `flow/librelane/plugins/`
 - the bondplan outputs in `packaging/` (`render/`, `result.md`, and in `layout/` the generated `tinywhisper_bondplan.gds`, `tinywhisper_top_logo_TM2.gds.gz` and the extracted package footprint `OP_QFN48_A4_FIT.gds`)
 
 The macros under [`macros/`](macros/) and the IPs under [`ip/`](ip/) are left alone. `make clean-all` runs `clean` here and then `make clean` in every IP and macro:

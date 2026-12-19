@@ -306,12 +306,12 @@ value="
 .csparam fsig=fsig
 .param flo=fclk/2
 .csparam flo=flo
-* .options klu reltol=1e-3 abstol=1e-12 gmin=1e-12 rshunt=1e12
+.options klu method=gear reltol=3e-3 vntol=1e-5 abstol=1e-11 chgtol=1e-11 cshunt=100f rshunt=1e15
 .control
 
 set num_threads=32
 
-* save all
+save all
 
 * User Constants
 * Increase tstop --> more FFT bins
@@ -406,7 +406,7 @@ value="
 .lib cornerHBT.lib hbt_typ
 .lib cornerRES.lib res_typ
 .lib cornerCAP.lib cap_typ
-.lib ../models/cornerDIO_custom.lib dio_tt
+.lib cornerDIO.lib dio_tt
 "}
 C {devices/vsource.sym} 2380 -2010 0 0 {name=VDD value=\{VDD\}}
 C {devices/gnd.sym} 2380 -1940 0 0 {name=l3 lab=GND}
@@ -465,17 +465,6 @@ C {devices/lab_wire.sym} 1100 -160 3 0 {name=p14 sig_type=std_logic lab=lo_Q}
 C {devices/lab_wire.sym} 1160 -160 3 0 {name=p25 sig_type=std_logic lab=lo_Qx}
 C {devices/lab_wire.sym} 1040 -160 3 0 {name=p15 sig_type=std_logic lab=ds_Q_n}
 C {devices/lab_wire.sym} 180 -540 0 0 {name=p9 sig_type=std_logic lab=i2c_sda}
-C {code_shown.sym} 2620 -2230 0 0 {name=PAD_MODELS
-only_toplevel=true
-value="tcleval(
-* The PDK sg13g2_io.spi changed its subcircuit pin order in May 2026, but the
-* PDK Xschem pad symbols still carry the old order, which mis-wires the whole
-* padframe. Use the repo copy, which matches the symbols and is also the one
-* LibreLane and cocotb use.
-.include ../../../ip/sg13g2_io_custom/spice/sg13g2_io.spi
-)"
-spice_ignore=false
-      }
 C {devices/vsource.sym} 2520 -2010 0 0 {name=VIO value=\{IOVDD\}}
 C {devices/gnd.sym} 2520 -1940 0 0 {name=l2 lab=GND
 value=\{IOVDD\}}
@@ -484,7 +473,7 @@ C {devices/lab_wire.sym} 380 -1300 3 1 {name=p8 sig_type=std_logic lab=VIO}
 C {devices/lab_wire.sym} 180 -780 0 0 {name=p16 sig_type=std_logic lab=VIO}
 C {devices/lab_wire.sym} 380 -160 3 0 {name=p19 sig_type=std_logic lab=VIO}
 C {tinywhisper_top.sym} 770 -750 0 0 {name=x1}
-C {devices/code_shown.sym} 2620 -2330 0 0 {name=SAVE only_toplevel=true
+C {devices/code_shown.sym} 2620 -2140 0 0 {name=SAVE only_toplevel=true
 format="tcleval( @value )"
 value="
 .include [file rootname [file tail [xschem get schname]]].save
