@@ -2042,12 +2042,12 @@ Flattening unmatched subcell sg13g2_Clamp_N15N15D in circuit tinywhisper_top (0)
 Flattening unmatched subcell sg13g2_DCPDiode in circuit tinywhisper_top (0)(9 instances)
 Flattening unmatched subcell sg13g2_Clamp_P15N15D in circuit tinywhisper_top (0)(9 instances)
 
-Class tinywhisper_top (0):  Merged 58052 parallel devices.
-Class tinywhisper_top (1):  Merged 56840 parallel devices.
+Class tinywhisper_top (0):  Merged 58056 parallel devices.
+Class tinywhisper_top (1):  Merged 56844 parallel devices.
 Subcircuit summary:
 Circuit 1: tinywhisper_top                 |Circuit 2: tinywhisper_top                 
 -------------------------------------------|-------------------------------------------
-sg13g2_decap_8 (56083->1)                  |sg13g2_decap_8 (56083->1)                  
+sg13g2_decap_8 (56087->1)                  |sg13g2_decap_8 (56087->1)                  
 dantenna (70->44)                          |dantenna (70->44)                          
 sg13g2_GateDecode (9)                      |sg13g2_GateDecode (9)                      
 sg13_hv_nmos (430->26)                     |sg13_hv_nmos (26)                          
@@ -2055,7 +2055,7 @@ dpantenna (70->44)                         |dpantenna (70->44)
 sg13g2_LevelDown (9)                       |sg13g2_LevelDown (9)                       
 sg13_hv_pmos (860->26)                     |sg13_hv_pmos (52->26)                      
 sg13g2_decap_4 (680->1)                    |sg13g2_decap_4 (680->1)                    
-sg13g2_dlygate4sd3_1 (25)                  |sg13g2_dlygate4sd3_1 (25)                  
+sg13g2_dlygate4sd3_1 (22)                  |sg13g2_dlygate4sd3_1 (22)                  
 sg13g2_IOPadIn (8)                         |sg13g2_IOPadIn (8)                         
 sg13g2_SecondaryProtection (8)             |sg13g2_SecondaryProtection (8)             
 rppd (16)                                  |rppd (16)                                  
@@ -2067,8 +2067,8 @@ iqmod_top (1)                              |iqmod_top (1)
 sg13g2_IOPadVss (9)                        |sg13g2_IOPadVss (9)                        
 sg13g2_antennanp (3->2)                    |sg13g2_antennanp (3->2)                    
 sg13g2_IOPadVdd (7)                        |sg13g2_IOPadVdd (7)                        
-Number of devices: 252                     |Number of devices: 252                     
-Number of nets: 165                        |Number of nets: 165                        
+Number of devices: 249                     |Number of devices: 249                     
+Number of nets: 162                        |Number of nets: 162                        
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -2092,12 +2092,12 @@ analog_PAD[3]                              |analog_PAD[3]
 analog_PAD[4]                              |analog_PAD[4]                              
 analog_PAD[5]                              |analog_PAD[5]                              
 clk_PAD                                    |clk_PAD                                    
+input_PAD[4]                               |input_PAD[4]                               
 rst_n_PAD                                  |rst_n_PAD                                  
 input_PAD[0]                               |input_PAD[0]                               
+input_PAD[1]                               |input_PAD[1]                               
 input_PAD[2]                               |input_PAD[2]                               
 input_PAD[3]                               |input_PAD[3]                               
-input_PAD[1]                               |input_PAD[1]                               
-input_PAD[4]                               |input_PAD[4]                               
 input_PAD[5]                               |input_PAD[5]                               
 IOVDD                                      |IOVDD                                      
 analog_PAD[6]                              |analog_PAD[6]                              

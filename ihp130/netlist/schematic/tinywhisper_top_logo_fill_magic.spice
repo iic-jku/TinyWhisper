@@ -3,9 +3,9 @@
 *   171065b4a55aa94354e2c1bf63bfa46b $PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice
 *   9bf6332724e5557f75fd4b6e7e816eb6 $PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_io/spice/sg13g2_io.spice
 *   d07af200d55353c739c6cfda4077dfd6 macros/iqmod/netlist/schematic/iqmod_top_magic.spice
-*   231696c31f371bf552d602ef21f6001f netlist/pnl/tinywhisper_top.pnl.v
+*   8c78107899286a836913feb05c21f3be netlist/pnl/tinywhisper_top.pnl.v
 *   54e6485cb2c7ec9336763623cbfdf472 macros/riscv/final/pnl/riscv_top.pnl.v
-*   9e23308ead342a05589506846674b628 layout/tinywhisper_top_logo_fill.gds.gz
+*   6f3a8ad219f3ae0548ee5d737017cf73 layout/tinywhisper_top_logo_fill.gds.gz
 * Changes against the inputs:
 *   tinywhisper_top: cells without devices left out: {'sg13g2_ip__bondpad_70x70': 56, 'sg13g2_ip__ce': 1, 'sg13g2_ip__ce_names': 1, 'sg13g2_ip__jku': 1, 'sg13g2_ip__jku_names': 1}
 *   tap merge: sg13g2_DCNDiode, 1 tap cards removed, ports anode cathode guard
@@ -99891,197 +99891,198 @@ XFILLER_334_14 VDD VSS sg13g2_decap_8
 XFILLER_334_140 VDD VSS sg13g2_decap_8
 XFILLER_334_1400 VDD VSS sg13g2_decap_8
 XFILLER_334_1407 VDD VSS sg13g2_decap_8
-XFILLER_334_1432 VDD VSS sg13g2_decap_8
-XFILLER_334_1439 VDD VSS sg13g2_decap_8
-XFILLER_334_1446 VDD VSS sg13g2_decap_8
-XFILLER_334_1453 VDD VSS sg13g2_decap_8
-XFILLER_334_1460 VDD VSS sg13g2_decap_8
-XFILLER_334_1467 VDD VSS sg13g2_decap_8
+XFILLER_334_1414 VDD VSS sg13g2_decap_8
+XFILLER_334_1431 VDD VSS sg13g2_decap_8
+XFILLER_334_1438 VDD VSS sg13g2_decap_8
+XFILLER_334_1445 VDD VSS sg13g2_decap_8
+XFILLER_334_1452 VDD VSS sg13g2_decap_8
+XFILLER_334_1459 VDD VSS sg13g2_decap_8
+XFILLER_334_1466 VDD VSS sg13g2_decap_8
 XFILLER_334_147 VDD VSS sg13g2_decap_8
-XFILLER_334_1474 VDD VSS sg13g2_decap_8
-XFILLER_334_1481 VDD VSS sg13g2_decap_8
-XFILLER_334_1488 VDD VSS sg13g2_decap_8
-XFILLER_334_1495 VDD VSS sg13g2_decap_8
-XFILLER_334_1502 VDD VSS sg13g2_decap_8
-XFILLER_334_1509 VDD VSS sg13g2_decap_8
-XFILLER_334_1516 VDD VSS sg13g2_decap_8
-XFILLER_334_1523 VDD VSS sg13g2_decap_8
-XFILLER_334_1530 VDD VSS sg13g2_decap_8
-XFILLER_334_1537 VDD VSS sg13g2_decap_8
+XFILLER_334_1473 VDD VSS sg13g2_decap_8
+XFILLER_334_1480 VDD VSS sg13g2_decap_8
+XFILLER_334_1487 VDD VSS sg13g2_decap_8
+XFILLER_334_1494 VDD VSS sg13g2_decap_8
+XFILLER_334_1501 VDD VSS sg13g2_decap_8
+XFILLER_334_1508 VDD VSS sg13g2_decap_8
+XFILLER_334_1515 VDD VSS sg13g2_decap_8
+XFILLER_334_1522 VDD VSS sg13g2_decap_8
+XFILLER_334_1529 VDD VSS sg13g2_decap_8
+XFILLER_334_1536 VDD VSS sg13g2_decap_8
 XFILLER_334_154 VDD VSS sg13g2_decap_8
-XFILLER_334_1544 VDD VSS sg13g2_decap_8
-XFILLER_334_1551 VDD VSS sg13g2_decap_8
-XFILLER_334_1558 VDD VSS sg13g2_decap_8
-XFILLER_334_1565 VDD VSS sg13g2_decap_8
-XFILLER_334_1572 VDD VSS sg13g2_decap_8
-XFILLER_334_1579 VDD VSS sg13g2_decap_8
-XFILLER_334_1586 VDD VSS sg13g2_decap_8
-XFILLER_334_1593 VDD VSS sg13g2_decap_8
-XFILLER_334_1600 VDD VSS sg13g2_decap_8
-XFILLER_334_1607 VDD VSS sg13g2_decap_8
+XFILLER_334_1543 VDD VSS sg13g2_decap_8
+XFILLER_334_1550 VDD VSS sg13g2_decap_8
+XFILLER_334_1557 VDD VSS sg13g2_decap_8
+XFILLER_334_1564 VDD VSS sg13g2_decap_8
+XFILLER_334_1571 VDD VSS sg13g2_decap_8
+XFILLER_334_1578 VDD VSS sg13g2_decap_8
+XFILLER_334_1585 VDD VSS sg13g2_decap_8
+XFILLER_334_1592 VDD VSS sg13g2_decap_8
+XFILLER_334_1599 VDD VSS sg13g2_decap_8
+XFILLER_334_1606 VDD VSS sg13g2_decap_8
 XFILLER_334_161 VDD VSS sg13g2_decap_8
-XFILLER_334_1614 VDD VSS sg13g2_decap_8
-XFILLER_334_1621 VDD VSS sg13g2_decap_8
-XFILLER_334_1628 VDD VSS sg13g2_decap_8
-XFILLER_334_1635 VDD VSS sg13g2_decap_8
-XFILLER_334_1642 VDD VSS sg13g2_decap_8
-XFILLER_334_1649 VDD VSS sg13g2_decap_8
-XFILLER_334_1656 VDD VSS sg13g2_decap_8
-XFILLER_334_1663 VDD VSS sg13g2_decap_8
-XFILLER_334_1670 VDD VSS sg13g2_decap_8
-XFILLER_334_1677 VDD VSS sg13g2_decap_8
+XFILLER_334_1613 VDD VSS sg13g2_decap_8
+XFILLER_334_1620 VDD VSS sg13g2_decap_8
+XFILLER_334_1627 VDD VSS sg13g2_decap_8
+XFILLER_334_1634 VDD VSS sg13g2_decap_8
+XFILLER_334_1641 VDD VSS sg13g2_decap_8
+XFILLER_334_1648 VDD VSS sg13g2_decap_8
+XFILLER_334_1655 VDD VSS sg13g2_decap_8
+XFILLER_334_1662 VDD VSS sg13g2_decap_8
+XFILLER_334_1669 VDD VSS sg13g2_decap_8
+XFILLER_334_1676 VDD VSS sg13g2_decap_8
 XFILLER_334_168 VDD VSS sg13g2_decap_8
-XFILLER_334_1684 VDD VSS sg13g2_decap_8
-XFILLER_334_1691 VDD VSS sg13g2_decap_8
-XFILLER_334_1698 VDD VSS sg13g2_decap_8
-XFILLER_334_1705 VDD VSS sg13g2_decap_8
-XFILLER_334_1712 VDD VSS sg13g2_decap_8
-XFILLER_334_1719 VDD VSS sg13g2_decap_8
-XFILLER_334_1726 VDD VSS sg13g2_decap_8
-XFILLER_334_1733 VDD VSS sg13g2_decap_8
-XFILLER_334_1740 VDD VSS sg13g2_decap_8
-XFILLER_334_1747 VDD VSS sg13g2_decap_8
+XFILLER_334_1683 VDD VSS sg13g2_decap_8
+XFILLER_334_1690 VDD VSS sg13g2_decap_8
+XFILLER_334_1697 VDD VSS sg13g2_decap_8
+XFILLER_334_1704 VDD VSS sg13g2_decap_8
+XFILLER_334_1711 VDD VSS sg13g2_decap_8
+XFILLER_334_1718 VDD VSS sg13g2_decap_8
+XFILLER_334_1725 VDD VSS sg13g2_decap_8
+XFILLER_334_1732 VDD VSS sg13g2_decap_8
+XFILLER_334_1739 VDD VSS sg13g2_decap_8
+XFILLER_334_1746 VDD VSS sg13g2_decap_8
 XFILLER_334_175 VDD VSS sg13g2_decap_8
-XFILLER_334_1754 VDD VSS sg13g2_decap_8
-XFILLER_334_1761 VDD VSS sg13g2_decap_8
-XFILLER_334_1768 VDD VSS sg13g2_decap_8
-XFILLER_334_1775 VDD VSS sg13g2_decap_8
-XFILLER_334_1782 VDD VSS sg13g2_decap_8
-XFILLER_334_1789 VDD VSS sg13g2_decap_8
-XFILLER_334_1796 VDD VSS sg13g2_decap_8
-XFILLER_334_1803 VDD VSS sg13g2_decap_8
-XFILLER_334_1810 VDD VSS sg13g2_decap_8
-XFILLER_334_1817 VDD VSS sg13g2_decap_8
+XFILLER_334_1753 VDD VSS sg13g2_decap_8
+XFILLER_334_1760 VDD VSS sg13g2_decap_8
+XFILLER_334_1767 VDD VSS sg13g2_decap_8
+XFILLER_334_1774 VDD VSS sg13g2_decap_8
+XFILLER_334_1781 VDD VSS sg13g2_decap_8
+XFILLER_334_1788 VDD VSS sg13g2_decap_8
+XFILLER_334_1795 VDD VSS sg13g2_decap_8
+XFILLER_334_1802 VDD VSS sg13g2_decap_8
+XFILLER_334_1809 VDD VSS sg13g2_decap_8
+XFILLER_334_1816 VDD VSS sg13g2_decap_8
 XFILLER_334_182 VDD VSS sg13g2_decap_8
-XFILLER_334_1824 VDD VSS sg13g2_decap_8
-XFILLER_334_1831 VDD VSS sg13g2_decap_8
-XFILLER_334_1838 VDD VSS sg13g2_decap_8
-XFILLER_334_1845 VDD VSS sg13g2_decap_8
-XFILLER_334_1852 VDD VSS sg13g2_decap_8
-XFILLER_334_1859 VDD VSS sg13g2_decap_8
-XFILLER_334_1866 VDD VSS sg13g2_decap_8
-XFILLER_334_1873 VDD VSS sg13g2_decap_8
-XFILLER_334_1880 VDD VSS sg13g2_decap_8
-XFILLER_334_1887 VDD VSS sg13g2_decap_8
+XFILLER_334_1823 VDD VSS sg13g2_decap_8
+XFILLER_334_1830 VDD VSS sg13g2_decap_8
+XFILLER_334_1837 VDD VSS sg13g2_decap_8
+XFILLER_334_1844 VDD VSS sg13g2_decap_8
+XFILLER_334_1851 VDD VSS sg13g2_decap_8
+XFILLER_334_1858 VDD VSS sg13g2_decap_8
+XFILLER_334_1865 VDD VSS sg13g2_decap_8
+XFILLER_334_1872 VDD VSS sg13g2_decap_8
+XFILLER_334_1879 VDD VSS sg13g2_decap_8
+XFILLER_334_1886 VDD VSS sg13g2_decap_8
 XFILLER_334_189 VDD VSS sg13g2_decap_8
-XFILLER_334_1894 VDD VSS sg13g2_decap_8
-XFILLER_334_1901 VDD VSS sg13g2_decap_8
-XFILLER_334_1908 VDD VSS sg13g2_decap_8
-XFILLER_334_1915 VDD VSS sg13g2_decap_8
-XFILLER_334_1922 VDD VSS sg13g2_decap_8
-XFILLER_334_1929 VDD VSS sg13g2_decap_8
-XFILLER_334_1936 VDD VSS sg13g2_decap_8
-XFILLER_334_1943 VDD VSS sg13g2_decap_8
-XFILLER_334_1950 VDD VSS sg13g2_decap_8
-XFILLER_334_1957 VDD VSS sg13g2_decap_8
+XFILLER_334_1893 VDD VSS sg13g2_decap_8
+XFILLER_334_1900 VDD VSS sg13g2_decap_8
+XFILLER_334_1907 VDD VSS sg13g2_decap_8
+XFILLER_334_1914 VDD VSS sg13g2_decap_8
+XFILLER_334_1921 VDD VSS sg13g2_decap_8
+XFILLER_334_1928 VDD VSS sg13g2_decap_8
+XFILLER_334_1935 VDD VSS sg13g2_decap_8
+XFILLER_334_1942 VDD VSS sg13g2_decap_8
+XFILLER_334_1949 VDD VSS sg13g2_decap_8
+XFILLER_334_1956 VDD VSS sg13g2_decap_8
 XFILLER_334_196 VDD VSS sg13g2_decap_8
-XFILLER_334_1964 VDD VSS sg13g2_decap_8
-XFILLER_334_1971 VDD VSS sg13g2_decap_8
-XFILLER_334_1978 VDD VSS sg13g2_decap_8
-XFILLER_334_1985 VDD VSS sg13g2_decap_8
-XFILLER_334_1992 VDD VSS sg13g2_decap_8
-XFILLER_334_1999 VDD VSS sg13g2_decap_8
-XFILLER_334_2006 VDD VSS sg13g2_decap_8
-XFILLER_334_2013 VDD VSS sg13g2_decap_8
-XFILLER_334_2020 VDD VSS sg13g2_decap_8
-XFILLER_334_2027 VDD VSS sg13g2_decap_8
+XFILLER_334_1963 VDD VSS sg13g2_decap_8
+XFILLER_334_1970 VDD VSS sg13g2_decap_8
+XFILLER_334_1977 VDD VSS sg13g2_decap_8
+XFILLER_334_1984 VDD VSS sg13g2_decap_8
+XFILLER_334_1991 VDD VSS sg13g2_decap_8
+XFILLER_334_1998 VDD VSS sg13g2_decap_8
+XFILLER_334_2005 VDD VSS sg13g2_decap_8
+XFILLER_334_2012 VDD VSS sg13g2_decap_8
+XFILLER_334_2019 VDD VSS sg13g2_decap_8
+XFILLER_334_2026 VDD VSS sg13g2_decap_8
 XFILLER_334_203 VDD VSS sg13g2_decap_8
-XFILLER_334_2034 VDD VSS sg13g2_decap_8
-XFILLER_334_2041 VDD VSS sg13g2_decap_8
-XFILLER_334_2048 VDD VSS sg13g2_decap_8
-XFILLER_334_2055 VDD VSS sg13g2_decap_8
-XFILLER_334_2062 VDD VSS sg13g2_decap_8
-XFILLER_334_2069 VDD VSS sg13g2_decap_8
-XFILLER_334_2076 VDD VSS sg13g2_decap_8
-XFILLER_334_2083 VDD VSS sg13g2_decap_8
-XFILLER_334_2090 VDD VSS sg13g2_decap_8
-XFILLER_334_2097 VDD VSS sg13g2_decap_8
+XFILLER_334_2033 VDD VSS sg13g2_decap_8
+XFILLER_334_2040 VDD VSS sg13g2_decap_8
+XFILLER_334_2047 VDD VSS sg13g2_decap_8
+XFILLER_334_2054 VDD VSS sg13g2_decap_8
+XFILLER_334_2061 VDD VSS sg13g2_decap_8
+XFILLER_334_2068 VDD VSS sg13g2_decap_8
+XFILLER_334_2075 VDD VSS sg13g2_decap_8
+XFILLER_334_2082 VDD VSS sg13g2_decap_8
+XFILLER_334_2089 VDD VSS sg13g2_decap_8
+XFILLER_334_2096 VDD VSS sg13g2_decap_8
 XFILLER_334_21 VDD VSS sg13g2_decap_8
 XFILLER_334_210 VDD VSS sg13g2_decap_8
-XFILLER_334_2104 VDD VSS sg13g2_decap_8
-XFILLER_334_2111 VDD VSS sg13g2_decap_8
-XFILLER_334_2118 VDD VSS sg13g2_decap_8
-XFILLER_334_2125 VDD VSS sg13g2_decap_8
-XFILLER_334_2132 VDD VSS sg13g2_decap_8
-XFILLER_334_2139 VDD VSS sg13g2_decap_8
-XFILLER_334_2146 VDD VSS sg13g2_decap_8
-XFILLER_334_2153 VDD VSS sg13g2_decap_8
-XFILLER_334_2160 VDD VSS sg13g2_decap_8
-XFILLER_334_2167 VDD VSS sg13g2_decap_8
+XFILLER_334_2103 VDD VSS sg13g2_decap_8
+XFILLER_334_2110 VDD VSS sg13g2_decap_8
+XFILLER_334_2117 VDD VSS sg13g2_decap_8
+XFILLER_334_2124 VDD VSS sg13g2_decap_8
+XFILLER_334_2131 VDD VSS sg13g2_decap_8
+XFILLER_334_2138 VDD VSS sg13g2_decap_8
+XFILLER_334_2145 VDD VSS sg13g2_decap_8
+XFILLER_334_2152 VDD VSS sg13g2_decap_8
+XFILLER_334_2159 VDD VSS sg13g2_decap_8
+XFILLER_334_2166 VDD VSS sg13g2_decap_8
 XFILLER_334_217 VDD VSS sg13g2_decap_8
-XFILLER_334_2174 VDD VSS sg13g2_decap_8
-XFILLER_334_2181 VDD VSS sg13g2_decap_8
-XFILLER_334_2188 VDD VSS sg13g2_decap_8
-XFILLER_334_2195 VDD VSS sg13g2_decap_8
-XFILLER_334_2202 VDD VSS sg13g2_decap_8
-XFILLER_334_2209 VDD VSS sg13g2_decap_8
-XFILLER_334_2216 VDD VSS sg13g2_decap_8
-XFILLER_334_2223 VDD VSS sg13g2_decap_8
-XFILLER_334_2230 VDD VSS sg13g2_decap_8
-XFILLER_334_2237 VDD VSS sg13g2_decap_8
+XFILLER_334_2173 VDD VSS sg13g2_decap_8
+XFILLER_334_2180 VDD VSS sg13g2_decap_8
+XFILLER_334_2187 VDD VSS sg13g2_decap_8
+XFILLER_334_2194 VDD VSS sg13g2_decap_8
+XFILLER_334_2201 VDD VSS sg13g2_decap_8
+XFILLER_334_2208 VDD VSS sg13g2_decap_8
+XFILLER_334_2215 VDD VSS sg13g2_decap_8
+XFILLER_334_2222 VDD VSS sg13g2_decap_8
+XFILLER_334_2229 VDD VSS sg13g2_decap_8
+XFILLER_334_2236 VDD VSS sg13g2_decap_8
 XFILLER_334_224 VDD VSS sg13g2_decap_8
-XFILLER_334_2244 VDD VSS sg13g2_decap_8
-XFILLER_334_2251 VDD VSS sg13g2_decap_8
-XFILLER_334_2258 VDD VSS sg13g2_decap_8
-XFILLER_334_2265 VDD VSS sg13g2_decap_8
-XFILLER_334_2272 VDD VSS sg13g2_decap_8
-XFILLER_334_2279 VDD VSS sg13g2_decap_8
-XFILLER_334_2286 VDD VSS sg13g2_decap_8
-XFILLER_334_2293 VDD VSS sg13g2_decap_8
-XFILLER_334_2300 VDD VSS sg13g2_decap_8
-XFILLER_334_2307 VDD VSS sg13g2_decap_8
+XFILLER_334_2243 VDD VSS sg13g2_decap_8
+XFILLER_334_2250 VDD VSS sg13g2_decap_8
+XFILLER_334_2257 VDD VSS sg13g2_decap_8
+XFILLER_334_2264 VDD VSS sg13g2_decap_8
+XFILLER_334_2271 VDD VSS sg13g2_decap_8
+XFILLER_334_2278 VDD VSS sg13g2_decap_8
+XFILLER_334_2285 VDD VSS sg13g2_decap_8
+XFILLER_334_2292 VDD VSS sg13g2_decap_8
+XFILLER_334_2299 VDD VSS sg13g2_decap_8
+XFILLER_334_2306 VDD VSS sg13g2_decap_8
 XFILLER_334_231 VDD VSS sg13g2_decap_8
-XFILLER_334_2314 VDD VSS sg13g2_decap_8
-XFILLER_334_2321 VDD VSS sg13g2_decap_8
-XFILLER_334_2328 VDD VSS sg13g2_decap_8
-XFILLER_334_2335 VDD VSS sg13g2_decap_8
-XFILLER_334_2342 VDD VSS sg13g2_decap_8
-XFILLER_334_2349 VDD VSS sg13g2_decap_8
-XFILLER_334_2356 VDD VSS sg13g2_decap_8
-XFILLER_334_2363 VDD VSS sg13g2_decap_8
-XFILLER_334_2370 VDD VSS sg13g2_decap_8
-XFILLER_334_2377 VDD VSS sg13g2_decap_8
+XFILLER_334_2313 VDD VSS sg13g2_decap_8
+XFILLER_334_2320 VDD VSS sg13g2_decap_8
+XFILLER_334_2327 VDD VSS sg13g2_decap_8
+XFILLER_334_2334 VDD VSS sg13g2_decap_8
+XFILLER_334_2341 VDD VSS sg13g2_decap_8
+XFILLER_334_2348 VDD VSS sg13g2_decap_8
+XFILLER_334_2355 VDD VSS sg13g2_decap_8
+XFILLER_334_2362 VDD VSS sg13g2_decap_8
+XFILLER_334_2369 VDD VSS sg13g2_decap_8
+XFILLER_334_2376 VDD VSS sg13g2_decap_8
 XFILLER_334_238 VDD VSS sg13g2_decap_8
-XFILLER_334_2384 VDD VSS sg13g2_decap_8
-XFILLER_334_2391 VDD VSS sg13g2_decap_8
-XFILLER_334_2398 VDD VSS sg13g2_decap_8
-XFILLER_334_2405 VDD VSS sg13g2_decap_8
-XFILLER_334_2412 VDD VSS sg13g2_decap_8
-XFILLER_334_2419 VDD VSS sg13g2_decap_8
-XFILLER_334_2426 VDD VSS sg13g2_decap_8
-XFILLER_334_2433 VDD VSS sg13g2_decap_8
-XFILLER_334_2440 VDD VSS sg13g2_decap_8
-XFILLER_334_2447 VDD VSS sg13g2_decap_8
+XFILLER_334_2383 VDD VSS sg13g2_decap_8
+XFILLER_334_2390 VDD VSS sg13g2_decap_8
+XFILLER_334_2397 VDD VSS sg13g2_decap_8
+XFILLER_334_2404 VDD VSS sg13g2_decap_8
+XFILLER_334_2411 VDD VSS sg13g2_decap_8
+XFILLER_334_2418 VDD VSS sg13g2_decap_8
+XFILLER_334_2425 VDD VSS sg13g2_decap_8
+XFILLER_334_2432 VDD VSS sg13g2_decap_8
+XFILLER_334_2439 VDD VSS sg13g2_decap_8
+XFILLER_334_2446 VDD VSS sg13g2_decap_8
 XFILLER_334_245 VDD VSS sg13g2_decap_8
-XFILLER_334_2454 VDD VSS sg13g2_decap_8
-XFILLER_334_2461 VDD VSS sg13g2_decap_8
-XFILLER_334_2468 VDD VSS sg13g2_decap_8
-XFILLER_334_2475 VDD VSS sg13g2_decap_8
-XFILLER_334_2482 VDD VSS sg13g2_decap_8
-XFILLER_334_2489 VDD VSS sg13g2_decap_8
-XFILLER_334_2496 VDD VSS sg13g2_decap_8
-XFILLER_334_2503 VDD VSS sg13g2_decap_8
-XFILLER_334_2510 VDD VSS sg13g2_decap_8
-XFILLER_334_2517 VDD VSS sg13g2_decap_8
+XFILLER_334_2453 VDD VSS sg13g2_decap_8
+XFILLER_334_2460 VDD VSS sg13g2_decap_8
+XFILLER_334_2467 VDD VSS sg13g2_decap_8
+XFILLER_334_2474 VDD VSS sg13g2_decap_8
+XFILLER_334_2481 VDD VSS sg13g2_decap_8
+XFILLER_334_2488 VDD VSS sg13g2_decap_8
+XFILLER_334_2495 VDD VSS sg13g2_decap_8
+XFILLER_334_2502 VDD VSS sg13g2_decap_8
+XFILLER_334_2509 VDD VSS sg13g2_decap_8
+XFILLER_334_2516 VDD VSS sg13g2_decap_8
 XFILLER_334_252 VDD VSS sg13g2_decap_8
-XFILLER_334_2524 VDD VSS sg13g2_decap_8
-XFILLER_334_2531 VDD VSS sg13g2_decap_8
-XFILLER_334_2538 VDD VSS sg13g2_decap_8
-XFILLER_334_2545 VDD VSS sg13g2_decap_8
-XFILLER_334_2552 VDD VSS sg13g2_decap_8
-XFILLER_334_2559 VDD VSS sg13g2_decap_8
-XFILLER_334_2566 VDD VSS sg13g2_decap_8
-XFILLER_334_2573 VDD VSS sg13g2_decap_8
-XFILLER_334_2580 VDD VSS sg13g2_decap_8
-XFILLER_334_2587 VDD VSS sg13g2_decap_8
+XFILLER_334_2523 VDD VSS sg13g2_decap_8
+XFILLER_334_2530 VDD VSS sg13g2_decap_8
+XFILLER_334_2537 VDD VSS sg13g2_decap_8
+XFILLER_334_2544 VDD VSS sg13g2_decap_8
+XFILLER_334_2551 VDD VSS sg13g2_decap_8
+XFILLER_334_2558 VDD VSS sg13g2_decap_8
+XFILLER_334_2565 VDD VSS sg13g2_decap_8
+XFILLER_334_2572 VDD VSS sg13g2_decap_8
+XFILLER_334_2579 VDD VSS sg13g2_decap_8
+XFILLER_334_2586 VDD VSS sg13g2_decap_8
 XFILLER_334_259 VDD VSS sg13g2_decap_8
-XFILLER_334_2594 VDD VSS sg13g2_decap_8
-XFILLER_334_2601 VDD VSS sg13g2_decap_8
-XFILLER_334_2608 VDD VSS sg13g2_decap_8
-XFILLER_334_2615 VDD VSS sg13g2_decap_8
-XFILLER_334_2622 VDD VSS sg13g2_decap_8
-XFILLER_334_2629 VDD VSS sg13g2_decap_8
-XFILLER_334_2636 VDD VSS sg13g2_decap_8
+XFILLER_334_2593 VDD VSS sg13g2_decap_8
+XFILLER_334_2600 VDD VSS sg13g2_decap_8
+XFILLER_334_2607 VDD VSS sg13g2_decap_8
+XFILLER_334_2614 VDD VSS sg13g2_decap_8
+XFILLER_334_2621 VDD VSS sg13g2_decap_8
+XFILLER_334_2628 VDD VSS sg13g2_decap_8
+XFILLER_334_2635 VDD VSS sg13g2_decap_8
 XFILLER_334_266 VDD VSS sg13g2_decap_8
 XFILLER_334_273 VDD VSS sg13g2_decap_8
 XFILLER_334_28 VDD VSS sg13g2_decap_8
@@ -100192,8 +100193,9 @@ XFILLER_334_949 VDD VSS sg13g2_decap_8
 XFILLER_334_956 VDD VSS sg13g2_decap_8
 XFILLER_334_963 VDD VSS sg13g2_decap_8
 XFILLER_334_970 VDD VSS sg13g2_decap_8
-XFILLER_334_977 VDD VSS sg13g2_decap_4
+XFILLER_334_977 VDD VSS sg13g2_decap_8
 XFILLER_334_98 VDD VSS sg13g2_decap_8
+XFILLER_334_984 VDD VSS sg13g2_decap_8
 XFILLER_334_991 VDD VSS sg13g2_decap_8
 XFILLER_334_998 VDD VSS sg13g2_decap_8
 XFILLER_33_0 VDD VSS sg13g2_decap_8
@@ -103196,9 +103198,9 @@ XFILLER_48_84 VDD VSS sg13g2_decap_8
 XFILLER_48_91 VDD VSS sg13g2_decap_8
 XFILLER_48_98 VDD VSS sg13g2_decap_8
 XFILLER_49_0 VDD VSS sg13g2_decap_8
-XFILLER_49_103 VDD VSS sg13g2_decap_8
-XFILLER_49_110 VDD VSS sg13g2_decap_8
-XFILLER_49_117 VDD VSS sg13g2_decap_8
+XFILLER_49_105 VDD VSS sg13g2_decap_8
+XFILLER_49_112 VDD VSS sg13g2_decap_8
+XFILLER_49_119 VDD VSS sg13g2_decap_4
 XFILLER_49_14 VDD VSS sg13g2_decap_8
 XFILLER_49_1625 VDD VSS sg13g2_decap_8
 XFILLER_49_1632 VDD VSS sg13g2_decap_8
@@ -103356,7 +103358,9 @@ XFILLER_49_63 VDD VSS sg13g2_decap_8
 XFILLER_49_7 VDD VSS sg13g2_decap_8
 XFILLER_49_70 VDD VSS sg13g2_decap_8
 XFILLER_49_77 VDD VSS sg13g2_decap_8
-XFILLER_49_96 VDD VSS sg13g2_decap_8
+XFILLER_49_84 VDD VSS sg13g2_decap_8
+XFILLER_49_91 VDD VSS sg13g2_decap_8
+XFILLER_49_98 VDD VSS sg13g2_decap_8
 XFILLER_4_0 VDD VSS sg13g2_decap_8
 XFILLER_4_1001 VDD VSS sg13g2_decap_8
 XFILLER_4_1008 VDD VSS sg13g2_decap_8
@@ -113852,7 +113856,7 @@ Xbidirs[8].bidir_pad.I2 bidirs[8].bidir_pad.net2 bidirs[8].bidir_pad.net1 i_tiny
 Xclk_pad clk_PAD clk_PAD2CORE VDD VSS IOVDD sg13g2_IOPadIn
 Xhold1 net1 net9 VDD VSS sg13g2_dlygate4sd3_1
 Xhold10 net10 net1 VDD VSS sg13g2_dlygate4sd3_1
-Xhold11 net11 net25 VDD VSS sg13g2_dlygate4sd3_1
+Xhold11 net11 i_tinywhisper_core.input_in[3] VDD VSS sg13g2_dlygate4sd3_1
 Xhold12 net12 net3 VDD VSS sg13g2_dlygate4sd3_1
 Xhold13 net13 i_tinywhisper_core.input_in[5] VDD VSS sg13g2_dlygate4sd3_1
 Xhold14 net14 net2 VDD VSS sg13g2_dlygate4sd3_1
@@ -113864,19 +113868,16 @@ Xhold19 net19 i_tinywhisper_core.input_in[2] VDD VSS sg13g2_dlygate4sd3_1
 Xhold2 net2 net13 VDD VSS sg13g2_dlygate4sd3_1
 Xhold20 net20 net6 VDD VSS sg13g2_dlygate4sd3_1
 Xhold21 net21 i_tinywhisper_core.input_in[4] VDD VSS sg13g2_dlygate4sd3_1
-Xhold22 net22 net7 VDD VSS sg13g2_dlygate4sd3_1
-Xhold23 net23 i_tinywhisper_core.rst_n VDD VSS sg13g2_dlygate4sd3_1
-Xhold24 net24 i_tinywhisper_core.input_in[1] VDD VSS sg13g2_dlygate4sd3_1
-Xhold25 net25 i_tinywhisper_core.input_in[3] VDD VSS sg13g2_dlygate4sd3_1
+Xhold22 net22 i_tinywhisper_core.rst_n VDD VSS sg13g2_dlygate4sd3_1
 Xhold3 net3 net11 VDD VSS sg13g2_dlygate4sd3_1
 Xhold4 net4 net15 VDD VSS sg13g2_dlygate4sd3_1
 Xhold5 net5 net17 VDD VSS sg13g2_dlygate4sd3_1
 Xhold6 net6 net19 VDD VSS sg13g2_dlygate4sd3_1
-Xhold7 net7 net21 VDD VSS sg13g2_dlygate4sd3_1
-Xhold8 net8 net23 VDD VSS sg13g2_dlygate4sd3_1
-Xhold9 net9 net24 VDD VSS sg13g2_dlygate4sd3_1
+Xhold7 net7 net22 VDD VSS sg13g2_dlygate4sd3_1
+Xhold8 net8 net21 VDD VSS sg13g2_dlygate4sd3_1
+Xhold9 net9 i_tinywhisper_core.input_in[1] VDD VSS sg13g2_dlygate4sd3_1
 Xi_tinywhisper_core.iqmod_top i_tinywhisper_core.ds_I_p_o i_tinywhisper_core.I_ae i_tinywhisper_core.ds_I_n_o i_tinywhisper_core.ds_Q_n_o i_tinywhisper_core.Q_ae i_tinywhisper_core.ds_Q_p_o analog_PADRES[0] analog_PADRES[1] i_tinywhisper_core.lo_I_o i_tinywhisper_core.lo_Ix_o analog_PAD[5] analog_PADRES[7] analog_PADRES[6] i_tinywhisper_core.lo_Q_o i_tinywhisper_core.lo_Qx_o analog_PAD[4] analog_PAD[2] analog_PAD[3] VDD VSS i_tinywhisper_core.analog_en iqmod_top
-Xi_tinywhisper_core.riscv_top i_tinywhisper_core.I_ae i_tinywhisper_core.Q_ae i_tinywhisper_core.analog_en clk_PAD2CORE bidir_PAD2CORE[1] i_tinywhisper_core.ds_I_n_o i_tinywhisper_core.ds_I_oe bidir_PAD2CORE[0] i_tinywhisper_core.ds_I_p_o bidir_PAD2CORE[5] i_tinywhisper_core.ds_Q_n_o i_tinywhisper_core.ds_Q_oe bidir_PAD2CORE[4] i_tinywhisper_core.ds_Q_p_o bidir_PAD2CORE[2] i_tinywhisper_core.lo_I_o i_tinywhisper_core.lo_I_oe bidir_PAD2CORE[3] i_tinywhisper_core.lo_Ix_o bidir_PAD2CORE[6] i_tinywhisper_core.lo_Q_o i_tinywhisper_core.lo_Q_oe bidir_PAD2CORE[7] i_tinywhisper_core.lo_Qx_o net8 net22 i_tinywhisper_core.scl i_tinywhisper_core.sclk net16 i_tinywhisper_core.sda_o i_tinywhisper_core.sda_oe i_tinywhisper_core.si net14 i_tinywhisper_core.sram_ce i_tinywhisper_core.tx VDD VSS net12 net20 net10 net18 i_tinywhisper_core.gpio_out[3] i_tinywhisper_core.gpio_out[2] i_tinywhisper_core.gpio_out[1] i_tinywhisper_core.gpio_out[0] riscv_top
+Xi_tinywhisper_core.riscv_top i_tinywhisper_core.I_ae i_tinywhisper_core.Q_ae i_tinywhisper_core.analog_en clk_PAD2CORE bidir_PAD2CORE[1] i_tinywhisper_core.ds_I_n_o i_tinywhisper_core.ds_I_oe bidir_PAD2CORE[0] i_tinywhisper_core.ds_I_p_o bidir_PAD2CORE[5] i_tinywhisper_core.ds_Q_n_o i_tinywhisper_core.ds_Q_oe bidir_PAD2CORE[4] i_tinywhisper_core.ds_Q_p_o bidir_PAD2CORE[2] i_tinywhisper_core.lo_I_o i_tinywhisper_core.lo_I_oe bidir_PAD2CORE[3] i_tinywhisper_core.lo_Ix_o bidir_PAD2CORE[6] i_tinywhisper_core.lo_Q_o i_tinywhisper_core.lo_Q_oe bidir_PAD2CORE[7] i_tinywhisper_core.lo_Qx_o net7 net8 i_tinywhisper_core.scl i_tinywhisper_core.sclk net16 i_tinywhisper_core.sda_o i_tinywhisper_core.sda_oe i_tinywhisper_core.si net14 i_tinywhisper_core.sram_ce i_tinywhisper_core.tx VDD VSS net12 net20 net10 net18 i_tinywhisper_core.gpio_out[3] i_tinywhisper_core.gpio_out[2] i_tinywhisper_core.gpio_out[1] i_tinywhisper_core.gpio_out[0] riscv_top
 Xinputs[0].input_pad input_PAD[0] i_tinywhisper_core.input_in[0] VDD VSS IOVDD sg13g2_IOPadIn
 Xinputs[1].input_pad input_PAD[1] i_tinywhisper_core.input_in[1] VDD VSS IOVDD sg13g2_IOPadIn
 Xinputs[2].input_pad input_PAD[2] i_tinywhisper_core.input_in[2] VDD VSS IOVDD sg13g2_IOPadIn
