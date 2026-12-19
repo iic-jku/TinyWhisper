@@ -746,12 +746,11 @@ def tinywhisper_top_runner():
         # Macro models
         root_path / "macros/iqmod/final/vh/iqmod_top.vh",
 
-        # IO pad models
-        # Path(pdk_root) / pdk / "libs.ref/sg13g2_io/verilog/sg13g2_io.v",
+        # IO pad models (shipped with the IHP Open-PDK)
+        Path(pdk_root) / pdk / "libs.ref/sg13g2_io/verilog/sg13g2_io.v",
 
         # Bondpads
         root_path / "ip/sg13g2_ip__bondpad_70x70/final/vh/sg13g2_ip__bondpad_70x70.vh",
-        root_path / "ip/sg13g2_io_custom/verilog/sg13g2_io.v",
 
         # Custom IPs
         root_path / "ip/sg13g2_ip__ce/final/vh/sg13g2_ip__ce.vh",

@@ -246,7 +246,6 @@ The chip design itself lives in [`ihp130/`](https://github.com/iic-jku/TinyWhisp
 │  │  ├─ 📁 librelane/
 │  │  └─ 📁 logo/
 │  ├─ 📁 ip/
-│  │  ├─ 📁 sg13g2_io_custom/
 │  │  ├─ 📁 sg13g2_ip__bondpad_70x70/
 │  │  ├─ 📁 sg13g2_ip__rfpad_70x70/
 │  │  ├─ 📁 sg13g2_ip__ce/
@@ -315,8 +314,6 @@ The chip design itself lives in [`ihp130/`](https://github.com/iic-jku/TinyWhisp
 │  │     ├─ tinywhisper_top_pex.sym
 │  │     └─ xschemrc
 │  ├─ 📁 scripts/
-│  │  ├─ add_logo_fill.sh
-│  │  ├─ add_rectangle.py
 │  │  └─ check_pex_ports.py
 │  ├─ 📁 testbenches/
 │  │  ├─ 📁 cocotb/

@@ -75,11 +75,6 @@ SPDX-License-Identifier = "Apache-2.0 WITH SHL-2.1"
 # Third-party files keep their original copyright and license.
 
 [[annotations]]
-path = ["ihp130/ip/sg13g2_io_custom/**", "ihp130/testbenches/xschem/models/**"]
-SPDX-FileCopyrightText = "2024-2025 IHP PDK Authors"
-SPDX-License-Identifier = "Apache-2.0"
-
-[[annotations]]
 path = ["ihp130/packaging/layout/EP_PACKAGES_08022018.gds", "ihp130/packaging/layout/OP_QFN48_A4_FIT.gds"]
 SPDX-FileCopyrightText = "2018 EUROPRACTICE"
 SPDX-License-Identifier = "LicenseRef-EUROPRACTICE"

@@ -90,6 +90,14 @@ PEX_SUB_NET ?= VSS
 # Override with: make klayout-pex KPEX_REDUCE=<none|floating|ticer>
 KPEX_REDUCE ?= ticer
 
+# Fill tool of ChipFinish.Fill in the LibreLane flow (used by the librelane* targets and add-logo-fill, default: klayout): klayout or magic (the KLayout or Magic filler of the PDK) or gdsfill
+# Override with: make <target> FILLER=<klayout|magic|gdsfill>
+FILLER ?= klayout
+
+# Floating-point precision (significant digits) for Xschem's ev function
+# Override with: make <target> EV_PRECISION=<digits>
+EV_PRECISION ?= 5
+
 # Set the waveform viewer GTKWave or Surfer (default: gtkwave)
 # Override with: make <target> WAVEFORM_VIEWER=<gtkwave|surfer>
 WAVEFORM_VIEWER ?= gtkwave
@@ -132,10 +140,13 @@ REPORT_DIR      		:= verification/reports
 LIBRELANE_DIR   		:= flow/librelane
 FLOW_FINAL_DIR  		:= flow/final
 
+# LibreLane loads the chip finishing steps ChipFinish.Logo and ChipFinish.Fill as a plugin from PYTHONPATH
+LIBRELANE = PYTHONPATH="$(MAKEFILE_DIR)/$(LIBRELANE_DIR)/plugins$${PYTHONPATH:+:$$PYTHONPATH}" librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk
+
 
 # Help Target
 help: ## Show this help message
-	@echo 'Usage: make <target> [CELL=<cellname>] [EXT_MODE=<1|2|3>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>] [DRC_LEVEL=<precheck|macro|regular>] [GDSCHECK_SUITE=<suite>|GDSCHECK_DECKS=<decks>] [DRC_JOBS=<n>] [PEX_MERGED_PINS="<pin> ..."] [KPEX_REDUCE=<none|floating|ticer>] [PEX_SUB_NET=<net>] [WAVEFORM_VIEWER=<gtkwave|surfer>] [GL_TESTS=<regex>] [TB=<testbenchname>] [SCRIPT=<scriptname>] [VERSION=<version>] [OPEN_ARGS=<options>]'
+	@echo 'Usage: make <target> [CELL=<cellname>] [EXT_MODE=<1|2|3>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>] [DRC_LEVEL=<precheck|macro|regular>] [GDSCHECK_SUITE=<suite>|GDSCHECK_DECKS=<decks>] [DRC_JOBS=<n>] [PEX_MERGED_PINS="<pin> ..."] [KPEX_REDUCE=<none|floating|ticer>] [PEX_SUB_NET=<net>] [EV_PRECISION=<digits>] [WAVEFORM_VIEWER=<gtkwave|surfer>] [FILLER=<klayout|magic|gdsfill>] [GL_TESTS=<regex>] [TB=<testbenchname>] [SCRIPT=<scriptname>] [VERSION=<version>] [OPEN_ARGS=<options>]'
 	@echo ''
 	@echo 'Available targets:'
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-20s %s\n", $$1, $$2}'
@@ -152,6 +163,7 @@ help: ## Show this help message
 	@echo 'PEX_SUB_NET defaults to VSS. The port net that klayout-pex ties the substrate port sub! of the kpex 2.5D netlist to (empty keeps sub! as a port).'
 	@echo 'KPEX_REDUCE defaults to ticer. Sets the RC network reduction of klayout-pex in EXT_MODE=3 (none|floating|ticer).'
 	@echo 'WAVEFORM_VIEWER defaults to gtkwave. Use surfer to launch Surfer instead.'
+	@echo 'FILLER defaults to klayout. Sets the fill tool of the LibreLane flow and add-logo-fill (klayout|magic|gdsfill).'
 	@echo 'GL_TESTS selects the cocotb tests of sim-gl-cocotb and sim-gl-power-cocotb by a regular expression (default: $(GL_TESTS)).'
 	@echo 'TB selects the Xschem testbench for sim-gl-xschem (default: <CELL>_tb_tran).'
 	@echo 'SCRIPT selects the plotting script for sim-view-xschem (default: plot_<CELL>).'
@@ -199,7 +211,7 @@ sim-gl-cocotb: ## Run gate-level simulation of CELL cell with cocotb (usage: mak
 # Inputs of sim-gl-power-cocotb at DEFAULT_CORNER of flow/librelane/config.yaml (nom_typ_1p50V_25C): the Liberty files that LibreLane reads for the standard cells and the IO cells, the netlists of the macros with a netlist and of the chip, the SPEF of each such macro by cell name, and the chip SPEF and SDC of copy-netlist
 POWER_LIBS := \
 	$(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p50V_25C.lib.gz \
-	$(IP_DIR)/sg13g2_io_custom/lib/sg13g2_io_typ_1p5V_3p3V_25C.lib
+	$(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_io/lib/sg13g2_io_typ_1p5V_3p3V_25C.lib.gz
 POWER_NETLISTS    := $(MACROS_DIR)/riscv/final/nl/riscv_top.nl.v $(NET_NL_DIR)/$(TOP).nl.v
 POWER_MACRO_SPEFS := riscv_top $(MACROS_DIR)/riscv/final/spef/nom/riscv_top.nom.spef
 POWER_SPEF        := $(NET_SPEF_DIR)/$(TOP).nom.spef
@@ -233,6 +245,7 @@ sim-view-cocotb: ## View CELL cell cocotb simulation waveforms (usage: make sim-
 sim-gl-xschem: ## Run gate-level simulation of CELL cell with Xschem in batch mode (usage: make sim-gl-xschem [CELL=<cellname>] [TB=<testbenchname>])
 	mkdir -p $(XSCHEM_TB_DIR)/simulations
 	mkdir -p $(SIM_PLOT_DIR)/data
+	rm -f $(XSCHEM_TB_DIR)/simulations/$(TB).spice
 	cd $(XSCHEM_TB_DIR) && xschem -r -x -q --rcfile xschemrc --command ' \
 		xschem set netlist_type spice; \
 		set netlist_dir $(abspath $(XSCHEM_TB_DIR)/simulations); \
@@ -240,6 +253,7 @@ sim-gl-xschem: ## Run gate-level simulation of CELL cell with Xschem in batch mo
 		write_data [save_params] $(abspath $(XSCHEM_TB_DIR)/simulations)/$(TB).save; \
 		xschem netlist \
 	' $(TB).sch
+	test -s $(XSCHEM_TB_DIR)/simulations/$(TB).spice
 	cd $(XSCHEM_TB_DIR)/simulations && ngspice -b $(TB).spice
 .PHONY: sim-gl-xschem
 
@@ -258,35 +272,33 @@ sim-all: ## Simulate the chip (RTL/GL cocotb + GL cocotb power + GL Xschem)
 
 # LibreLane Targets
 librelane: ## Run LibreLane with Magic and KLayout DRC checks
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --save-views-to $(FLOW_FINAL_DIR)/
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/
 .PHONY: librelane
 
 librelane-nodrc: ## Run LibreLane without DRC checks
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --save-views-to $(FLOW_FINAL_DIR)/ --skip KLayout.DRC --skip Magic.DRC --skip KLayout.Antenna --skip KLayout.Density
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/ --skip KLayout.DRC --skip Magic.DRC --skip KLayout.Antenna
 .PHONY: librelane-nodrc
 
 librelane-magicdrc: ## Run LibreLane with only Magic DRC checks
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --save-views-to $(FLOW_FINAL_DIR)/ --skip KLayout.DRC
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/ --skip KLayout.DRC
 .PHONY: librelane-magicdrc
 
 librelane-klayoutdrc: ## Run LibreLane with only KLayout DRC checks
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --save-views-to $(FLOW_FINAL_DIR)/ --skip Magic.DRC
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/ --skip Magic.DRC
 .PHONY: librelane-klayoutdrc
 
 librelane-openroad: ## Open the last LibreLane run in OpenROAD GUI
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --last-run --flow OpenInOpenROAD
+	$(LIBRELANE) --last-run --flow OpenInOpenROAD
 .PHONY: librelane-openroad
 
 librelane-klayout: ## Open the last LibreLane run in KLayout
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --last-run --flow OpenInKLayout
+	$(LIBRELANE) --last-run --flow OpenInKLayout
 .PHONY: librelane-klayout
 # ================================================================================================
 
 
 # Copy Targets
-# TODO: KLayout antenna and DRC reports are temporarily commented out until
-# IHP fixes the `metal1_pin_offgrid` errors. For now, `make librelane-nodrc` must be used.
-# https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683#issuecomment-4065791975
+# The two DRC reports exist only after librelane, librelane-magicdrc or librelane-klayoutdrc, whose KLayout DRC trips on the pad ring (IHP-Open-PDK#683), so their lines stay commented out for build-top
 # Using * wildcard to ignore step numbers
 copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, LVS and manufacturability reports from the last LibreLane run to verification/reports/
 	rm -rf $(REPORT_DIR)/
@@ -310,11 +322,12 @@ copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, LVS and manufacturabi
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-misc-reportmanufacturability/manufacturability.rpt $(REPORT_DIR)/manufacturability.rpt
 .PHONY: copy-reports
 
-copy-gds: ## Copy and compress final GDS from the last LibreLane run to layout/ (no logo & filler)
-	rm -f $(LAY_DIR)/$(TOP).gds.gz
+copy-gds: ## Copy and compress both GDS from the last LibreLane run to layout/ (without and with logo & filler)
+	rm -f $(LAY_DIR)/$(TOP).gds.gz $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
 	mkdir -p $(LAY_DIR)/
 	cp -r $(FLOW_FINAL_DIR)/gds/$(TOP).gds $(LAY_DIR)/$(TOP).gds
-	gzip $(LAY_DIR)/$(TOP).gds
+	cp -r $(FLOW_FINAL_DIR)/gds/$(TOP)_logo_fill.gds $(LAY_DIR)/$(TOP)_logo_fill.gds
+	gzip $(LAY_DIR)/$(TOP).gds $(LAY_DIR)/$(TOP)_logo_fill.gds
 .PHONY: copy-gds
 
 copy-netlist: ## Copy final spice, pnl and nl netlists, the nominal SPEF and the SDC from the last LibreLane run to netlist/
@@ -384,20 +397,21 @@ build-macros: ## Build all enabled macros (riscv and iqmod)
 	$(MAKE) build-iqmod
 .PHONY: build-macros
 
-# Adds the TinyWhisper logo and fill structures to the final GDS.
-# TODO: This step is temporary and will be replaced by a custom LibreLane step in the future.
-add-logo-fill: ## Run scripts/add_logo_fill.sh to add the TinyWhisper logo and fill structures
-	cd $(SCRIPTS_DIR) && ./add_logo_fill.sh
+# Reruns only ChipFinish.Logo and ChipFinish.Fill on the last LibreLane run, which has to be a complete one, for example to try another FILLER without the rest of the flow
+add-logo-fill: ## Redo the TinyWhisper logo and fill structures on the last LibreLane run and copy the GDS with logo & filler to layout/ (usage: make add-logo-fill [FILLER=<klayout|magic|gdsfill>])
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/ --last-run --from ChipFinish.Logo --to ChipFinish.Fill
+	rm -f $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
+	cp -r $(FLOW_FINAL_DIR)/gds/$(TOP)_logo_fill.gds $(LAY_DIR)/$(TOP)_logo_fill.gds
+	gzip $(LAY_DIR)/$(TOP)_logo_fill.gds
 .PHONY: add-logo-fill
 
-# TODO: Switch back to `make librelane` once IHP fixes the metal1_pin_offgrid errors.
-build-top: ## Build the chip (LibreLane, copy reports/GDS/netlist/render, add logo & filler, render final GDS)
+# The flow leaves out its DRC steps, whose KLayout DRC trips on the pad ring (IHP-Open-PDK#683). The DRC targets check the GDS afterwards (klayout-drc*, gdscheck-drc* and magic-drc)
+build-top: ## Build the chip (LibreLane with logo & filler, copy reports/GDS/netlist/render, render final GDS)
 	$(MAKE) librelane-nodrc
 	$(MAKE) copy-reports
 	$(MAKE) copy-gds
 	$(MAKE) copy-netlist
 	$(MAKE) copy-render
-	$(MAKE) add-logo-fill
 	$(MAKE) render-gds
 #	$(MAKE) librelane-openroad
 .PHONY: build-top
@@ -654,6 +668,8 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(IP_DIR)/sg13g2_ip__jku all
 # 	librelane-nodrc: full RTL-to-GDS. DRC is skipped for runtime.
 	$(MAKE) librelane-nodrc
+# 	Both GDS of the run into layout/, over the committed ones.
+	$(MAKE) copy-gds
 .PHONY: regression
 
 regression-full: ## Full regression test target for CI (usage: make regression-full)
@@ -672,7 +688,7 @@ clean: ## Delete all generated chip top-level files and folders (LibreLane runs,
 	rm -rf $(XSCHEM_SCH_DIR)/simulations $(XSCHEM_TB_DIR)/simulations
 	rm -rf $(SIM_PLOT_DIR)/data $(SIM_PLOT_DIR)/figures $(SIM_PLOT_DIR)/__pycache__
 	rm -rf $(COCOTB_DIR)/sim_build
-	rm -rf $(SCRIPTS_DIR)/__pycache__ $(COCOTB_DIR)/__pycache__ $(PACKAGING_DIR)/scripts/__pycache__
+	rm -rf $(SCRIPTS_DIR)/__pycache__ $(COCOTB_DIR)/__pycache__ $(PACKAGING_DIR)/scripts/__pycache__ $(LIBRELANE_DIR)/plugins/__pycache__
 	rm -rf $(PACKAGING_RENDER_DIR)
 	rm -f $(PACKAGING_DIR)/result.md
 	rm -f $(PACKAGING_DIR)/layout/tinywhisper_bondplan.gds $(PACKAGING_DIR)/layout/$(TOP)_logo_TM2.gds.gz
