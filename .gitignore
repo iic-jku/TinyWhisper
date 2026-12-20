@@ -46,6 +46,17 @@ tb/a.out
 /ihp130/macros/*/flow/eqy/*
 !/ihp130/macros/*/flow/eqy/*.eqy
 /ihp130/flow/artistic
+# Top-level LVS: the KLayout database (190 to 300 MB), both extracted netlists, the reference copy that Netgen reads and the Netgen setup that sak-lvs.sh writes, rebuilt by make klayout-lvs and magic-lvs
+/ihp130/verification/lvs/*.klayout.lvs/*.lvsdb
+/ihp130/verification/lvs/*.klayout.lvs/*_extracted.cir
+/ihp130/verification/lvs/*.magic.lvs/*.ext.spc
+/ihp130/verification/lvs/*.magic.lvs/*_netgen.spice
+/ihp130/verification/lvs/*.magic.lvs/netgen_setup_*.tcl
+# The LVS of the chip cell itself is an optional run, make all checks the delivery GDS
+/ihp130/netlist/schematic/tinywhisper_top_klayout.cdl
+/ihp130/netlist/schematic/tinywhisper_top_magic.spice
+/ihp130/verification/lvs/tinywhisper_top.klayout.lvs/
+/ihp130/verification/lvs/tinywhisper_top.magic.lvs/
 /ihp130/doc/AMS
 /ihp130/doc/klayout/pex.zip
 /ihp130/doc/klayout/ue_dcic_part2_v12.pdf
