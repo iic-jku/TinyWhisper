@@ -69,7 +69,7 @@ make build-top                                      # chip LibreLane run with lo
 make add-logo-fill FILLER=gdsfill                   # redo only logo and fill on the last LibreLane run (FILLER: klayout, magic or gdsfill)
 make klayout-lvs CELL=tinywhisper_top_logo_fill     # top-level KLayout LVS of the delivery GDS, up to an hour
 make magic-lvs CELL=tinywhisper_top_logo_fill       # the same with Magic + Netgen, about 35 min
-make regression                                     # tool/flow smoke test, reuses the committed riscv views, overwrites the committed chip GDS
+make regression                                     # tool/flow smoke test, reuses the committed riscv views, overwrites the committed chip GDS and netlists
 ```
 
 ## CI

@@ -629,8 +629,6 @@ FULL_REGRESSION ?= 0
 regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression [FULL_REGRESSION=1])
 # 	Script tests: a text I/O without encoding="utf-8" fails, as it breaks on a cp1252 Windows locale.
 	python3 $(SCRIPTS_DIR)/test_gen_dashboard.py
-# 	Top-level KLayout LVS of the committed chip, before the macros below rebuild their views.
-	$(MAKE) klayout-lvs
 # 	Analog macro: iqmod (Xschem + CACE + DRC/LVS/PEX + build-top)
 	$(MAKE) -C $(MACROS_DIR)/iqmod sim-xschem TB=iqmod_mfb_lpf_tb_ac_cl
 # 	ONE CACE run: the lightweight AC VDD sweep (no Monte-Carlo) to keep runtime short.
@@ -666,6 +664,11 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) librelane-nodrc
 # 	Both GDS of the run into layout/, over the committed ones.
 	$(MAKE) copy-gds
+# 	Top-level LVS of the chip this run built, against the netlists of the same run, as in make all. Both engines on the delivery GDS take about 55 min, so only regression-full runs them.
+	$(MAKE) copy-netlist
+	$(MAKE) klayout-lvs
+	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) klayout-lvs CELL=$(TOP)_logo_fill)
+	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) magic-lvs CELL=$(TOP)_logo_fill)
 .PHONY: regression
 
 regression-full: ## Full regression test target for CI (usage: make regression-full)
