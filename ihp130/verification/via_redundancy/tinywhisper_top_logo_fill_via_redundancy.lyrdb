@@ -161,8 +161,8 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (410.785,554.305;410.975,554.495)</value>
-    <value>text: 'net riscv_top/rx, Metal1 to Metal2, drawn in VIA_Via1_YY'</value>
+    <value>box: (378.625,528.265;378.815,528.455)</value>
+    <value>text: 'net riscv_top/rx, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
    </values>
   </item>
   <item>
@@ -252,7 +252,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (840.385,1630.765;840.575,1630.955)</value>
+    <value>box: (820.225,1630.765;820.415,1630.955)</value>
     <value>text: 'net sg13g2_IOPadIn/p2c, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
    </values>
   </item>
@@ -278,7 +278,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1052.065,1630.765;1052.255,1630.955)</value>
+    <value>box: (1051.585,1630.765;1051.775,1630.955)</value>
     <value>text: 'net sg13g2_IOPadIn/p2c, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
    </values>
   </item>
@@ -344,6 +344,32 @@
    <image/>
    <values>
     <value>box: (375.265,1381.285;375.455,1381.475)</value>
+    <value>text: 'net sg13g2_dlygate4sd3_1/A, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>tinywhisper_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (645.025,1627.405;645.215,1627.595)</value>
+    <value>text: 'net sg13g2_dlygate4sd3_1/A, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>tinywhisper_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (701.185,1629.925;701.375,1630.115)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/A, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
    </values>
   </item>
@@ -434,6 +460,32 @@
    <comment/>
    <image/>
    <values>
+    <value>box: (1047.745,1627.405;1047.935,1627.595)</value>
+    <value>text: 'net sg13g2_dlygate4sd3_1/A, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>tinywhisper_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (1048.225,1629.925;1048.415,1630.115)</value>
+    <value>text: 'net sg13g2_dlygate4sd3_1/A, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>tinywhisper_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
     <value>box: (369.025,501.805;369.215,501.995)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
    </values>
@@ -486,19 +538,6 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (378.625,528.265;378.815,528.455)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
     <value>box: (378.625,823.105;378.815,823.295)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
    </values>
@@ -513,19 +552,6 @@
    <image/>
    <values>
     <value>box: (378.625,1380.445;378.815,1380.635)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (407.425,553.885;407.615,554.075)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
    </values>
   </item>
@@ -590,58 +616,6 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (645.025,1627.405;645.215,1627.595)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (701.185,1629.925;701.375,1630.115)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (820.225,1630.765;820.415,1630.955)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (837.025,1630.765;837.215,1630.955)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_YY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
     <value>box: (897.985,1597.165;898.175,1597.355)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
    </values>
@@ -657,58 +631,6 @@
    <values>
     <value>box: (912.385,1626.145;912.575,1626.335)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (1044.385,1630.765;1044.575,1630.955)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (1047.745,1627.405;1047.935,1627.595)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (1047.745,1629.925;1047.935,1630.115)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via1 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (1048.705,1630.765;1048.895,1630.955)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal1 to Metal2, drawn in VIA_Via1_YY'</value>
    </values>
   </item>
   <item>
@@ -1435,7 +1357,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (410.785,576.565;410.975,576.755)</value>
+    <value>box: (380.065,576.565;380.255,576.755)</value>
     <value>text: 'net riscv_top/rx, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1643,7 +1565,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (840.385,1679.485;840.575,1679.675)</value>
+    <value>box: (820.225,1679.485;820.415,1679.675)</value>
     <value>text: 'net sg13g2_IOPadIn/p2c, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1682,7 +1604,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1052.065,1648.405;1052.255,1648.595)</value>
+    <value>box: (1051.585,1648.405;1051.775,1648.595)</value>
     <value>text: 'net sg13g2_IOPadIn/p2c, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1761,6 +1683,32 @@
    <image/>
    <values>
     <value>box: (375.265,1381.285;375.455,1381.475)</value>
+    <value>text: 'net sg13g2_dlygate4sd3_1/A, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via2 no room'</category>
+   <cell>tinywhisper_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (645.025,1627.405;645.215,1627.595)</value>
+    <value>text: 'net sg13g2_dlygate4sd3_1/A, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via2 no room'</category>
+   <cell>tinywhisper_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (701.185,1627.405;701.375,1627.595)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/A, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1903,19 +1851,6 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (380.065,543.385;380.255,543.575)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via2 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
     <value>box: (380.065,889.885;380.255,890.075)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
@@ -1930,19 +1865,6 @@
    <image/>
    <values>
     <value>box: (380.065,1364.065;380.255,1364.255)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via2 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (407.425,543.385;407.615,543.575)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1995,58 +1917,6 @@
    <image/>
    <values>
     <value>box: (641.665,1627.405;641.855,1627.595)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via2 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (645.025,1627.405;645.215,1627.595)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via2 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (701.185,1627.405;701.375,1627.595)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via2 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (820.225,1630.765;820.415,1630.955)</value>
-    <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via2 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (837.025,1630.765;837.215,1630.955)</value>
     <value>text: 'net sg13g2_dlygate4sd3_1/X, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
