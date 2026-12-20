@@ -662,7 +662,7 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) librelane-nodrc
 # 	Both GDS of the run into layout/, over the committed ones.
 	$(MAKE) copy-gds
-# 	Top-level LVS of the chip this run built, against the netlists of the same run. Both engines on the delivery GDS, as in make all, take about 55 min, so the default regression runs KLayout on $(TOP) only.
+# 	Top-level LVS of the chip this run built, against the netlists of the same run. Both engines on the delivery GDS, as in make all, take about an hour on a compute server, so the default regression runs KLayout on $(TOP) only.
 	$(MAKE) copy-netlist
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) klayout-lvs CELL=$(TOP)_logo_fill,$(MAKE) klayout-lvs)
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) magic-lvs CELL=$(TOP)_logo_fill)

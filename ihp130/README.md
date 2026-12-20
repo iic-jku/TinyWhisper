@@ -205,8 +205,6 @@
 │  │  ├─ 📁 tinywhisper_top.magic.drc/
 │  │  └─ 📁 tinywhisper_top_logo_fill.magic.drc/
 │  ├─ 📁 lvs/
-│  │  ├─ 📁 tinywhisper_top.klayout.lvs/
-│  │  ├─ 📁 tinywhisper_top.magic.lvs/
 │  │  ├─ 📁 tinywhisper_top_logo_fill.klayout.lvs/
 │  │  ├─ 📁 tinywhisper_top_logo_fill.magic.lvs/
 │  │  └─ README.md
@@ -810,7 +808,7 @@ make klayout-lvs CELL=tinywhisper_top_logo_fill  # the same on the delivery GDS 
 make magic-lvs CELL=tinywhisper_top_logo_fill
 ```
 
-`make all` runs both engines on `tinywhisper_top_logo_fill`, the GDS that goes to the foundry, after the DRC. On a laptop with other runs in parallel, KLayout took 8 min at 1.4 GB on `tinywhisper_top` and 59 min at 2.8 GB on `tinywhisper_top_logo_fill`, Magic + Netgen 33 min at 1.8 GB and 35 min at 3.1 GB.
+`make all` runs both engines on `tinywhisper_top_logo_fill`, the GDS that goes to the foundry, after the DRC, and only their results are committed. On a compute server with eight runs sharing it, KLayout took 35 min and Magic + Netgen 23 min on `tinywhisper_top_logo_fill`.
 
 **Reference netlist.** `klayout-lvs-netlist` and `magic-lvs-netlist` build it with [`scripts/lvs_top.py`](scripts/lvs_top.py) from the netlists the GDS was made from, listed in [`flow/lvs/config.yaml`](flow/lvs/config.yaml), and write it to `netlist/schematic/<CELL>_klayout.cdl` and `netlist/schematic/<CELL>_magic.spice`:
 
@@ -851,11 +849,11 @@ python3 scripts/lvs_top.py netlist --engine klayout --top tinywhisper_top --cell
 sak-lvs.sh -k -J VSS,IOVSS -w /tmp/planted -s /tmp/planted.cdl -l layout/tinywhisper_top.gds.gz -c tinywhisper_top   # must exit 1
 ```
 
-A label defect is planted in the GDS instead. In the top cell of `tinywhisper_top_logo_fill`, the labels `VSS` and `IOVDD` swapped fail both engines.
+A wrong label is planted in the GDS instead, by editing a label in the top cell of `tinywhisper_top_logo_fill` in KLayout: swapping `VSS` and `IOVDD` fails both engines.
 
 **Adding a macro.** Add its powered netlist (digital) or its LVS netlists (analog) to `config.yaml`. A cell the chip instantiates that no listed netlist defines stops the script with its name.
 
-**Limits.** Since `VSS` and `IOVSS` are one net here, a metal short between them is invisible to the top-level LVS. LibreLane's DEF-based LVS keeps them apart and sees it. The top-level LVS checks the chip in `layout/`, the rebuild with the re-hardened CPU, not the `SoC4219` GDS of the March 2026 tapeout.
+**Limits.** Since `VSS` and `IOVSS` are one net here, a metal short between them is invisible to the top-level LVS, and so is a missing label on one of the two. LibreLane's DEF-based LVS keeps them apart and sees it. The top-level LVS checks the chip in `layout/`, the rebuild with the re-hardened CPU, not the `SoC4219` GDS of the March 2026 tapeout.
 
 
 ### Build Xschem PEX Symbol
@@ -1109,7 +1107,7 @@ To keep the runtime low while still covering the full toolchain, the regression 
 - Magic DRC (`sak-drc.sh -m`) runs once, as `magic-drc` of the bondpad, which passes it, so a broken Magic fails the regression. gdscheck DRC (`sak-drc.sh -g`) runs in the bondpad, RF pad and logo IP builds.
 - Only **one** logo IP (`sg13g2_ip__jku`) is regenerated. It is the only step that exercises the PNG to GDS script of the logo IPs. The other logos (`sg13g2_ip__jku_names`, `sg13g2_ip__ce`, `sg13g2_ip__ce_names`) use an identical toolchain and reuse their committed views.
 - Exactly **one** Xschem testbench (`iqmod_mfb_lpf_tb_ac_cl`) and **one** CACE parameter set (the AC VDD sweep `ac_params` of `iqmod_mfb_lpf.yaml`, no Monte Carlo) are run. Swap `ac_params` for `ac_mc_params` / `ac_mm_params` in the target to also exercise the Monte Carlo flow.
-- The top-level LVS runs last, on the chip the run built: `copy-netlist` copies the netlists of the chip run into `netlist/`, which overwrites the committed ones when the regression runs locally, and KLayout checks `tinywhisper_top`. `regression-full` checks the delivery GDS `tinywhisper_top_logo_fill` with KLayout and Magic + Netgen instead, as `make all` does, about 55 min together.
+- The top-level LVS runs last, on the chip the run built: `copy-netlist` copies the netlists of the chip run into `netlist/`, which overwrites the committed ones when the regression runs locally, and KLayout checks `tinywhisper_top`. `regression-full` checks the delivery GDS `tinywhisper_top_logo_fill` with KLayout and Magic + Netgen instead, as `make all` does, about an hour together on a compute server.
 - In the default `regression` the riscv macro is **not re-hardened**: `librelane-magicdrc` (the full RTL-to-GDS of the CPU, ≈2 h wall clock), the flows that depend on its fresh outputs (`copy-final`, the logic equivalence check `lec` with ≈10 min, the gate-level cocotb simulations `sim-gl-cocotb` and `sim-gl-sdf-cocotb` and the power estimate `sim-gl-power-cocotb` of the test `test_cpu_fibonacci_fast` (`GL_TESTS`), `generate-xspice`, which is called for consistency with the template but skips itself while the riscv RTL carries its stock settings, and the gate-level Xschem simulation `sim-gl-xschem`) and the Icarus RTL testbench (`sim-rtl-verilog`) only run in `regression-full` (`FULL_REGRESSION=1`). In the default variant the riscv macro is covered at RTL (lint + cocotb, which also exercises Icarus as its simulator), and the LibreLane flow itself is still exercised by the chip top-level `librelane-nodrc` run. `make -C macros/riscv sim-gl-cocotb GL_TESTS=` runs all eight tests on the netlist, 1 h 51 min on a laptop.
 
 The regression runs bottom-up: first the script tests, then the iqmod and riscv macros, then the top-level assembly (submodules, bondpad, RF pad, logo) and finally the chip top-level LibreLane run that integrates the macros and IP, whose two GDS `copy-gds` copies into `layout/`, then `copy-netlist` and the top-level LVS of that chip. In `regression-full`, `copy-final` copies the freshly hardened `flow/final/` views into `macros/riscv/final/`, so the logic equivalence check (`lec`), the gate-level flows and the chip top-level use the freshly built outputs. In the default `regression` the chip top-level integrates the committed views in `macros/riscv/final/` instead.
