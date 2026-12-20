@@ -1,0 +1,11 @@
+# Current view of iqmod_top: the average current into each pin (mA) per state.
+# Written by sak-current-density.py view, do not edit, write it again instead.
+cell: iqmod_top
+gds: ../../layout/iqmod_top.gds
+gds_digest: d958890639a5511653643f323493765fa43bc1de8db7faf064da0a8bffcff898
+states:
+  default:
+    source: 'testbenches/xschem/iqmod_top_tb_current.sch: average over one baseband period of a transient at mos_ff, 1.65 V and 105 C, the RF outputs into 50 Ohm'
+    pins_ma:
+      VDD: 21.0093
+      VSS: -21.0093

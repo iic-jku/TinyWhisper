@@ -1,0 +1,145 @@
+Current density of iqmod_top in layout/iqmod_top.gds (PDK ihp-sg13g2, 4.2 s)
+Limits: SG13G2 Process Specification Rev. 1.2, section 2.15 (11 years at 105 C), resistance: sg13g2_tech.lef (RPERSQ and RESISTANCE)
+Currents: flow/current_density/iqmod_top.yaml
+Black boxes: iqmod_mfb_lpf_ota_core_inv_NF10 iqmod_mfb_lpf_ota_core_inv_NF10$* iqmod_mfb_lpf_ota_core_inv_NF20 iqmod_mfb_lpf_ota_core_inv_NF20$* iqmod_mfb_lpf_ota_core_inv_NF6 iqmod_mfb_lpf_ota_core_inv_NF6$* iqmod_mfb_lpf_ota_core_spdt_switch_inv* iqmod_mfb_lpf_ota_core_spdt_switch_tg* iqmod_mfb_lpf_ota_core_tg* iqmod_mixer_se2diff_inv_NF18 iqmod_mixer_se2diff_inv_NF18$* iqmod_mixer_se2diff_inv_NF2 iqmod_mixer_se2diff_inv_NF2$* iqmod_mixer_se2diff_inv_NF54 iqmod_mixer_se2diff_inv_NF54$* iqmod_mixer_se2diff_inv_NF6 iqmod_mixer_se2diff_inv_NF6$* iqmod_mixer_se2diff_tg_* iqmod_mixer_tg* spdt_switch_inv* spdt_switch_tg*, pins as whole nets: iqmod_mfb_lpf_ota_core_inv_NF10 iqmod_mfb_lpf_ota_core_inv_NF10$* iqmod_mfb_lpf_ota_core_inv_NF20 iqmod_mfb_lpf_ota_core_inv_NF20$* iqmod_mfb_lpf_ota_core_inv_NF6 iqmod_mfb_lpf_ota_core_inv_NF6$* iqmod_mfb_lpf_ota_core_spdt_switch_inv* iqmod_mfb_lpf_ota_core_spdt_switch_tg* iqmod_mfb_lpf_ota_core_tg* iqmod_mixer_se2diff_inv_NF18 iqmod_mixer_se2diff_inv_NF18$* iqmod_mixer_se2diff_inv_NF2 iqmod_mixer_se2diff_inv_NF2$* iqmod_mixer_se2diff_inv_NF54 iqmod_mixer_se2diff_inv_NF54$* iqmod_mixer_se2diff_inv_NF6 iqmod_mixer_se2diff_inv_NF6$* iqmod_mixer_se2diff_tg_* iqmod_mixer_tg* spdt_switch_inv* spdt_switch_tg*
+Floor: 0.300 mA (one Cont), a net below it passes without geometry
+
+| Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
+|---|---|---|---|---|---|
+| VDD | 21.1250 | fail | solve (0.500 um pixels, 28764 nodes) | 2.60 | testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf20 on VDD; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf10 on VDD; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf6 on VDD; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_inv on VDD; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_tg on VDD; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf2 on VDD; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf6 on VDD; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf18 on VDD; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf54 on VDD; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_spdt_switch_inv on VDD |
+| VSS | 21.0231 | fail | solve (0.500 um pixels, 38016 nodes) | 2.63 | testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf20 on VSS; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf10 on VSS; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_inv_nf6 on VSS; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mfb_lpf_ota_core_spdt_switch_inv on VSS; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf2 on VSS; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf6 on VSS; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf18 on VSS; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_mixer_se2diff_inv_nf54 on VSS; testbenches/xschem/iqmod_top_tb_current.sch: iqmod_spdt_switch_inv on VSS |
+| voutn_I_RF | 0.8946 | pass | solve (0.500 um pixels, 10 nodes) | 0.00 | testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_I_RF |
+| voutn_Q_RF | 0.9397 | pass | solve (0.500 um pixels, 10 nodes) | 0.00 | testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutn_Q_RF |
+| voutp_I_RF | 0.9496 | pass | solve (0.500 um pixels, 10 nodes) | 0.00 | testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_I_RF |
+| voutp_Q_RF | 0.9097 | pass | solve (0.500 um pixels, 10 nodes) | 0.00 | testbenches/xschem/iqmod_top_tb_current.sch: RMS current of voutp_Q_RF |
+
+Above the limit (31):
+| Net | Layer | W (um) | Cuts | I avg (mA) | Limit (mA) | Ratio | At (um) |
+|---|---|---|---|---|---|---|---|
+| VSS | Metal5 | 2.000 | - | 10.5128 | 4.0000 | 2.63 | (335.00, 103.89) |
+| VSS | Metal5 | 2.000 | - | 10.5103 | 4.0000 | 2.63 | (327.50, 38.40) |
+| VDD | Metal3 | 1.000 | - | 5.1993 | 2.0000 | 2.60 | (221.03, 119.50) |
+| VDD | Metal3 | 1.000 | - | 5.1993 | 2.0000 | 2.60 | (221.03, 120.00) |
+| VDD | Metal3 | 1.000 | - | 5.1993 | 2.0000 | 2.60 | (222.00, 125.95) |
+| VDD | Metal3 | 1.000 | - | 5.1841 | 2.0000 | 2.59 | (221.03, 23.00) |
+| VDD | Metal3 | 1.000 | - | 5.1841 | 2.0000 | 2.59 | (221.03, 19.50) |
+| VDD | Metal3 | 1.000 | - | 5.1841 | 2.0000 | 2.59 | (222.00, 16.34) |
+| VDD | Metal3 | 1.000 | - | 5.0682 | 2.0000 | 2.53 | (221.03, 54.50) |
+| VDD | Metal3 | 1.000 | - | 5.0682 | 2.0000 | 2.53 | (224.50, 60.45) |
+| VDD | Metal3 | 1.000 | - | 5.0531 | 2.0000 | 2.53 | (221.03, 87.00) |
+| VDD | Metal3 | 1.000 | - | 5.0531 | 2.0000 | 2.53 | (228.00, 81.83) |
+| VSS | TopVia1 | - | 4 | 2.6650 | 1.4000 | 1.90 | (335.90, 103.89) |
+| VSS | TopVia1 | - | 4 | 2.6646 | 1.4000 | 1.90 | (335.90, 38.40) |
+| VDD | Metal3 | 1.500 | - | 5.1993 | 3.0000 | 1.73 | (220.00, 118.42) |
+| VDD | Metal3 | 1.500 | - | 5.1993 | 3.0000 | 1.73 | (219.00, 118.42) |
+| VDD | Metal3 | 1.500 | - | 5.1841 | 3.0000 | 1.73 | (220.50, 23.87) |
+| VDD | Metal3 | 1.500 | - | 5.1841 | 3.0000 | 1.73 | (219.00, 23.87) |
+| VDD | Metal3 | 1.500 | - | 5.0682 | 3.0000 | 1.69 | (219.00, 52.93) |
+| VDD | Metal3 | 1.500 | - | 5.0682 | 3.0000 | 1.69 | (220.50, 52.93) |
+| VDD | Metal3 | 1.500 | - | 5.0531 | 3.0000 | 1.68 | (219.50, 89.36) |
+| VSS | Metal3 | 1.420 | - | 4.5325 | 2.8400 | 1.60 | (298.35, 99.00) |
+| VSS | Metal3 | 1.420 | - | 4.5283 | 2.8400 | 1.59 | (298.35, 34.00) |
+| VSS | Metal3 | 1.420 | - | 4.4925 | 2.8400 | 1.58 | (298.35, 45.00) |
+| VSS | Metal3 | 1.420 | - | 4.4904 | 2.8400 | 1.58 | (298.35, 114.00) |
+| VSS | Metal5 | 2.000 | - | 6.1184 | 4.0000 | 1.53 | (319.50, 103.89) |
+| VSS | Metal5 | 2.000 | - | 6.1169 | 4.0000 | 1.53 | (317.50, 38.40) |
+| VSS | Metal1 | 2.000 | - | 2.0909 | 2.0000 | 1.05 | (220.52, 44.00) |
+| VSS | Metal1 | 2.000 | - | 2.0895 | 2.0000 | 1.04 | (220.52, 109.00) |
+| VSS | Metal1 | 2.000 | - | 2.0517 | 2.0000 | 1.03 | (220.52, 33.00) |
+| VSS | Metal1 | 2.000 | - | 2.0512 | 2.0000 | 1.03 | (220.52, 97.50) |
+
+Between 0.5 and 1 of the limit (20):
+| Net | Layer | W (um) | Cuts | I avg (mA) | Limit (mA) | Ratio | At (um) |
+|---|---|---|---|---|---|---|---|
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (185.50, 89.50) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (181.50, 118.27) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (182.50, 24.02) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (185.50, 52.77) |
+| VSS | Metal1 | 3.600 | - | 2.2870 | 3.6000 | 0.64 | (181.50, 38.40) |
+| VSS | Metal1 | 3.600 | - | 2.2857 | 3.6000 | 0.63 | (182.50, 103.89) |
+| VDD | Metal5 | 1.000 | - | 1.1623 | 2.0000 | 0.58 | (237.00, 16.34) |
+| VDD | Metal5 | 1.000 | - | 1.1619 | 2.0000 | 0.58 | (237.00, 125.95) |
+| VSS | Via4 | - | 12 | 0.2220 | 0.4000 | 0.56 | (325.16, 103.89) |
+| VSS | Via4 | - | 12 | 0.2219 | 0.4000 | 0.55 | (325.16, 38.40) |
+| VSS | Metal1 | 0.300 | - | 0.1906 | 0.3600 | 0.53 | (181.50, 43.12) |
+| VSS | Metal1 | 0.300 | - | 0.1905 | 0.3600 | 0.53 | (181.50, 99.16) |
+| VSS | Metal3 | 8.560 | - | 9.0229 | 17.1200 | 0.53 | (299.50, 103.89) |
+| VSS | Metal3 | 8.560 | - | 9.0229 | 17.1200 | 0.53 | (300.00, 103.89) |
+| VSS | Metal3 | 8.560 | - | 9.0207 | 17.1200 | 0.53 | (300.00, 38.40) |
+| VSS | Metal3 | 8.560 | - | 9.0207 | 17.1200 | 0.53 | (299.50, 38.40) |
+| VDD | Metal3 | 1.000 | - | 1.0386 | 2.0000 | 0.52 | (298.00, 125.95) |
+| VDD | Metal3 | 1.000 | - | 1.0386 | 2.0000 | 0.52 | (300.50, 125.95) |
+| VDD | Metal3 | 1.000 | - | 1.0361 | 2.0000 | 0.52 | (302.00, 16.34) |
+| VDD | Metal3 | 1.000 | - | 1.0361 | 2.0000 | 0.52 | (298.00, 16.34) |
+
+Worst element per net and layer:
+| Net | Layer | W (um) | Cuts | I avg (mA) | Limit (mA) | Ratio | At (um) |
+|---|---|---|---|---|---|---|---|
+| VDD | Metal3 | 1.000 | - | 5.1993 | 2.0000 | 2.60 | (221.03, 119.50) |
+| VDD | Metal1 | 1.800 | - | 1.1824 | 1.8000 | 0.66 | (185.50, 89.50) |
+| VDD | Metal5 | 1.000 | - | 1.1623 | 2.0000 | 0.58 | (237.00, 16.34) |
+| VDD | Metal2 | 1.500 | - | 1.2915 | 3.0000 | 0.43 | (181.50, 89.36) |
+| VDD | Via4 | - | 6 | 0.0871 | 0.4000 | 0.22 | (295.31, 125.95) |
+| VDD | Metal4 | 1.110 | - | 0.2605 | 2.2200 | 0.12 | (295.31, 106.00) |
+| VDD | Via3 | - | 6 | 0.0437 | 0.4000 | 0.11 | (295.31, 125.95) |
+| VDD | Via2 | - | 4 | 0.0000 | 0.4000 | 0.00 | (34.02, 31.05) |
+| VDD | TopVia1 | - | 4 | 0.0000 | 1.4000 | 0.00 | (331.65, 137.03) |
+| VSS | Metal5 | 2.000 | - | 10.5128 | 4.0000 | 2.63 | (335.00, 103.89) |
+| VSS | TopVia1 | - | 4 | 2.6650 | 1.4000 | 1.90 | (335.90, 103.89) |
+| VSS | Metal3 | 1.420 | - | 4.5325 | 2.8400 | 1.60 | (298.35, 99.00) |
+| VSS | Metal1 | 2.000 | - | 2.0909 | 2.0000 | 1.05 | (220.52, 44.00) |
+| VSS | Via4 | - | 12 | 0.2220 | 0.4000 | 0.56 | (325.16, 103.89) |
+| VSS | Metal2 | 2.000 | - | 1.9823 | 4.0000 | 0.50 | (220.52, 34.50) |
+| VSS | Metal4 | 1.110 | - | 0.7470 | 2.2200 | 0.34 | (304.66, 108.00) |
+| VSS | Via3 | - | 12 | 0.1095 | 0.4000 | 0.27 | (325.16, 103.89) |
+| VSS | Via1 | - | 21 | 0.0030 | 0.4000 | 0.01 | (30.69, 59.66) |
+| VSS | Via2 | - | 8 | 0.0000 | 0.4000 | 0.00 | (235.38, 40.08) |
+| voutn_I_RF | Via2 | - | 15 | 0.0000 | 0.4000 | 0.00 | (327.49, 93.88) |
+| voutn_Q_RF | Via2 | - | 15 | 0.0000 | 0.4000 | 0.00 | (327.49, 48.41) |
+| voutp_I_RF | Via2 | - | 15 | 0.0000 | 0.4000 | 0.00 | (327.49, 113.89) |
+| voutp_Q_RF | Via2 | - | 15 | 0.0000 | 0.4000 | 0.00 | (327.49, 28.39) |
+
+Note on VDD: fed at its 4 pin shapes in iqmod_top, each held at 0 V
+Note on VSS: fed at its 4 pin shapes in iqmod_top, each held at 0 V
+Note on VSS: 4976 cuts to device layers (contacts) fail the screen and are not in the solve, so they are not judged
+Note on voutp_I_RF: fed at its 1 pin shapes in iqmod_top, each held at 0 V
+Note on voutp_I_RF: iqmod_mixer_tg$2/v_b touch a source, their current does not flow through the metal of the net
+Note on voutn_I_RF: fed at its 1 pin shapes in iqmod_top, each held at 0 V
+Note on voutn_I_RF: iqmod_mixer_tg$2/v_b touch a source, their current does not flow through the metal of the net
+Note on voutp_Q_RF: fed at its 1 pin shapes in iqmod_top, each held at 0 V
+Note on voutp_Q_RF: iqmod_mixer_tg$2/v_b touch a source, their current does not flow through the metal of the net
+Note on voutn_Q_RF: fed at its 1 pin shapes in iqmod_top, each held at 0 V
+Note on voutn_Q_RF: iqmod_mixer_tg$2/v_b touch a source, their current does not flow through the metal of the net
+
+Static IR drop at the loads (mV, from the sources of the net):
+  VSS iqmod_mfb_lpf_ota_core_inv_NF10$2/VSS: 28.26
+  VSS iqmod_mfb_lpf_ota_core_spdt_switch_inv$3/VSS: 28.23
+  VSS spdt_switch_inv/VSS: 28.23
+  VSS iqmod_mfb_lpf_ota_core_inv_NF20$2/VSS: 28.19
+  VSS iqmod_mfb_lpf_ota_core_inv_NF6$2/VSS: 28.19
+  VSS iqmod_mixer_se2diff_inv_NF2$9/VSS: 26.79
+  VSS iqmod_mixer_se2diff_inv_NF2$8/VSS: 26.79
+  VSS iqmod_mixer_se2diff_inv_NF6$9/VSS: 26.79
+  VSS iqmod_mixer_se2diff_inv_NF6$8/VSS: 26.79
+  VSS iqmod_mixer_se2diff_inv_NF18$9/VSS: 26.79
+  VSS iqmod_mixer_se2diff_inv_NF18$8/VSS: 26.79
+  VSS iqmod_mixer_se2diff_inv_NF54$9/VSS: 26.79
+  VSS iqmod_mixer_se2diff_inv_NF54$8/VSS: 26.79
+  VDD spdt_switch_inv/VDD: 12.41
+  VDD iqmod_mfb_lpf_ota_core_spdt_switch_inv$3/VDD: 12.40
+  VDD iqmod_mfb_lpf_ota_core_spdt_switch_tg$3/VDD: 12.40
+  VDD iqmod_mfb_lpf_ota_core_inv_NF10$2/VDD: 12.40
+  VDD iqmod_mfb_lpf_ota_core_inv_NF20$2/VDD: 12.35
+  VDD iqmod_mfb_lpf_ota_core_inv_NF6$2/VDD: 12.35
+  VDD iqmod_mixer_se2diff_inv_NF2$9/VDD: 3.94
+  VDD iqmod_mixer_se2diff_inv_NF6$9/VDD: 3.94
+  VDD iqmod_mixer_se2diff_inv_NF18$9/VDD: 3.94
+  VDD iqmod_mixer_se2diff_inv_NF54$9/VDD: 3.94
+  VDD iqmod_mixer_se2diff_inv_NF2$8/VDD: 2.70
+  VDD iqmod_mixer_se2diff_inv_NF6$8/VDD: 2.69
+  VDD iqmod_mixer_se2diff_inv_NF18$8/VDD: 2.69
+  VDD iqmod_mixer_se2diff_inv_NF54$8/VDD: 2.69
+  voutp_I_RF iqmod_mixer_tg$2/v_b: 0.00
+  voutn_I_RF iqmod_mixer_tg$2/v_b: 0.00
+  voutp_Q_RF iqmod_mixer_tg$2/v_b: 0.00
+  voutn_Q_RF iqmod_mixer_tg$2/v_b: 0.00
