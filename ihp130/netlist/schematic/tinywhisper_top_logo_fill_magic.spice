@@ -5,7 +5,7 @@
 *   d07af200d55353c739c6cfda4077dfd6 macros/iqmod/netlist/schematic/iqmod_top_magic.spice
 *   8c78107899286a836913feb05c21f3be netlist/pnl/tinywhisper_top.pnl.v
 *   54e6485cb2c7ec9336763623cbfdf472 macros/riscv/final/pnl/riscv_top.pnl.v
-*   6f3a8ad219f3ae0548ee5d737017cf73 layout/tinywhisper_top_logo_fill.gds.gz
+*   4bc3e671e9398bed9459b17a63a7387f layout/tinywhisper_top_logo_fill.gds.gz
 * Changes against the inputs:
 *   tinywhisper_top: cells without devices left out: {'sg13g2_ip__bondpad_70x70': 56, 'sg13g2_ip__ce': 1, 'sg13g2_ip__ce_names': 1, 'sg13g2_ip__jku': 1, 'sg13g2_ip__jku_names': 1}
 *   tap merge: sg13g2_DCNDiode, 1 tap cards removed, ports anode cathode guard
@@ -99,7 +99,7 @@
 *   copy under the GDS name: in riscv_top, 2504 x sg13g2_tiehi called as sg13g2_tiehi$1
 *   copy under the GDS name: in riscv_top, 971 x sg13g2_xnor2_1 called as sg13g2_xnor2_1$1
 *   copy under the GDS name: in riscv_top, 452 x sg13g2_xor2_1 called as sg13g2_xor2_1$1
-*   wrapper: tinywhisper_top_logo_fill holds tinywhisper_top and has no pins
+*   wrapper: tinywhisper_top_logo_fill holds the contents of tinywhisper_top, the reference writes the chip under the wrapper's name
 
 .SUBCKT sg13g2_antennanp A VDD VSS
 XD1 VSS A dantenna l=780n w=780n m=1
@@ -56822,7 +56822,7 @@ XI2.D1 vss iovdd dpantenna l=27.78u w=1.26u m=1
 XI2.D0 vss iovdd dpantenna l=27.78u w=1.26u m=1
 .ENDS
 
-.SUBCKT tinywhisper_top clk_PAD rst_n_PAD IOVDD VSS VDD analog_PAD[7] analog_PAD[6] analog_PAD[5] analog_PAD[4] analog_PAD[3] analog_PAD[2] analog_PAD[1] analog_PAD[0] bidir_PAD[8] bidir_PAD[7] bidir_PAD[6] bidir_PAD[5] bidir_PAD[4] bidir_PAD[3] bidir_PAD[2] bidir_PAD[1] bidir_PAD[0] input_PAD[5] input_PAD[4] input_PAD[3] input_PAD[2] input_PAD[1] input_PAD[0] output_PAD[8] output_PAD[7] output_PAD[6] output_PAD[5] output_PAD[4] output_PAD[3] output_PAD[2] output_PAD[1] output_PAD[0]
+.SUBCKT tinywhisper_top_logo_fill clk_PAD rst_n_PAD IOVDD VSS VDD analog_PAD[7] analog_PAD[6] analog_PAD[5] analog_PAD[4] analog_PAD[3] analog_PAD[2] analog_PAD[1] analog_PAD[0] bidir_PAD[8] bidir_PAD[7] bidir_PAD[6] bidir_PAD[5] bidir_PAD[4] bidir_PAD[3] bidir_PAD[2] bidir_PAD[1] bidir_PAD[0] input_PAD[5] input_PAD[4] input_PAD[3] input_PAD[2] input_PAD[1] input_PAD[0] output_PAD[8] output_PAD[7] output_PAD[6] output_PAD[5] output_PAD[4] output_PAD[3] output_PAD[2] output_PAD[1] output_PAD[0]
 Xanalogs[0].analog_pad.I0.P1 analog_PAD[0] analogs[0].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[0].analog_pad.I0.P0 analog_PAD[0] analogs[0].analog_pad.I0.net2 IOVDD IOVDD sg13_hv_pmos w=133.2u l=600.0n ng=20 ad=2.531e-11 as=2.731e-11 pd=0.0001408 ps=0.0001547 m=1
 Xanalogs[0].analog_pad.I0.R0 analogs[0].analog_pad.I0.net2 IOVDD IOVDD rppd R=6.768K l=12.9u w=500n
@@ -113916,9 +113916,5 @@ Xvss_pads[5].vss_pad VDD VSS IOVDD sg13g2_IOPadVss
 Xvss_pads[6].vss_pad VDD VSS IOVDD sg13g2_IOPadVss
 Xvss_pads[7].vss_pad VDD VSS IOVDD sg13g2_IOPadVss
 Xvss_pads[8].vss_pad VDD VSS IOVDD sg13g2_IOPadVss
-.ENDS
-
-.SUBCKT tinywhisper_top_logo_fill
-Xtinywhisper_top clk_PAD rst_n_PAD IOVDD VSS VDD analog_PAD[7] analog_PAD[6] analog_PAD[5] analog_PAD[4] analog_PAD[3] analog_PAD[2] analog_PAD[1] analog_PAD[0] bidir_PAD[8] bidir_PAD[7] bidir_PAD[6] bidir_PAD[5] bidir_PAD[4] bidir_PAD[3] bidir_PAD[2] bidir_PAD[1] bidir_PAD[0] input_PAD[5] input_PAD[4] input_PAD[3] input_PAD[2] input_PAD[1] input_PAD[0] output_PAD[8] output_PAD[7] output_PAD[6] output_PAD[5] output_PAD[4] output_PAD[3] output_PAD[2] output_PAD[1] output_PAD[0] tinywhisper_top
 .ENDS
 

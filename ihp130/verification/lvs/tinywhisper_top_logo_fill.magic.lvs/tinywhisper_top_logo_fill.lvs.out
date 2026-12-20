@@ -2026,26 +2026,26 @@ w_n124_1076#                               |(no matching pin)
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13g2_IOPadVdd and sg13g2_IOPadVdd are equivalent.
-Flattening unmatched subcell sg13g2_IOPadInOut30mA in circuit tinywhisper_top (0)(9 instances)
-Flattening unmatched subcell sg13g2_DCNDiode in circuit tinywhisper_top (0)(9 instances)
-Flattening unmatched subcell sg13g2_Clamp_N15N15D in circuit tinywhisper_top (0)(9 instances)
-Flattening unmatched subcell sg13g2_DCPDiode in circuit tinywhisper_top (0)(9 instances)
-Flattening unmatched subcell sg13g2_Clamp_P15N15D in circuit tinywhisper_top (0)(9 instances)
-Flattening unmatched subcell sg13g2_IOPadAnalog in circuit tinywhisper_top (0)(8 instances)
-Flattening unmatched subcell sg13g2_DCNDiode in circuit tinywhisper_top (0)(8 instances)
-Flattening unmatched subcell sg13g2_Clamp_P20N0D in circuit tinywhisper_top (0)(8 instances)
-Flattening unmatched subcell sg13g2_DCPDiode in circuit tinywhisper_top (0)(8 instances)
-Flattening unmatched subcell sg13g2_Clamp_N20N0D in circuit tinywhisper_top (0)(8 instances)
-Flattening unmatched subcell sg13g2_IOPadOut30mA in circuit tinywhisper_top (0)(9 instances)
-Flattening unmatched subcell sg13g2_DCNDiode in circuit tinywhisper_top (0)(9 instances)
-Flattening unmatched subcell sg13g2_Clamp_N15N15D in circuit tinywhisper_top (0)(9 instances)
-Flattening unmatched subcell sg13g2_DCPDiode in circuit tinywhisper_top (0)(9 instances)
-Flattening unmatched subcell sg13g2_Clamp_P15N15D in circuit tinywhisper_top (0)(9 instances)
+Flattening unmatched subcell sg13g2_IOPadInOut30mA in circuit tinywhisper_top_logo_fill (0)(9 instances)
+Flattening unmatched subcell sg13g2_DCNDiode in circuit tinywhisper_top_logo_fill (0)(9 instances)
+Flattening unmatched subcell sg13g2_Clamp_N15N15D in circuit tinywhisper_top_logo_fill (0)(9 instances)
+Flattening unmatched subcell sg13g2_DCPDiode in circuit tinywhisper_top_logo_fill (0)(9 instances)
+Flattening unmatched subcell sg13g2_Clamp_P15N15D in circuit tinywhisper_top_logo_fill (0)(9 instances)
+Flattening unmatched subcell sg13g2_IOPadAnalog in circuit tinywhisper_top_logo_fill (0)(8 instances)
+Flattening unmatched subcell sg13g2_DCNDiode in circuit tinywhisper_top_logo_fill (0)(8 instances)
+Flattening unmatched subcell sg13g2_Clamp_P20N0D in circuit tinywhisper_top_logo_fill (0)(8 instances)
+Flattening unmatched subcell sg13g2_DCPDiode in circuit tinywhisper_top_logo_fill (0)(8 instances)
+Flattening unmatched subcell sg13g2_Clamp_N20N0D in circuit tinywhisper_top_logo_fill (0)(8 instances)
+Flattening unmatched subcell sg13g2_IOPadOut30mA in circuit tinywhisper_top_logo_fill (0)(9 instances)
+Flattening unmatched subcell sg13g2_DCNDiode in circuit tinywhisper_top_logo_fill (0)(9 instances)
+Flattening unmatched subcell sg13g2_Clamp_N15N15D in circuit tinywhisper_top_logo_fill (0)(9 instances)
+Flattening unmatched subcell sg13g2_DCPDiode in circuit tinywhisper_top_logo_fill (0)(9 instances)
+Flattening unmatched subcell sg13g2_Clamp_P15N15D in circuit tinywhisper_top_logo_fill (0)(9 instances)
 
-Class tinywhisper_top (0):  Merged 58056 parallel devices.
-Class tinywhisper_top (1):  Merged 56844 parallel devices.
+Class tinywhisper_top_logo_fill (0):  Merged 58056 parallel devices.
+Class tinywhisper_top_logo_fill (1):  Merged 56844 parallel devices.
 Subcircuit summary:
-Circuit 1: tinywhisper_top                 |Circuit 2: tinywhisper_top                 
+Circuit 1: tinywhisper_top_logo_fill       |Circuit 2: tinywhisper_top_logo_fill       
 -------------------------------------------|-------------------------------------------
 sg13g2_decap_8 (56087->1)                  |sg13g2_decap_8 (56087->1)                  
 dantenna (70->44)                          |dantenna (70->44)                          
@@ -2076,7 +2076,7 @@ Resolving symmetries by net name.
 Netlists match with 4 symmetries.
 
 Subcircuit pins:
-Circuit 1: tinywhisper_top                 |Circuit 2: tinywhisper_top                 
+Circuit 1: tinywhisper_top_logo_fill       |Circuit 2: tinywhisper_top_logo_fill       
 -------------------------------------------|-------------------------------------------
 output_PAD[0]                              |output_PAD[0]                              
 output_PAD[1]                              |output_PAD[1]                              
@@ -2115,23 +2115,6 @@ bidir_PAD[5]                               |bidir_PAD[5]
 bidir_PAD[2]                               |bidir_PAD[2]                               
 VSS                                        |VSS                                        
 VDD                                        |VDD                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes tinywhisper_top and tinywhisper_top are equivalent.
-
-Subcircuit summary:
-Circuit 1: tinywhisper_top_logo_fill       |Circuit 2: tinywhisper_top_logo_fill       
--------------------------------------------|-------------------------------------------
-tinywhisper_top (1)                        |tinywhisper_top (1)                        
-Number of devices: 1                       |Number of devices: 1                       
-Number of nets: 37                         |Number of nets: 37                         
----------------------------------------------------------------------------------------
-Netlists match uniquely.
-
-Subcircuit pins:
-Circuit 1: tinywhisper_top_logo_fill       |Circuit 2: tinywhisper_top_logo_fill       
--------------------------------------------|-------------------------------------------
-(no pins)                                  |(no pins)                                  
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes tinywhisper_top_logo_fill and tinywhisper_top_logo_fill are equivalent.
