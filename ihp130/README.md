@@ -851,6 +851,8 @@ python3 scripts/lvs_top.py netlist --engine klayout --top tinywhisper_top --cell
 sak-lvs.sh -k -J VSS,IOVSS -w /tmp/planted -s /tmp/planted.cdl -l layout/tinywhisper_top.gds.gz -c tinywhisper_top   # must exit 1
 ```
 
+A label defect is planted in the GDS instead. In the top cell of `tinywhisper_top_logo_fill`, the labels `VSS` and `IOVDD` swapped fail both engines.
+
 **Adding a macro.** Add its powered netlist (digital) or its LVS netlists (analog) to `config.yaml`. A cell the chip instantiates that no listed netlist defines stops the script with its name.
 
 **Limits.** Since `VSS` and `IOVSS` are one net here, a metal short between them is invisible to the top-level LVS. LibreLane's DEF-based LVS keeps them apart and sees it. The top-level LVS checks the chip in `layout/`, the rebuild with the re-hardened CPU, not the `SoC4219` GDS of the March 2026 tapeout.
