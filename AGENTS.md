@@ -42,7 +42,7 @@ Inside a macro, folders exist only where the macro kind needs them:
 ## Makefiles
 
 - `ihp130/`, every macro and every bondpad, RF pad or logo IP has its own `Makefile` and `README.md`. The `README.md` documents each target. Read it before changing a flow.
-- Each of these Makefiles sets `.DEFAULT_GOAL := help`, and `make help` lists every target from its `## ` comment. Give every new target a `## ` comment on the rule line and a `.PHONY:` line.
+- Each of these Makefiles sets `.DEFAULT_GOAL := help`, and `make help` lists every target from its `## ` comment. Give every new target a `## ` comment on the rule line and a `.PHONY:` line, and no comment above the rule line: what a target does and why goes into the `README.md` of its folder. A recipe line that looks wrong without its reason (a commented-out line, a `-` that ignores an exit status) carries one short comment right above it. Section headers and a one-line description above a variable stay.
 - Overridable variables use `?=` with a `# Override with: make <target> VAR=<value>` comment above them and are set on the command line, for example `CELL=<cell>`, `TB=<testbench>`, `EXT_MODE=<1|2|3>`, `WAVEFORM_VIEWER=surfer`.
 - cocotb testbenches are self-contained Python runners (`cocotb_tools.runner.get_runner`). The targets run `python3 <cell>_tb.py` in the testbench folder, with `GL=1` for gate level. The exception is `macros/riscv/testbenches/cocotb/dsmod/`, which has its own `Makefile` that includes cocotb's `Makefile.sim`.
 - Start a new macro with `make macro FROM=<macro> NAME=<name>` in `ihp130/macros/`, then follow "What Is Left to Do" in `ihp130/macros/README.md`.

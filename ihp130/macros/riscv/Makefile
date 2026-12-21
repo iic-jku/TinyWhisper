@@ -363,9 +363,6 @@ librelane-klayout: ## Open the last LibreLane run in KLayout
 
 
 # Copy Targets
-# TODO: The KLayout DRC report and the nom_slow_1p08V_125C corner are commented out because the riscv
-# LibreLane flow runs with Magic DRC only and the 1.08 V corner is disabled in flow/librelane/config.yaml.
-# Using * wildcard to ignore step numbers
 copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, DRC, LVS and manufacturability reports and the metrics of the last LibreLane run to verification/
 	rm -rf $(REPORT_DIR)/
 	mkdir -p $(REPORT_DIR)/
@@ -383,6 +380,7 @@ copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, DRC, LVS and manufact
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-openroad-stapostpnr/nom_typ_1p50V_25C/power.rpt $(REPORT_DIR)/stapostpnr_nom_typ_1p50V_25C_power.rpt
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-openroad-irdropreport/irdrop.rpt $(REPORT_DIR)/irdrop.rpt
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-magic-drc/reports/drc.magic.rpt $(REPORT_DIR)/drc.magic.rpt
+# Only after librelane or librelane-klayoutdrc: build-top runs Magic DRC only
 # 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-klayout-drc/reports/drc.klayout.json $(REPORT_DIR)/drc.klayout.json
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-netgen-lvs/reports/lvs.netgen.rpt $(REPORT_DIR)/lvs.netgen.rpt
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-misc-reportmanufacturability/manufacturability.rpt $(REPORT_DIR)/manufacturability.rpt
@@ -478,8 +476,8 @@ build-fpga: ## Build target for FPGA usage
 	@$(MAKE) -C fpga all
 .PHONY: build-fpga
 
-# TODO: `make librelane-magicdrc` is used instead of `make librelane` until the KLayout DRC issues are resolved.
 build-top: ## Build macro (run LibreLane with only Magic DRC checks, copy reports, copy final files, copy netlists, generate XSPICE model if the RTL enables it, copy render, render final GDS, and summarize the run)
+# Magic DRC only, until the KLayout DRC issues of the macro are resolved
 	$(MAKE) librelane-magicdrc
 	$(MAKE) copy-reports
 	$(MAKE) copy-final
@@ -559,7 +557,6 @@ magic-pex: ## Run Parasitic Extraction with Magic on the final GDS (usage: make 
 LEC_DIR := flow/eqy
 LEC_LIB := $(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib.gz
 
-# $(TOP).eqy reads the netlist and the Liberty file under fixed names, so lec links them next to it
 lec: ## Prove the gate-level netlist equivalent to the RTL with EQY (usage: make lec [LEC_NETLIST=<netlist>] [LEC_JOBS=<n>])
 	@if [ ! -f $(LEC_NETLIST) ]; then \
 		echo "No netlist $(LEC_NETLIST) found. Run 'make build-top' (or 'make copy-final') first."; \
@@ -596,7 +593,6 @@ lec-mutant: ## Check that lec catches a difference: change one cell and one cloc
 
 
 # Via Redundancy and Current Density Targets
-# The standard cells are black boxes: their single contacts are the library's, LibreLane's routing is what is checked
 check-via-redundancy: ## Report the single cuts whose failure opens a net of the CELL cell's final GDS, the standard cells as black boxes, a report that never fails (usage: make check-via-redundancy [CELL=<cellname>])
 	mkdir -p $(VIA_RPT_DIR)
 	sak-via-redundancy.py -w $(VIA_RPT_DIR) -b 'sg13g2_*' $(LAY_DIR)/$(CELL).gds
@@ -614,7 +610,6 @@ current-view: ## Write the current view final/current/<TOP>.yaml, the supply cur
 		--sta-power $(CURRENT_RPT) --supply VDD=$(CURRENT_VDD) --ground VSS
 .PHONY: current-view
 
-# From the view alone VDD and VSS stay unresolved, the budget spreads its current over the standard cells for the solve
 check-current-density: ## Check the DC current of the CELL cell's final GDS against the PDK limits from its budget flow/current_density/<CELL>.yaml, the current of its view spread over the standard cells (usage: make check-current-density [CELL=<cellname>])
 	mkdir -p $(CURRENT_RPT_DIR)
 	sak-current-density.py check -w $(CURRENT_RPT_DIR) -b $(CURRENT_BUDGET_DIR)/$(CELL).yaml $(LAY_DIR)/$(CELL).gds
@@ -623,14 +618,13 @@ check-current-density: ## Check the DC current of the CELL cell's final GDS agai
 
 
 # Lint, Build, Verify and Simulate All Target
-# `magic-pex` is not part of `all` yet. A full-RC extraction of the whole RISC-V macro takes hours and
-# writes a netlist far larger than the counter example of the template, so run it by hand when needed.
 all: ## Lint, build, verify and simulate the macro
 	$(MAKE) lint-verilog-all
 	$(MAKE) build-fpga
 	$(MAKE) build-top
 	$(MAKE) lec
 	$(MAKE) lec-mutant
+# An extraction of the whole macro takes hours, so PEX runs by hand
 #	$(MAKE) magic-pex
 #	$(MAKE) klayout-pex
 	$(MAKE) sim-all

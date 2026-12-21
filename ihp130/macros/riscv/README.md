@@ -550,7 +550,7 @@ make build-top
 
 ### Design Rule Check (DRC) & Layout Versus Schematic (LVS)
 
-The LibreLane flow already includes DRC and LVS checks with Magic and KLayout, and they are saved in the `verification/` folder.
+The LibreLane flow already includes DRC and LVS checks, and they are saved in the `verification/` folder. `build-top` runs `librelane-magicdrc`, so of the DRC only Magic runs, until the findings of the KLayout DRC on the macro are resolved.
 
 
 ### Build the Xschem Symbol

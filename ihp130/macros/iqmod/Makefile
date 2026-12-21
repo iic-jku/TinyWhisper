@@ -180,8 +180,6 @@ sim-view-xschem: ## Plot Xschem simulation results (usage: make sim-view-xschem 
 	SHOW_PLOTS=1 python3 $(SIM_PLOT_DIR)/$(SCRIPT).py
 .PHONY: sim-view-xschem
 
-# One CACE run per datasheet for all its parameters, so that its summary.md lists every result.
-# One parameter at a time in this order, so that the CSV in scripts/, which ac_mm_params and ac_mc_params of a datasheet both write, keeps the Monte Carlo data.
 sim-cace: ## Run CACE simulations and collect the summaries and result plots
 	cd $(CACE_DIR) && \
 	mkdir -p results/iqmod_mfb_lpf results/iqmod_mfb_lpf_ota_core && \
@@ -501,7 +499,6 @@ current-view: ## Write the current view final/current/<CELL>.yaml, the average c
 		--data $(SIM_PLOT_DIR)/data/$(CURRENT_TB).txt
 .PHONY: current-view
 
-# From the view alone VDD, VSS and the RF outputs stay unresolved, the budget gives each leaf cell type its current from CURRENT_TB
 check-current-density: ## Check the DC current of the CELL cell against the PDK limits from its budget flow/current_density/<CELL>.yaml, the currents of its leaf cells and RF outputs (usage: make check-current-density [CELL=<cellname>])
 	mkdir -p $(CURRENT_RPT_DIR)
 	sak-current-density.py check -w $(CURRENT_RPT_DIR) -b $(CURRENT_BUDGET_DIR)/$(CELL).yaml $(LAY_DIR)/$(CELL).$(_GDS_EXT)

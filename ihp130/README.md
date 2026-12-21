@@ -548,7 +548,7 @@ To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, pe
 make copy-reports
 ```
 
-This only works if the latest run completed without errors. This command is also available for the digital macros.
+This only works if the latest run completed without errors. This command is also available for the digital macros. The two lines of `copy-reports` that copy `drc.magic.rpt` and `drc.klayout.json` are commented out, since `build-top` runs `librelane-nodrc` (see [Build Top](#build-top)), and they work after `librelane`, `librelane-magicdrc` or `librelane-klayoutdrc`, which run the DRC steps.
 
 
 ### Record the Build
@@ -713,7 +713,7 @@ make build-all
 ```
 
 > [!NOTE]
-> The `make build-all` target does **not** currently call `make build-macros`: the RISC-V CPU is built with nix-shell and the top-level with the `next` IIC-OSIC-TOOLS release (see the TODO in the [Makefile](Makefile)).
+> The `make build-all` target does **not** currently call `make build-macros`: the RISC-V CPU is built with nix-shell and the top-level with the `next` IIC-OSIC-TOOLS release, for the [auto-taper patch](https://github.com/FPGA-Research/heichips25-tapeout/blob/8944926f1f49e382616fbdd150e356bbdcf23b8c/nix/disable_auto_taper.patch#L4).
 > To build specific macros, use `make build-riscv`, `make build-iqmod`, or `make build-macros` to build all enabled macros separately.
 
 This is useful if you want to rebuild the chip from scratch. Clone the repository, enter the IIC-OSIC-TOOLS environment, and run `make build-all`.
@@ -1076,7 +1076,7 @@ make check-via-redundancy      # single cuts whose failure opens a net, a report
 make check-current-density     # DC current of every wire and cut against its limit, stops above it
 ```
 
-**Via redundancy** reports the single vias and contacts that are the only connection between two parts of a net that both reach a device, a pad, a label or a black-box pin, each with a room test for a second cut. It checks the wiring of `tinywhisper_top`, every other cell is a black box of which only its pins stay.
+**Via redundancy** reports the single vias and contacts that are the only connection between two parts of a net that both reach a device, a pad, a label or a black-box pin, each with a room test for a second cut. It checks the wiring of `tinywhisper_top` with the via cells `VIA_*` that LibreLane writes. Every other cell is a black box of which only its pins stay: the macros run the check on themselves, and the IO cells, the IPs and the library cells are not the chip's own wiring.
 
 **Current density** holds the time-averaged DC current of every wire and cut against its limit: a net below the current of one contact passes, a net whose whole current fits through its narrowest wire and every single cut passes the screen, and every other net gets a resistive solve on a pixel mesh of its metal, from its pads to its loads. Its currents come from the budget [`flow/current_density/tinywhisper_top.yaml`](flow/current_density/tinywhisper_top.yaml): the cells of the chip outside the macros (the leakage of the decap cells and 25 hold buffers at the fast corner, from the library and the chip netlist, since the chip's LibreLane power report also holds riscv), the current view of `riscv`, which the macro writes with `make current-view` to `final/current/riscv_top.yaml` from the power report of its LibreLane run at the fast corner, and the leaf cells of `iqmod` with the average drain currents of [`iqmod_top_tb_current.sch`](macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch) over one baseband period at `mos_ff`, 1.65 V and 105 C, with its RF outputs into 50 Ohm. These leaf cells are black boxes whose pins are all the metal of their net inside the cell, so the check solves `iqmod` from the pads to its leaf cells, its pin stripes and rings included, and only the rails inside a leaf cell, which join the rows of abutting cells, stay unjudged. The budget also gives the four RF outputs of `iqmod` on `analog_PAD[2]` to `analog_PAD[5]` their RMS current from the same bench, held against the DC limits as a bound. A view records a digest of the macro's GDS, so the chip check refuses a view older than the macro's layout and a chip whose copy of `riscv` differs from it. For each solved net the report lists the current of each pad, its IR drop and the current at which the metal from the pad opening through its IO cell reaches its limit, and it holds the analog pad `sg13g2_IOPadAnalog` to its ratings, 27 mA on `pad` and 0.6 mA on `padres`. The budget's `ir_drop` entries limit the static IR drop at each load, the drop on `VDD` plus the rise on `VSS`, to 75 mV: 5 % of the 1.5 V core supply and half the margin to the slow STA corner at 1.35 V (see [doc/specifications.md](doc/specifications.md)). The chip check takes `riscv` as ideal inside, so it holds `riscv` to 70 mV up to its pins, and the macro's own budget holds the other 5 mV from its pins to its cells. It solves `iqmod` down to its leaf cells, so the 75 mV hold there in full. The drop along the pin stripes of `riscv` lies in neither: the chip feeds each of its 18 stripes at 15 points 75.6 um apart, so at 1.7 mA per stripe that is about 0.01 mV. The method is described in detail in the [ihp-sg13g2 template](https://github.com/iic-jku/ihp-sg13g2-ams-chip-template#via-redundancy-and-current-density).
 

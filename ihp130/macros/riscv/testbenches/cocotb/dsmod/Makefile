@@ -100,8 +100,6 @@ clean:: ## Remove all generated plots and simulator build artifacts
 	rm -rf $(RESULTS_DIR)
 .PHONY: clean
 
-# Removes only the artefacts of one DSMOD_ORDER/DSMOD_OSR combination, so that the
-# figures of the other combinations survive a single-configuration `all` run.
 clean-config: ## Remove the generated files of the current DSMOD_ORDER/DSMOD_OSR combination only
 	rm -f $(PSD_RESULTS_DIR)/dsmod_psd_ord$(DSMOD_ORDER)_osr$(DSMOD_OSR)_*.png
 	rm -f $(PSD_RESULTS_DIR)/dsmod_analog_ord$(DSMOD_ORDER)_osr$(DSMOD_OSR)_*.png

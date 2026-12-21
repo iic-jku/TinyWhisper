@@ -320,8 +320,6 @@ librelane-klayout: ## Open the last LibreLane run in KLayout
 
 
 # Copy Targets
-# The two DRC reports exist only after librelane, librelane-magicdrc or librelane-klayoutdrc, whose KLayout DRC trips on the pad ring (IHP-Open-PDK#683), so their lines stay commented out for build-top
-# Using * wildcard to ignore step numbers
 copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, LVS and manufacturability reports and the metrics of the last LibreLane run to verification/reports/
 	rm -rf $(REPORT_DIR)/
 	mkdir -p $(REPORT_DIR)/
@@ -338,6 +336,7 @@ copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, LVS and manufacturabi
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-openroad-stapostpnr/nom_typ_1p20V_25C/power.rpt $(REPORT_DIR)/stapostpnr_nom_typ_1p20V_25C_power.rpt
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-openroad-stapostpnr/nom_typ_1p50V_25C/power.rpt $(REPORT_DIR)/stapostpnr_nom_typ_1p50V_25C_power.rpt
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-openroad-irdropreport/irdrop.rpt $(REPORT_DIR)/irdrop.rpt
+# Only after librelane, librelane-magicdrc or librelane-klayoutdrc: build-top skips the DRC steps (IHP-Open-PDK#683)
 # 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-magic-drc/reports/drc.magic.rpt $(REPORT_DIR)/drc.magic.rpt
 # 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-klayout-drc/reports/drc.klayout.json $(REPORT_DIR)/drc.klayout.json
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-netgen-lvs/reports/lvs.netgen.rpt $(REPORT_DIR)/lvs.netgen.rpt
@@ -443,7 +442,6 @@ build-macros: ## Build all enabled macros (riscv and iqmod)
 	$(MAKE) build-iqmod
 .PHONY: build-macros
 
-# Reruns only ChipFinish.Logo and ChipFinish.Fill on the last LibreLane run, which has to be a complete one, for example to try another FILLER without the rest of the flow
 add-logo-fill: ## Redo the TinyWhisper logo and fill structures on the last LibreLane run and copy the GDS with logo & filler to layout/ (usage: make add-logo-fill [FILLER=<klayout|magic|gdsfill>])
 	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/ --last-run --from ChipFinish.Logo --to ChipFinish.Fill
 	rm -f $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
@@ -451,7 +449,6 @@ add-logo-fill: ## Redo the TinyWhisper logo and fill structures on the last Libr
 	gzip -n $(LAY_DIR)/$(TOP)_logo_fill.gds
 .PHONY: add-logo-fill
 
-# The flow leaves out its DRC steps, whose KLayout DRC trips on the pad ring (IHP-Open-PDK#683). The DRC targets check the GDS afterwards (klayout-drc*, gdscheck-drc* and magic-drc)
 build-top: ## Build the chip (LibreLane with logo & filler, copy reports/GDS/netlist/render, record the manifest, render final GDS, summarize the run)
 	$(MAKE) librelane-nodrc
 	$(MAKE) copy-reports
@@ -464,14 +461,12 @@ build-top: ## Build the chip (LibreLane with logo & filler, copy reports/GDS/net
 #	$(MAKE) librelane-openroad
 .PHONY: build-top
 
-# TODO: Enable `make build-macros`. For now, this is not possible: the RISC-V CPU is built with nix-shell and the
-# top-level is built with the `next` release of IIC-OSIC-TOOLS due to
-# https://github.com/FPGA-Research/heichips25-tapeout/blob/8944926f1f49e382616fbdd150e356bbdcf23b8c/nix/disable_auto_taper.patch#L4.
 build-all: ## Build the bondpad, RF pad, logos, macros and the chip top-level
 	$(MAKE) init-submodules
 	$(MAKE) build-bondpad
 	$(MAKE) build-rfpad
 	$(MAKE) build-logos
+# Off until the macros build in this flow, see Build All in README.md
 # 	$(MAKE) build-macros
 	$(MAKE) build-top
 .PHONY: build-all
@@ -517,7 +512,6 @@ gdscheck-drc: ## Run gdscheck DRC of the CELL cell (usage: make gdscheck-drc [CE
 
 
 # LVS Targets
-# The top-level LVS compares layout/<CELL>.gds.gz, $(TOP) or $(TOP)_logo_fill, with a reference netlist that scripts/lvs_top.py builds from the netlists listed in flow/lvs/config.yaml.
 klayout-lvs-netlist: ## Build the CDL reference netlist of the top-level KLayout LVS (usage: make klayout-lvs-netlist [CELL=<cellname>])
 	mkdir -p $(NET_SCH_DIR)
 	python3 $(SCRIPTS_DIR)/lvs_top.py netlist --engine klayout --top $(TOP) --cell $(CELL)
@@ -662,7 +656,6 @@ lec: ## Prove the chip netlist equivalent to the RTL with EQY, the macros and th
 
 
 # Via Redundancy and Current Density Targets
-# Every cell but the chip's own wiring (TOP and its VIA_* cells) is a black box, the macros, IPs and library cells have checks of their own
 check-via-redundancy: ## Report the single cuts whose failure opens a net in the wiring of the TOP cell with logo and filler, a report that never fails
 	mkdir -p $(VIA_RPT_DIR)
 	sak-via-redundancy.py -w $(VIA_RPT_DIR) -b '*' -k 'VIA_*' -k '$(TOP)' $(LAY_DIR)/$(TOP)_logo_fill.gds.gz

@@ -80,8 +80,6 @@ sim-all: ## Simulate the macro
 
 
 # Simulate All Target
-# This macro is schematic-only (ideal LC band-pass filter used for system-level simulations),
-# so there are no build or verification targets.
 all: ## Simulate the macro
 	$(MAKE) sim-all
 .PHONY: all
