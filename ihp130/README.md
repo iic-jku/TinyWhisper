@@ -309,7 +309,7 @@ At the top level, `make all` runs nine steps in this order:
 3. `lec` proves the chip netlist of this build equivalent to the RTL (see [Logic Equivalence Check (LEC)](#logic-equivalence-check-lec)).
 4. `check-macro-xor` compares each macro and IP block in the chip GDS with the GDS it comes from (see [Check the Macros in the Chip GDS](#check-the-macros-in-the-chip-gds)).
 5. `klayout-drc-regular` (the sign-off deck) and `gdscheck-drc-regular` run the DRC of the final `tinywhisper_top_logo_fill` GDS. A violation stops `make all`, and gdscheck reports violations on this chip (see [Design Rule Check (DRC)](#design-rule-check-drc)). `magic-drc` is left out until its findings on the chip are resolved.
-6. `check-via-redundancy` reports the single cuts whose failure opens a net, and `check-current-density` checks the DC current of the wires and vias against the PDK limits, which stops `make all` above a limit (see [Via Redundancy and Current Density](#via-redundancy-and-current-density)).
+6. `check-via-redundancy` reports the single cuts whose failure opens a net, and `check-current-density` checks the DC current of the wires and vias against the PDK limits, which stops `make all` above a limit (see [Via Redundancy and Current Density](#via-redundancy-and-current-density)). The chip fails the current density check on its committed layout until #57 is fixed.
 7. `klayout-lvs` and `magic-lvs` run the top-level LVS on the final `tinywhisper_top_logo_fill` GDS at transistor level, pad names included (see [Top-Level Layout Versus Schematic (LVS)](#top-level-layout-versus-schematic-lvs)). A mismatch stops `make all`.
 8. `sim-all` runs the top-level RTL and gate-level simulations on the netlists produced by this build. Its line in `make all` is commented out at the moment, so run it on its own.
 9. `bondplan` generates the bonding diagram, the bondwires, and the pin table.
@@ -1126,7 +1126,7 @@ make dashboard
 
 ### Build, Verify and Simulate All
 
-Runs `build-all` first, followed by the regular KLayout and gdscheck DRC of the final `tinywhisper_top_logo_fill`, then the via redundancy and current density checks, then the top-level LVS of `tinywhisper_top_logo_fill` with KLayout and with Magic + Netgen, then the chip simulations (`sim-all`, commented out at the moment) and finally generates the bondplan (`bondplan`). A violation in the DRC, a mismatch in the LVS or a current above its limit stops the flow, see [Design Rule Check (DRC)](#design-rule-check-drc), [Top-Level Layout Versus Schematic (LVS)](#top-level-layout-versus-schematic-lvs) and [Via Redundancy and Current Density](#via-redundancy-and-current-density):
+Runs `lint-verilog` first, then `build-all`, the logic equivalence check `lec` of the chip netlist and `check-macro-xor`, followed by the regular KLayout and gdscheck DRC of the final `tinywhisper_top_logo_fill`, then the via redundancy and current density checks, then the top-level LVS of `tinywhisper_top_logo_fill` with KLayout and with Magic + Netgen, then the chip simulations (`sim-all`, commented out at the moment) and finally generates the bondplan (`bondplan`). A violation in the DRC, a mismatch in the LVS or a current above its limit stops the flow, see [Design Rule Check (DRC)](#design-rule-check-drc), [Top-Level Layout Versus Schematic (LVS)](#top-level-layout-versus-schematic-lvs) and [Via Redundancy and Current Density](#via-redundancy-and-current-density):
 
 ```sh
 make all
