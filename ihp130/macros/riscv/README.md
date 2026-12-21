@@ -142,6 +142,7 @@
 │  ├─ *.rpt
 │  ├─ metrics.csv
 │  ├─ metrics.json
+│  ├─ run_summary.txt
 │  └─ stat.rpt
 ├─ Makefile
 └─ README.md
@@ -172,7 +173,7 @@ $ make librelane
 Makefile:23: *** PDK is "ihp-sg13cmos5l", but this macro needs "ihp-sg13g2". Run `sak-pdk ihp-sg13g2` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
 ```
 
-The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
+The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK, and so is `run-summary`, which reads only the LibreLane run. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
 
 Switch the PDK with `sak-pdk ihp-sg13g2`, which also sets `PDKPATH`, `KLAYOUT_PATH`, `SPICE_USERINIT_DIR` and `STD_CELL_LIBRARY`. To run a single target against another PDK anyway, pass an empty `REQUIRED_PDK`:
 
@@ -442,6 +443,17 @@ make copy-reports
 This only works if at least one LibreLane run exists in `flow/librelane/runs/` and the latest run completed without errors.
 
 
+### Summarize the Run
+
+To summarize the latest LibreLane run with `sak-run-summary.py` in `verification/run_summary.txt` (setup and hold slack per corner, the DRC, LVS, antenna and routing counts, the area, the slowest steps and the final views), run:
+
+```sh
+make run-summary
+```
+
+It fails on a non-zero count, on a setup or hold violation and on a run that wrote no final metrics. A `-` instead of a count means that the run skipped that check (`librelane-magicdrc` skips the KLayout DRC), so a run that LibreLane's `--to` stopped early can pass. `make build-top` runs it last, on the complete run it has just made, so the outputs of a failing run are copied before it stops. `make copy-reports` deletes `verification/` first, so run `run-summary` after it. `--max 0` lists every step, so the slowest steps are those of the whole run and not of its first 20.
+
+
 ### Copy the Final Views
 
 To copy the final `gds`, `lef`, `lib`, `nl`, `pnl`, `sdc`, `sdf`, `spef`, and `vh` view folders from `flow/final/` into `final/`, run:
@@ -523,7 +535,7 @@ make -C fpga BOARD=<board> all          # the whole flow on another board
 
 ### Build Top
 
-To build the macro with LibreLane, copy its reports, copy the final output files, copy netlists, copy the render, and render the final GDS, run:
+To build the macro with LibreLane, copy its reports, copy the final output files, copy netlists, copy the render, render the final GDS, and summarize the run, run:
 
 ```sh
 make build-top

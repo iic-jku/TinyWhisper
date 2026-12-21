@@ -15,7 +15,7 @@ TOP = riscv_top
 REQUIRED_PDK ?= ihp-sg13g2
 
 # Goals that do not read the PDK
-PDK_FREE_GOALS = help clean
+PDK_FREE_GOALS = help clean run-summary
 
 ifneq ($(REQUIRED_PDK),)
 ifneq ($(filter-out $(PDK_FREE_GOALS),$(or $(MAKECMDGOALS),$(.DEFAULT_GOAL))),)
@@ -178,7 +178,7 @@ help: ## Show this help message
 	@echo 'LEC_NETLIST selects the netlist for lec (default: final/nl/$(TOP).nl.v).'
 	@echo 'LEC_JOBS sets the partitions lec proves in parallel (default: 4).'
 	@echo 'FORCE=1 lets symbol-gl overwrite an existing symbol instead of refusing.'
-	@echo 'REQUIRED_PDK defaults to $(REQUIRED_PDK). Every target except help and clean aborts if $$PDK differs.'
+	@echo 'REQUIRED_PDK defaults to $(REQUIRED_PDK). Every target except help, clean and run-summary aborts if $$PDK differs.'
 .PHONY: help
 # ================================================================================================
 
@@ -371,6 +371,11 @@ copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, DRC, LVS and manufact
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/final/metrics.csv $(REPORT_DIR)/metrics.csv
 .PHONY: copy-reports
 
+run-summary: ## Summarize the last LibreLane run (timing, checks, area, step run times) in verification/run_summary.txt with sak-run-summary.py, fails on a finding
+	mkdir -p $(REPORT_DIR)/
+	sak-run-summary.py --max 0 $(LIBRELANE_DIR)/runs/${RUN_TAG} > $(REPORT_DIR)/run_summary.txt; status=$$?; cat $(REPORT_DIR)/run_summary.txt; exit $$status
+.PHONY: run-summary
+
 copy-final: ## Copy final output gds, lef, lib, nl, pnl, sdc, sdf, spef, and vh folders from the last LibreLane run to final/
 	rm -rf $(FINAL_DIR)/
 	mkdir -p $(FINAL_DIR)/
@@ -455,7 +460,7 @@ build-fpga: ## Build target for FPGA usage
 .PHONY: build-fpga
 
 # TODO: `make librelane-magicdrc` is used instead of `make librelane` until the KLayout DRC issues are resolved.
-build-top: ## Build macro (run LibreLane with only Magic DRC checks, copy reports, copy final files, copy netlists, generate XSPICE model if the RTL enables it, copy render, and render final GDS)
+build-top: ## Build macro (run LibreLane with only Magic DRC checks, copy reports, copy final files, copy netlists, generate XSPICE model if the RTL enables it, copy render, render final GDS, and summarize the run)
 	$(MAKE) librelane-magicdrc
 	$(MAKE) copy-reports
 	$(MAKE) copy-final
@@ -463,6 +468,7 @@ build-top: ## Build macro (run LibreLane with only Magic DRC checks, copy report
 	$(MAKE) generate-xspice
 	$(MAKE) copy-render
 	$(MAKE) render-gds
+	$(MAKE) run-summary
 #	$(MAKE) librelane-openroad
 .PHONY: build-top
 # ================================================================================================

@@ -11,7 +11,7 @@ When adding or reorganizing a macro, mirror the template layout and its per-macr
 
 - Run every flow inside the IIC-OSIC-TOOLS container (https://github.com/iic-jku/IIC-OSIC-TOOLS), tag `2026.12` or later (`README.md`), whose SAK scripts `check-via-redundancy` and `check-current-density` need. CI uses `hpretl/iic-osic-tools:latest`.
 - The PDK is `ihp-sg13g2`. `.designinit` exports `PDK` and the related variables, and `sak-pdk ihp-sg13g2` switches a running shell.
-- The chip, macro and IP Makefiles check `$PDK` when they are parsed: every target except `help` and the clean targets aborts if it is not `ihp-sg13g2`. Fix the PDK instead of passing `REQUIRED_PDK=`. A new target that does not read the PDK goes into `PDK_FREE_GOALS`, every other target inherits the guard.
+- The chip, macro and IP Makefiles check `$PDK` when they are parsed: every target except `help`, the clean targets and `run-summary` aborts if it is not `ihp-sg13g2`. Fix the PDK instead of passing `REQUIRED_PDK=`. A new target that does not read the PDK goes into `PDK_FREE_GOALS`, every other target inherits the guard.
 - After cloning, run `make init-submodules` in `ihp130/`. It fetches `ihp130/flow/artistic` (ArtistIC) and the two submodules under `software/c_toolchain/`.
 
 ## Repository layout
@@ -65,7 +65,7 @@ make -C macros/iqmod sim-xschem TB=iqmod_mfb_lpf_tb_ac_cl   # one Xschem/ngspice
 make -C macros/iqmod klayout-verify CELL=iqmod_top  # KLayout DRC, LVS, PEX
 make -C macros/iqmod magic-verify CELL=iqmod_top    # Netgen LVS, Magic PEX, its DRC is commented out
 make -C macros/iqmod gdscheck-drc CELL=iqmod_top    # gdscheck DRC
-make build-top                                      # chip LibreLane run with logo and fill, copy-back of both GDS, render
+make build-top                                      # chip LibreLane run with logo and fill, copy-back of both GDS, render, run summary
 make add-logo-fill FILLER=gdsfill                   # redo only logo and fill on the last LibreLane run (FILLER: klayout, magic or gdsfill)
 make klayout-lvs CELL=tinywhisper_top_logo_fill     # top-level KLayout LVS of the delivery GDS, up to an hour
 make magic-lvs CELL=tinywhisper_top_logo_fill       # the same with Magic + Netgen, about 35 min
