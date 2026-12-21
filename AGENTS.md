@@ -54,6 +54,7 @@ Run from `ihp130/`. These are the narrow targets for checking a change. The risc
 
 ```sh
 make help                                           # targets of the chip Makefile
+make lint-verilog                                   # Verilator lint of the chip RTL against the IO cells and the macro stubs
 make sim-rtl-cocotb                                 # chip RTL simulation (cocotb, Icarus)
 make sim-gl-cocotb                                  # chip gate-level simulation
 make sim-gl-power-cocotb                            # OpenSTA power of the chip from the gate-level cocotb waveform

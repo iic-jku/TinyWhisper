@@ -142,6 +142,13 @@ FLOW_FINAL_DIR  		:= flow/final
 # LibreLane loads the chip finishing steps ChipFinish.Logo and ChipFinish.Fill as a plugin from PYTHONPATH
 LIBRELANE = PYTHONPATH="$(MAKEFILE_DIR)/$(LIBRELANE_DIR)/plugins$${PYTHONPATH:+:$$PYTHONPATH}" librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk
 
+# Pad and macro Verilog views the lint needs beside rtl/
+PAD_VERILOG     		:= $(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_io/verilog/sg13g2_io.v
+LINT_VERILOG_FILES		:= $(SRC_DIR)/tinywhisper_top.sv $(SRC_DIR)/tinywhisper_core.sv \
+	$(MACROS_DIR)/riscv/final/vh/riscv_top.vh $(MACROS_DIR)/iqmod/final/vh/iqmod_top.vh \
+	$(IP_DIR)/sg13g2_ip__jku/final/vh/sg13g2_ip__jku.vh $(IP_DIR)/sg13g2_ip__jku_names/final/vh/sg13g2_ip__jku_names.vh \
+	$(IP_DIR)/sg13g2_ip__ce/final/vh/sg13g2_ip__ce.vh $(IP_DIR)/sg13g2_ip__ce_names/final/vh/sg13g2_ip__ce_names.vh
+
 
 # Help Target
 help: ## Show this help message
@@ -185,6 +192,16 @@ open: ## Open the design files of this folder in the sak-open.py file browser (n
 init-submodules: ## Initialize and update git submodules (e.g. ihp130/flow/artistic)
 	git -C $(MAKEFILE_DIR)/.. -c safe.directory='*' submodule update --init
 .PHONY: init-submodules
+# ================================================================================================
+
+
+# Lint Target
+lint-verilog: ## Lint the chip RTL with Verilator against the IO cells and the macro stubs, with and without the power pins
+	bb=$$(mktemp --suffix=_bb.v) && trap 'rm -f '"$$bb" EXIT && \
+	yosys -q -p "read_verilog -lib $(PAD_VERILOG); write_verilog -blackboxes $$bb" && \
+	verilator --lint-only -Wall --top-module $(TOP) -DUSE_POWER_PINS $(SRC_DIR)/lint_waivers.vlt $(LINT_VERILOG_FILES) $$bb && \
+	verilator --lint-only -Wall -Wno-PINMISSING --top-module $(TOP) $(SRC_DIR)/lint_waivers.vlt $(LINT_VERILOG_FILES) $$bb
+.PHONY: lint-verilog
 # ================================================================================================
 
 
@@ -628,7 +645,8 @@ dashboard: ## Build the chip dashboard doc/dashboard.html from the committed sim
 
 
 # Build, Verify, Simulate and Package All Target
-all: ## Build, verify, simulate and package the whole chip
+all: ## Lint, build, verify, simulate and package the whole chip
+	$(MAKE) lint-verilog
 	$(MAKE) build-all
 # Magic stops on the foundry cells of the chip, so its DRC stays out until they are clean
 #	$(MAKE) magic-drc CELL=$(TOP)
@@ -717,6 +735,7 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(IP_DIR)/sg13g2_ip__bondpad_70x70 magic-drc
 	$(MAKE) build-rfpad
 	$(MAKE) -C $(IP_DIR)/sg13g2_ip__jku all
+	$(MAKE) lint-verilog
 # 	librelane-nodrc: full RTL-to-GDS. DRC is skipped for runtime.
 	$(MAKE) librelane-nodrc
 # 	Both GDS of the run into layout/, over the committed ones.
