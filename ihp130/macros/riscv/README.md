@@ -336,6 +336,8 @@ Every delay in the SDF file is a `min:typ:max` triple, and `SDF_TRIPLE` selects 
 
 A clean log does not prove that the delays arrived. Check one path in the waveform `testbenches/cocotb/riscv_top/sim_build/riscv_top_sdf.fst`: the time from an edge of `clk` to the pin `CLK` of a flip-flop equals the sum of the `IOPATH` and `INTERCONNECT` delays along its clock path in the SDF file, each rounded to the 10 ps of the cell models (`` `timescale 1ns/10ps ``).
 
+`make sim-gl-sdf-cocotb-overclock` checks without a waveform that the cell delays arrived. It does not see the wire delays of `-ginterconnect`: the cell delays alone fail the timed run at that period, so it also passes without them. At a clock period of `OVERCLOCK_PERIOD_NS` (0.5 ns), far below the delays of the netlist, the netlist without delays has to pass the testbench and the timed simulation has to fail it, with a failed test in `sim_build/results.xml`. A timed run whose SDF file was not annotated passes at any period, so the target fails on it. On `riscv_top` the netlist without delays passes `test_cpu_fibonacci_fast` at 0.5 ns in 23 s, and the timed run at the typical corner fails it after 21 min. The test runs a fixed number of cycles, so a longer period does not shorten it. `sim-all` runs it before `sim-gl-sdf-cocotb`, so the waveform `riscv_top_sdf.fst` it leaves behind is the one of the regular timed run.
+
 In the netlist the clock tree delays the clock at every flip-flop, and an output follows the clock edge only after its clock-to-output delay. An input that changes at the rising edge of `clk` can reach a flip-flop before its clock does and be captured one cycle early, and an output sampled shortly after the edge can still show its old value, which the RTL never shows. The tests therefore release `reset` and step the bus models at the falling edge.
 
 #### Gate-Level Power Estimation
@@ -389,9 +391,10 @@ This executes the following targets in order:
 3. `sim-rtl-verilog` (default: `riscv_top`)
 4. `sim-rtl-cocotb` (default: `riscv_top`)
 5. `sim-gl-cocotb` (default: `riscv_top`)
-6. `sim-gl-sdf-cocotb` (default: `riscv_top`)
-7. `sim-gl-power-cocotb` (`riscv_top`)
-8. `sim-gl-xschem` (default: `riscv_top`)
+6. `sim-gl-sdf-cocotb-overclock` (default: `riscv_top`)
+7. `sim-gl-sdf-cocotb` (default: `riscv_top`)
+8. `sim-gl-power-cocotb` (`riscv_top`)
+9. `sim-gl-xschem` (default: `riscv_top`)
 
 > [!NOTE]
 > The `sim-view-verilog` and `sim-view-cocotb` targets are intentionally **not** called by `sim-all`.

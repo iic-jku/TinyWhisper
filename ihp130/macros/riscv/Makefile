@@ -155,7 +155,7 @@ _COCOTB_FST = $(COCOTB_DIR)/$(CELL)/sim_build/$(if $(filter verilator,$(SIM)),du
 
 # Help Target
 help: ## Show this help message
-	@echo 'Usage: make <target> [CELL=<cellname>] [EXT_MODE=<1|2|3>] [KPEX_REDUCE=<none|floating|ticer>] [PEX_SUB_NET=<net>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>] [WAVEFORM_VIEWER=<gtkwave|surfer>] [SIM=<icarus|verilator>] [GL_TESTS=<regex>] [SDF_CORNER=<corner>] [SDF_TRIPLE=<min|typ|max>] [TB=<testbenchname>] [DSMOD_TARGET=<all|all_runs>] [DSMOD_TARGET_SIM_ALL=<all|all_runs>] [OPEN_ARGS=<options>] [FORCE=1]'
+	@echo 'Usage: make <target> [CELL=<cellname>] [EXT_MODE=<1|2|3>] [KPEX_REDUCE=<none|floating|ticer>] [PEX_SUB_NET=<net>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>] [WAVEFORM_VIEWER=<gtkwave|surfer>] [SIM=<icarus|verilator>] [GL_TESTS=<regex>] [SDF_CORNER=<corner>] [SDF_TRIPLE=<min|typ|max>] [OVERCLOCK_PERIOD_NS=<ns>] [TB=<testbenchname>] [DSMOD_TARGET=<all|all_runs>] [DSMOD_TARGET_SIM_ALL=<all|all_runs>] [OPEN_ARGS=<options>] [FORCE=1]'
 	@echo ''
 	@echo 'Available targets:'
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-20s %s\n", $$1, $$2}'
@@ -168,9 +168,10 @@ help: ## Show this help message
 	@echo 'KPEX_REDUCE defaults to ticer. Sets the RC network reduction of klayout-pex in EXT_MODE=3 (none|floating|ticer).'
 	@echo 'WAVEFORM_VIEWER defaults to gtkwave. Use surfer to launch Surfer instead.'
 	@echo 'SIM selects the simulator of sim-rtl-cocotb, icarus (default) or verilator, and the waveform that sim-view-cocotb opens. The gate-level runs need icarus.'
-	@echo 'GL_TESTS selects the cocotb tests of sim-gl-cocotb, sim-gl-sdf-cocotb and sim-gl-power-cocotb by a regular expression (default: $(GL_TESTS)).'
+	@echo 'GL_TESTS selects the cocotb tests of sim-gl-cocotb, sim-gl-sdf-cocotb, sim-gl-sdf-cocotb-overclock and sim-gl-power-cocotb by a regular expression (default: $(GL_TESTS)).'
 	@echo 'SDF_CORNER selects the LibreLane corner of the SDF file for sim-gl-sdf-cocotb (default: $(SDF_CORNER)).'
 	@echo 'SDF_TRIPLE selects the min, typ or max value of each SDF delay for sim-gl-sdf-cocotb (default: typ).'
+	@echo 'OVERCLOCK_PERIOD_NS sets the clock period of sim-gl-sdf-cocotb-overclock in ns (default: $(OVERCLOCK_PERIOD_NS)).'
 	@echo 'TB selects the Xschem testbench for sim-gl-xschem (default: <CELL>_tb_tran).'
 	@echo 'DSMOD_TARGET selects the dsmod cocotb target for sim-rtl-cocotb CELL=dsmod (default all = baseline ORDER=2/OSR=64).'
 	@echo 'DSMOD_TARGET_SIM_ALL is the same for sim-all and all (default all_runs = every order/OSR figure, takes hours).'
@@ -218,6 +219,9 @@ SDF_CORNER ?= nom_typ_1p50V_25C
 # Value of each min:typ:max delay in the SDF file for sim-gl-sdf-cocotb (iverilog -T)
 # Override with: make sim-gl-sdf-cocotb SDF_TRIPLE=<min|typ|max>
 SDF_TRIPLE ?= typ
+# Clock period of sim-gl-sdf-cocotb-overclock in ns, far below the delays of the netlist (default: 0.5)
+# Override with: make sim-gl-sdf-cocotb-overclock OVERCLOCK_PERIOD_NS=<ns>
+OVERCLOCK_PERIOD_NS ?= 0.5
 # Simulator of sim-rtl-cocotb, also selects the waveform of sim-view-cocotb (default: icarus)
 # Override with: make <target> SIM=<icarus|verilator>
 SIM ?= icarus
@@ -254,6 +258,20 @@ sim-gl-cocotb: ## Run gate-level simulation of CELL cell with cocotb (usage: mak
 sim-gl-sdf-cocotb: ## Run timed gate-level simulation of CELL cell with cocotb and the SDF delays of one corner (usage: make sim-gl-sdf-cocotb [CELL=<cellname>] [GL_TESTS=<regex>] [SDF_CORNER=<corner>] [SDF_TRIPLE=<min|typ|max>])
 	cd $(COCOTB_DIR)/$(CELL) && GL=1 SDF=1 SDF_CORNER=$(SDF_CORNER) SDF_TRIPLE=$(SDF_TRIPLE) COCOTB_TEST_FILTER='$(GL_TESTS)' python3 $(CELL)_tb.py
 .PHONY: sim-gl-sdf-cocotb
+
+sim-gl-sdf-cocotb-overclock: ## Check that the timed gate-level simulation applies the SDF delays: at OVERCLOCK_PERIOD_NS it has to fail where the netlist without delays passes (usage: make sim-gl-sdf-cocotb-overclock [CELL=<cellname>] [GL_TESTS=<regex>] [SDF_CORNER=<corner>] [SDF_TRIPLE=<min|typ|max>] [OVERCLOCK_PERIOD_NS=<ns>])
+	cd $(COCOTB_DIR)/$(CELL) && GL=1 CLK_PERIOD_NS=$(OVERCLOCK_PERIOD_NS) COCOTB_TEST_FILTER='$(GL_TESTS)' python3 $(CELL)_tb.py
+	rm -f $(COCOTB_DIR)/$(CELL)/sim_build/results.xml
+	@if (cd $(COCOTB_DIR)/$(CELL) && GL=1 SDF=1 SDF_CORNER=$(SDF_CORNER) SDF_TRIPLE=$(SDF_TRIPLE) CLK_PERIOD_NS=$(OVERCLOCK_PERIOD_NS) COCOTB_TEST_FILTER='$(GL_TESTS)' python3 $(CELL)_tb.py); then \
+		echo "sim-gl-sdf-cocotb-overclock: FAIL, the timed simulation passed at $(OVERCLOCK_PERIOD_NS) ns, so the SDF delays did not reach it"; \
+		exit 1; \
+	elif grep -q '<failure' $(COCOTB_DIR)/$(CELL)/sim_build/results.xml 2>/dev/null; then \
+		echo "sim-gl-sdf-cocotb-overclock: PASS, the timed simulation failed at $(OVERCLOCK_PERIOD_NS) ns"; \
+	else \
+		echo "sim-gl-sdf-cocotb-overclock: FAIL, the timed simulation stopped before a test failed"; \
+		exit 1; \
+	fi
+.PHONY: sim-gl-sdf-cocotb-overclock
 
 # Inputs of sim-gl-power-cocotb: the final views at DEFAULT_CORNER of flow/librelane/config.yaml (nom_typ_1p50V_25C)
 POWER_LIBS        := $(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p50V_25C.lib.gz
@@ -299,12 +317,13 @@ sim-gl-xschem: ## Run gate-level simulation of CELL cell with Xschem in batch mo
 	cd $(XSCHEM_TB_DIR)/simulations && ngspice -b $(TB).spice
 .PHONY: sim-gl-xschem
 
-sim-all: ## Simulate the macro (RTL Verilog + RTL/GL/timed GL cocotb + GL cocotb power + GL Xschem for riscv_top)
+sim-all: ## Simulate the macro (RTL Verilog + RTL/GL/timed GL cocotb and its overclock check + GL cocotb power + GL Xschem for riscv_top)
 	$(MAKE) sim-rtl-verilog CELL=dsmod
 	$(MAKE) sim-rtl-cocotb CELL=dsmod DSMOD_TARGET=$(DSMOD_TARGET_SIM_ALL)
 	$(MAKE) sim-rtl-verilog
 	$(MAKE) sim-rtl-cocotb
 	$(MAKE) sim-gl-cocotb
+	$(MAKE) sim-gl-sdf-cocotb-overclock
 	$(MAKE) sim-gl-sdf-cocotb
 	$(MAKE) sim-gl-power-cocotb
 	$(MAKE) sim-gl-xschem
