@@ -57,6 +57,7 @@ tb/a.out
 /ihp130/netlist/schematic/tinywhisper_top_magic.spice
 /ihp130/verification/lvs/tinywhisper_top.klayout.lvs/
 /ihp130/verification/lvs/tinywhisper_top.magic.lvs/
+/ihp130/verification/xor/
 /ihp130/doc/AMS
 /ihp130/doc/klayout/pex.zip
 /ihp130/doc/klayout/ue_dcic_part2_v12.pdf

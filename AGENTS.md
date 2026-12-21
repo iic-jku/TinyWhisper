@@ -68,6 +68,7 @@ make -C macros/iqmod magic-verify CELL=iqmod_top    # Netgen LVS, Magic PEX, its
 make -C macros/iqmod gdscheck-drc CELL=iqmod_top    # gdscheck DRC
 make build-top                                      # chip LibreLane run with logo and fill, manifest, copy-back of both GDS, render, run summary
 make add-logo-fill FILLER=gdsfill                   # redo only logo and fill on the last LibreLane run (FILLER: klayout, magic or gdsfill)
+make check-macro-xor                                # XOR of each macro and IP block in the chip GDS against its own GDS
 make klayout-lvs CELL=tinywhisper_top_logo_fill     # top-level KLayout LVS of the delivery GDS, up to an hour
 make magic-lvs CELL=tinywhisper_top_logo_fill       # the same with Magic + Netgen, about 35 min
 make regression                                     # tool/flow smoke test, reuses the committed riscv views, overwrites the committed chip GDS and netlists
