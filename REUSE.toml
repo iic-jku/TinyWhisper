@@ -63,7 +63,7 @@ SPDX-FileCopyrightText = "2025-2026 The TinyWhisper Team"
 SPDX-License-Identifier = "Apache-2.0 WITH SHL-2.1"
 
 [[annotations]]
-path = ["ihp130/macros/*/verification/*.rpt", "ihp130/macros/*/flow/librelane/pin_order.cfg", "ihp130/macros/*/fpga/README.md"]
+path = ["ihp130/macros/*/verification/*", "ihp130/macros/*/flow/librelane/pin_order.cfg", "ihp130/macros/*/fpga/README.md"]
 SPDX-FileCopyrightText = "2025-2026 The TinyWhisper Team"
 SPDX-License-Identifier = "Apache-2.0 WITH SHL-2.1"
 

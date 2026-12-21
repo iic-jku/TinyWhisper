@@ -140,6 +140,8 @@
 │     └─ xschemrc
 ├─ 📁 verification/
 │  ├─ *.rpt
+│  ├─ metrics.csv
+│  ├─ metrics.json
 │  └─ stat.rpt
 ├─ Makefile
 └─ README.md
@@ -431,7 +433,7 @@ make librelane-klayout
 
 ### Copy Important Reports
 
-To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, Magic DRC results, LVS report, and manufacturability report from the latest run into `verification/`, run:
+To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, Magic DRC results, LVS report, manufacturability report, and the metrics of the run (`metrics.json` and `metrics.csv`, every count, slack and area the flow measured) from the latest run into `verification/`, run:
 
 ```sh
 make copy-reports
