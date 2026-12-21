@@ -65,7 +65,7 @@ make -C macros/iqmod sim-xschem TB=iqmod_mfb_lpf_tb_ac_cl   # one Xschem/ngspice
 make -C macros/iqmod klayout-verify CELL=iqmod_top  # KLayout DRC, LVS, PEX
 make -C macros/iqmod magic-verify CELL=iqmod_top    # Netgen LVS, Magic PEX, its DRC is commented out
 make -C macros/iqmod gdscheck-drc CELL=iqmod_top    # gdscheck DRC
-make build-top                                      # chip LibreLane run with logo and fill, copy-back of both GDS, render, run summary
+make build-top                                      # chip LibreLane run with logo and fill, manifest, copy-back of both GDS, render, run summary
 make add-logo-fill FILLER=gdsfill                   # redo only logo and fill on the last LibreLane run (FILLER: klayout, magic or gdsfill)
 make klayout-lvs CELL=tinywhisper_top_logo_fill     # top-level KLayout LVS of the delivery GDS, up to an hour
 make magic-lvs CELL=tinywhisper_top_logo_fill       # the same with Magic + Netgen, about 35 min
