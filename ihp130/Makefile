@@ -683,9 +683,9 @@ dashboard: ## Build the chip dashboard doc/dashboard.html from the committed sim
 
 
 # Build, Verify, Simulate and Package All Target
-all: ## Lint, build, verify, simulate and package the whole chip
-	$(MAKE) lint-verilog
+all: ## Build, lint, verify, simulate and package the whole chip
 	$(MAKE) build-all
+	$(MAKE) lint-verilog
 	$(MAKE) lec
 	$(MAKE) check-macro-xor
 # Magic stops on the foundry cells of the chip, so its DRC stays out until they are clean
