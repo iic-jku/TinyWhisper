@@ -176,6 +176,7 @@ help: ## Show this help message
 	@echo 'SCRIPT selects the plotting script for sim-view-xschem (default: plot_<CELL>).'
 	@echo 'VERSION defaults to $(VERSION). Used by the release target.'
 	@echo 'OPEN_ARGS passes extra options to sak-open.py for the open target (e.g. --all).'
+	@echo 'LEC_NETLIST selects the unpowered netlist for lec (default: $(NET_NL_DIR)/$(TOP).nl.v).'
 	@echo 'FULL_REGRESSION defaults to 0. Set to 1 (or run regression-full) to include the riscv hardening and gate-level flows in regression.'
 	@echo 'REQUIRED_PDK defaults to $(REQUIRED_PDK). Every target except help, clean, clean-all and run-summary aborts if $$PDK differs.'
 .PHONY: help
@@ -638,6 +639,28 @@ check-macro-xor: ## XOR each macro and IP block in the TOP cell with logo and fi
 # ================================================================================================
 
 
+# Logic Equivalence Check Target
+LEC_DIR := flow/eqy
+# Unpowered netlist that lec proves against the RTL (default: the netlist of copy-netlist)
+# Override with: make lec LEC_NETLIST=<netlist>
+LEC_NETLIST ?= $(NET_NL_DIR)/$(TOP).nl.v
+LEC_LIB     := $(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib.gz
+LEC_IO      := $(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_io/verilog/sg13g2_io.v
+
+lec: ## Prove the chip netlist equivalent to the RTL with EQY, the macros and the IO cells as black boxes (usage: make lec [LEC_NETLIST=<netlist>])
+	@if [ ! -f $(LEC_NETLIST) ]; then \
+		echo "No netlist $(LEC_NETLIST) found. Run 'make build-top' (or 'make copy-netlist') first."; \
+		exit 1; \
+	fi
+	rm -rf $(LEC_DIR)/work
+	ln -sf $(abspath $(LEC_NETLIST)) $(LEC_DIR)/gate.nl.v
+	ln -sf $(LEC_LIB) $(LEC_DIR)/stdcell.lib.gz
+	ln -sf $(LEC_IO) $(LEC_DIR)/io.v
+	cd $(LEC_DIR) && eqy -f -d work $(TOP).eqy
+.PHONY: lec
+# ================================================================================================
+
+
 # Via Redundancy and Current Density Targets
 # Every cell but the chip's own wiring (TOP and its VIA_* cells) is a black box, the macros, IPs and library cells have checks of their own
 check-via-redundancy: ## Report the single cuts whose failure opens a net in the wiring of the TOP cell with logo and filler, a report that never fails
@@ -670,6 +693,7 @@ dashboard: ## Build the chip dashboard doc/dashboard.html from the committed sim
 all: ## Lint, build, verify, simulate and package the whole chip
 	$(MAKE) lint-verilog
 	$(MAKE) build-all
+	$(MAKE) lec
 	$(MAKE) check-macro-xor
 # Magic stops on the foundry cells of the chip, so its DRC stays out until they are clean
 #	$(MAKE) magic-drc CELL=$(TOP)
@@ -772,6 +796,7 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 #	$(MAKE) check-current-density
 # 	Top-level LVS of the chip this run built, against the netlists of the same run. Both engines on the delivery GDS, as in make all, take about an hour on a compute server, so the default regression runs KLayout on $(TOP) only.
 	$(MAKE) copy-netlist
+	$(MAKE) lec
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) klayout-lvs CELL=$(TOP)_logo_fill,$(MAKE) klayout-lvs)
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) magic-lvs CELL=$(TOP)_logo_fill)
 .PHONY: regression
@@ -785,6 +810,7 @@ regression-full: ## Full regression test target for CI (usage: make regression-f
 # Clean Targets
 clean: ## Delete all generated chip top-level files and folders (LibreLane runs, layout, netlists, render, reports, simulation and packaging outputs)
 	rm -rf $(LIBRELANE_DIR)/runs $(FLOW_FINAL_DIR)
+	rm -rf $(LEC_DIR)/work $(LEC_DIR)/gate.nl.v $(LEC_DIR)/stdcell.lib.gz $(LEC_DIR)/io.v
 	rm -rf $(LAY_DIR)
 	rm -rf $(NET_SCH_DIR) $(NET_LAY_DIR) $(NET_PEX_DIR) $(NET_PNL_DIR) $(NET_NL_DIR) $(NET_SPICE_DIR) $(NET_SPEF_DIR) $(NET_SDC_DIR)
 	rm -rf $(RENDER_IMG_DIR)
