@@ -1,0 +1,16 @@
+// SPDX-FileCopyrightText: 2025-2026 The TinyWhisper Team
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+// Description: Verilator waivers for `make lint-verilog`. The black boxes of the IO cells (`*_bb.v`) and the
+// generated macro stubs are read as they are, so their unused and undriven signals and file names are not
+// findings.
+`verilator_config
+
+// The pad instances differ from their ports only in case, `clk_pad` and `clk_PAD`, which LibreLane's pad list names
+lint_off -rule SIMILARNAME -file "*/tinywhisper_top.sv" -match "*clk_pad*"
+lint_off -rule SIMILARNAME -file "*/tinywhisper_top.sv" -match "*rst_n_pad*"
+
+lint_off -rule UNUSEDSIGNAL -file "*_bb.v"
+lint_off -rule UNDRIVEN -file "*_bb.v"
+lint_off -rule DECLFILENAME -file "*_bb.v"
+lint_off -rule UNUSEDSIGNAL -file "*final/vh*"
+lint_off -rule UNDRIVEN -file "*final/vh*"

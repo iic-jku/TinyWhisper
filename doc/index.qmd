@@ -309,12 +309,12 @@ Each macro, each IP block and the chip have their own `Makefile`. The chip integ
 
 | Step | Tools | Make target, folder | Output |
 | :--- | :--- | :--- | :--- |
-| RTL lint | Verilator | `lint-verilog-all`, riscv | |
+| RTL lint | Verilator | `lint-verilog-all`, riscv, `lint-verilog`, chip | |
 | RTL simulation | Icarus Verilog, cocotb, Verilator for the riscv cocotb tests | `sim-rtl-verilog`, riscv, `sim-rtl-cocotb`, riscv and chip | waveforms |
 | FPGA emulation | Yosys, nextpnr, ecppack or icepack | `build-fpga`, riscv | bitstream |
 | CPU hardening | LibreLane | `build-top`, riscv | `macros/riscv/final/` |
 | Gate-level simulation | Icarus Verilog, cocotb, ngspice with XSPICE | `sim-gl-cocotb`, `sim-gl-xschem`, riscv and chip, `sim-gl-sdf-cocotb`, riscv | waveforms, `plot_simulations/` |
-| Equivalence check | EQY | `lec`, riscv | pass or fail per partition |
+| Equivalence check | EQY | `lec`, riscv and chip | pass or fail per partition |
 | Analog simulation | Xschem, ngspice | `sim-xschem`, `sim-all`, iqmod | `plot_simulations/` |
 | Characterization | CACE, ngspice | `sim-cace`, iqmod | `verification/cace/results/` |
 | Analog verification | KLayout, Magic, Netgen, kpex, gdscheck | `klayout-verify`, `magic-verify`, `gdscheck-drc`, iqmod | `verification/`, `netlist/` |
@@ -322,15 +322,16 @@ Each macro, each IP block and the chip have their own `Makefile`. The chip integ
 | Bondpad, RF pad, logos | KLayout, gdscheck | `build-bondpad`, `build-rfpad`, `build-logos`, chip | `ip/*/final/` |
 | Chip assembly | LibreLane, ArtistIC | `build-top`, chip | `layout/`, `netlist/`, `render/` |
 | Chip DRC | KLayout, gdscheck, Magic | `klayout-drc-regular`, `gdscheck-drc-regular`, `magic-drc`, chip | `verification/drc/` |
+| Macro check | `sak-gds-xor.py` | `check-macro-xor`, chip | `verification/xor/` |
 | Bonding diagram | KLayout Python | `bondplan`, chip | `packaging/` |
 | Dashboard | Python | `dashboard`, chip | `doc/dashboard.html` |
 | Release | | `release VERSION=<version>`, chip | `release/v.<version>/` |
-| Chip flow | IP blocks, chip assembly, chip DRC, bonding diagram | `all`, chip | |
+| Chip flow | lint, IP blocks, chip assembly, LEC, macro XOR, chip DRC, via redundancy, current density, LVS, bonding diagram | `all`, chip | |
 | Smoke test | a subset of the above | `regression`, `regression-full`, chip | |
 
 : Flow steps and their Makefile targets. {#tbl-flow tbl-colwidths="[18,24,33,25]"}
 
-`make all` in `ihp130/` runs four steps, as in the templates: `build-all` builds the IP blocks and the chip with `build-top`, then `klayout-drc-regular` and `gdscheck-drc-regular` check the final GDS, `sim-all` simulates the chip on the netlists of the same build, and `bondplan` draws the bonding diagram last. Because of its run time, the `sim-all` line is commented out in this repository, so run `make sim-all` separately after a build. `build-top` runs LibreLane without its DRC steps, because IHP's `metal1_pin_offgrid` rule fails on the pad ring ([IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683)), copies the reports, GDS, netlists and render back, adds the logo and the fill, and renders the final GDS. `build-all` does not rebuild the macros, so `make build-riscv` and `make build-iqmod` run separately. The `make all` of each macro runs its simulations last, so they use what the same invocation has just built.
+`make all` in `ihp130/` runs the steps of the templates: `build-all` builds the IP blocks and the chip with `build-top`, `lint-verilog` lints the chip RTL, `lec` proves the chip netlist against the RTL, `check-macro-xor` compares each macro in the chip GDS with its own GDS, `klayout-drc-regular` and `gdscheck-drc-regular` check the final GDS, `check-via-redundancy` and `check-current-density` check its wiring, `klayout-lvs` and `magic-lvs` compare it with the netlists, `sim-all` simulates the chip on the netlists of the same build, and `bondplan` draws the bonding diagram last. Because of its run time, the `sim-all` line is commented out in this repository, so run `make sim-all` separately after a build. `build-top` runs LibreLane without its DRC steps, because IHP's `metal1_pin_offgrid` rule fails on the pad ring ([IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683)), copies the reports, GDS, netlists and render back, adds the logo and the fill, records the image, the PDK and the git commit in a manifest, renders the final GDS and checks the run with `run-summary`. `build-all` does not rebuild the macros, so `make build-riscv` and `make build-iqmod` run separately. The `make all` of each macro runs its simulations last, so they use what the same invocation has just built.
 
 # Digital Core: The RISC-V Macro {#sec-riscv}
 

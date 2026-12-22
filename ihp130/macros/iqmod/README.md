@@ -298,7 +298,7 @@ make sim-view-xschem SCRIPT=plot_iqmod_mfb_lpf
 Runs [CACE](https://github.com/fossi-foundation/cace) characterization simulations for the LPF and OTA core, collecting the summaries and result plots into `verification/cace/results/`. Each CACE YAML
 - `iqmod_mfb_lpf.yaml`: characterization of the 3rd-order MFB low-pass filter
 - `iqmod_mfb_lpf_ota_core.yaml`: characterization of the inverter-based OTA core
-is invoked once with its AC parameter sets (`ac_mm_params`, `ac_mc_params`, and `ac_params`, in sequence), the summary of the run and the generated plots are copied, and temporary run artifacts are cleaned up:
+is invoked once with its AC parameter sets (`ac_mm_params`, `ac_mc_params`, and `ac_params`, one at a time in this order, so that the CSV in `scripts/` that the first two both write keeps the Monte Carlo data), the summary of the run and the generated plots are copied, and temporary run artifacts are cleaned up:
 
 ```sh
 make sim-cace

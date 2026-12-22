@@ -11,7 +11,7 @@ When adding or reorganizing a macro, mirror the template layout and its per-macr
 
 - Run every flow inside the IIC-OSIC-TOOLS container (https://github.com/iic-jku/IIC-OSIC-TOOLS), tag `2026.12` or later (`README.md`), whose SAK scripts `check-via-redundancy` and `check-current-density` need. CI uses `hpretl/iic-osic-tools:latest`.
 - The PDK is `ihp-sg13g2`. `.designinit` exports `PDK` and the related variables, and `sak-pdk ihp-sg13g2` switches a running shell.
-- The chip, macro and IP Makefiles check `$PDK` when they are parsed: every target except `help` and the clean targets aborts if it is not `ihp-sg13g2`. Fix the PDK instead of passing `REQUIRED_PDK=`. A new target that does not read the PDK goes into `PDK_FREE_GOALS`, every other target inherits the guard.
+- The chip, macro and IP Makefiles check `$PDK` when they are parsed: every target except `help`, the clean targets and `run-summary` aborts if it is not `ihp-sg13g2`. Fix the PDK instead of passing `REQUIRED_PDK=`. A new target that does not read the PDK goes into `PDK_FREE_GOALS`, every other target inherits the guard.
 - After cloning, run `make init-submodules` in `ihp130/`. It fetches `ihp130/flow/artistic` (ArtistIC) and the two submodules under `software/c_toolchain/`.
 
 ## Repository layout
@@ -42,7 +42,7 @@ Inside a macro, folders exist only where the macro kind needs them:
 ## Makefiles
 
 - `ihp130/`, every macro and every bondpad, RF pad or logo IP has its own `Makefile` and `README.md`. The `README.md` documents each target. Read it before changing a flow.
-- Each of these Makefiles sets `.DEFAULT_GOAL := help`, and `make help` lists every target from its `## ` comment. Give every new target a `## ` comment on the rule line and a `.PHONY:` line.
+- Each of these Makefiles sets `.DEFAULT_GOAL := help`, and `make help` lists every target from its `## ` comment. Give every new target a `## ` comment on the rule line and a `.PHONY:` line, and no comment above the rule line: what a target does and why goes into the `README.md` of its folder. A recipe line that looks wrong without its reason (a commented-out line, a `-` that ignores an exit status) carries one short comment right above it. Section headers and a one-line description above a variable stay.
 - Overridable variables use `?=` with a `# Override with: make <target> VAR=<value>` comment above them and are set on the command line, for example `CELL=<cell>`, `TB=<testbench>`, `EXT_MODE=<1|2|3>`, `WAVEFORM_VIEWER=surfer`.
 - cocotb testbenches are self-contained Python runners (`cocotb_tools.runner.get_runner`). The targets run `python3 <cell>_tb.py` in the testbench folder, with `GL=1` for gate level. The exception is `macros/riscv/testbenches/cocotb/dsmod/`, which has its own `Makefile` that includes cocotb's `Makefile.sim`.
 - Start a new macro with `make macro FROM=<macro> NAME=<name>` in `ihp130/macros/`, then follow "What Is Left to Do" in `ihp130/macros/README.md`.
@@ -54,6 +54,7 @@ Run from `ihp130/`. These are the narrow targets for checking a change. The risc
 
 ```sh
 make help                                           # targets of the chip Makefile
+make lint-verilog                                   # Verilator lint of the chip RTL against the IO cells and the macro stubs
 make sim-rtl-cocotb                                 # chip RTL simulation (cocotb, Icarus)
 make sim-gl-cocotb                                  # chip gate-level simulation
 make sim-gl-power-cocotb                            # OpenSTA power of the chip from the gate-level cocotb waveform
@@ -65,8 +66,10 @@ make -C macros/iqmod sim-xschem TB=iqmod_mfb_lpf_tb_ac_cl   # one Xschem/ngspice
 make -C macros/iqmod klayout-verify CELL=iqmod_top  # KLayout DRC, LVS, PEX
 make -C macros/iqmod magic-verify CELL=iqmod_top    # Netgen LVS, Magic PEX, its DRC is commented out
 make -C macros/iqmod gdscheck-drc CELL=iqmod_top    # gdscheck DRC
-make build-top                                      # chip LibreLane run with logo and fill, copy-back of both GDS, render
+make build-top                                      # chip LibreLane run with logo and fill, manifest, copy-back of both GDS, render, run summary
 make add-logo-fill FILLER=gdsfill                   # redo only logo and fill on the last LibreLane run (FILLER: klayout, magic or gdsfill)
+make lec                                            # EQY proof of the chip netlist against the RTL (macros and IO cells as black boxes)
+make check-macro-xor                                # XOR of each macro and IP block in the chip GDS against its own GDS
 make klayout-lvs CELL=tinywhisper_top_logo_fill     # top-level KLayout LVS of the delivery GDS, up to an hour
 make magic-lvs CELL=tinywhisper_top_logo_fill       # the same with Magic + Netgen, about 35 min
 make regression                                     # tool/flow smoke test, reuses the committed riscv views, overwrites the committed chip GDS and netlists
