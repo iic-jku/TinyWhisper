@@ -1,0 +1,11 @@
+Run flow/librelane/runs/RUN_2026-12-21_23-53-45: finished, last step 76-misc-reportmanufacturability, clean
+Timing (ns): setup ws 1.5728618852542282, hold ws 0.22613650481131814, violations setup 0 / hold 0
+  nom_fast_1p32V_m40C: setup 2.8789722531943616 (0 violations), hold 0.3544555860262441 (0 violations)
+  nom_fast_1p65V_m40C: setup 3.5000479061248675 (0 violations), hold 0.22613650481131814 (0 violations)
+  nom_slow_1p35V_125C: setup 1.5728618852542282 (0 violations), hold 0.6545644211924262 (0 violations)
+  nom_typ_1p20V_25C: setup 1.6383810327716752 (0 violations), hold 0.6010402345945727 (0 violations)
+  nom_typ_1p50V_25C: setup 2.758337192283639 (0 violations), hold 0.3797361421680591 (0 violations)
+Checks: drc_klayout -, drc_magic 0, lvs_errors 0, antenna_nets 0, route_drc 0
+Area (um2): die 791000, core 754536, utilization 0.588248, instances 73112
+Steps: 76, slowest of the listed: 66-magic-drc 1566.371 s, 44-openroad-detailedrouting 397.236 s, 37-openroad-resizertimingpostcts 97.698 s, 46-openroad-detailedrouting-1 54.069 s, 59-magic-streamout 42.306 s
+Final views: def, gds, json_h, klayout_gds, lef, lib, mag, mag_gds, nl, odb, pnl, render, sdc, sdf, spef, spice, vh
