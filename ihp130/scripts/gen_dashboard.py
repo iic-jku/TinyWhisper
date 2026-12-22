@@ -25,6 +25,7 @@ CURATED = {
     "signoff": [
         # block, check, tool, result, status, source
         ("Chip top", "DRC", "gdscheck 0.2.1", "175 hits in iqmod_top and the east pad ring", "warn", "ihp130/README.md"),
+        ("Chip top", "DRC", "DaVinci 1.4.0", "421 regular hits, TV1/TM2 in iqmod_top and east of it, Pad.fR at the pads", "warn", "ihp130/README.md"),
         ("Chip top", "LVS", "Netgen", "Match, 330 devices", "pass", "ihp130/verification/reports/lvs.netgen.rpt"),
         ("Chip top", "Top-level LVS", "KLayout", "76 circuit pairs match, 425,474 devices", "pass", "ihp130/verification/lvs/tinywhisper_top_logo_fill.klayout.lvs/tinywhisper_top_logo_fill.lvs.summary"),
         ("Chip top", "Top-level LVS", "Netgen", "Circuits match uniquely, 425,474 devices", "pass", "ihp130/verification/lvs/tinywhisper_top_logo_fill.magic.lvs/tinywhisper_top_logo_fill.lvs.summary"),
