@@ -406,7 +406,7 @@ Initialises and updates the repository submodules (for example [ArtistIC](https:
 make init-submodules
 ```
 
-Run this after cloning the repository, or whenever submodule pointers are updated.
+A clone made with `git clone --recurse-submodules` has them already. Run this after any other clone, or whenever submodule pointers are updated. Without `flow/artistic`, every LibreLane run of the chip stops when it loads its configuration, on the path of `CHIP_FINISH_ARTISTIC_DIR`.
 
 
 ### Lint the Chip RTL
@@ -1096,7 +1096,7 @@ make bondplan VERSION=2.1.0          # stamp another version on the sheet
 
 The `VERSION` variable is passed to the flow and printed in the title block (`DIE: TINYWHISPER - V.2.0.0`), so the version number is maintained in the Makefile only.
 
-The flow ([packaging/scripts/run_bondplan.py](packaging/scripts/run_bondplan.py)) is driven by [packaging/config.yaml](packaging/config.yaml), which holds the full package-pin-to-die-pad `PINOUT` in a LibreLane-style config format. It detects the die bondpads (`Passiv` openings and `TopMetal2.text` labels), places the die in the package cavity, draws the bondwires, and checks wire lengths, crossings, spacing, lead skew and RF guard clearances. Outputs:
+The flow ([packaging/scripts/run_bondplan.py](packaging/scripts/run_bondplan.py)) is driven by [packaging/config.yaml](packaging/config.yaml), which holds the full package-pin-to-die-pad `PINOUT` in a LibreLane-style config format. `PINOUT` and `GUARDED_PINS` name the pads and package pins of this chip: when a change of the `NUM_*_PADS` in `rtl/tinywhisper_top.sv` removes a pad that `PINOUT` names, the run stops with `pinout requests 1 x pad '<pad>' but the die has 0`, and a new pad shows only in the `unbonded named pads` line of the log. It detects the die bondpads (`Passiv` openings and `TopMetal2.text` labels), places the die in the package cavity, draws the bondwires, and checks wire lengths, crossings, spacing, lead skew and RF guard clearances. Outputs:
 
 - `packaging/layout/tinywhisper_bondplan.gds`: the bondplan GDS
 - [packaging/result.md](packaging/result.md): bond report with summary and bond table
