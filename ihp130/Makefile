@@ -714,7 +714,7 @@ all: ## Build, lint, verify, simulate and package the whole chip
 # Magic stops on the foundry cells of the chip, so its DRC stays out until they are clean
 #	$(MAKE) magic-drc CELL=$(TOP)
 #	$(MAKE) magic-drc CELL=$(TOP)_logo_fill
-# The recommended rules are advisory, and DaVinci finds them on the chip only at IHP's IO cells
+# The recommended rules are advisory, and the chip fails them only at IHP's IO cells
 	$(MAKE) klayout-drc-regular DRC_RECOMMENDED=0
 	$(MAKE) gdscheck-drc-regular
 	$(MAKE) davinci-drc-regular DRC_RECOMMENDED=0

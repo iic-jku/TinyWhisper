@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 CURATED = {
     "signoff": [
         # block, check, tool, result, status, source
+        ("Chip top", "DRC", "KLayout", "144 regular hits without the recommended rules, TV1/TM2 in iqmod_top and east of it, 4 NW.d", "fail", "ihp130/README.md"),
         ("Chip top", "DRC", "gdscheck 0.2.1", "175 hits in iqmod_top and the east pad ring", "warn", "ihp130/README.md"),
         ("Chip top", "DRC", "DaVinci 1.4.0", "102 regular hits without the recommended rules, TV1/TM2 in iqmod_top and east of it", "warn", "ihp130/README.md"),
         ("Chip top", "LVS", "Netgen", "Match, 330 devices", "pass", "ihp130/verification/reports/lvs.netgen.rpt"),
