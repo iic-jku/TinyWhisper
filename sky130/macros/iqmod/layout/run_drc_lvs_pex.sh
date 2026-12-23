@@ -40,12 +40,12 @@ mkdir -p ../lvs
 mkdir -p ../spice
 
 echo -e "${GREEN}Executing DRC... ${NC}"
-sak-drc.sh -m -w ../drc ${layout}
+sak-drc.sh --engine magic --workdir ../drc ${layout}
 
 echo -e "${GREEN}Executing LVS... ${NC}"
-sak-lvs.sh -s ${schematic} -l ${layout} -c ${cellname} -w ../lvs
+sak-lvs.sh --schematic ${schematic} --layout ${layout} --cell ${cellname} --workdir ../lvs
 
 echo -e "${GREEN}Executing PEX... ${NC}"
-sak-pex.sh -m 1 -w ../spice ${layout}
+sak-pex.sh --mode 1 --workdir ../spice ${layout}
 
 echo -e "${GREEN}Executed DRC, LVS and PEX successfully. ${NC}"
