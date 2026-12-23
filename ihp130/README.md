@@ -308,7 +308,7 @@ At the top level, `make all` runs nine steps in this order:
 2. `lint-verilog` lints the chip RTL with Verilator (see [Lint the Chip RTL](#lint-the-chip-rtl)).
 3. `lec` proves the chip netlist of this build equivalent to the RTL (see [Logic Equivalence Check (LEC)](#logic-equivalence-check-lec)).
 4. `check-macro-xor` compares each macro and IP block in the chip GDS with the GDS it comes from (see [Check the Macros in the Chip GDS](#check-the-macros-in-the-chip-gds)).
-5. `klayout-drc-regular` (the sign-off deck), `gdscheck-drc-regular` and `davinci-drc-regular` run the DRC of the final `tinywhisper_top_logo_fill` GDS. A violation stops `make all`, and gdscheck and DaVinci report violations on this chip (see [Design Rule Check (DRC)](#design-rule-check-drc)). `magic-drc` is left out until its findings on the chip are resolved.
+5. `klayout-drc-regular` (the sign-off deck), `gdscheck-drc-regular` and `davinci-drc-regular` run the DRC of the final `tinywhisper_top_logo_fill` GDS, KLayout and DaVinci without the recommended rules (`DRC_RECOMMENDED=0`), as in the templates. A violation stops `make all`, and gdscheck and DaVinci report violations on this chip (see [Design Rule Check (DRC)](#design-rule-check-drc)). `magic-drc` is left out until its findings on the chip are resolved.
 6. `check-via-redundancy` reports the single cuts whose failure opens a net, and `check-current-density` checks the DC current of the wires and vias against the PDK limits, which stops `make all` above a limit (see [Via Redundancy and Current Density](#via-redundancy-and-current-density)). The chip fails the current density check on its committed layout until #57 is fixed.
 7. `klayout-lvs` and `magic-lvs` run the top-level LVS on the final `tinywhisper_top_logo_fill` GDS at transistor level, pad names included (see [Top-Level Layout Versus Schematic (LVS)](#top-level-layout-versus-schematic-lvs)). A mismatch stops `make all`.
 8. `sim-all` runs the top-level RTL and gate-level simulations on the netlists produced by this build. Its line in `make all` is commented out at the moment, so run it on its own.
@@ -775,6 +775,8 @@ For the IHP Open-PDK, `sak-drc.sh` passes `--precheck_drc --no_density --no_offg
 | Density (full-chip fill) | – | – | ✓ |
 | Antenna | – | – | ✓ |
 
+The `DRC_RECOMMENDED` parameter (`sak-drc.sh -R`) set to `0` leaves the recommended rules out of `klayout-drc-regular`, `klayout-drc`, `davinci-drc-regular` and `davinci-drc` at `macro` and `regular`. They are advisory, their names end in `R` (`Pad.fR` with the metal appended, as `Pad.fR_TM1`), and `precheck` and the gdscheck levels never run them. `make all` sets it for the chip DRC, as in the templates, whose chips fail only these rules at `regular`, all at IHP's IO cells. On `tinywhisper_top_logo_fill`, DaVinci reports 319 recommended `Pad.fR_*` at `regular`, all inside IHP's IO cells. KLayout has not run on the chip yet, with or without them. `klayout-drc-regular` on its own still checks them, so run it once before a tapeout and review every item outside the IO cells. `sak-drc.sh -R` needs the IIC-OSIC-TOOLS image from `2027.01` on.
+
 The `DRC_JOBS` parameter (`sak-drc.sh -j`) sets how many jobs one run uses at most. The default is 4, or the CPU count if lower, for KLayout and every CPU the container may use for gdscheck, which runs as one process with that many threads, and for DaVinci, which plans its processes and threads from the CPUs it may use. Up to 4 jobs, `precheck` and `macro` run as one KLayout process with that many threads, and `regular` runs its four rule sets (main, extra rules, density and antenna) as parallel processes and writes the reports of the last three into the subfolders `maximal/`, `density/` and `antenna/` of the run folder. Above 4, `run_drc.py` splits the rule deck into its tables, one process each, and merges their reports into one. That only pays off for large layouts, for example `DRC_JOBS=8` to `16` for the full chip on a server, since every KLayout process needs about 0.5 GiB of RAM plus the layout.
 
 **KLayout DRC (minimum)** runs a pre-check (`precheck`) KLayout DRC on the final top-level layout with logo and fill structures:
@@ -783,11 +785,12 @@ The `DRC_JOBS` parameter (`sak-drc.sh -j`) sets how many jobs one run uses at mo
 make klayout-drc-minimum
 ```
 
-**KLayout DRC (regular)** runs a full (`regular`) KLayout DRC on the final top-level layout with logo and fill structures. `make all` runs it as its first DRC:
+**KLayout DRC (regular)** runs a full (`regular`) KLayout DRC on the final top-level layout with logo and fill structures. `make all` runs it as its first DRC, without the recommended rules:
 
 ```sh
 make klayout-drc-regular
 make klayout-drc-regular DRC_JOBS=16
+make klayout-drc-regular DRC_RECOMMENDED=0
 ```
 
 **KLayout DRC** runs a KLayout DRC at the selected `DRC_LEVEL`:
@@ -828,7 +831,7 @@ make gdscheck-drc CELL=tinywhisper_top_logo_fill GDSCHECK_SUITE=density
 make gdscheck-drc CELL=tinywhisper_top_logo_fill GDSCHECK_DECKS=metal1,via1
 ```
 
-**DaVinci DRC** runs [DaVinci](https://github.com/IHP-GmbH/davinci), IHP's DRC engine, with its [rule deck for the IHP PDKs](https://github.com/IHP-GmbH/davinci_IHP_PDK) (`sak-drc.sh -i`, in the IIC-OSIC-TOOLS image from `2027.01` on) and the rule values of the installed PDK. The DRC levels select the same rule groups as for KLayout in the table above, `precheck` with the minimum rule set of the deck (`--minimum_drc`), but `regular` leaves out the extra rules of the deck (`--maximal`), which it does not compare with KLayout. `make all` runs DaVinci at `regular` after the gdscheck DRC, as the templates do, and on `tinywhisper_top_logo_fill` it reports 421 markers there in about 3.5 min on 4 CPUs: 319 `Pad.fR_*` at the pads, 64 `TV1.a` and 32 `TV1.b` inside `iqmod_top` and 6 `TM2.b` east of it.
+**DaVinci DRC** runs [DaVinci](https://github.com/IHP-GmbH/davinci), IHP's DRC engine, with its [rule deck for the IHP PDKs](https://github.com/IHP-GmbH/davinci_IHP_PDK) (`sak-drc.sh -i`, in the IIC-OSIC-TOOLS image from `2027.01` on) and the rule values of the installed PDK. The DRC levels select the same rule groups as for KLayout in the table above, `precheck` with the minimum rule set of the deck (`--minimum_drc`), but `regular` leaves out the extra rules of the deck (`--maximal`), which it does not compare with KLayout. On `tinywhisper_top_logo_fill` it reports 421 markers at `regular` in about 3.5 min on 4 CPUs: 319 `Pad.fR_*` inside IHP's IO cells, 64 `TV1.a` and 32 `TV1.b` inside `iqmod_top` and 6 `TM2.b` east of it. `make all` runs DaVinci at `regular` with `DRC_RECOMMENDED=0` after the gdscheck DRC, as the templates do, which leaves the 102 `TV1.a`, `TV1.b` and `TM2.b` markers, in about 2.5 min on 4 CPUs.
 
 **DaVinci DRC (minimum)** runs the `precheck` level on the final top-level layout with logo and fill structures:
 
@@ -836,10 +839,11 @@ make gdscheck-drc CELL=tinywhisper_top_logo_fill GDSCHECK_DECKS=metal1,via1
 make davinci-drc-minimum
 ```
 
-**DaVinci DRC (regular)** runs the `regular` level on the final top-level layout with logo and fill structures. `make all` runs it after the gdscheck DRC:
+**DaVinci DRC (regular)** runs the `regular` level on the final top-level layout with logo and fill structures. `make all` runs it after the gdscheck DRC, without the recommended rules:
 
 ```sh
 make davinci-drc-regular
+make davinci-drc-regular DRC_RECOMMENDED=0
 ```
 
 **DaVinci DRC** runs DaVinci at the selected `DRC_LEVEL`:
