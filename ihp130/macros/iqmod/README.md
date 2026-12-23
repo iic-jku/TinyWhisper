@@ -234,7 +234,7 @@ The Makefile defines a `_GDS_EXT` variable that auto-selects the layout file ext
 
 - All DRC, LVS and PEX targets use `layout/<name>.$(_GDS_EXT)` and work with either `.gds` or `.klay.gds`:
   - `klayout-lvs`, `magic-lvs`
-  - `klayout-drc`, `magic-drc`, `gdscheck-drc`
+  - `klayout-drc`, `magic-drc`, `gdscheck-drc`, `davinci-drc`
   - `klayout-pex`, `magic-pex`
 
 - Build targets always use `layout/<name>.gds`:
@@ -413,11 +413,11 @@ make render-gds
 
 ### Design Rule Check (DRC)
 
-Runs DRC on the layout in `layout/`. `klayout-drc`, `magic-drc` and `gdscheck-drc` use `layout/<CELL>.$(_GDS_EXT)` (`.gds` if present, otherwise `.klay.gds`).
+Runs DRC on the layout in `layout/`. `klayout-drc`, `magic-drc`, `gdscheck-drc` and `davinci-drc` use `layout/<CELL>.$(_GDS_EXT)` (`.gds` if present, otherwise `.klay.gds`).
 
-All three flows use `sak-drc.sh` and write their reports into per-cell run folders: `verification/drc/<CELL>.magic.drc/` (Magic), `verification/drc/<CELL>.klayout.drc/` (KLayout, `.lyrdb`) and `verification/drc/<CELL>.gdscheck.drc/` (gdscheck, `.lyrdb`). The run folders are wiped at the start of each run, so they always reflect the latest run only.
+All four flows use `sak-drc.sh` and write their reports into per-cell run folders: `verification/drc/<CELL>.magic.drc/` (Magic), `verification/drc/<CELL>.klayout.drc/` (KLayout, `.lyrdb`), `verification/drc/<CELL>.gdscheck.drc/` (gdscheck, `.lyrdb`) and `verification/drc/<CELL>.davinci.drc/` (DaVinci, `.lyrdb`). The run folders are wiped at the start of each run, so they always reflect the latest run only.
 
-The `DRC_LEVEL` parameter selects the KLayout DRC level and the gdscheck suite (`sak-drc.sh -l`). It is ignored by `magic-drc`, since Magic has no selectable rule decks and always runs the full rule set compiled into the PDK's Magic tech file:
+The `DRC_LEVEL` parameter selects the KLayout DRC level, the gdscheck suite and the DaVinci rule set (`sak-drc.sh -l`). It is ignored by `magic-drc`, since Magic has no selectable rule decks and always runs the full rule set compiled into the PDK's Magic tech file:
 
 - `precheck` = the foundry precheck rule set and the pin checks (fast iteration)
 - `macro` = block-in-isolation sign-off: the full FEOL and BEOL rules with off-grid, angle, recommended and pin checks, without chip-level density, the extra rules and antenna (default)
@@ -436,7 +436,7 @@ For the IHP Open-PDK, `sak-drc.sh` passes `--precheck_drc --no_density --no_offg
 | Density (full-chip fill) | – | – | ✓ |
 | Antenna | – | – | ✓ |
 
-The `DRC_JOBS` parameter (`sak-drc.sh -j`) sets how many jobs one run uses at most, by default 4 (or the CPU count if lower) for KLayout and every CPU the container may use for gdscheck. At `regular`, KLayout runs the four rule sets as parallel processes and writes the reports of the extra rules, the density and the antenna checks into the subfolders `maximal/`, `density/` and `antenna/` of the run folder. The [top-level README](../../README.md#design-rule-check-drc) describes what more jobs change.
+The `DRC_JOBS` parameter (`sak-drc.sh -j`) sets how many jobs one run uses at most, by default 4 (or the CPU count if lower) for KLayout and every CPU the container may use for gdscheck and DaVinci. At `regular`, KLayout runs the four rule sets as parallel processes and writes the reports of the extra rules, the density and the antenna checks into the subfolders `maximal/`, `density/` and `antenna/` of the run folder. The [top-level README](../../README.md#design-rule-check-drc) describes what more jobs change.
 
 **KLayout DRC** runs a KLayout DRC at the selected `DRC_LEVEL`:
 
@@ -468,8 +468,21 @@ make gdscheck-drc CELL=iqmod_mixer GDSCHECK_DECKS=cont,via1
 make gdscheck-drc-all
 ```
 
+**DaVinci DRC** runs [DaVinci](https://github.com/IHP-GmbH/davinci), IHP's DRC engine, with its rule deck (`sak-drc.sh -i`) at the selected `DRC_LEVEL`, which selects the same rule groups as for KLayout, see the [top-level README](../../README.md#design-rule-check-drc):
+
+```sh
+make davinci-drc
+make davinci-drc CELL=iqmod_top
+```
+
+**DaVinci DRC of all main subcells** runs it for `iqmod_mfb_lpf`, `iqmod_mixer` and `iqmod_top`:
+
+```sh
+make davinci-drc-all
+```
+
 > [!NOTE]
-> KLayout is the sign-off DRC, Magic and gdscheck give a second and a third opinion. The `pmos` cells with `guardRingType` `nwell` draw an nBuLay ring under the n+ tap ring. Magic reports `NBL.f` between that ring and the PMOS diffusion inside it, and gdscheck 0.2.0 reports `NBL.f` (26 in `iqmod_mfb_lpf`, 36 in `iqmod_mixer`, 140 in `iqmod_top`), while the KLayout deck passes these cells ([IHP-Open-PDK#954](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/954), fixed in gdscheck after 0.2.0 by [aesc-silicon/gdscheck#51](https://github.com/aesc-silicon/gdscheck/pull/51)). Magic reports:
+> KLayout is the sign-off DRC, Magic, gdscheck and DaVinci give a second, a third and a fourth opinion. DaVinci passes all three cells at `macro`. The `pmos` cells with `guardRingType` `nwell` draw an nBuLay ring under the n+ tap ring. Magic reports `NBL.f` between that ring and the PMOS diffusion inside it, and gdscheck 0.2.0 reports `NBL.f` (26 in `iqmod_mfb_lpf`, 36 in `iqmod_mixer`, 140 in `iqmod_top`), while the KLayout deck passes these cells ([IHP-Open-PDK#954](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/954), fixed in gdscheck after 0.2.0 by [aesc-silicon/gdscheck#51](https://github.com/aesc-silicon/gdscheck/pull/51)). Magic reports:
 >
 > | Cell | `NBL.f` | `NBL.e` | `pSD.e/f` | `MIM.e` |
 > | --- | ---: | ---: | ---: | ---: |
@@ -683,7 +696,7 @@ make check-current-density CELL=<cellname>
 
 ### Verify, Build and Simulate All
 
-Runs the full flow in sequence: KLayout verification, gdscheck DRC, Magic verification, top-level build deliverables, simulations, and the via redundancy, current view and current density (`klayout-verify-all`, `gdscheck-drc-all`, `magic-verify-all`, `build-top`, `sim-all`, `check-via-redundancy`, `current-view`, `check-current-density`):
+Runs the full flow in sequence: KLayout verification, gdscheck and DaVinci DRC, Magic verification, top-level build deliverables, simulations, and the via redundancy, current view and current density (`klayout-verify-all`, `gdscheck-drc-all`, `davinci-drc-all`, `magic-verify-all`, `build-top`, `sim-all`, `check-via-redundancy`, `current-view`, `check-current-density`):
 
 ```sh
 make all
