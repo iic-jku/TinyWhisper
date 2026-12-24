@@ -443,8 +443,8 @@ Cell tinywhisper_top (1) disconnected node: ce_logo/(no pins)
 Cell tinywhisper_top (1) disconnected node: ce_names/(no pins)
 Cell tinywhisper_top (1) disconnected node: jku_logo/(no pins)
 Cell tinywhisper_top (1) disconnected node: jku_names/(no pins)
-Class tinywhisper_top (0):  Merged 57419 parallel devices.
-Class tinywhisper_top (1):  Merged 57419 parallel devices.
+Class tinywhisper_top (0):  Merged 57418 parallel devices.
+Class tinywhisper_top (1):  Merged 57418 parallel devices.
 Cell tinywhisper_top (0) disconnected node: sg13g2_ip__ce_names:ce_names/(no pins)
 Cell tinywhisper_top (0) disconnected node: sg13g2_ip__jku:jku_logo/(no pins)
 Cell tinywhisper_top (0) disconnected node: sg13g2_ip__ce:ce_logo/(no pins)
@@ -457,10 +457,10 @@ Subcircuit summary:
 Circuit 1: tinywhisper_top                 |Circuit 2: tinywhisper_top                 
 -------------------------------------------|-------------------------------------------
 sg13g2_decap_8 (56087->1)                  |sg13g2_decap_8 (56087->1)                  
-sg13g2_decap_4 (680->1)                    |sg13g2_decap_4 (680->1)                    
-sg13g2_fill_1 (568->1)                     |sg13g2_fill_1 (568->1)                     
+sg13g2_decap_4 (679->1)                    |sg13g2_decap_4 (679->1)                    
+sg13g2_fill_1 (567->1)                     |sg13g2_fill_1 (567->1)                     
 sg13g2_Filler200 (60)                      |sg13g2_Filler200 (60)                      
-sg13g2_fill_2 (87->1)                      |sg13g2_fill_2 (87->1)                      
+sg13g2_fill_2 (88->1)                      |sg13g2_fill_2 (88->1)                      
 sg13g2_ip__ce_names (1)                    |sg13g2_ip__ce_names (1)                    
 sg13g2_IOPadInOut30mA (9)                  |sg13g2_IOPadInOut30mA (9)                  
 sg13g2_Filler2000 (60)                     |sg13g2_Filler2000 (60)                     
@@ -480,8 +480,8 @@ sg13g2_ip__ce (1)                          |sg13g2_ip__ce (1)
 sg13g2_ip__jku_names (1)                   |sg13g2_ip__jku_names (1)                   
 sg13g2_IOPadIOVss (3)                      |sg13g2_IOPadIOVss (3)                      
 sg13g2_IOPadIOVdd (3)                      |sg13g2_IOPadIOVdd (3)                      
-sg13g2_antennanp (3->2)                    |sg13g2_antennanp (3->2)                    
-Number of devices: 330                     |Number of devices: 330                     
+sg13g2_antennanp (4->3)                    |sg13g2_antennanp (4->3)                    
+Number of devices: 331                     |Number of devices: 331                     
 Number of nets: 119                        |Number of nets: 119                        
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
@@ -505,9 +505,9 @@ bidir_PAD[0]                               |bidir_PAD[0]
 bidir_PAD[1]                               |bidir_PAD[1]                               
 bidir_PAD[2]                               |bidir_PAD[2]                               
 bidir_PAD[3]                               |bidir_PAD[3]                               
-bidir_PAD[5]                               |bidir_PAD[5]                               
 bidir_PAD[7]                               |bidir_PAD[7]                               
 bidir_PAD[4]                               |bidir_PAD[4]                               
+bidir_PAD[5]                               |bidir_PAD[5]                               
 bidir_PAD[8]                               |bidir_PAD[8]                               
 output_PAD[6]                              |output_PAD[6]                              
 output_PAD[1]                              |output_PAD[1]                              

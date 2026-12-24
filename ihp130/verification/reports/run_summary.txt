@@ -1,11 +1,11 @@
-Run flow/librelane/runs/RUN_2026-12-22_01-35-44: finished, last step 74-misc-reportmanufacturability, clean
-Timing (ns): setup ws 0.1398641242410654, hold ws 0.07613454526762427, violations setup 0 / hold 0
-  nom_fast_1p32V_m40C: setup 1.9205833023118508 (0 violations), hold 0.2044566240848015 (0 violations)
-  nom_fast_1p65V_m40C: setup 2.68049989791499 (0 violations), hold 0.07613454526762427 (0 violations)
-  nom_slow_1p35V_125C: setup 0.1398641242410654 (0 violations), hold 0.5045665694740396 (0 violations)
-  nom_typ_1p20V_25C: setup 0.37111825774028084 (0 violations), hold 0.45106475387076495 (0 violations)
-  nom_typ_1p50V_25C: setup 1.7273574171060282 (0 violations), hold 0.22972152608152657 (0 violations)
+Run flow/librelane/runs/RUN_2026-12-24_00-37-56: finished, last step 74-misc-reportmanufacturability, clean
+Timing (ns): setup ws 0.13428902814293323, hold ws 0.08360662399043255, violations setup 0 / hold 0
+  nom_fast_1p32V_m40C: setup 1.9220381386044652 (0 violations), hold 0.22228036707082857 (0 violations)
+  nom_fast_1p65V_m40C: setup 2.6843834581649633 (0 violations), hold 0.08360662399043255 (0 violations)
+  nom_slow_1p35V_125C: setup 0.13428902814293323 (0 violations), hold 0.5042890692211863 (0 violations)
+  nom_typ_1p20V_25C: setup 0.3657021455837714 (0 violations), hold 0.45257948669725184 (0 violations)
+  nom_typ_1p50V_25C: setup 1.7274986374787544 (0 violations), hold 0.24779329289826948 (0 violations)
 Checks: drc_klayout -, drc_magic -, lvs_errors 0, antenna_nets 0, route_drc 0
-Area (um2): die 4000000, core 1607690, utilization 0.546947, instances 57749
-Steps: 74, slowest of the listed: 64-chipfinish-fill 521.669 s, 43-openroad-detailedrouting 31.587 s, 56-magic-streamout 27.332 s, 55-openroad-irdropreport 20.818 s, 54-openroad-stapostpnr 13.12 s
+Area (um2): die 4000000, core 1607690, utilization 0.546951, instances 57749
+Steps: 74, slowest of the listed: 64-chipfinish-fill 986.681 s, 56-magic-streamout 107.632 s, 43-openroad-detailedrouting 100.841 s, 55-openroad-irdropreport 50.034 s, 54-openroad-stapostpnr 43.174 s
 Final views: def, gds, json_h, klayout_gds, lib, mag, mag_gds, nl, odb, pnl, render, sdc, sdf, spef, spice, vh

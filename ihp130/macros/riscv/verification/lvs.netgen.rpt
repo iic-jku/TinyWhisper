@@ -1,9 +1,30 @@
 
-Cell sg13g2_nor2_1 (0) disconnected node: Y
-Cell sg13g2_nor2_1 (0) disconnected node: A
-Cell sg13g2_nor2_1 (0) disconnected node: B
-Cell sg13g2_nor2_1 (0) disconnected node: VDD
-Cell sg13g2_nor2_1 (0) disconnected node: VSS
+Cell sg13g2_fill_1 (0) disconnected node: VDD
+Cell sg13g2_fill_1 (0) disconnected node: VSS
+Cell sg13g2_fill_1 (1) disconnected node: VDD
+Cell sg13g2_fill_1 (1) disconnected node: VSS
+
+Subcircuit pins:
+Circuit 1: sg13g2_fill_1                   |Circuit 2: sg13g2_fill_1                   
+-------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13g2_fill_1 and sg13g2_fill_1 are equivalent.
+
+Circuit 1 cell sg13g2_decap_8 is a black box; will not flatten Circuit 2
+
+Subcircuit pins:
+Circuit 1: sg13g2_decap_8                  |Circuit 2: sg13g2_decap_8                  
+-------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13g2_decap_8 and sg13g2_decap_8 are equivalent.
+
+Circuit 1 cell sg13g2_nor2_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nor2_1                   |Circuit 2: sg13g2_nor2_1                   
@@ -16,6 +37,44 @@ VSS                                        |VSS
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13g2_nor2_1 and sg13g2_nor2_1 are equivalent.
+
+Circuit 1 cell sg13g2_decap_4 is a black box; will not flatten Circuit 2
+
+Subcircuit pins:
+Circuit 1: sg13g2_decap_4                  |Circuit 2: sg13g2_decap_4                  
+-------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13g2_decap_4 and sg13g2_decap_4 are equivalent.
+
+Circuit 1 cell sg13g2_tiehi is a black box; will not flatten Circuit 2
+
+Subcircuit pins:
+Circuit 1: sg13g2_tiehi                    |Circuit 2: sg13g2_tiehi                    
+-------------------------------------------|-------------------------------------------
+L_HI                                       |L_HI                                       
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13g2_tiehi and sg13g2_tiehi are equivalent.
+
+Circuit 1 cell sg13g2_o21ai_1 is a black box; will not flatten Circuit 2
+
+Subcircuit pins:
+Circuit 1: sg13g2_o21ai_1                  |Circuit 2: sg13g2_o21ai_1                  
+-------------------------------------------|-------------------------------------------
+Y                                          |Y                                          
+A1                                         |A1                                         
+A2                                         |A2                                         
+B1                                         |B1                                         
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13g2_o21ai_1 and sg13g2_o21ai_1 are equivalent.
 
 Cell sg13g2_fill_2 (0) disconnected node: VDD
 Cell sg13g2_fill_2 (0) disconnected node: VSS
@@ -31,58 +90,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_fill_2 and sg13g2_fill_2 are equivalent.
 
-Cell sg13g2_fill_1 (0) disconnected node: VDD
-Cell sg13g2_fill_1 (0) disconnected node: VSS
-Cell sg13g2_fill_1 (1) disconnected node: VDD
-Cell sg13g2_fill_1 (1) disconnected node: VSS
-
-Subcircuit pins:
-Circuit 1: sg13g2_fill_1                   |Circuit 2: sg13g2_fill_1                   
--------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes sg13g2_fill_1 and sg13g2_fill_1 are equivalent.
-
-Cell sg13g2_tiehi (0) disconnected node: L_HI
-Cell sg13g2_tiehi (0) disconnected node: VDD
-Cell sg13g2_tiehi (0) disconnected node: VSS
-
-Subcircuit pins:
-Circuit 1: sg13g2_tiehi                    |Circuit 2: sg13g2_tiehi                    
--------------------------------------------|-------------------------------------------
-L_HI                                       |L_HI                                       
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes sg13g2_tiehi and sg13g2_tiehi are equivalent.
-
-Cell sg13g2_o21ai_1 (0) disconnected node: Y
-Cell sg13g2_o21ai_1 (0) disconnected node: A1
-Cell sg13g2_o21ai_1 (0) disconnected node: A2
-Cell sg13g2_o21ai_1 (0) disconnected node: B1
-Cell sg13g2_o21ai_1 (0) disconnected node: VDD
-Cell sg13g2_o21ai_1 (0) disconnected node: VSS
-
-Subcircuit pins:
-Circuit 1: sg13g2_o21ai_1                  |Circuit 2: sg13g2_o21ai_1                  
--------------------------------------------|-------------------------------------------
-Y                                          |Y                                          
-A1                                         |A1                                         
-A2                                         |A2                                         
-B1                                         |B1                                         
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes sg13g2_o21ai_1 and sg13g2_o21ai_1 are equivalent.
-
-Cell sg13g2_buf_1 (0) disconnected node: X
-Cell sg13g2_buf_1 (0) disconnected node: A
-Cell sg13g2_buf_1 (0) disconnected node: VDD
-Cell sg13g2_buf_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_buf_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_buf_1                    |Circuit 2: sg13g2_buf_1                    
@@ -95,14 +103,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_buf_1 and sg13g2_buf_1 are equivalent.
 
-Cell sg13g2_a221oi_1 (0) disconnected node: Y
-Cell sg13g2_a221oi_1 (0) disconnected node: A1
-Cell sg13g2_a221oi_1 (0) disconnected node: A2
-Cell sg13g2_a221oi_1 (0) disconnected node: B1
-Cell sg13g2_a221oi_1 (0) disconnected node: B2
-Cell sg13g2_a221oi_1 (0) disconnected node: C1
-Cell sg13g2_a221oi_1 (0) disconnected node: VDD
-Cell sg13g2_a221oi_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_a221oi_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_a221oi_1                 |Circuit 2: sg13g2_a221oi_1                 
@@ -119,24 +120,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_a221oi_1 and sg13g2_a221oi_1 are equivalent.
 
-Cell sg13g2_decap_8 (0) disconnected node: VDD
-Cell sg13g2_decap_8 (0) disconnected node: VSS
-
-Subcircuit pins:
-Circuit 1: sg13g2_decap_8                  |Circuit 2: sg13g2_decap_8                  
--------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes sg13g2_decap_8 and sg13g2_decap_8 are equivalent.
-
-Cell sg13g2_a21oi_1 (0) disconnected node: Y
-Cell sg13g2_a21oi_1 (0) disconnected node: A1
-Cell sg13g2_a21oi_1 (0) disconnected node: A2
-Cell sg13g2_a21oi_1 (0) disconnected node: B1
-Cell sg13g2_a21oi_1 (0) disconnected node: VDD
-Cell sg13g2_a21oi_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_a21oi_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_a21oi_1                  |Circuit 2: sg13g2_a21oi_1                  
@@ -151,11 +135,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_a21oi_1 and sg13g2_a21oi_1 are equivalent.
 
-Cell sg13g2_nor2b_1 (0) disconnected node: Y
-Cell sg13g2_nor2b_1 (0) disconnected node: A
-Cell sg13g2_nor2b_1 (0) disconnected node: B_N
-Cell sg13g2_nor2b_1 (0) disconnected node: VDD
-Cell sg13g2_nor2b_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nor2b_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nor2b_1                  |Circuit 2: sg13g2_nor2b_1                  
@@ -169,22 +149,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nor2b_1 and sg13g2_nor2b_1 are equivalent.
 
-Cell sg13g2_decap_4 (0) disconnected node: VDD
-Cell sg13g2_decap_4 (0) disconnected node: VSS
-
-Subcircuit pins:
-Circuit 1: sg13g2_decap_4                  |Circuit 2: sg13g2_decap_4                  
--------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes sg13g2_decap_4 and sg13g2_decap_4 are equivalent.
-
-Cell sg13g2_buf_2 (0) disconnected node: X
-Cell sg13g2_buf_2 (0) disconnected node: A
-Cell sg13g2_buf_2 (0) disconnected node: VDD
-Cell sg13g2_buf_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_buf_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_buf_2                    |Circuit 2: sg13g2_buf_2                    
@@ -197,13 +162,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_buf_2 and sg13g2_buf_2 are equivalent.
 
-Cell sg13g2_nor4_1 (0) disconnected node: Y
-Cell sg13g2_nor4_1 (0) disconnected node: A
-Cell sg13g2_nor4_1 (0) disconnected node: B
-Cell sg13g2_nor4_1 (0) disconnected node: C
-Cell sg13g2_nor4_1 (0) disconnected node: D
-Cell sg13g2_nor4_1 (0) disconnected node: VDD
-Cell sg13g2_nor4_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nor4_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nor4_1                   |Circuit 2: sg13g2_nor4_1                   
@@ -219,15 +178,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nor4_1 and sg13g2_nor4_1 are equivalent.
 
-Cell sg13g2_mux4_1 (0) disconnected node: X
-Cell sg13g2_mux4_1 (0) disconnected node: A0
-Cell sg13g2_mux4_1 (0) disconnected node: A1
-Cell sg13g2_mux4_1 (0) disconnected node: A2
-Cell sg13g2_mux4_1 (0) disconnected node: A3
-Cell sg13g2_mux4_1 (0) disconnected node: S0
-Cell sg13g2_mux4_1 (0) disconnected node: S1
-Cell sg13g2_mux4_1 (0) disconnected node: VDD
-Cell sg13g2_mux4_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_mux4_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_mux4_1                   |Circuit 2: sg13g2_mux4_1                   
@@ -245,11 +196,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_mux4_1 and sg13g2_mux4_1 are equivalent.
 
-Cell sg13g2_xnor2_1 (0) disconnected node: Y
-Cell sg13g2_xnor2_1 (0) disconnected node: A
-Cell sg13g2_xnor2_1 (0) disconnected node: B
-Cell sg13g2_xnor2_1 (0) disconnected node: VDD
-Cell sg13g2_xnor2_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_xnor2_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_xnor2_1                  |Circuit 2: sg13g2_xnor2_1                  
@@ -263,11 +210,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_xnor2_1 and sg13g2_xnor2_1 are equivalent.
 
-Cell sg13g2_or2_1 (0) disconnected node: X
-Cell sg13g2_or2_1 (0) disconnected node: A
-Cell sg13g2_or2_1 (0) disconnected node: B
-Cell sg13g2_or2_1 (0) disconnected node: VDD
-Cell sg13g2_or2_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_or2_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_or2_1                    |Circuit 2: sg13g2_or2_1                    
@@ -281,10 +224,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_or2_1 and sg13g2_or2_1 are equivalent.
 
-Cell sg13g2_dlygate4sd3_1 (0) disconnected node: X
-Cell sg13g2_dlygate4sd3_1 (0) disconnected node: A
-Cell sg13g2_dlygate4sd3_1 (0) disconnected node: VDD
-Cell sg13g2_dlygate4sd3_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_dlygate4sd3_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_dlygate4sd3_1            |Circuit 2: sg13g2_dlygate4sd3_1            
@@ -297,11 +237,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_dlygate4sd3_1 and sg13g2_dlygate4sd3_1 are equivalent.
 
-Cell sg13g2_nand2_1 (0) disconnected node: Y
-Cell sg13g2_nand2_1 (0) disconnected node: A
-Cell sg13g2_nand2_1 (0) disconnected node: B
-Cell sg13g2_nand2_1 (0) disconnected node: VDD
-Cell sg13g2_nand2_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nand2_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nand2_1                  |Circuit 2: sg13g2_nand2_1                  
@@ -315,13 +251,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nand2_1 and sg13g2_nand2_1 are equivalent.
 
-Cell sg13g2_a22oi_1 (0) disconnected node: Y
-Cell sg13g2_a22oi_1 (0) disconnected node: A1
-Cell sg13g2_a22oi_1 (0) disconnected node: A2
-Cell sg13g2_a22oi_1 (0) disconnected node: B1
-Cell sg13g2_a22oi_1 (0) disconnected node: B2
-Cell sg13g2_a22oi_1 (0) disconnected node: VDD
-Cell sg13g2_a22oi_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_a22oi_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_a22oi_1                  |Circuit 2: sg13g2_a22oi_1                  
@@ -337,12 +267,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_a22oi_1 and sg13g2_a22oi_1 are equivalent.
 
-Cell sg13g2_nand3_1 (0) disconnected node: Y
-Cell sg13g2_nand3_1 (0) disconnected node: A
-Cell sg13g2_nand3_1 (0) disconnected node: B
-Cell sg13g2_nand3_1 (0) disconnected node: C
-Cell sg13g2_nand3_1 (0) disconnected node: VDD
-Cell sg13g2_nand3_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nand3_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nand3_1                  |Circuit 2: sg13g2_nand3_1                  
@@ -357,11 +282,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nand3_1 and sg13g2_nand3_1 are equivalent.
 
-Cell sg13g2_and2_1 (0) disconnected node: X
-Cell sg13g2_and2_1 (0) disconnected node: A
-Cell sg13g2_and2_1 (0) disconnected node: B
-Cell sg13g2_and2_1 (0) disconnected node: VDD
-Cell sg13g2_and2_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_and2_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_and2_1                   |Circuit 2: sg13g2_and2_1                   
@@ -375,10 +296,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_and2_1 and sg13g2_and2_1 are equivalent.
 
-Cell sg13g2_inv_1 (0) disconnected node: Y
-Cell sg13g2_inv_1 (0) disconnected node: A
-Cell sg13g2_inv_1 (0) disconnected node: VDD
-Cell sg13g2_inv_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_inv_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_inv_1                    |Circuit 2: sg13g2_inv_1                    
@@ -391,10 +309,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_inv_1 and sg13g2_inv_1 are equivalent.
 
-Cell sg13g2_buf_4 (0) disconnected node: X
-Cell sg13g2_buf_4 (0) disconnected node: A
-Cell sg13g2_buf_4 (0) disconnected node: VDD
-Cell sg13g2_buf_4 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_buf_4 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_buf_4                    |Circuit 2: sg13g2_buf_4                    
@@ -407,12 +322,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_buf_4 and sg13g2_buf_4 are equivalent.
 
-Cell sg13g2_nand3b_1 (0) disconnected node: Y
-Cell sg13g2_nand3b_1 (0) disconnected node: A_N
-Cell sg13g2_nand3b_1 (0) disconnected node: B
-Cell sg13g2_nand3b_1 (0) disconnected node: C
-Cell sg13g2_nand3b_1 (0) disconnected node: VDD
-Cell sg13g2_nand3b_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nand3b_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nand3b_1                 |Circuit 2: sg13g2_nand3b_1                 
@@ -427,12 +337,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nand3b_1 and sg13g2_nand3b_1 are equivalent.
 
-Cell sg13g2_mux2_1 (0) disconnected node: X
-Cell sg13g2_mux2_1 (0) disconnected node: A0
-Cell sg13g2_mux2_1 (0) disconnected node: A1
-Cell sg13g2_mux2_1 (0) disconnected node: S
-Cell sg13g2_mux2_1 (0) disconnected node: VDD
-Cell sg13g2_mux2_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_mux2_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_mux2_1                   |Circuit 2: sg13g2_mux2_1                   
@@ -447,11 +352,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_mux2_1 and sg13g2_mux2_1 are equivalent.
 
-Cell sg13g2_nand2b_1 (0) disconnected node: Y
-Cell sg13g2_nand2b_1 (0) disconnected node: A_N
-Cell sg13g2_nand2b_1 (0) disconnected node: B
-Cell sg13g2_nand2b_1 (0) disconnected node: VDD
-Cell sg13g2_nand2b_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nand2b_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nand2b_1                 |Circuit 2: sg13g2_nand2b_1                 
@@ -465,12 +366,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nand2b_1 and sg13g2_nand2b_1 are equivalent.
 
-Cell sg13g2_a21o_1 (0) disconnected node: X
-Cell sg13g2_a21o_1 (0) disconnected node: A1
-Cell sg13g2_a21o_1 (0) disconnected node: A2
-Cell sg13g2_a21o_1 (0) disconnected node: B1
-Cell sg13g2_a21o_1 (0) disconnected node: VDD
-Cell sg13g2_a21o_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_a21o_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_a21o_1                   |Circuit 2: sg13g2_a21o_1                   
@@ -485,13 +381,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_a21o_1 and sg13g2_a21o_1 are equivalent.
 
-Cell sg13g2_or4_1 (0) disconnected node: X
-Cell sg13g2_or4_1 (0) disconnected node: A
-Cell sg13g2_or4_1 (0) disconnected node: B
-Cell sg13g2_or4_1 (0) disconnected node: C
-Cell sg13g2_or4_1 (0) disconnected node: D
-Cell sg13g2_or4_1 (0) disconnected node: VDD
-Cell sg13g2_or4_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_or4_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_or4_1                    |Circuit 2: sg13g2_or4_1                    
@@ -507,12 +397,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_or4_1 and sg13g2_or4_1 are equivalent.
 
-Cell sg13g2_dfrbpq_1 (0) disconnected node: Q
-Cell sg13g2_dfrbpq_1 (0) disconnected node: CLK
-Cell sg13g2_dfrbpq_1 (0) disconnected node: D
-Cell sg13g2_dfrbpq_1 (0) disconnected node: RESET_B
-Cell sg13g2_dfrbpq_1 (0) disconnected node: VDD
-Cell sg13g2_dfrbpq_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_dfrbpq_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_dfrbpq_1                 |Circuit 2: sg13g2_dfrbpq_1                 
@@ -527,12 +412,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_dfrbpq_1 and sg13g2_dfrbpq_1 are equivalent.
 
-Cell sg13g2_nor3_1 (0) disconnected node: Y
-Cell sg13g2_nor3_1 (0) disconnected node: A
-Cell sg13g2_nor3_1 (0) disconnected node: B
-Cell sg13g2_nor3_1 (0) disconnected node: C
-Cell sg13g2_nor3_1 (0) disconnected node: VDD
-Cell sg13g2_nor3_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nor3_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nor3_1                   |Circuit 2: sg13g2_nor3_1                   
@@ -547,10 +427,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nor3_1 and sg13g2_nor3_1 are equivalent.
 
-Cell sg13g2_buf_8 (0) disconnected node: X
-Cell sg13g2_buf_8 (0) disconnected node: A
-Cell sg13g2_buf_8 (0) disconnected node: VDD
-Cell sg13g2_buf_8 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_buf_8 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_buf_8                    |Circuit 2: sg13g2_buf_8                    
@@ -563,13 +440,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_buf_8 and sg13g2_buf_8 are equivalent.
 
-Cell sg13g2_and4_1 (0) disconnected node: X
-Cell sg13g2_and4_1 (0) disconnected node: A
-Cell sg13g2_and4_1 (0) disconnected node: B
-Cell sg13g2_and4_1 (0) disconnected node: C
-Cell sg13g2_and4_1 (0) disconnected node: D
-Cell sg13g2_and4_1 (0) disconnected node: VDD
-Cell sg13g2_and4_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_and4_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_and4_1                   |Circuit 2: sg13g2_and4_1                   
@@ -585,11 +456,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_and4_1 and sg13g2_and4_1 are equivalent.
 
-Cell sg13g2_xor2_1 (0) disconnected node: X
-Cell sg13g2_xor2_1 (0) disconnected node: A
-Cell sg13g2_xor2_1 (0) disconnected node: B
-Cell sg13g2_xor2_1 (0) disconnected node: VDD
-Cell sg13g2_xor2_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_xor2_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_xor2_1                   |Circuit 2: sg13g2_xor2_1                   
@@ -603,13 +470,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_xor2_1 and sg13g2_xor2_1 are equivalent.
 
-Cell sg13g2_nand4_1 (0) disconnected node: Y
-Cell sg13g2_nand4_1 (0) disconnected node: A
-Cell sg13g2_nand4_1 (0) disconnected node: B
-Cell sg13g2_nand4_1 (0) disconnected node: C
-Cell sg13g2_nand4_1 (0) disconnected node: D
-Cell sg13g2_nand4_1 (0) disconnected node: VDD
-Cell sg13g2_nand4_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nand4_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nand4_1                  |Circuit 2: sg13g2_nand4_1                  
@@ -625,10 +486,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nand4_1 and sg13g2_nand4_1 are equivalent.
 
-Cell sg13g2_buf_16 (0) disconnected node: X
-Cell sg13g2_buf_16 (0) disconnected node: A
-Cell sg13g2_buf_16 (0) disconnected node: VDD
-Cell sg13g2_buf_16 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_buf_16 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_buf_16                   |Circuit 2: sg13g2_buf_16                   
@@ -641,12 +499,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_buf_16 and sg13g2_buf_16 are equivalent.
 
-Cell sg13g2_a21oi_2 (0) disconnected node: Y
-Cell sg13g2_a21oi_2 (0) disconnected node: A1
-Cell sg13g2_a21oi_2 (0) disconnected node: A2
-Cell sg13g2_a21oi_2 (0) disconnected node: B1
-Cell sg13g2_a21oi_2 (0) disconnected node: VDD
-Cell sg13g2_a21oi_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_a21oi_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_a21oi_2                  |Circuit 2: sg13g2_a21oi_2                  
@@ -661,12 +514,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_a21oi_2 and sg13g2_a21oi_2 are equivalent.
 
-Cell sg13g2_or3_1 (0) disconnected node: X
-Cell sg13g2_or3_1 (0) disconnected node: A
-Cell sg13g2_or3_1 (0) disconnected node: B
-Cell sg13g2_or3_1 (0) disconnected node: C
-Cell sg13g2_or3_1 (0) disconnected node: VDD
-Cell sg13g2_or3_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_or3_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_or3_1                    |Circuit 2: sg13g2_or3_1                    
@@ -681,9 +529,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_or3_1 and sg13g2_or3_1 are equivalent.
 
-Cell sg13g2_antennanp (0) disconnected node: A
-Cell sg13g2_antennanp (0) disconnected node: VDD
-Cell sg13g2_antennanp (0) disconnected node: VSS
+Circuit 1 cell sg13g2_antennanp is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_antennanp                |Circuit 2: sg13g2_antennanp                
@@ -695,12 +541,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_antennanp and sg13g2_antennanp are equivalent.
 
-Cell sg13g2_and3_1 (0) disconnected node: X
-Cell sg13g2_and3_1 (0) disconnected node: A
-Cell sg13g2_and3_1 (0) disconnected node: B
-Cell sg13g2_and3_1 (0) disconnected node: C
-Cell sg13g2_and3_1 (0) disconnected node: VDD
-Cell sg13g2_and3_1 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_and3_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_and3_1                   |Circuit 2: sg13g2_and3_1                   
@@ -715,13 +556,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_and3_1 and sg13g2_and3_1 are equivalent.
 
-Cell sg13g2_nor4_2 (0) disconnected node: Y
-Cell sg13g2_nor4_2 (0) disconnected node: A
-Cell sg13g2_nor4_2 (0) disconnected node: B
-Cell sg13g2_nor4_2 (0) disconnected node: C
-Cell sg13g2_nor4_2 (0) disconnected node: D
-Cell sg13g2_nor4_2 (0) disconnected node: VDD
-Cell sg13g2_nor4_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nor4_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nor4_2                   |Circuit 2: sg13g2_nor4_2                   
@@ -737,12 +572,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nor4_2 and sg13g2_nor4_2 are equivalent.
 
-Cell sg13g2_nor3_2 (0) disconnected node: Y
-Cell sg13g2_nor3_2 (0) disconnected node: A
-Cell sg13g2_nor3_2 (0) disconnected node: B
-Cell sg13g2_nor3_2 (0) disconnected node: C
-Cell sg13g2_nor3_2 (0) disconnected node: VDD
-Cell sg13g2_nor3_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nor3_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nor3_2                   |Circuit 2: sg13g2_nor3_2                   
@@ -757,11 +587,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nor3_2 and sg13g2_nor3_2 are equivalent.
 
-Cell sg13g2_nor2_2 (0) disconnected node: Y
-Cell sg13g2_nor2_2 (0) disconnected node: A
-Cell sg13g2_nor2_2 (0) disconnected node: B
-Cell sg13g2_nor2_2 (0) disconnected node: VDD
-Cell sg13g2_nor2_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nor2_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nor2_2                   |Circuit 2: sg13g2_nor2_2                   
@@ -775,12 +601,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nor2_2 and sg13g2_nor2_2 are equivalent.
 
-Cell sg13g2_and3_2 (0) disconnected node: X
-Cell sg13g2_and3_2 (0) disconnected node: A
-Cell sg13g2_and3_2 (0) disconnected node: B
-Cell sg13g2_and3_2 (0) disconnected node: C
-Cell sg13g2_and3_2 (0) disconnected node: VDD
-Cell sg13g2_and3_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_and3_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_and3_2                   |Circuit 2: sg13g2_and3_2                   
@@ -795,27 +616,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_and3_2 and sg13g2_and3_2 are equivalent.
 
-Cell sg13g2_inv_2 (0) disconnected node: Y
-Cell sg13g2_inv_2 (0) disconnected node: A
-Cell sg13g2_inv_2 (0) disconnected node: VDD
-Cell sg13g2_inv_2 (0) disconnected node: VSS
-
-Subcircuit pins:
-Circuit 1: sg13g2_inv_2                    |Circuit 2: sg13g2_inv_2                    
--------------------------------------------|-------------------------------------------
-Y                                          |Y                                          
-A                                          |A                                          
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes sg13g2_inv_2 and sg13g2_inv_2 are equivalent.
-
-Cell sg13g2_or2_2 (0) disconnected node: X
-Cell sg13g2_or2_2 (0) disconnected node: A
-Cell sg13g2_or2_2 (0) disconnected node: B
-Cell sg13g2_or2_2 (0) disconnected node: VDD
-Cell sg13g2_or2_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_or2_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_or2_2                    |Circuit 2: sg13g2_or2_2                    
@@ -829,11 +630,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_or2_2 and sg13g2_or2_2 are equivalent.
 
-Cell sg13g2_nand2_2 (0) disconnected node: Y
-Cell sg13g2_nand2_2 (0) disconnected node: A
-Cell sg13g2_nand2_2 (0) disconnected node: B
-Cell sg13g2_nand2_2 (0) disconnected node: VDD
-Cell sg13g2_nand2_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nand2_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nand2_2                  |Circuit 2: sg13g2_nand2_2                  
@@ -847,11 +644,20 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nand2_2 and sg13g2_nand2_2 are equivalent.
 
-Cell sg13g2_nand2b_2 (0) disconnected node: Y
-Cell sg13g2_nand2b_2 (0) disconnected node: A_N
-Cell sg13g2_nand2b_2 (0) disconnected node: B
-Cell sg13g2_nand2b_2 (0) disconnected node: VDD
-Cell sg13g2_nand2b_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_inv_2 is a black box; will not flatten Circuit 2
+
+Subcircuit pins:
+Circuit 1: sg13g2_inv_2                    |Circuit 2: sg13g2_inv_2                    
+-------------------------------------------|-------------------------------------------
+Y                                          |Y                                          
+A                                          |A                                          
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13g2_inv_2 and sg13g2_inv_2 are equivalent.
+
+Circuit 1 cell sg13g2_nand2b_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nand2b_2                 |Circuit 2: sg13g2_nand2b_2                 
@@ -865,12 +671,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nand2b_2 and sg13g2_nand2b_2 are equivalent.
 
-Cell sg13g2_mux2_2 (0) disconnected node: X
-Cell sg13g2_mux2_2 (0) disconnected node: A0
-Cell sg13g2_mux2_2 (0) disconnected node: A1
-Cell sg13g2_mux2_2 (0) disconnected node: S
-Cell sg13g2_mux2_2 (0) disconnected node: VDD
-Cell sg13g2_mux2_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_mux2_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_mux2_2                   |Circuit 2: sg13g2_mux2_2                   
@@ -885,11 +686,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_mux2_2 and sg13g2_mux2_2 are equivalent.
 
-Cell sg13g2_nor2b_2 (0) disconnected node: Y
-Cell sg13g2_nor2b_2 (0) disconnected node: A
-Cell sg13g2_nor2b_2 (0) disconnected node: B_N
-Cell sg13g2_nor2b_2 (0) disconnected node: VDD
-Cell sg13g2_nor2b_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_nor2b_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_nor2b_2                  |Circuit 2: sg13g2_nor2b_2                  
@@ -903,11 +700,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_nor2b_2 and sg13g2_nor2b_2 are equivalent.
 
-Cell sg13g2_and2_2 (0) disconnected node: X
-Cell sg13g2_and2_2 (0) disconnected node: A
-Cell sg13g2_and2_2 (0) disconnected node: B
-Cell sg13g2_and2_2 (0) disconnected node: VDD
-Cell sg13g2_and2_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_and2_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_and2_2                   |Circuit 2: sg13g2_and2_2                   
@@ -921,12 +714,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_and2_2 and sg13g2_and2_2 are equivalent.
 
-Cell sg13g2_a21o_2 (0) disconnected node: X
-Cell sg13g2_a21o_2 (0) disconnected node: A1
-Cell sg13g2_a21o_2 (0) disconnected node: A2
-Cell sg13g2_a21o_2 (0) disconnected node: B1
-Cell sg13g2_a21o_2 (0) disconnected node: VDD
-Cell sg13g2_a21o_2 (0) disconnected node: VSS
+Circuit 1 cell sg13g2_a21o_2 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13g2_a21o_2                   |Circuit 2: sg13g2_a21o_2                   
@@ -941,33 +729,33 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13g2_a21o_2 and sg13g2_a21o_2 are equivalent.
 
-Class riscv_top (0):  Merged 41010 parallel devices.
-Class riscv_top (1):  Merged 41010 parallel devices.
+Class riscv_top (0):  Merged 41142 parallel devices.
+Class riscv_top (1):  Merged 41142 parallel devices.
 Subcircuit summary:
 Circuit 1: riscv_top                       |Circuit 2: riscv_top                       
 -------------------------------------------|-------------------------------------------
+sg13g2_fill_1 (9216->1)                    |sg13g2_fill_1 (9216->1)                    
+sg13g2_decap_8 (17153->1)                  |sg13g2_decap_8 (17153->1)                  
 sg13g2_nor2_1 (1865)                       |sg13g2_nor2_1 (1865)                       
-sg13g2_fill_2 (8420->1)                    |sg13g2_fill_2 (8420->1)                    
-sg13g2_fill_1 (9214->1)                    |sg13g2_fill_1 (9214->1)                    
+sg13g2_decap_4 (6333->1)                   |sg13g2_decap_4 (6333->1)                   
 sg13g2_tiehi (2504)                        |sg13g2_tiehi (2504)                        
 sg13g2_o21ai_1 (2042)                      |sg13g2_o21ai_1 (2042)                      
+sg13g2_fill_2 (8429->1)                    |sg13g2_fill_2 (8429->1)                    
 sg13g2_buf_1 (4145)                        |sg13g2_buf_1 (4145)                        
 sg13g2_a221oi_1 (356)                      |sg13g2_a221oi_1 (356)                      
-sg13g2_decap_8 (17219->1)                  |sg13g2_decap_8 (17219->1)                  
 sg13g2_a21oi_1 (2033)                      |sg13g2_a21oi_1 (2033)                      
 sg13g2_nor2b_1 (318)                       |sg13g2_nor2b_1 (318)                       
-sg13g2_decap_4 (6161->1)                   |sg13g2_decap_4 (6161->1)                   
 sg13g2_buf_2 (296)                         |sg13g2_buf_2 (296)                         
 sg13g2_nor4_1 (209)                        |sg13g2_nor4_1 (209)                        
 sg13g2_mux4_1 (407)                        |sg13g2_mux4_1 (407)                        
 sg13g2_xnor2_1 (971)                       |sg13g2_xnor2_1 (971)                       
 sg13g2_or2_1 (246)                         |sg13g2_or2_1 (246)                         
-sg13g2_dlygate4sd3_1 (4946)                |sg13g2_dlygate4sd3_1 (4946)                
+sg13g2_dlygate4sd3_1 (4912)                |sg13g2_dlygate4sd3_1 (4912)                
 sg13g2_nand2_1 (3289)                      |sg13g2_nand2_1 (3289)                      
 sg13g2_a22oi_1 (460)                       |sg13g2_a22oi_1 (460)                       
 sg13g2_nand3_1 (658)                       |sg13g2_nand3_1 (658)                       
 sg13g2_and2_1 (577)                        |sg13g2_and2_1 (577)                        
-sg13g2_inv_1 (544)                         |sg13g2_inv_1 (544)                         
+sg13g2_inv_1 (543)                         |sg13g2_inv_1 (543)                         
 sg13g2_buf_4 (196)                         |sg13g2_buf_4 (196)                         
 sg13g2_nand3b_1 (117)                      |sg13g2_nand3b_1 (117)                      
 sg13g2_mux2_1 (507)                        |sg13g2_mux2_1 (507)                        
@@ -976,53 +764,50 @@ sg13g2_a21o_1 (283)                        |sg13g2_a21o_1 (283)
 sg13g2_or4_1 (51)                          |sg13g2_or4_1 (51)                          
 sg13g2_dfrbpq_1 (2504)                     |sg13g2_dfrbpq_1 (2504)                     
 sg13g2_nor3_1 (517)                        |sg13g2_nor3_1 (517)                        
-sg13g2_buf_8 (380)                         |sg13g2_buf_8 (380)                         
+sg13g2_buf_8 (381)                         |sg13g2_buf_8 (381)                         
 sg13g2_and4_1 (36)                         |sg13g2_and4_1 (36)                         
 sg13g2_xor2_1 (452)                        |sg13g2_xor2_1 (452)                        
 sg13g2_nand4_1 (231)                       |sg13g2_nand4_1 (231)                       
 sg13g2_buf_16 (76)                         |sg13g2_buf_16 (76)                         
 sg13g2_a21oi_2 (32)                        |sg13g2_a21oi_2 (32)                        
 sg13g2_or3_1 (87)                          |sg13g2_or3_1 (87)                          
-sg13g2_antennanp (9)                       |sg13g2_antennanp (9)                       
+sg13g2_antennanp (27->12)                  |sg13g2_antennanp (27->12)                  
 sg13g2_and3_1 (106)                        |sg13g2_and3_1 (106)                        
 sg13g2_nor4_2 (15)                         |sg13g2_nor4_2 (15)                         
 sg13g2_nor3_2 (11)                         |sg13g2_nor3_2 (11)                         
 sg13g2_nor2_2 (21)                         |sg13g2_nor2_2 (21)                         
 sg13g2_and3_2 (4)                          |sg13g2_and3_2 (4)                          
-sg13g2_inv_2 (2)                           |sg13g2_inv_2 (2)                           
 sg13g2_or2_2 (2)                           |sg13g2_or2_2 (2)                           
 sg13g2_nand2_2 (5)                         |sg13g2_nand2_2 (5)                         
+sg13g2_inv_2 (1)                           |sg13g2_inv_2 (1)                           
 sg13g2_nand2b_2 (1)                        |sg13g2_nand2b_2 (1)                        
 sg13g2_mux2_2 (1)                          |sg13g2_mux2_2 (1)                          
 sg13g2_nor2b_2 (1)                         |sg13g2_nor2b_2 (1)                         
 sg13g2_and2_2 (1)                          |sg13g2_and2_2 (1)                          
 sg13g2_a21o_2 (2)                          |sg13g2_a21o_2 (2)                          
-Number of devices: 32102                   |Number of devices: 32102                   
-Number of nets: 32108                      |Number of nets: 32108                      
+Number of devices: 32070                   |Number of devices: 32070                   
+Number of nets: 32073                      |Number of nets: 32073                      
 ---------------------------------------------------------------------------------------
-Resolving symmetries by property value.
-Resolving symmetries by pin name.
-Resolving symmetries by net name.
-Netlists match with 1 symmetry.
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: riscv_top                       |Circuit 2: riscv_top                       
 -------------------------------------------|-------------------------------------------
 so                                         |so                                         
+lo_I_oe                                    |lo_I_oe                                    
+ds_I_oe                                    |ds_I_oe                                    
 analog_en                                  |analog_en                                  
 I_ae                                       |I_ae                                       
 Q_ae                                       |Q_ae                                       
-ds_I_oe                                    |ds_I_oe                                    
-si                                         |si                                         
-lo_I_oe                                    |lo_I_oe                                    
+sram_ce                                    |sram_ce                                    
 gpio_out[0]                                |gpio_out[0]                                
 gpio_out[2]                                |gpio_out[2]                                
 gpio_out[1]                                |gpio_out[1]                                
 gpio_out[3]                                |gpio_out[3]                                
-sram_ce                                    |sram_ce                                    
 sclk                                       |sclk                                       
-ds_Q_oe                                    |ds_Q_oe                                    
+si                                         |si                                         
 lo_Q_oe                                    |lo_Q_oe                                    
+ds_Q_oe                                    |ds_Q_oe                                    
 tx                                         |tx                                         
 scl                                        |scl                                        
 sda_oe                                     |sda_oe                                     
@@ -1036,26 +821,30 @@ lo_Qx_o                                    |lo_Qx_o
 lo_I_o                                     |lo_I_o                                     
 lo_Q_o                                     |lo_Q_o                                     
 sda_i                                      |sda_i                                      
-gpio_in[2]                                 |gpio_in[2]                                 
 reset                                      |reset                                      
 rx                                         |rx                                         
 lo_Q_i                                     |lo_Q_i                                     
 lo_Qx_i                                    |lo_Qx_i                                    
 lo_I_i                                     |lo_I_i                                     
 lo_Ix_i                                    |lo_Ix_i                                    
-gpio_in[3]                                 |gpio_in[3]                                 
 gpio_in[1]                                 |gpio_in[1]                                 
+gpio_in[3]                                 |gpio_in[3]                                 
+gpio_in[2]                                 |gpio_in[2]                                 
 gpio_in[0]                                 |gpio_in[0]                                 
 ds_Q_p_i                                   |ds_Q_p_i                                   
 ds_I_p_i                                   |ds_I_p_i                                   
 ds_Q_n_i                                   |ds_Q_n_i                                   
 ds_I_n_i                                   |ds_I_n_i                                   
+clk                                        |clk                                        
 VDD                                        |VDD                                        
 VSS                                        |VSS                                        
-clk                                        |clk                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes riscv_top and riscv_top are equivalent.
+
+The following subcircuits were treated as black boxes,
+and their contents were not compared:
+  Circuit (1): sg13g2_decap_8 sg13g2_nor2_1 sg13g2_decap_4 sg13g2_tiehi sg13g2_o21ai_1 sg13g2_buf_1 sg13g2_a221oi_1 sg13g2_a21oi_1 sg13g2_nor2b_1 sg13g2_buf_2 sg13g2_nor4_1 sg13g2_mux4_1 sg13g2_xnor2_1 sg13g2_or2_1 sg13g2_dlygate4sd3_1 sg13g2_nand2_1 sg13g2_a22oi_1 sg13g2_nand3_1 sg13g2_and2_1 sg13g2_inv_1 sg13g2_buf_4 sg13g2_nand3b_1 sg13g2_mux2_1 sg13g2_nand2b_1 sg13g2_a21o_1 sg13g2_or4_1 sg13g2_dfrbpq_1 sg13g2_nor3_1 sg13g2_buf_8 sg13g2_and4_1 sg13g2_xor2_1 sg13g2_nand4_1 sg13g2_buf_16 sg13g2_a21oi_2 sg13g2_or3_1 sg13g2_antennanp sg13g2_and3_1 sg13g2_nor4_2 sg13g2_nor3_2 sg13g2_nor2_2 sg13g2_and3_2 sg13g2_or2_2 sg13g2_nand2_2 sg13g2_inv_2 sg13g2_nand2b_2 sg13g2_mux2_2 sg13g2_nor2b_2 sg13g2_and2_2 sg13g2_a21o_2
 
 Final result: Circuits match uniquely.
 .

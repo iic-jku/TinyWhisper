@@ -57,8 +57,8 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1146.145,609.325;1146.335,609.515)</value>
-    <value>text: 'net riscv_top/ds_Q_p_i, Metal1 to Metal2, drawn in VIA_Via1_YY'</value>
+    <value>box: (1146.145,707.605;1146.335,707.795)</value>
+    <value>text: 'net riscv_top/ds_Q_n_i, Metal1 to Metal2, drawn in VIA_Via1_YY'</value>
    </values>
   </item>
   <item>
@@ -70,7 +70,20 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1146.145,621.085;1146.335,621.275)</value>
+    <value>box: (1146.145,719.365;1146.335,719.555)</value>
+    <value>text: 'net riscv_top/ds_Q_n_i, Metal1 to Metal2, drawn in VIA_Via1_YY'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>tinywhisper_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (1146.145,609.325;1146.335,609.515)</value>
     <value>text: 'net riscv_top/ds_Q_p_i, Metal1 to Metal2, drawn in VIA_Via1_YY'</value>
    </values>
   </item>
@@ -954,7 +967,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1328.065,320.785;1328.255,320.975)</value>
+    <value>box: (1146.145,707.605;1146.335,707.795)</value>
     <value>text: 'net riscv_top/ds_Q_n_i, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -967,8 +980,21 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1328.065,705.925;1328.255,706.115)</value>
+    <value>box: (1451.905,707.605;1452.095,707.795)</value>
     <value>text: 'net riscv_top/ds_Q_n_i, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via2 no room'</category>
+   <cell>tinywhisper_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (1317.505,320.365;1317.695,320.555)</value>
+    <value>text: 'net riscv_top/ds_Q_oe, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
   <item>
@@ -1149,7 +1175,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (697.345,421.165;697.535,421.355)</value>
+    <value>box: (697.345,334.645;697.535,334.835)</value>
     <value>text: 'net riscv_top/gpio_out[1], Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1162,7 +1188,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (854.305,421.165;854.495,421.355)</value>
+    <value>box: (854.305,334.645;854.495,334.835)</value>
     <value>text: 'net riscv_top/gpio_out[1], Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1227,7 +1253,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1169.665,1050.745;1169.855,1050.935)</value>
+    <value>box: (1144.225,1048.645;1144.415,1048.835)</value>
     <value>text: 'net riscv_top/lo_Ix_i, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1240,7 +1266,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1169.665,1414.465;1169.855,1414.655)</value>
+    <value>box: (1144.225,1076.365;1144.415,1076.555)</value>
     <value>text: 'net riscv_top/lo_Ix_i, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1253,7 +1279,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1643.905,1414.465;1644.095,1414.655)</value>
+    <value>box: (1643.905,1079.725;1644.095,1079.915)</value>
     <value>text: 'net riscv_top/lo_Ix_i, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1266,7 +1292,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1335.265,320.365;1335.455,320.555)</value>
+    <value>box: (1328.065,320.365;1328.255,320.555)</value>
     <value>text: 'net riscv_top/lo_Q_i, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -1279,21 +1305,8 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1335.265,849.565;1335.455,849.755)</value>
+    <value>box: (1328.065,849.565;1328.255,849.755)</value>
     <value>text: 'net riscv_top/lo_Q_i, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via2 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (1509.505,320.365;1509.695,320.555)</value>
-    <value>text: 'net riscv_top/lo_Q_oe, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
   <item>
@@ -1409,7 +1422,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (320.545,640.825;320.735,641.015)</value>
+    <value>box: (320.545,641.245;320.735,641.435)</value>
     <value>text: 'net riscv_top/sda_oe, Metal2 to Metal3, drawn in VIA_Via2_YX'</value>
    </values>
   </item>
@@ -2254,32 +2267,6 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1144.225,707.605;1144.415,707.795)</value>
-    <value>text: 'net riscv_top/ds_Q_n_i, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via3 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (1151.905,705.925;1152.095,706.115)</value>
-    <value>text: 'net riscv_top/ds_Q_n_i, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via3 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
     <value>box: (1144.225,1146.085;1144.415,1146.275)</value>
     <value>text: 'net riscv_top/lo_I_i, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
@@ -2306,7 +2293,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1144.225,1048.645;1144.415,1048.835)</value>
+    <value>box: (1144.705,1076.365;1144.895,1076.555)</value>
     <value>text: 'net riscv_top/lo_Ix_i, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
   </item>
@@ -2319,7 +2306,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1151.905,1050.745;1152.095,1050.935)</value>
+    <value>box: (1159.105,1079.725;1159.295,1079.915)</value>
     <value>text: 'net riscv_top/lo_Ix_i, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
   </item>
@@ -2358,7 +2345,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (428.065,568.585;428.255,568.775)</value>
+    <value>box: (434.305,568.585;434.495,568.775)</value>
     <value>text: 'net riscv_top/scl, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
   </item>
@@ -2371,7 +2358,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (428.065,670.645;428.255,670.835)</value>
+    <value>box: (434.305,670.645;434.495,670.835)</value>
     <value>text: 'net riscv_top/scl, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
   </item>
@@ -2410,7 +2397,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (327.265,642.505;327.455,642.695)</value>
+    <value>box: (434.785,640.825;434.975,641.015)</value>
     <value>text: 'net riscv_top/sda_o, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
   </item>
@@ -2423,7 +2410,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (327.265,858.805;327.455,858.995)</value>
+    <value>box: (434.785,859.225;434.975,859.415)</value>
     <value>text: 'net riscv_top/sda_o, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
   </item>
@@ -2436,7 +2423,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (413.665,640.825;413.855,641.015)</value>
+    <value>box: (413.665,641.245;413.855,641.435)</value>
     <value>text: 'net riscv_top/sda_oe, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
   </item>
@@ -2462,7 +2449,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (406.465,1235.125;406.655,1235.315)</value>
+    <value>box: (434.785,1235.545;434.975,1235.735)</value>
     <value>text: 'net riscv_top/si, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
   </item>
@@ -2475,7 +2462,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (406.465,1332.145;406.655,1332.335)</value>
+    <value>box: (434.785,1332.145;434.975,1332.335)</value>
     <value>text: 'net riscv_top/si, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
    </values>
   </item>
@@ -2670,32 +2657,6 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1144.225,705.925;1144.415,706.115)</value>
-    <value>text: 'net riscv_top/ds_Q_n_i, Metal4 to Metal5, drawn in VIA_Via4_YX'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via4 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (1151.905,705.925;1152.095,706.115)</value>
-    <value>text: 'net riscv_top/ds_Q_n_i, Metal4 to Metal5, drawn in VIA_Via4_YX'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'Via4 no room'</category>
-   <cell>tinywhisper_top_logo_fill</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
     <value>box: (1144.225,1151.545;1144.415,1151.735)</value>
     <value>text: 'net riscv_top/lo_I_i, Metal4 to Metal5, drawn in VIA_Via4_YX'</value>
    </values>
@@ -2722,7 +2683,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1144.225,1050.745;1144.415,1050.935)</value>
+    <value>box: (1144.705,1076.365;1144.895,1076.555)</value>
     <value>text: 'net riscv_top/lo_Ix_i, Metal4 to Metal5, drawn in VIA_Via4_YX'</value>
    </values>
   </item>
@@ -2735,7 +2696,7 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (1151.905,1050.745;1152.095,1050.935)</value>
+    <value>box: (1159.105,1076.365;1159.295,1076.555)</value>
     <value>text: 'net riscv_top/lo_Ix_i, Metal4 to Metal5, drawn in VIA_Via4_YX'</value>
    </values>
   </item>

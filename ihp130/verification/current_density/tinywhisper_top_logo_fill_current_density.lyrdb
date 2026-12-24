@@ -748,7 +748,7 @@
    <image/>
    <values>
     <value>box: (1441.003,1068.28;1441.829,1070.48)</value>
-    <value>text: 'net VDD, Metal5, I 4.1341 mA, limit 4.4000 mA, ratio 0.94'</value>
+    <value>text: 'net VDD, Metal5, I 4.1342 mA, limit 4.4000 mA, ratio 0.94'</value>
    </values>
   </item>
   <item>
@@ -761,7 +761,7 @@
    <image/>
    <values>
     <value>box: (1437.697,1068.28;1438.523,1070.48)</value>
-    <value>text: 'net VDD, Metal5, I 4.1341 mA, limit 4.4000 mA, ratio 0.94'</value>
+    <value>text: 'net VDD, Metal5, I 4.1342 mA, limit 4.4000 mA, ratio 0.94'</value>
    </values>
   </item>
   <item>
@@ -774,7 +774,7 @@
    <image/>
    <values>
     <value>box: (1519.875,1072.48;1520.761,1074.68)</value>
-    <value>text: 'net VSS, Metal5, I 3.9056 mA, limit 4.4000 mA, ratio 0.89'</value>
+    <value>text: 'net VSS, Metal5, I 3.9057 mA, limit 4.4000 mA, ratio 0.89'</value>
    </values>
   </item>
   <item>
@@ -787,7 +787,7 @@
    <image/>
    <values>
     <value>box: (1541.163,1072.48;1542.049,1074.68)</value>
-    <value>text: 'net VSS, Metal5, I 3.9056 mA, limit 4.4000 mA, ratio 0.89'</value>
+    <value>text: 'net VSS, Metal5, I 3.9057 mA, limit 4.4000 mA, ratio 0.89'</value>
    </values>
   </item>
   <item>
@@ -891,7 +891,7 @@
    <image/>
    <values>
     <value>box: (1513.735,1057.845;1514.561,1058.845)</value>
-    <value>text: 'net VDD, Metal3, I 1.4092 mA, limit 2.0000 mA, ratio 0.70'</value>
+    <value>text: 'net VDD, Metal3, I 1.4091 mA, limit 2.0000 mA, ratio 0.70'</value>
    </values>
   </item>
   <item>
@@ -1177,7 +1177,7 @@
    <image/>
    <values>
     <value>box: (1507.123,948.235;1507.949,949.235)</value>
-    <value>text: 'net VDD, Metal5, I 1.1216 mA, limit 2.0000 mA, ratio 0.56'</value>
+    <value>text: 'net VDD, Metal5, I 1.1215 mA, limit 2.0000 mA, ratio 0.56'</value>
    </values>
   </item>
   <item>
@@ -1242,7 +1242,7 @@
    <image/>
    <values>
     <value>box: (1436.65,937.07;1437.91,938.33)</value>
-    <value>text: 'net VDD, TopVia1, I 0.7630 mA, limit 1.4000 mA, ratio 0.55'</value>
+    <value>text: 'net VDD, TopVia1, I 0.7631 mA, limit 1.4000 mA, ratio 0.55'</value>
    </values>
   </item>
   <item>
