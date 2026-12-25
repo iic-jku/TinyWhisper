@@ -573,6 +573,7 @@ lec: ## Prove the gate-level netlist equivalent to the RTL with EQY (usage: make
 
 lec-mutant: ## Check that lec catches a difference: change one cell and one clock pin in copies of the netlist and expect lec to fail on each
 	sed '0,/sg13g2_nand2_1 /s//sg13g2_nor2_1 /' $(LEC_NETLIST) > $(LEC_DIR)/mutant_cell.nl.v
+#	A macro without an rx port clocks the flop from an undriven net, which lec fails as well
 	sed '0,/\.CLK([^)]*)/s//.CLK(rx)/' $(LEC_NETLIST) > $(LEC_DIR)/mutant_clock.nl.v
 #	Only a partition's own FAIL counts: lec also exits non-zero when it never ran a proof
 	@for m in cell clock; do \
