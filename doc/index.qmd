@@ -57,7 +57,7 @@ WSPR is pronounced *whisper* [@Taylor_2010], which gave the chip its name: a tin
 The project has three parts:
 
 - **A chip.** Two hard macros in a ring of 56 IHP IO pads. `riscv_top` is a hand-written multi-cycle RISC-V CPU with the CORDIC, the delta-sigma modulators and the LO generator. `iqmod_top` is the analog IQ modulator, with two fully differential third-order multiple-feedback (MFB) low-pass filters on inverter-based OTAs and two passive voltage-mode mixers.
-- **A flow.** Xschem, ngspice and CACE for the analog macro, Verilator, Icarus Verilog, cocotb and LibreLane for the digital macro, KLayout, Magic, Netgen, kpex and gdscheck for physical verification, and the LibreLane chip flow for the pad ring and the top level. Makefiles drive every step inside the IIC-OSIC-TOOLS container [@Pretl_2023; @Fath_2024].
+- **A flow.** Xschem, ngspice and CACE for the analog macro, Verilator, Icarus Verilog, cocotb and LibreLane for the digital macro, KLayout, Magic, Netgen, kpex, gdscheck and DaVinci for physical verification, and the LibreLane chip flow for the pad ring and the top level. Makefiles drive every step inside the IIC-OSIC-TOOLS container [@Pretl_2023; @Fath_2024].
 - **A system.** C firmware for the CPU, a Python reference of the WSPR encoder, an automatically generated bonding diagram for the QFN-48 package, and a planned application board with a 3D-printed enclosure.
 
 ![Concept block diagram of the TinyWhisper ASIC (blue frame) and the external RF circuitry. On the chip, the four-phase LO generator takes the place of the drawn phase shifter, the four mixer outputs are joined on the board, and a low-pass filter follows the power amplifier.](fig/tinywhisper_blockdiagramm.png){#fig-blockdiagram width=90%}
@@ -317,11 +317,11 @@ Each macro, each IP block and the chip have their own `Makefile`. The chip integ
 | Equivalence check | EQY | `lec`, riscv and chip | pass or fail per partition |
 | Analog simulation | Xschem, ngspice | `sim-xschem`, `sim-all`, iqmod | `plot_simulations/` |
 | Characterization | CACE, ngspice | `sim-cace`, iqmod | `verification/cace/results/` |
-| Analog verification | KLayout, Magic, Netgen, kpex, gdscheck | `klayout-verify`, `magic-verify`, `gdscheck-drc`, iqmod | `verification/`, `netlist/` |
+| Analog verification | KLayout, Magic, Netgen, kpex, gdscheck, DaVinci | `klayout-verify`, `magic-verify`, `gdscheck-drc`, `davinci-drc`, iqmod | `verification/`, `netlist/` |
 | Analog views | Magic, `sak-render.py` | `build-top`, iqmod | `macros/iqmod/final/` |
-| Bondpad, RF pad, logos | KLayout, gdscheck | `build-bondpad`, `build-rfpad`, `build-logos`, chip | `ip/*/final/` |
+| Bondpad, RF pad, logos | KLayout, gdscheck, DaVinci | `build-bondpad`, `build-rfpad`, `build-logos`, chip | `ip/*/final/` |
 | Chip assembly | LibreLane, ArtistIC | `build-top`, chip | `layout/`, `netlist/`, `render/` |
-| Chip DRC | KLayout, gdscheck, Magic | `klayout-drc-regular`, `gdscheck-drc-regular`, `magic-drc`, chip | `verification/drc/` |
+| Chip DRC | KLayout, gdscheck, DaVinci, Magic | `klayout-drc-regular`, `gdscheck-drc-regular`, `davinci-drc-regular`, `magic-drc`, chip | `verification/drc/` |
 | Macro check | `sak-gds-xor.py` | `check-macro-xor`, chip | `verification/xor/` |
 | Bonding diagram | KLayout Python | `bondplan`, chip | `packaging/` |
 | Dashboard | Python | `dashboard`, chip | `doc/dashboard.html` |
@@ -331,7 +331,7 @@ Each macro, each IP block and the chip have their own `Makefile`. The chip integ
 
 : Flow steps and their Makefile targets. {#tbl-flow tbl-colwidths="[18,24,33,25]"}
 
-`make all` in `ihp130/` runs the steps of the templates: `build-all` builds the IP blocks and the chip with `build-top`, `lint-verilog` lints the chip RTL, `lec` proves the chip netlist against the RTL, `check-macro-xor` compares each macro in the chip GDS with its own GDS, `klayout-drc-regular` and `gdscheck-drc-regular` check the final GDS, `check-via-redundancy` and `check-current-density` check its wiring, `klayout-lvs` and `magic-lvs` compare it with the netlists, `sim-all` simulates the chip on the netlists of the same build, and `bondplan` draws the bonding diagram last. Because of its run time, the `sim-all` line is commented out in this repository, so run `make sim-all` separately after a build. `build-top` runs LibreLane without its DRC steps, because IHP's `metal1_pin_offgrid` rule fails on the pad ring ([IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683)), copies the reports, GDS, netlists and render back, adds the logo and the fill, records the image, the PDK and the git commit in a manifest, renders the final GDS and checks the run with `run-summary`. `build-all` does not rebuild the macros, so `make build-riscv` and `make build-iqmod` run separately. The `make all` of each macro runs its simulations last, so they use what the same invocation has just built.
+`make all` in `ihp130/` runs the steps of the templates: `build-all` builds the IP blocks and the chip with `build-top`, `lint-verilog` lints the chip RTL, `lec` proves the chip netlist against the RTL, `check-macro-xor` compares each macro in the chip GDS with its own GDS, `klayout-drc-regular`, `gdscheck-drc-regular` and `davinci-drc-regular` check the final GDS (KLayout and DaVinci without the recommended rules), `check-via-redundancy` and `check-current-density` check its wiring, `klayout-lvs` and `magic-lvs` compare it with the netlists, `sim-all` simulates the chip on the netlists of the same build, and `bondplan` draws the bonding diagram last. Because of its run time, the `sim-all` line is commented out in this repository, so run `make sim-all` separately after a build. `build-top` runs LibreLane without its DRC steps, because IHP's `metal1_pin_offgrid` rule fails on the pad ring ([IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683)), copies the reports, GDS, netlists and render back, adds the logo and the fill, records the image, the PDK and the git commit in a manifest, renders the final GDS and checks the run with `run-summary`. `build-all` does not rebuild the macros, so `make build-riscv` and `make build-iqmod` run separately. The `make all` of each macro runs its simulations last, so they use what the same invocation has just built.
 
 # Digital Core: The RISC-V Macro {#sec-riscv}
 
@@ -591,7 +591,7 @@ The MFB filter driven by the delta-sigma modulator of the CPU's XSPICE model at 
 
 The layout is drawn by hand in KLayout. Every `layout/<cell>.klay.gds` is an editing source that keeps the PDK PCells live, and only `iqmod_top` has a flat export, `layout/iqmod_top.gds`, which the build targets and the chip read. Re-export it after every change to `iqmod_top.klay.gds`. The macro has its own power ring, Metal5 horizontal and TopMetal1 vertical, and the chip PDN connects to it. The schematics contain no `ntap` or `ptap` devices: the wells and the substrate tie directly to `VDD` and `VSS`, which matches the tap-free LVS extraction.
 
-`make -C macros/iqmod all` runs `klayout-verify-all`, `gdscheck-drc-all` and `magic-verify-all` on `iqmod_mfb_lpf`, `iqmod_mixer` and `iqmod_top`, then `build-top` for the LEF, Liberty and Verilog views, and the simulations last. The PEX symbols of the testbenches include the committed full-RC netlists `netlist/pex/<cell>_pex.spice`, which kpex 0.9.0 extracted on 2026-11-14.
+`make -C macros/iqmod all` runs `klayout-verify-all`, `gdscheck-drc-all`, `davinci-drc-all` and `magic-verify-all` on `iqmod_mfb_lpf`, `iqmod_mixer` and `iqmod_top`, then `build-top` for the LEF, Liberty and Verilog views, and the simulations last. The PEX symbols of the testbenches include the committed full-RC netlists `netlist/pex/<cell>_pex.spice`, which kpex 0.9.0 extracted on 2026-11-14.
 
 # Chip Top Level {#sec-top}
 
@@ -689,7 +689,7 @@ Renders of `SoC4219` as taped out (2 × 2 mm²): the CPU on the left, the IQ mod
 
 ## DRC
 
-All DRC targets use `sak-drc.sh` and write per-cell run folders, `verification/drc/<CELL>.klayout.drc/`, `<CELL>.gdscheck.drc/` and `<CELL>.magic.drc/`. `DRC_LEVEL` selects the KLayout rule set and the gdscheck suite, while Magic always runs the full rule set of its tech file.
+All DRC targets use `sak-drc.sh` and write per-cell run folders, `verification/drc/<CELL>.klayout.drc/`, `<CELL>.gdscheck.drc/`, `<CELL>.davinci.drc/` and `<CELL>.magic.drc/`. `DRC_LEVEL` selects the KLayout rule set, the gdscheck suite and the DaVinci rule set, while Magic always runs the full rule set of its tech file.
 
 | Check | `precheck` | `macro` (default) | `regular` |
 | :--- | :---: | :---: | :---: |
@@ -698,23 +698,25 @@ All DRC targets use `sak-drc.sh` and write per-cell run folders, `verification/d
 | Full FEOL and BEOL rules, off-grid, angle, recommended rules | | $\checkmark$ | $\checkmark$ |
 | Density, extra rules, antenna | | | $\checkmark$ |
 
-: KLayout DRC levels for the IHP Open-PDK, as `sak-drc.sh` sets them. gdscheck runs its suites `precheck`, `core` and `main` at the same levels. {#tbl-drc}
+: KLayout DRC levels for the IHP Open-PDK, as `sak-drc.sh` sets them. gdscheck runs its suites `precheck`, `core` and `main` at the same levels, and DaVinci the same rule groups as KLayout, `precheck` with the minimum rule set of its deck and `regular` without the extra rules of its deck. {#tbl-drc}
 
 ```sh
 make klayout-drc-regular               # final chip GDS, full rule set
 make klayout-drc-regular DRC_JOBS=16   # the same on a server
 make gdscheck-drc-regular              # gdscheck main suite, final chip GDS
+make davinci-drc-regular               # DaVinci regular level, final chip GDS
 make -C macros/iqmod klayout-drc CELL=iqmod_top
 make -C macros/iqmod gdscheck-drc CELL=iqmod_top
+make -C macros/iqmod davinci-drc CELL=iqmod_top
 ```
 
-KLayout is the sign-off DRC. gdscheck and Magic give a second and a third opinion, and both flag cells that the KLayout deck passes. The nBuLay ring that the `pmos` PCell draws under its guard ring trips `NBL.f` in gdscheck 0.2.0 and in Magic ([IHP-Open-PDK#954](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/954), fixed in gdscheck after 0.2.0), and Magic flags the IHP IO pads when it reads them hierarchically, which `magic-drc` avoids by flattening the subcells the PDK lists. The flows therefore leave the Magic DRC out until the fixes are in the image, while gdscheck stays in and stops `make all` at its hits on the chip. Every KLayout process needs about 0.5 GiB of memory plus the layout, so more than 4 `DRC_JOBS` pay off only for the full chip on a server.
+KLayout is the sign-off DRC. gdscheck and Magic give a second and a third opinion, and both flag cells that the KLayout deck passes. IHP's [DaVinci](https://github.com/IHP-GmbH/davinci), in the image from `2027.01` on, gives a fourth, and `make all` runs it at `regular`, as the templates do. In `make all`, `DRC_RECOMMENDED=0` (`sak-drc.sh -R`) leaves the advisory recommended rules out of the KLayout and DaVinci runs, since the template chips fail only these, at their IO cells. The nBuLay ring that the `pmos` PCell draws under its guard ring trips `NBL.f` in gdscheck 0.2.0 and in Magic ([IHP-Open-PDK#954](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/954), fixed in gdscheck after 0.2.0), and Magic flags the IHP IO pads when it reads them hierarchically, which `magic-drc` avoids by flattening the subcells the PDK lists. The flows therefore leave the Magic DRC out until the fixes are in the image, while gdscheck stays in. On the chip, `make all` stops at the KLayout DRC already, see the verdicts below. Every KLayout process needs about 0.5 GiB of memory plus the layout, so more than 4 `DRC_JOBS` pay off only for the full chip on a server.
 
 The current verdicts:
 
 - `iqmod_top` passes the KLayout DRC: its committed report in `macros/iqmod/verification/drc/` has no items.
 - The CPU passes the Magic DRC inside its LibreLane run.
-- For the chip, no KLayout report is committed. gdscheck 0.2.1's `main` suite reports 175 hits on `tinywhisper_top_logo_fill`: 12 `NBL.f`, 128 `TV1.a` and 32 `TV1.b` inside `iqmod_top`, and 3 `TM2.b` in the pad ring east of it, as the [chip README](https://github.com/iic-jku/TinyWhisper/blob/main/ihp130/README.md#design-rule-check-drc) lists.
+- For the chip, no KLayout report is committed. KLayout `regular` reports 475 items on `tinywhisper_top_logo_fill`, 144 of them without the recommended rules: 64 `TV1.a` and 64 `TV1.b` inside `iqmod_top`, 12 `TM2.b` east of it and 4 `NW.d` of the extra rules about 10 µm outside the lower corners of `riscv_top` and `iqmod_top`. gdscheck 0.2.1's `main` suite reports 175 hits on `tinywhisper_top_logo_fill`: 12 `NBL.f`, 128 `TV1.a` and 32 `TV1.b` inside `iqmod_top`, and 3 `TM2.b` in the pad ring east of it, as the [chip README](https://github.com/iic-jku/TinyWhisper/blob/main/ihp130/README.md#design-rule-check-drc) lists. DaVinci reports the same rules with other counts: 64 `TV1.a` and 32 `TV1.b` inside `iqmod_top` and 6 `TM2.b` east of it, plus 319 `Pad.fR_*` inside IHP's IO cells without `DRC_RECOMMENDED=0`.
 
 ## LVS
 
@@ -864,7 +866,7 @@ The documentation errata TW-D01 and TW-D02 concern an earlier version of this do
 - **First silicon.** The errata of @sec-errata apply to `SoC4219`, and none of them is measured yet.
 - **`v.2.0.0` does not run firmware.** The chip of `release/v.2.0.0/` is the build of August 2026, which differs from `SoC4219` in routing and fill. Its CPU netlist decodes `addi` and seven other instructions as illegal (@sec-traps), so a program traps at its first `addi`. The chip in `layout/` is rebuilt with the re-hardened CPU of `macros/riscv/final/`, ready for a release under a new `VERSION`. The CPU netlist of `SoC4219`, on branch `IHP-TO-2026-03`, passes the gate-level `test_cpu_fibonacci_fast`, whose program has seven `addi`, so the silicon is not affected. The RTL is logically equivalent to the silicon.
 - **Top-level LVS.** The transistor-level top-level LVS checks the rebuilt chip in `layout/`, not the `SoC4219` GDS. With `VSS` and `IOVSS` joined through the substrate, it cannot see a metal short between them, which the LibreLane LVS does see.
-- **DRC in the flows.** `build-top` runs LibreLane without DRC because of the `metal1_pin_offgrid` rule on the pad ring ([IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683)). The Magic DRC is out of the flows until [IHP-Open-PDK#954](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/954) is fixed, and gdscheck stops `make all` at its hits on the chip, see @sec-verification.
+- **DRC in the flows.** `build-top` runs LibreLane without DRC because of the `metal1_pin_offgrid` rule on the pad ring ([IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683)). The Magic DRC is out of the flows until [IHP-Open-PDK#954](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/954) is fixed, and `make all` stops at the KLayout DRC of the chip, whose `TV1` and `TM2` hits gdscheck and DaVinci report too, see @sec-verification.
 - **Macro builds.** `build-all` and `make all` do not rebuild the macros, which are built in their own folders.
 - **Chip post-layout simulation.** The extracted chip with its pad ring does not converge in ngspice ([IHP-Open-PDK#921](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/921)).
 - **Analog results.** The committed simulation data of the IQ modulator come from the Magic netlists of the tapeout and the schematics, not from the kpex netlists of 2026-11-14, and `iqmod_top_tb_tran` does not finish on the kpex full-RC netlist of `iqmod_top`.
