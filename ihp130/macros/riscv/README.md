@@ -517,7 +517,7 @@ make render-rtl CELL=alu   # one submodule, with the default parameters of its m
   </a>
 </p>
 
-The drawing shows the code as Yosys reads it, before the mapping to standard cells, with unused bits removed. It checks nothing, so it is not part of `make all`. Run it again after a change of the RTL.
+The drawing shows the code as Yosys reads it, before the mapping to standard cells, with unused bits removed. It checks nothing, so it is not part of `make all`. Run it again after a change of the RTL. The layout falls back to a simpler one when it takes over 15 s, so a busy or slow machine can write another file for the same RTL. `memory` has no drawing of its own, since its parameters have no defaults, but its submodules do.
 
 
 ### Build FPGA
