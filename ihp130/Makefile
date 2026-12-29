@@ -754,6 +754,8 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(MACROS_DIR)/riscv lint-verilog-all
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/riscv sim-rtl-verilog)
 	$(MAKE) -C $(MACROS_DIR)/riscv sim-rtl-cocotb
+# 	The schematic of the RTL, so that a broken sak-net2svg.py fails the regression.
+	$(MAKE) -C $(MACROS_DIR)/riscv render-rtl
 #	$(MAKE) -C $(MACROS_DIR)/riscv build-fpga
 # 	librelane-magicdrc: full RTL-to-GDS. KLayout DRC skipped for runtime.
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/riscv librelane-magicdrc)
