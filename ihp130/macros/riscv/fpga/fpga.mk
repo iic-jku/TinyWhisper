@@ -103,7 +103,7 @@ $(BUILD_DIR)/$(TOP)_generic.json: $(MODULES_SYNTH) | $(BUILD_DIR)
 
 
 # Visualization Targets
-visualize: $(BUILD_DIR)/$(TOP).svg ## Draw the technology-mapped netlist as an SVG schematic
+visualize: $(BUILD_DIR)/$(TOP).svg ## Draw the technology-mapped netlist of a small submodule as an SVG schematic, the whole core is too large (usage: make visualize TOP=<submodule>)
 .PHONY: visualize
 
 $(BUILD_DIR)/$(TOP).svg: $(BUILD_DIR)/$(TOP).json
