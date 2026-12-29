@@ -754,6 +754,7 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(MACROS_DIR)/iqmod klayout-verify CELL=iqmod_top EXT_MODE=2
 	$(MAKE) -C $(MACROS_DIR)/iqmod magic-verify CELL=iqmod_top
 	$(MAKE) -C $(MACROS_DIR)/iqmod build-top
+	$(MAKE) -C $(MACROS_DIR)/iqmod render-netlist
 # 	Via redundancy of the iqmod_top layout. Its current density check fails, so it stays out until the layout is fixed
 # 	(#57), and with it the current view, a transient of about 30 min whose numbers the budgets take.
 	$(MAKE) -C $(MACROS_DIR)/iqmod check-via-redundancy

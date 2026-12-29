@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="793" height="276" viewBox="-6.5 -21 793 276">
+<style>
+.wire, .symbol, .plate, .port { fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.symbol { stroke-linejoin: miter; }
+.plate { stroke-width: 2; stroke-linecap: butt; }
+text { font-family: "STIX Two Text", "Times New Roman", "Liberation Serif", Times, serif; font-size: 13.5px; font-style: italic; }
+.index { font-size: 9.5px; font-style: normal; }
+.value { font-size: 9.5px; font-style: normal; }
+.pinName { font-size: 9px; font-style: normal; }
+.sign { font-size: 12px; font-style: normal; text-anchor: middle; }
+
+svg { background: #fff; }
+.background { fill: #fff; }
+.wire, .symbol { stroke: #000; }
+.plate { stroke: #000; }
+.solid, .junction { fill: #000; }
+.port { stroke: #000; fill: #fff; }
+text { fill: #000; }
+</style>
+<rect class="background" x="-6.5" y="-21" width="793" height="276"/>
+<line class="wire" data-net="di_ds_I_p" x1="270" y1="50" x2="280" y2="50"/>
+<line class="wire" data-net="di_spdt_ctrl_I" x1="270" y1="70" x2="280" y2="70"/>
+<line class="wire" data-net="di_ds_I_n" x1="270" y1="90" x2="280" y2="90"/>
+<line class="wire" data-net="di_lo_I" x1="270" y1="110" x2="280" y2="110"/>
+<line class="wire" data-net="di_lo_Ix" x1="270" y1="130" x2="280" y2="130"/>
+<line class="wire" data-net="vinp_I" x1="270" y1="150" x2="280" y2="150"/>
+<line class="wire" data-net="vinn_I" x1="270" y1="170" x2="280" y2="170"/>
+<line class="wire" data-net="di_analog_en" x1="270" y1="190" x2="510" y2="190"/>
+<line class="wire" data-net="di_analog_en" x1="390" y1="180" x2="390" y2="190"/>
+<line class="wire" data-net="voutp_I_RF" x1="80" y1="110" x2="90" y2="110"/>
+<line class="wire" data-net="voutn_I_RF" x1="80" y1="130" x2="90" y2="130"/>
+<line class="wire" data-net="di_ds_Q_p" x1="500" y1="50" x2="510" y2="50"/>
+<line class="wire" data-net="di_spdt_ctrl_Q" x1="500" y1="70" x2="510" y2="70"/>
+<line class="wire" data-net="di_ds_Q_n" x1="500" y1="90" x2="510" y2="90"/>
+<line class="wire" data-net="di_lo_Q" x1="500" y1="110" x2="510" y2="110"/>
+<line class="wire" data-net="di_lo_Qx" x1="500" y1="130" x2="510" y2="130"/>
+<line class="wire" data-net="vinp_Q" x1="500" y1="150" x2="510" y2="150"/>
+<line class="wire" data-net="vinn_Q" x1="500" y1="170" x2="510" y2="170"/>
+<line class="wire" data-net="voutp_Q_RF" x1="690" y1="110" x2="700" y2="110"/>
+<line class="wire" data-net="voutn_Q_RF" x1="690" y1="130" x2="700" y2="130"/>
+<circle class="junction" cx="390" cy="190" r="2.6"/>
+<g class="rail"><line class="wire" data-net="VDD" x1="180" y1="20" x2="180" y2="10"/><line class="wire" data-net="VDD" x1="600" y1="20" x2="600" y2="10"/><line class="wire" data-net="VDD" x1="160" y1="10" x2="620" y2="10"/><text class="name" x="624" y="14" text-anchor="start">V<tspan class="index" dy="3">DD</tspan></text></g>
+<g class="terminal" data-net="VSS" data-at="180,220"><path class="symbol" d="M180,220 L180,220 L180,230"/><path class="symbol" d="M171,230 L189,230"/><path class="symbol" d="M174.5,233.5 L185.5,233.5"/><path class="symbol" d="M178,237 L182,237"/></g>
+<g class="terminal" data-net="VSS" data-at="600,220"><path class="symbol" d="M600,220 L600,220 L600,230"/><path class="symbol" d="M591,230 L609,230"/><path class="symbol" d="M594.5,233.5 L605.5,233.5"/><path class="symbol" d="M598,237 L602,237"/></g>
+<g class="terminal" data-net="di_ds_I_p" data-at="280,50"><circle class="port" cx="282.8" cy="50" r="2.8"/><text class="name" x="287.5" y="54" text-anchor="start">di_ds_I_p</text></g>
+<g class="terminal" data-net="di_spdt_ctrl_I" data-at="280,70"><circle class="port" cx="282.8" cy="70" r="2.8"/><text class="name" x="287.5" y="74" text-anchor="start">di_spdt_ctrl_I</text></g>
+<g class="terminal" data-net="di_ds_I_n" data-at="280,90"><circle class="port" cx="282.8" cy="90" r="2.8"/><text class="name" x="287.5" y="94" text-anchor="start">di_ds_I_n</text></g>
+<g class="terminal" data-net="di_lo_I" data-at="280,110"><circle class="port" cx="282.8" cy="110" r="2.8"/><text class="name" x="287.5" y="114" text-anchor="start">di_lo_I</text></g>
+<g class="terminal" data-net="di_lo_Ix" data-at="280,130"><circle class="port" cx="282.8" cy="130" r="2.8"/><text class="name" x="287.5" y="134" text-anchor="start">di_lo_Ix</text></g>
+<g class="terminal" data-net="vinp_I" data-at="280,150"><circle class="port" cx="282.8" cy="150" r="2.8"/><text class="name" x="287.5" y="154" text-anchor="start">V<tspan class="index" dy="3">inp_I</tspan></text></g>
+<g class="terminal" data-net="vinn_I" data-at="280,170"><circle class="port" cx="282.8" cy="170" r="2.8"/><text class="name" x="287.5" y="174" text-anchor="start">V<tspan class="index" dy="3">inn_I</tspan></text></g>
+<g class="terminal" data-net="di_analog_en" data-at="390,180"><circle class="port" cx="390" cy="177.2" r="2.8"/><text class="name" x="390" y="170" text-anchor="middle">di_analog_en</text></g>
+<g class="terminal" data-net="voutp_I_RF" data-at="80,110"><circle class="port" cx="77.2" cy="110" r="2.8"/><text class="name" x="72.5" y="114" text-anchor="end">V<tspan class="index" dy="3">outp_I_RF</tspan></text></g>
+<g class="terminal" data-net="voutn_I_RF" data-at="80,130"><circle class="port" cx="77.2" cy="130" r="2.8"/><text class="name" x="72.5" y="134" text-anchor="end">V<tspan class="index" dy="3">outn_I_RF</tspan></text></g>
+<g class="terminal" data-net="di_ds_Q_p" data-at="500,50"><circle class="port" cx="497.2" cy="50" r="2.8"/><text class="name" x="492.5" y="54" text-anchor="end">di_ds_Q_p</text></g>
+<g class="terminal" data-net="di_spdt_ctrl_Q" data-at="500,70"><circle class="port" cx="497.2" cy="70" r="2.8"/><text class="name" x="492.5" y="74" text-anchor="end">di_spdt_ctrl_Q</text></g>
+<g class="terminal" data-net="di_ds_Q_n" data-at="500,90"><circle class="port" cx="497.2" cy="90" r="2.8"/><text class="name" x="492.5" y="94" text-anchor="end">di_ds_Q_n</text></g>
+<g class="terminal" data-net="di_lo_Q" data-at="500,110"><circle class="port" cx="497.2" cy="110" r="2.8"/><text class="name" x="492.5" y="114" text-anchor="end">di_lo_Q</text></g>
+<g class="terminal" data-net="di_lo_Qx" data-at="500,130"><circle class="port" cx="497.2" cy="130" r="2.8"/><text class="name" x="492.5" y="134" text-anchor="end">di_lo_Qx</text></g>
+<g class="terminal" data-net="vinp_Q" data-at="500,150"><circle class="port" cx="497.2" cy="150" r="2.8"/><text class="name" x="492.5" y="154" text-anchor="end">V<tspan class="index" dy="3">inp_Q</tspan></text></g>
+<g class="terminal" data-net="vinn_Q" data-at="500,170"><circle class="port" cx="497.2" cy="170" r="2.8"/><text class="name" x="492.5" y="174" text-anchor="end">V<tspan class="index" dy="3">inn_Q</tspan></text></g>
+<g class="terminal" data-net="voutp_Q_RF" data-at="700,110"><circle class="port" cx="702.8" cy="110" r="2.8"/><text class="name" x="707.5" y="114" text-anchor="start">V<tspan class="index" dy="3">outp_Q_RF</tspan></text></g>
+<g class="terminal" data-net="voutn_Q_RF" data-at="700,130"><circle class="port" cx="702.8" cy="130" r="2.8"/><text class="name" x="707.5" y="134" text-anchor="start">V<tspan class="index" dy="3">outn_Q_RF</tspan></text></g>
+<g class="device" data-name="x1" data-kind="block" data-pins="{&quot;di_ds_p&quot;:[270,50],&quot;di_spdt_ctrl&quot;:[270,70],&quot;di_ds_n&quot;:[270,90],&quot;di_lo_p&quot;:[270,110],&quot;di_lo_n&quot;:[270,130],&quot;vinp&quot;:[270,150],&quot;vinn&quot;:[270,170],&quot;di_analog_en&quot;:[270,190],&quot;voutp_RF&quot;:[90,110],&quot;voutn_RF&quot;:[90,130],&quot;VDD&quot;:[180,20],&quot;VSS&quot;:[180,220]}"><title>x1 iqmod_top_half</title><path class="symbol" d="M260,30 L100,30 L100,210 L260,210 Z"/><path class="symbol" d="M270,50 L260,50"/><text class="pinName" x="256.5" y="53" text-anchor="end">di_ds_p</text><path class="symbol" d="M270,70 L260,70"/><text class="pinName" x="256.5" y="73" text-anchor="end">di_spdt_ctrl</text><path class="symbol" d="M270,90 L260,90"/><text class="pinName" x="256.5" y="93" text-anchor="end">di_ds_n</text><path class="symbol" d="M270,110 L260,110"/><text class="pinName" x="256.5" y="113" text-anchor="end">di_lo_p</text><path class="symbol" d="M270,130 L260,130"/><text class="pinName" x="256.5" y="133" text-anchor="end">di_lo_n</text><path class="symbol" d="M270,150 L260,150"/><text class="pinName" x="256.5" y="153" text-anchor="end">vinp</text><path class="symbol" d="M270,170 L260,170"/><text class="pinName" x="256.5" y="173" text-anchor="end">vinn</text><path class="symbol" d="M270,190 L260,190"/><text class="pinName" x="256.5" y="193" text-anchor="end">di_analog_en</text><path class="symbol" d="M90,110 L100,110"/><text class="pinName" x="103.5" y="113" text-anchor="start">voutp_RF</text><path class="symbol" d="M90,130 L100,130"/><text class="pinName" x="103.5" y="133" text-anchor="start">voutn_RF</text><path class="symbol" d="M180,20 L180,30"/><text class="pinName" x="180" y="39" text-anchor="middle">VDD</text><path class="symbol" d="M180,220 L180,210"/><text class="pinName" x="180" y="206" text-anchor="middle">VSS</text><text class="name" x="100" y="25" text-anchor="start">x<tspan class="index" dy="3">1</tspan></text><text class="value" x="180" y="123" text-anchor="middle">iqmod_top_half</text></g>
+<g class="device" data-name="x2" data-kind="block" data-pins="{&quot;di_ds_p&quot;:[510,50],&quot;di_spdt_ctrl&quot;:[510,70],&quot;di_ds_n&quot;:[510,90],&quot;di_lo_p&quot;:[510,110],&quot;di_lo_n&quot;:[510,130],&quot;vinp&quot;:[510,150],&quot;vinn&quot;:[510,170],&quot;di_analog_en&quot;:[510,190],&quot;voutp_RF&quot;:[690,110],&quot;voutn_RF&quot;:[690,130],&quot;VDD&quot;:[600,20],&quot;VSS&quot;:[600,220]}"><title>x2 iqmod_top_half</title><path class="symbol" d="M520,30 L680,30 L680,210 L520,210 Z"/><path class="symbol" d="M510,50 L520,50"/><text class="pinName" x="523.5" y="53" text-anchor="start">di_ds_p</text><path class="symbol" d="M510,70 L520,70"/><text class="pinName" x="523.5" y="73" text-anchor="start">di_spdt_ctrl</text><path class="symbol" d="M510,90 L520,90"/><text class="pinName" x="523.5" y="93" text-anchor="start">di_ds_n</text><path class="symbol" d="M510,110 L520,110"/><text class="pinName" x="523.5" y="113" text-anchor="start">di_lo_p</text><path class="symbol" d="M510,130 L520,130"/><text class="pinName" x="523.5" y="133" text-anchor="start">di_lo_n</text><path class="symbol" d="M510,150 L520,150"/><text class="pinName" x="523.5" y="153" text-anchor="start">vinp</text><path class="symbol" d="M510,170 L520,170"/><text class="pinName" x="523.5" y="173" text-anchor="start">vinn</text><path class="symbol" d="M510,190 L520,190"/><text class="pinName" x="523.5" y="193" text-anchor="start">di_analog_en</text><path class="symbol" d="M690,110 L680,110"/><text class="pinName" x="676.5" y="113" text-anchor="end">voutp_RF</text><path class="symbol" d="M690,130 L680,130"/><text class="pinName" x="676.5" y="133" text-anchor="end">voutn_RF</text><path class="symbol" d="M600,20 L600,30"/><text class="pinName" x="600" y="39" text-anchor="middle">VDD</text><path class="symbol" d="M600,220 L600,210"/><text class="pinName" x="600" y="206" text-anchor="middle">VSS</text><text class="name" x="520" y="25" text-anchor="start">x<tspan class="index" dy="3">2</tspan></text><text class="value" x="600" y="123" text-anchor="middle">iqmod_top_half</text></g>
+</svg>

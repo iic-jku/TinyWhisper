@@ -56,6 +56,7 @@ Run from `ihp130/`. These are the narrow targets for checking a change. The risc
 make help                                           # targets of the chip Makefile
 make lint-verilog                                   # Verilator lint of the chip RTL against the IO cells and the macro stubs
 make render-rtl CELL=<cell>                         # schematic of the chip RTL (tinywhisper_top or tinywhisper_core) in render/img/, not part of make all
+make -C macros/iqmod render-netlist CELL=<cell>     # drawing of the schematic netlist in render/img/, not part of make all
 make sim-rtl-cocotb                                 # chip RTL simulation (cocotb, Icarus)
 make sim-gl-cocotb                                  # chip gate-level simulation
 make sim-gl-power-cocotb                            # OpenSTA power of the chip from the gate-level cocotb waveform

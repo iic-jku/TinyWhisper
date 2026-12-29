@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1099.2" height="435" viewBox="-1.7 -10 1099.2 435">
+<style>
+.wire, .symbol, .plate, .port { fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.symbol { stroke-linejoin: miter; }
+.plate { stroke-width: 2; stroke-linecap: butt; }
+text { font-family: "STIX Two Text", "Times New Roman", "Liberation Serif", Times, serif; font-size: 13.5px; font-style: italic; }
+.index { font-size: 9.5px; font-style: normal; }
+.value { font-size: 9.5px; font-style: normal; }
+.pinName { font-size: 9px; font-style: normal; }
+.sign { font-size: 12px; font-style: normal; text-anchor: middle; }
+
+svg { background: #fff; }
+.background { fill: #fff; }
+.wire, .symbol { stroke: #000; }
+.plate { stroke: #000; }
+.solid, .junction { fill: #000; }
+.port { stroke: #000; fill: #fff; }
+text { fill: #000; }
+</style>
+<rect class="background" x="-1.7" y="-10" width="1099.2" height="435"/>
+<line class="wire" data-net="vinn_ota" x1="780" y1="140" x2="780" y2="210"/>
+<line class="wire" data-net="vinn_ota" x1="770" y1="140" x2="960" y2="140"/>
+<line class="wire" data-net="vinp_ota" x1="770" y1="230" x2="770" y2="280"/>
+<line class="wire" data-net="vinp_ota" x1="670" y1="230" x2="780" y2="230"/>
+<line class="wire" data-net="vinp_ota" x1="770" y1="280" x2="780" y2="280"/>
+<line class="wire" data-net="vinp_ota" x1="780" y1="280" x2="780" y2="300"/>
+<line class="wire" data-net="di_filter_en" x1="760" y1="250" x2="780" y2="250"/>
+<line class="wire" data-net="voutp" x1="1020" y1="220" x2="1040" y2="220"/>
+<line class="wire" data-net="voutp" x1="1020" y1="140" x2="1030" y2="140"/>
+<line class="wire" data-net="voutp" x1="1030" y1="50" x2="1030" y2="220"/>
+<line class="wire" data-net="voutp" x1="1020" y1="50" x2="1030" y2="50"/>
+<line class="wire" data-net="voutn" x1="720" y1="300" x2="720" y2="350"/>
+<line class="wire" data-net="voutn" x1="720" y1="330" x2="1040" y2="330"/>
+<line class="wire" data-net="voutn" x1="1030" y1="240" x2="1030" y2="330"/>
+<line class="wire" data-net="voutn" x1="1020" y1="240" x2="1030" y2="240"/>
+<line class="wire" data-net="vinp_stage1" x1="300" y1="350" x2="340" y2="350"/>
+<line class="wire" data-net="vinp_stage1" x1="300" y1="250" x2="310" y2="250"/>
+<line class="wire" data-net="vinp_stage1" x1="310" y1="220" x2="320" y2="220"/>
+<line class="wire" data-net="vinp_stage1" x1="310" y1="220" x2="310" y2="350"/>
+<line class="wire" data-net="vinn_stage1" x1="230" y1="250" x2="230" y2="350"/>
+<line class="wire" data-net="vinn_stage1" x1="200" y1="250" x2="240" y2="250"/>
+<line class="wire" data-net="vinn_stage1" x1="230" y1="350" x2="240" y2="350"/>
+<line class="wire" data-net="vinn_stage1" x1="220" y1="90" x2="240" y2="90"/>
+<line class="wire" data-net="vinn_stage1" x1="220" y1="90" x2="220" y2="250"/>
+<line class="wire" data-net="vinp_stage2" x1="480" y1="140" x2="530" y2="140"/>
+<line class="wire" data-net="vinp_stage2" x1="520" y1="140" x2="520" y2="350"/>
+<line class="wire" data-net="vinp_stage2" x1="520" y1="230" x2="530" y2="230"/>
+<line class="wire" data-net="vinp_stage2" x1="480" y1="350" x2="580" y2="350"/>
+<line class="wire" data-net="vinn_stage2" x1="590" y1="140" x2="630" y2="140"/>
+<line class="wire" data-net="vinn_stage2" x1="420" y1="90" x2="420" y2="140"/>
+<line class="wire" data-net="vinn_stage2" x1="380" y1="90" x2="600" y2="90"/>
+<line class="wire" data-net="vinn_stage2" x1="600" y1="50" x2="880" y2="50"/>
+<line class="wire" data-net="vinn_stage2" x1="600" y1="50" x2="600" y2="140"/>
+<line class="wire" data-net="vinp" x1="460" y1="220" x2="470" y2="220"/>
+<line class="wire" data-net="vinn" x1="50" y1="250" x2="60" y2="250"/>
+<circle class="junction" cx="780" cy="140" r="2.6"/>
+<circle class="junction" cx="770" cy="230" r="2.6"/>
+<circle class="junction" cx="1030" cy="220" r="2.6"/>
+<circle class="junction" cx="1030" cy="140" r="2.6"/>
+<circle class="junction" cx="720" cy="330" r="2.6"/>
+<circle class="junction" cx="1030" cy="330" r="2.6"/>
+<circle class="junction" cx="310" cy="350" r="2.6"/>
+<circle class="junction" cx="310" cy="250" r="2.6"/>
+<circle class="junction" cx="230" cy="250" r="2.6"/>
+<circle class="junction" cx="220" cy="250" r="2.6"/>
+<circle class="junction" cx="520" cy="140" r="2.6"/>
+<circle class="junction" cx="520" cy="230" r="2.6"/>
+<circle class="junction" cx="520" cy="350" r="2.6"/>
+<circle class="junction" cx="600" cy="140" r="2.6"/>
+<circle class="junction" cx="600" cy="90" r="2.6"/>
+<circle class="junction" cx="420" cy="90" r="2.6"/>
+<g class="rail"><line class="wire" data-net="VDD" x1="900" y1="180" x2="900" y2="170"/><line class="wire" data-net="VDD" x1="890" y1="170" x2="910" y2="170"/><text class="name" x="900" y="165" text-anchor="middle">V<tspan class="index" dy="3">DD</tspan></text></g>
+<g class="terminal" data-net="VSS" data-at="900,280"><path class="symbol" d="M900,280 L900,280 L900,290"/><path class="symbol" d="M891,290 L909,290"/><path class="symbol" d="M894.5,293.5 L905.5,293.5"/><path class="symbol" d="M898,297 L902,297"/></g>
+<g class="terminal" data-net="VSS" data-at="390,260"><path class="symbol" d="M390,260 L390,260 L390,270"/><path class="symbol" d="M381,270 L399,270"/><path class="symbol" d="M384.5,273.5 L395.5,273.5"/><path class="symbol" d="M388,277 L392,277"/></g>
+<g class="terminal" data-net="VSS" data-at="130,290"><path class="symbol" d="M130,290 L130,290 L130,300"/><path class="symbol" d="M121,300 L139,300"/><path class="symbol" d="M124.5,303.5 L135.5,303.5"/><path class="symbol" d="M128,307 L132,307"/></g>
+<g class="terminal" data-net="VSS" data-at="410,390"><path class="symbol" d="M410,390 L410,390 L410,400"/><path class="symbol" d="M401,400 L419,400"/><path class="symbol" d="M404.5,403.5 L415.5,403.5"/><path class="symbol" d="M408,407 L412,407"/></g>
+<g class="terminal" data-net="VSS" data-at="310,130"><path class="symbol" d="M310,130 L310,130 L310,140"/><path class="symbol" d="M301,140 L319,140"/><path class="symbol" d="M304.5,143.5 L315.5,143.5"/><path class="symbol" d="M308,147 L312,147"/></g>
+<g class="terminal" data-net="VSS" data-at="600,270"><path class="symbol" d="M600,270 L600,270 L600,280"/><path class="symbol" d="M591,280 L609,280"/><path class="symbol" d="M594.5,283.5 L605.5,283.5"/><path class="symbol" d="M598,287 L602,287"/></g>
+<g class="terminal" data-net="VSS" data-at="700,180"><path class="symbol" d="M700,180 L700,180 L700,190"/><path class="symbol" d="M691,190 L709,190"/><path class="symbol" d="M694.5,193.5 L705.5,193.5"/><path class="symbol" d="M698,197 L702,197"/></g>
+<g class="terminal" data-net="VSS" data-at="650,390"><path class="symbol" d="M650,390 L650,390 L650,400"/><path class="symbol" d="M641,400 L659,400"/><path class="symbol" d="M644.5,403.5 L655.5,403.5"/><path class="symbol" d="M648,407 L652,407"/></g>
+<g class="terminal" data-net="VSS" data-at="950,90"><path class="symbol" d="M950,90 L950,90 L950,100"/><path class="symbol" d="M941,100 L959,100"/><path class="symbol" d="M944.5,103.5 L955.5,103.5"/><path class="symbol" d="M948,107 L952,107"/></g>
+<g class="terminal" data-net="di_filter_en" data-at="760,250"><circle class="port" cx="757.2" cy="250" r="2.8"/><text class="name" x="752.5" y="254" text-anchor="end">di_filter_en</text></g>
+<g class="terminal" data-net="voutp" data-at="1040,220"><circle class="port" cx="1042.8" cy="220" r="2.8"/><text class="name" x="1047.5" y="224" text-anchor="start">V<tspan class="index" dy="3">outp</tspan></text></g>
+<g class="terminal" data-net="voutn" data-at="1040,330"><circle class="port" cx="1042.8" cy="330" r="2.8"/><text class="name" x="1047.5" y="334" text-anchor="start">V<tspan class="index" dy="3">outn</tspan></text></g>
+<g class="terminal" data-net="vinp" data-at="470,220"><circle class="port" cx="472.8" cy="220" r="2.8"/><text class="name" x="477.5" y="224" text-anchor="start">V<tspan class="index" dy="3">inp</tspan></text></g>
+<g class="terminal" data-net="vinn" data-at="50,250"><circle class="port" cx="47.2" cy="250" r="2.8"/><text class="name" x="42.5" y="254" text-anchor="end">V<tspan class="index" dy="3">inn</tspan></text></g>
+<g class="device" data-name="x1" data-kind="block" data-pins="{&quot;vinn&quot;:[780,210],&quot;vinp&quot;:[780,230],&quot;di_ota_en&quot;:[780,250],&quot;voutp&quot;:[1020,220],&quot;voutn&quot;:[1020,240],&quot;VDD&quot;:[900,180],&quot;VSS&quot;:[900,280]}"><title>x1 iqmod_mfb_lpf_ota_core_hybrid_bm</title><path class="symbol" d="M790,190 L1010,190 L1010,270 L790,270 Z"/><path class="symbol" d="M780,210 L790,210"/><text class="pinName" x="793.5" y="213" text-anchor="start">vinn</text><path class="symbol" d="M780,230 L790,230"/><text class="pinName" x="793.5" y="233" text-anchor="start">vinp</text><path class="symbol" d="M780,250 L790,250"/><text class="pinName" x="793.5" y="253" text-anchor="start">di_ota_en</text><path class="symbol" d="M1020,220 L1010,220"/><text class="pinName" x="1006.5" y="223" text-anchor="end">voutp</text><path class="symbol" d="M1020,240 L1010,240"/><text class="pinName" x="1006.5" y="243" text-anchor="end">voutn</text><path class="symbol" d="M900,180 L900,190"/><text class="pinName" x="900" y="199" text-anchor="middle">VDD</text><path class="symbol" d="M900,280 L900,270"/><text class="pinName" x="900" y="266" text-anchor="middle">VSS</text><text class="name" x="790" y="185" text-anchor="start">x<tspan class="index" dy="3">1</tspan></text><text class="value" x="900" y="233" text-anchor="middle">iqmod_mfb_lpf_ota_core_hybrid_bm</text></g>
+<g class="device" data-name="C1a" data-kind="cap" data-pins="{&quot;P&quot;:[300,250],&quot;N&quot;:[240,250]}"><title>C1a cap_cmim 8×8 ×5</title><path class="symbol" d="M300,250 L273.5,250"/><path class="symbol" d="M240,250 L266.5,250"/><path class="plate" d="M273.5,238 L273.5,262"/><path class="plate" d="M266.5,238 L266.5,262"/><text class="name" x="270" y="235" text-anchor="middle">C<tspan class="index" dy="3">1a</tspan></text><text class="value" x="270" y="272" text-anchor="middle">8×8 ×5</text></g>
+<g class="device" data-name="C1b" data-kind="cap" data-pins="{&quot;P&quot;:[240,350],&quot;N&quot;:[300,350]}"><title>C1b cap_cmim 8×8 ×5</title><path class="symbol" d="M240,350 L266.5,350"/><path class="symbol" d="M300,350 L273.5,350"/><path class="plate" d="M266.5,338 L266.5,362"/><path class="plate" d="M273.5,338 L273.5,362"/><text class="name" x="270" y="335" text-anchor="middle">C<tspan class="index" dy="3">1b</tspan></text><text class="value" x="270" y="372" text-anchor="middle">8×8 ×5</text></g>
+<g class="device" data-name="C2a" data-kind="cap" data-pins="{&quot;P&quot;:[480,140],&quot;N&quot;:[420,140]}"><title>C2a cap_cmim 8×8 ×3</title><path class="symbol" d="M480,140 L453.5,140"/><path class="symbol" d="M420,140 L446.5,140"/><path class="plate" d="M453.5,128 L453.5,152"/><path class="plate" d="M446.5,128 L446.5,152"/><text class="name" x="450" y="125" text-anchor="middle">C<tspan class="index" dy="3">2a</tspan></text><text class="value" x="450" y="162" text-anchor="middle">8×8 ×3</text></g>
+<g class="device" data-name="C2b" data-kind="cap" data-pins="{&quot;P&quot;:[590,140],&quot;N&quot;:[530,140]}"><title>C2b cap_cmim 8×8 ×3</title><path class="symbol" d="M590,140 L563.5,140"/><path class="symbol" d="M530,140 L556.5,140"/><path class="plate" d="M563.5,128 L563.5,152"/><path class="plate" d="M556.5,128 L556.5,152"/><text class="name" x="560" y="125" text-anchor="middle">C<tspan class="index" dy="3">2b</tspan></text><text class="value" x="560" y="162" text-anchor="middle">8×8 ×3</text></g>
+<g class="device" data-name="C3a" data-kind="cap" data-pins="{&quot;P&quot;:[720,300],&quot;N&quot;:[780,300]}"><title>C3a cap_cmim 8×8</title><path class="symbol" d="M720,300 L746.5,300"/><path class="symbol" d="M780,300 L753.5,300"/><path class="plate" d="M746.5,288 L746.5,312"/><path class="plate" d="M753.5,288 L753.5,312"/><text class="name" x="750" y="285" text-anchor="middle">C<tspan class="index" dy="3">3a</tspan></text><text class="value" x="750" y="322" text-anchor="middle">8×8</text></g>
+<g class="device" data-name="C3b" data-kind="cap" data-pins="{&quot;P&quot;:[1020,140],&quot;N&quot;:[960,140]}"><title>C3b cap_cmim 8×8</title><path class="symbol" d="M1020,140 L993.5,140"/><path class="symbol" d="M960,140 L986.5,140"/><path class="plate" d="M993.5,128 L993.5,152"/><path class="plate" d="M986.5,128 L986.5,152"/><text class="name" x="990" y="125" text-anchor="middle">C<tspan class="index" dy="3">3b</tspan></text><text class="value" x="990" y="162" text-anchor="middle">8×8</text></g>
+<g class="device" data-name="x2" data-kind="block" data-pins="{&quot;v_b&quot;:[320,220],&quot;v_a&quot;:[460,220],&quot;VSS&quot;:[390,260]}"><title>x2 iqmod_mfb_lpf_R1</title><path class="symbol" d="M330,190 L450,190 L450,250 L330,250 Z"/><path class="symbol" d="M320,220 L330,220"/><text class="pinName" x="333.5" y="223" text-anchor="start">v_b</text><path class="symbol" d="M460,220 L450,220"/><text class="pinName" x="446.5" y="223" text-anchor="end">v_a</text><path class="symbol" d="M390,260 L390,250"/><text class="pinName" x="390" y="246" text-anchor="middle">VSS</text><text class="name" x="330" y="185" text-anchor="start">x<tspan class="index" dy="3">2</tspan></text><text class="value" x="390" y="223" text-anchor="middle">iqmod_mfb_lpf_R1</text></g>
+<g class="device" data-name="x3" data-kind="block" data-pins="{&quot;v_b&quot;:[200,250],&quot;v_a&quot;:[60,250],&quot;VSS&quot;:[130,290]}"><title>x3 iqmod_mfb_lpf_R1</title><path class="symbol" d="M190,220 L70,220 L70,280 L190,280 Z"/><path class="symbol" d="M200,250 L190,250"/><text class="pinName" x="186.5" y="253" text-anchor="end">v_b</text><path class="symbol" d="M60,250 L70,250"/><text class="pinName" x="73.5" y="253" text-anchor="start">v_a</text><path class="symbol" d="M130,290 L130,280"/><text class="pinName" x="130" y="276" text-anchor="middle">VSS</text><text class="name" x="70" y="215" text-anchor="start">x<tspan class="index" dy="3">3</tspan></text><text class="value" x="130" y="253" text-anchor="middle">iqmod_mfb_lpf_R1</text></g>
+<g class="device" data-name="x4" data-kind="block" data-pins="{&quot;v_b&quot;:[340,350],&quot;v_a&quot;:[480,350],&quot;VSS&quot;:[410,390]}"><title>x4 iqmod_mfb_lpf_R2</title><path class="symbol" d="M350,320 L470,320 L470,380 L350,380 Z"/><path class="symbol" d="M340,350 L350,350"/><text class="pinName" x="353.5" y="353" text-anchor="start">v_b</text><path class="symbol" d="M480,350 L470,350"/><text class="pinName" x="466.5" y="353" text-anchor="end">v_a</text><path class="symbol" d="M410,390 L410,380"/><text class="pinName" x="410" y="376" text-anchor="middle">VSS</text><text class="name" x="350" y="315" text-anchor="start">x<tspan class="index" dy="3">4</tspan></text><text class="value" x="410" y="353" text-anchor="middle">iqmod_mfb_lpf_R2</text></g>
+<g class="device" data-name="x5" data-kind="block" data-pins="{&quot;v_b&quot;:[240,90],&quot;v_a&quot;:[380,90],&quot;VSS&quot;:[310,130]}"><title>x5 iqmod_mfb_lpf_R2</title><path class="symbol" d="M250,60 L370,60 L370,120 L250,120 Z"/><path class="symbol" d="M240,90 L250,90"/><text class="pinName" x="253.5" y="93" text-anchor="start">v_b</text><path class="symbol" d="M380,90 L370,90"/><text class="pinName" x="366.5" y="93" text-anchor="end">v_a</text><path class="symbol" d="M310,130 L310,120"/><text class="pinName" x="310" y="116" text-anchor="middle">VSS</text><text class="name" x="250" y="55" text-anchor="start">x<tspan class="index" dy="3">5</tspan></text><text class="value" x="310" y="93" text-anchor="middle">iqmod_mfb_lpf_R2</text></g>
+<g class="device" data-name="x6" data-kind="block" data-pins="{&quot;v_b&quot;:[670,230],&quot;v_a&quot;:[530,230],&quot;VSS&quot;:[600,270]}"><title>x6 iqmod_mfb_lpf_R3</title><path class="symbol" d="M660,200 L540,200 L540,260 L660,260 Z"/><path class="symbol" d="M670,230 L660,230"/><text class="pinName" x="656.5" y="233" text-anchor="end">v_b</text><path class="symbol" d="M530,230 L540,230"/><text class="pinName" x="543.5" y="233" text-anchor="start">v_a</text><path class="symbol" d="M600,270 L600,260"/><text class="pinName" x="600" y="256" text-anchor="middle">VSS</text><text class="name" x="540" y="195" text-anchor="start">x<tspan class="index" dy="3">6</tspan></text><text class="value" x="600" y="233" text-anchor="middle">iqmod_mfb_lpf_R3</text></g>
+<g class="device" data-name="x7" data-kind="block" data-pins="{&quot;v_b&quot;:[770,140],&quot;v_a&quot;:[630,140],&quot;VSS&quot;:[700,180]}"><title>x7 iqmod_mfb_lpf_R3</title><path class="symbol" d="M760,110 L640,110 L640,170 L760,170 Z"/><path class="symbol" d="M770,140 L760,140"/><text class="pinName" x="756.5" y="143" text-anchor="end">v_b</text><path class="symbol" d="M630,140 L640,140"/><text class="pinName" x="643.5" y="143" text-anchor="start">v_a</text><path class="symbol" d="M700,180 L700,170"/><text class="pinName" x="700" y="166" text-anchor="middle">VSS</text><text class="name" x="640" y="105" text-anchor="start">x<tspan class="index" dy="3">7</tspan></text><text class="value" x="700" y="143" text-anchor="middle">iqmod_mfb_lpf_R3</text></g>
+<g class="device" data-name="x8" data-kind="block" data-pins="{&quot;v_b&quot;:[720,350],&quot;v_a&quot;:[580,350],&quot;VSS&quot;:[650,390]}"><title>x8 iqmod_mfb_lpf_R4</title><path class="symbol" d="M710,320 L590,320 L590,380 L710,380 Z"/><path class="symbol" d="M720,350 L710,350"/><text class="pinName" x="706.5" y="353" text-anchor="end">v_b</text><path class="symbol" d="M580,350 L590,350"/><text class="pinName" x="593.5" y="353" text-anchor="start">v_a</text><path class="symbol" d="M650,390 L650,380"/><text class="pinName" x="650" y="376" text-anchor="middle">VSS</text><text class="name" x="590" y="315" text-anchor="start">x<tspan class="index" dy="3">8</tspan></text><text class="value" x="650" y="353" text-anchor="middle">iqmod_mfb_lpf_R4</text></g>
+<g class="device" data-name="x9" data-kind="block" data-pins="{&quot;v_b&quot;:[1020,50],&quot;v_a&quot;:[880,50],&quot;VSS&quot;:[950,90]}"><title>x9 iqmod_mfb_lpf_R4</title><path class="symbol" d="M1010,20 L890,20 L890,80 L1010,80 Z"/><path class="symbol" d="M1020,50 L1010,50"/><text class="pinName" x="1006.5" y="53" text-anchor="end">v_b</text><path class="symbol" d="M880,50 L890,50"/><text class="pinName" x="893.5" y="53" text-anchor="start">v_a</text><path class="symbol" d="M950,90 L950,80"/><text class="pinName" x="950" y="76" text-anchor="middle">VSS</text><text class="name" x="890" y="15" text-anchor="start">x<tspan class="index" dy="3">9</tspan></text><text class="value" x="950" y="53" text-anchor="middle">iqmod_mfb_lpf_R4</text></g>
+</svg>

@@ -1235,7 +1235,7 @@ The following tools and flows are checked by both variants:
 | Magic LEF export + LIB + Verilog stub + `sak-render.py` render | iqmod `build-top` |
 | Verilator lint | riscv `lint-verilog-all`, chip `lint-verilog` |
 | cocotb (RTL, Icarus as simulator) | riscv `sim-rtl-cocotb` |
-| netlistsvg (`sak-net2svg.py`) | riscv `render-rtl`, chip `render-rtl` of `tinywhisper_top` and `tinywhisper_core` |
+| netlistsvg (`sak-net2svg.py`) | iqmod `render-netlist`, riscv `render-rtl`, chip `render-rtl` of `tinywhisper_top` and `tinywhisper_core` |
 | LibreLane (OpenROAD / Yosys / KLayout streamout / Netgen LVS) | chip `librelane-nodrc` |
 | `sak-gds-xor.py` (each macro and IP block in the chip GDS against its own GDS) | chip `check-macro-xor` on the `tinywhisper_top_logo_fill.gds.gz` of the run, after `copy-gds` |
 | `sak-via-redundancy.py` | iqmod, riscv and chip `check-via-redundancy` |
@@ -1281,10 +1281,12 @@ make clean-all    # chip top-level, IPs and macros
 ```sh
 make clean-all
 make all
-# the drawings of the RTL are not part of make all
+# the drawings of the RTL and of the netlists are not part of make all
 make render-rtl
 make render-rtl CELL=tinywhisper_core
 make -C macros/riscv render-rtl
+make -C macros/iqmod render-netlist
+make -C macros/iqmod render-netlist CELL=iqmod_mfb_lpf
 ```
 
 > [!WARNING]
