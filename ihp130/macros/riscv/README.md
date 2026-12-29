@@ -77,6 +77,7 @@
 │  └─ 📁 img/
 │     ├─ riscv_top_black.png
 │     ├─ riscv_top_librelane.png
+│     ├─ riscv_top_rtl.svg
 │     └─ riscv_top_white.png
 ├─ 📁 rtl/
 │  ├─ 📁 matlab/
@@ -165,7 +166,7 @@ make help
 
 ### PDK Guard
 
-Every target except `help` and `clean` needs the `ihp-sg13g2` PDK. A wrong `$PDK`, for example `ihp-sg13cmos5l`, silently mixes technologies: LibreLane hardens against the wrong tech LEF and standard cells, the DRC and LVS inside the flow run against the wrong rule deck, and the results look valid. The Makefile therefore compares `$PDK` against `REQUIRED_PDK` once when it is parsed, before any target runs:
+Every target except `help`, `clean`, `run-summary` and `render-rtl` needs the `ihp-sg13g2` PDK. A wrong `$PDK`, for example `ihp-sg13cmos5l`, silently mixes technologies: LibreLane hardens against the wrong tech LEF and standard cells, the DRC and LVS inside the flow run against the wrong rule deck, and the results look valid. The Makefile therefore compares `$PDK` against `REQUIRED_PDK` once when it is parsed, before any target runs:
 
 ```sh
 $ sak-pdk ihp-sg13cmos5l
@@ -173,7 +174,7 @@ $ make librelane
 Makefile:23: *** PDK is "ihp-sg13cmos5l", but this macro needs "ihp-sg13g2". Run `sak-pdk ihp-sg13g2` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
 ```
 
-The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK, and so is `run-summary`, which reads only the LibreLane run. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
+The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK, and so are `run-summary`, which reads only the LibreLane run, and `render-rtl`, which reads only the RTL. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
 
 Switch the PDK with `sak-pdk ihp-sg13g2`, which also sets `PDKPATH`, `KLAYOUT_PATH`, `SPICE_USERINIT_DIR` and `STD_CELL_LIBRARY`. To run a single target against another PDK anyway, pass an empty `REQUIRED_PDK`:
 
@@ -501,6 +502,24 @@ make render-gds
 This only works if the final GDS exists in `final/gds/`, so run `make copy-final` first.
 
 
+### Draw the RTL
+
+Draws the RTL of a cell as a schematic with `sak-net2svg.py` from the [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) and saves it as `render/img/<CELL>_rtl.svg`, which opens in a browser:
+
+```sh
+make render-rtl            # riscv_top, with each submodule as a box
+make render-rtl CELL=alu   # one submodule, with the default parameters of its module
+```
+
+<p align="center">
+  <a href="render/img/riscv_top_rtl.svg">
+    <img src="render/img/riscv_top_rtl.svg" alt="Schematic of the riscv_top RTL: control, register file, ALU, program counter, CSR and memory as boxes, with the registers and multiplexers of the data path between them" width=100%>
+  </a>
+</p>
+
+The drawing shows the code as Yosys reads it, before the mapping to standard cells, with unused bits removed. It checks nothing, so it is not part of `make all`. Run it again after a change of the RTL.
+
+
 ### Build FPGA
 
 Emulates the macro on an FPGA. The flow is split into a board-independent part and one folder per board, and `riscv_top` is synthesized directly onto board pins, without a board-top wrapper. Three boards are set up:
@@ -809,7 +828,7 @@ The committed model predates this target and does not match its output. Its head
 - `flow/librelane/runs/` and `flow/final/` (LibreLane run directories and the saved views)
 - `final/` (GDS, LEF, Liberty, NL, PNL, SPEF and Verilog header deliverables)
 - `netlist/` (NL, PNL, SPICE and the extracted PEX netlists). `netlist/xspice/` is deliberately kept, see the note below.
-- `render/img/` (the layout renders)
+- `render/img/` (the layout renders and the drawing of the RTL)
 - `verification/` (the reports copied from the last LibreLane run)
 - `schematic/xschem/simulations/` and `testbenches/xschem/simulations/`
 - the `sim_build/` folders of every cocotb testbench (`testbenches/cocotb/<cell>/sim_build/`, plus the `dsmod_sim_build/` of the dsmod suite), the Icarus Verilog waveforms in `testbenches/verilog/<cell>/`, and the `__pycache__` folders under `scripts/` and `testbenches/cocotb/`
@@ -820,6 +839,7 @@ Every target recreates the folders it writes to, so a clean rebuild is:
 ```sh
 make clean
 make all
+make render-rtl   # not part of make all
 ```
 
 > [!WARNING]
