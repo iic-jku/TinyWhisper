@@ -275,8 +275,6 @@ value="
 .options savecurrents klu method=gear reltol=1e-3 abstol=1e-12 gmin=1e-12
 .control
 
-set num_threads=32
-
 save all
 
 * User Constants

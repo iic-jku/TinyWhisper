@@ -138,6 +138,9 @@
 │     └─ xschemrc
 ├─ 📁 verification/
 │  ├─ *.rpt
+│  ├─ metrics.csv
+│  ├─ metrics.json
+│  ├─ run_summary.txt
 │  └─ stat.rpt
 ├─ Makefile
 └─ README.md
@@ -168,7 +171,7 @@ $ make librelane
 Makefile:23: *** PDK is "ihp-sg13cmos5l", but this macro needs "ihp-sg13g2". Run `sak-pdk ihp-sg13g2` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
 ```
 
-The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
+The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK, and so is `run-summary`, which reads only the LibreLane run. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
 
 Switch the PDK with `sak-pdk ihp-sg13g2`, which also sets `PDKPATH`, `KLAYOUT_PATH`, `SPICE_USERINIT_DIR` and `STD_CELL_LIBRARY`. To run a single target against another PDK anyway, pass an empty `REQUIRED_PDK`:
 
@@ -331,6 +334,8 @@ Every delay in the SDF file is a `min:typ:max` triple, and `SDF_TRIPLE` selects 
 
 A clean log does not prove that the delays arrived. Check one path in the waveform `testbenches/cocotb/riscv_top/sim_build/riscv_top_sdf.fst`: the time from an edge of `clk` to the pin `CLK` of a flip-flop equals the sum of the `IOPATH` and `INTERCONNECT` delays along its clock path in the SDF file, each rounded to the 10 ps of the cell models (`` `timescale 1ns/10ps ``).
 
+`make sim-gl-sdf-cocotb-overclock` checks without a waveform that the cell delays arrived. It does not see the wire delays of `-ginterconnect`: the cell delays alone fail the timed run at that period, so it also passes without them. At a clock period of `OVERCLOCK_PERIOD_NS` (0.5 ns), far below the delays of the netlist, the netlist without delays has to pass the testbench and the timed simulation has to fail it, with a failed test in `sim_build/results.xml`. A timed run whose SDF file was not annotated passes at any period, so the target fails on it. On `riscv_top` the netlist without delays passes `test_cpu_fibonacci_fast` at 0.5 ns in 23 s, and the timed run at the typical corner fails it after 21 min. The test runs a fixed number of cycles, so a longer period does not shorten it. `sim-all` runs it before `sim-gl-sdf-cocotb`, so the waveform `riscv_top_sdf.fst` it leaves behind is the one of the regular timed run.
+
 In the netlist the clock tree delays the clock at every flip-flop, and an output follows the clock edge only after its clock-to-output delay. An input that changes at the rising edge of `clk` can reach a flip-flop before its clock does and be captured one cycle early, and an output sampled shortly after the edge can still show its old value, which the RTL never shows. The tests therefore release `reset` and step the bus models at the falling edge.
 
 #### Gate-Level Power Estimation
@@ -384,9 +389,10 @@ This executes the following targets in order:
 3. `sim-rtl-verilog` (default: `riscv_top`)
 4. `sim-rtl-cocotb` (default: `riscv_top`)
 5. `sim-gl-cocotb` (default: `riscv_top`)
-6. `sim-gl-sdf-cocotb` (default: `riscv_top`)
-7. `sim-gl-power-cocotb` (`riscv_top`)
-8. `sim-gl-xschem` (default: `riscv_top`)
+6. `sim-gl-sdf-cocotb-overclock` (default: `riscv_top`)
+7. `sim-gl-sdf-cocotb` (default: `riscv_top`)
+8. `sim-gl-power-cocotb` (`riscv_top`)
+9. `sim-gl-xschem` (default: `riscv_top`)
 
 > [!NOTE]
 > The `sim-view-verilog` and `sim-view-cocotb` targets are intentionally **not** called by `sim-all`.
@@ -407,8 +413,9 @@ Additional targets are available for different DRC configurations:
 - `make librelane-nodrc` – run LibreLane without DRC checks
 - `make librelane-magicdrc` – run LibreLane with only Magic DRC checks
 - `make librelane-klayoutdrc` – run LibreLane with only KLayout DRC checks
+- `make librelane-synth` – run LibreLane up to synthesis and its checks (Verilator lint, Yosys, unmapped cells), which takes under a minute and finds RTL that does not synthesize before a full run
 
-These targets are also available for the digital macros. After the LibreLane flow completes successfully, the generated views are saved under `flow/final/`.
+These targets are also available for the digital macros. After the LibreLane flow completes successfully, the generated views are saved under `flow/final/`. `librelane-synth` saves none, so run the full flow again before the copy targets: `copy-reports` reads the last run and fails on a synthesis-only one after it has deleted `verification/`, and `copy-final` and `copy-netlist` would copy the views of an older run from `flow/final/`.
 
 
 ### View the Design
@@ -428,13 +435,24 @@ make librelane-klayout
 
 ### Copy Important Reports
 
-To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, Magic DRC results, LVS report, and manufacturability report from the latest run into `verification/`, run:
+To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, Magic DRC results, LVS report, manufacturability report, and the metrics of the run (`metrics.json` and `metrics.csv`, every count, slack and area the flow measured) from the latest run into `verification/`, run:
 
 ```sh
 make copy-reports
 ```
 
 This only works if at least one LibreLane run exists in `flow/librelane/runs/` and the latest run completed without errors.
+
+
+### Summarize the Run
+
+To summarize the latest LibreLane run with `sak-run-summary.py` in `verification/run_summary.txt` (setup and hold slack per corner, the DRC, LVS, antenna and routing counts, the area, the slowest steps and the final views), run:
+
+```sh
+make run-summary
+```
+
+It fails on a non-zero count, on a setup or hold violation and on a run that wrote no final metrics. A `-` instead of a count means that the run skipped that check (`librelane-magicdrc` skips the KLayout DRC), so a run that LibreLane's `--to` stopped early can pass. `make build-top` runs it last, on the complete run it has just made, so the outputs of a failing run are copied before it stops. `make copy-reports` deletes `verification/` first, so run `run-summary` after it. `--max 0` lists every step, so the slowest steps are those of the whole run and not of its first 20.
 
 
 ### Copy the Final Views
@@ -518,7 +536,7 @@ make -C fpga BOARD=<board> all          # the whole flow on another board
 
 ### Build Top
 
-To build the macro with LibreLane, copy its reports, copy the final output files, copy netlists, copy the render, and render the final GDS, run:
+To build the macro with LibreLane, copy its reports, copy the final output files, copy netlists, copy the render, render the final GDS, and summarize the run, run:
 
 ```sh
 make build-top
@@ -530,7 +548,7 @@ make build-top
 
 ### Design Rule Check (DRC) & Layout Versus Schematic (LVS)
 
-The LibreLane flow already includes DRC and LVS checks with Magic and KLayout, and they are saved in the `verification/` folder.
+The LibreLane flow already includes DRC and LVS checks, and they are saved in the `verification/` folder. `build-top` runs `librelane-magicdrc`, so of the DRC only Magic runs, until the findings of the KLayout DRC on the macro are resolved.
 
 
 ### Build the Xschem Symbol
@@ -723,6 +741,19 @@ A rule that matches nothing makes EQY warn `Cannot find entity`, so check the lo
 LibreLane has an equivalence step of its own (`Yosys.EQY`, enabled with `RUN_EQY`), but it skips every PDK other than sky130A, which is why the macro runs EQY from its Makefile. `lec` was tested with IIC-OSIC-TOOLS 2026.11.
 
 
+### Via Redundancy and Current Density
+
+The same checks as in the iqmod macro, see [Via Redundancy and Current Density](../../README.md#via-redundancy-and-current-density) in the chip README. `make check-via-redundancy` reports the single cuts whose failure opens a net of the final GDS. The standard cells are black boxes, since their contacts are the library's, so the report covers the routing of LibreLane, which joins signal wires with single vias: 206381 cuts, none with room for a second one, of which the report file and the marker database keep 5000. `make current-view` writes `final/current/riscv_top.yaml` from the power report of the LibreLane run at the fast corner and 1.65 V (`verification/stapostpnr_nom_fast_1p65V_m40C_power.rpt`), the worst case of the current limits, as the total power divided by 1.65 V into `VDD` and out of `VSS`, 15.0 mA. The chip check reads the view at the macro's pins. `make check-current-density` checks the grid inside the macro from the budget [`flow/current_density/riscv_top.yaml`](flow/current_density/riscv_top.yaml), which takes the current from the view and spreads it evenly over the standard cells (without fill, decap and antenna cells), read as black boxes. The check refuses a view written for another GDS, so after a new LibreLane run `current-view` comes first. `VDD` and `VSS` have no pad in the macro, so the solve feeds them at the nine `TopMetal1` pin stripes of each net, where the chip's grid joins them:
+
+```sh
+make check-via-redundancy
+make current-view
+make check-current-density
+```
+
+Both nets pass the solve. The worst element is a 0.44 um Metal1 rail with 16 uA (0.04 of its limit), and the static IR drop from the stripes is 0.54 mV on `VDD` and 0.44 mV on `VSS`, 0.97 mV together against the 5 mV that the budget gives the macro of the chip's 75 mV, since the chip check holds the other 70 mV up to the pins. An even spread does not see local hot spots such as clock buffers, but a rail drawing 25 times its average current would still pass. The solve holds the stripes at 0 V and the chip check joins them into one node, so neither judges the current along a stripe itself, nor its drop (about 0.01 mV, since the chip feeds each stripe at 15 points 75.6 um apart): all 15 mA in one 2.2 um `TopMetal1` stripe would be 0.45 of its 33 mA. The check takes about 1.5 minutes and 2.4 GB.
+
+
 ### Lint, Build, Verify and Simulate All
 
 Lints, builds, verifies and simulates the whole macro:
@@ -734,6 +765,9 @@ Lints, builds, verifies and simulates the whole macro:
 - `lec-mutant`
 - `magic-pex` (currently disabled in the `Makefile`, see below)
 - `sim-all`
+- `check-via-redundancy`
+- `current-view`
+- `check-current-density`
 
 Linting runs first to fail fast on structural RTL issues. `lec` proves the netlist of this build equivalent to the RTL, and `lec-mutant` checks that this proof can fail. The simulations run **after** the build, so `sim-gl-cocotb`, `sim-gl-sdf-cocotb` and `sim-gl-power-cocotb` run on the netlist and the SDF, SPEF and SDC files produced by this build, not on those of a previous one. `sim-gl-xschem` reads the XSPICE model, which `build-top` regenerates only when the RTL enables it and otherwise leaves as committed, see [Generate XSPICE File](#generate-xspice-file). `magic-pex` and `klayout-pex` are commented out in the recipe: a full-RC extraction of the whole RISC-V macro takes hours and no testbench in this macro consumes the result, so run it by hand when a post-layout netlist is needed (see [Parasitic Extraction (PEX)](#parasitic-extraction-pex)). The DRC and LVS verification is done within the LibreLane flow.
 
@@ -768,7 +802,7 @@ The committed model predates this target and does not match its output. Its head
 
 ### Clean
 
-`make clean` deletes all generated files and folders. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane and FPGA configurations, and `render/blender/`. Deleted are:
+`make clean` deletes all generated files and folders. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane and FPGA configurations, the current budget in `flow/current_density/`, and `render/blender/`. Deleted are:
 
 - `flow/librelane/runs/` and `flow/final/` (LibreLane run directories and the saved views)
 - `final/` (GDS, LEF, Liberty, NL, PNL, SPEF and Verilog header deliverables)

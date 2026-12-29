@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2025-2026 The TinyWhisper Team
+# SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
+#
+# Current budget of riscv_top for make check-current-density (sak-current-density.py check -b).
+# The time-averaged current per load in mA, into the load positive. Paths are relative to this file.
+
+# The standard cells are read only by their pin shapes. VDD and VSS have no pad, so the check feeds them at the
+# TopMetal1 pin stripes of riscv_top, where the chip's grid joins them.
+black_box:
+  - "sg13g2_*"
+
+# The current of each supply from the view final/current/riscv_top.yaml (make current-view), spread evenly over the
+# standard cells that draw it, so the leakage of the decap cells (0.15 mA) lands on them too. The check refuses a
+# view written for another GDS.
+nets:
+  VDD:
+    loads:
+      - cells: ["sg13g2_*"]
+        exclude: ["sg13g2_fill_*", "sg13g2_decap_*", "sg13g2_antennanp"]
+        pin: VDD
+        view: ../../final/current/riscv_top.yaml
+  VSS:
+    loads:
+      - cells: ["sg13g2_*"]
+        exclude: ["sg13g2_fill_*", "sg13g2_decap_*", "sg13g2_antennanp"]
+        pin: VSS
+        view: ../../final/current/riscv_top.yaml
+
+# The static IR drop from the pin stripes to each cell, the drop on VDD plus the rise on VSS: the share of riscv_top in
+# the 75 mV of the chip, whose check holds the other 70 mV up to the pins.
+ir_drop:
+  - {supply: VDD, ground: VSS, max_mv: 5, source: "doc/specifications.md of the chip: 5 mV of its 75 mV"}

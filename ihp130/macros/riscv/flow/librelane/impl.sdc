@@ -66,6 +66,8 @@ puts "\[INFO] Setting load to: $cap_load"
 set_load $cap_load [all_outputs]
 
 puts "\[INFO] Setting clock uncertainty to: $::env(CLOCK_UNCERTAINTY_CONSTRAINT)"
+# Hold keeps the setup value, not the 0.1 ns of signoff.sdc: the chip STA times this macro from its
+# netlist against tinywhisper_top.sdc, which checks hold at 0.25 ns
 set_clock_uncertainty $::env(CLOCK_UNCERTAINTY_CONSTRAINT) $clocks
 
 puts "\[INFO] Setting clock transition to: $::env(CLOCK_TRANSITION_CONSTRAINT)"

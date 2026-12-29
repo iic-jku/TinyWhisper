@@ -199,10 +199,11 @@ add_pdn_connect \
 
 
 # Custom connect for iqmod
-# The top-level power ring is on TM1 (horizontal) and TM2 (vertical).
-# iqmod has its own power ring on M5 (horizontal) and TM1 (vertical).
-# Hence, the connection between the top-level power ring and the iqmod power ring are crossing nicely.
-# Note that within the iqmod power ring no top-level TM1 or TM2 power rails are routed.
+# The top-level PDN is on TopMetal1 (vertical) and TopMetal2 (horizontal).
+# iqmod has its own power ring with the horizontal segments on Metal5 and the vertical segments
+# on TopMetal1. The top-level TopMetal2 stripes therefore cross the macro and connect to the
+# vertical ring segments. A top-level TopMetal1 stripe crosses it too, unless it would touch a
+# TopMetal1 shape of the macro, where pdngen cuts it around the macro.
 define_pdn_grid \
     -macro \
     -instance i_tinywhisper_core.iqmod_top \

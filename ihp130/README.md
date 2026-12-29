@@ -39,12 +39,18 @@
 │  └─ specifications.md
 ├─ 📁 flow/
 │  ├─ 📁 artistic/
+│  ├─ 📁 eqy/
+│  │  └─ tinywhisper_top.eqy
 │  ├─ 📁 librelane/
+│  │  ├─ 📁 plugins/
+│  │  │  └─ librelane_plugin_chip_finish.py
 │  │  ├─ config.yaml
 │  │  ├─ pdn_cfg.tcl
 │  │  └─ tinywhisper_top.sdc
-│  └─ 📁 logo/
-│     └─ tinywhisper_logo_mono.png
+│  ├─ 📁 logo/
+│  │  └─ tinywhisper_logo_mono.png
+│  └─ 📁 lvs/
+│     └─ config.yaml
 ├─ 📁 ip/
 │  ├─ 📁 sg13g2_ip__bondpad_70x70/
 │  │  ├─ 📁 final/
@@ -127,7 +133,6 @@
 │  └─ README.md
 ├─ 📁 netlist/
 │  ├─ 📁 layout/
-│  │  └─ tinywhisper_top.spice
 │  ├─ 📁 nl/
 │  │  └─ tinywhisper_top.nl.v
 │  ├─ 📁 pex/
@@ -182,8 +187,7 @@
 │     ├─ tinywhisper_top_pex.sym
 │     └─ xschemrc
 ├─ 📁 scripts/
-│  ├─ add_logo_fill.sh
-│  ├─ add_rectangle.py
+│  ├─ lvs_top.py
 │  └─ sim_gl_power.tcl
 ├─ 📁 testbenches/
 │  ├─ 📁 cocotb/
@@ -202,10 +206,8 @@
 │  │  ├─ 📁 tinywhisper_top.magic.drc/
 │  │  └─ 📁 tinywhisper_top_logo_fill.magic.drc/
 │  ├─ 📁 lvs/
-│  │  ├─ run_lvs.sh
-│  │  ├─ gds2spice.sh
-│  │  ├─ merge_spice.py
-│  │  ├─ lvs.out
+│  │  ├─ 📁 tinywhisper_top_logo_fill.klayout.lvs/
+│  │  ├─ 📁 tinywhisper_top_logo_fill.magic.lvs/
 │  │  └─ README.md
 │  └─ 📁 reports/
 ├─ Makefile
@@ -299,22 +301,27 @@ All `simulations/` folders are generated and git-ignored.
 
 The whole flow is driven by Makefiles. The top-level `Makefile` builds the chip, and every component under [`macros/`](macros/) and [`ip/`](ip/) has its own `Makefile` and `README.md` following the same conventions (`make help`, `make all`, and so on). You can run each component from the top level or directly from inside its own folder. The `macros/` folder also has a `Makefile` of its own with one target, `make macro FROM=<macro> NAME=<name>`, which starts a new macro as a renamed copy of an existing one, see [macros/README.md](macros/README.md#start-a-new-macro-from-an-existing-one).
 
-At the top level, `make all` runs four steps in this order:
+At the top level, `make all` runs nine steps in this order:
 
-1. `build-all` initialises the submodules and builds every component by calling its own `all` target: bondpad, RF pad, logos, macros, and finally the chip assembly with `build-top` (LibreLane, copy-back of all artifacts, logo and fill insertion, final GDS render).
-2. `klayout-drc-regular` (the sign-off deck) and `gdscheck-drc-regular` run the DRC of the final `tinywhisper_top_logo_fill` GDS. A violation stops `make all`, and gdscheck reports violations on this chip (see [Design Rule Check (DRC)](#design-rule-check-drc)). `magic-drc` is left out until its findings on the chip are resolved.
-3. `sim-all` runs the top-level RTL and gate-level simulations on the netlists produced by this build.
-4. `bondplan` generates the bonding diagram, the bondwires, and the pin table.
+1. `build-all` initialises the submodules and builds every component by calling its own `all` target: bondpad, RF pad, logos, and finally the chip assembly with `build-top` (LibreLane with logo and fill insertion, copy-back of all artifacts, the manifest, final GDS render, run summary). It does not build the macros, see [Build All](#build-all).
+2. `lint-verilog` lints the chip RTL with Verilator (see [Lint the Chip RTL](#lint-the-chip-rtl)).
+3. `lec` proves the chip netlist of this build equivalent to the RTL (see [Logic Equivalence Check (LEC)](#logic-equivalence-check-lec)).
+4. `check-macro-xor` compares each macro and IP block in the chip GDS with the GDS it comes from (see [Check the Macros in the Chip GDS](#check-the-macros-in-the-chip-gds)).
+5. `klayout-drc-regular` (the sign-off deck) and `gdscheck-drc-regular` run the DRC of the final `tinywhisper_top_logo_fill` GDS. A violation stops `make all`, and gdscheck reports violations on this chip (see [Design Rule Check (DRC)](#design-rule-check-drc)). `magic-drc` is left out until its findings on the chip are resolved.
+6. `check-via-redundancy` reports the single cuts whose failure opens a net, and `check-current-density` checks the DC current of the wires and vias against the PDK limits, which stops `make all` above a limit (see [Via Redundancy and Current Density](#via-redundancy-and-current-density)). The chip fails the current density check on its committed layout until #57 is fixed.
+7. `klayout-lvs` and `magic-lvs` run the top-level LVS on the final `tinywhisper_top_logo_fill` GDS at transistor level, pad names included (see [Top-Level Layout Versus Schematic (LVS)](#top-level-layout-versus-schematic-lvs)). A mismatch stops `make all`.
+8. `sim-all` runs the top-level RTL and gate-level simulations on the netlists produced by this build. Its line in `make all` is commented out at the moment, so run it on its own.
+9. `bondplan` generates the bonding diagram, the bondwires, and the pin table.
 
 Every component follows the same principle. The simulations always run last, so they use the artifacts that the same invocation has just produced.
 
 | Makefile | `all` flow |
 | --- | --- |
-| [`macros/riscv/`](macros/riscv/) (digital) | lint -> build (FPGA and LibreLane) -> simulate. DRC and LVS run inside the LibreLane flow. The XSPICE model is a committed source file, rebuilt only when the riscv RTL enables it. |
-| [`macros/iqmod/`](macros/iqmod/) (analog) | verify (DRC, LVS, PEX) -> build (LEF, LIB, Verilog stub, GDS, render) -> simulate |
+| [`macros/riscv/`](macros/riscv/) (digital) | lint -> build (FPGA and LibreLane) -> LEC (against the RTL, with its mutant check) -> simulate -> via redundancy, current view and current density. DRC and LVS run inside the LibreLane flow. The XSPICE model is a committed source file, rebuilt only when the riscv RTL enables it. |
+| [`macros/iqmod/`](macros/iqmod/) (analog) | verify (DRC, LVS, PEX) -> build (LEF, LIB, Verilog stub, GDS, render) -> simulate -> via redundancy, current view and current density |
 | [`macros/coupled_resonator_lc_bpf/`](macros/coupled_resonator_lc_bpf/) (schematic-only) | simulate |
 | [`ip/*`](ip/) (bondpad, RF pad, logos) | build -> verify (DRC, and LVS on the RF pad) |
-| top level | build -> verify (DRC) -> simulate -> package |
+| top level | build -> lint -> verify (LEC, macro XOR, DRC, via redundancy, current density) -> simulate -> package |
 
 The following sections describe the top-level targets in detail. The macro and IP targets are documented in the `README.md` of the respective subfolder.
 
@@ -341,7 +348,7 @@ $ make librelane
 Makefile:28: *** PDK is "ihp-sg13cmos5l", but this chip needs "ihp-sg13g2". Run `sak-pdk ihp-sg13g2` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
 ```
 
-The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help`, `clean` and `clean-all` are exempt, so the usage text and the cleanup still work under any PDK. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK. The macro and IP Makefiles carry the same guard, so the recursive `make -C` calls of `build-all` are checked as well.
+The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help`, `clean` and `clean-all` are exempt, so the usage text and the cleanup still work under any PDK, and so is `run-summary`, which reads only the LibreLane run. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK. The macro and IP Makefiles carry the same guard, so the recursive `make -C` calls of `build-all` are checked as well.
 
 Switch the PDK with `sak-pdk ihp-sg13g2`, which also sets `PDKPATH`, `KLAYOUT_PATH`, `SPICE_USERINIT_DIR` and `STD_CELL_LIBRARY`. To run a single target against another PDK anyway, pass an empty `REQUIRED_PDK`:
 
@@ -398,7 +405,18 @@ Initialises and updates the repository submodules (for example [ArtistIC](https:
 make init-submodules
 ```
 
-Run this after cloning the repository, or whenever submodule pointers are updated.
+A clone made with `git clone --recurse-submodules` has them already. Run this after any other clone, or whenever submodule pointers are updated. Without `flow/artistic`, every LibreLane run of the chip stops when it loads its configuration, on the path of `CHIP_FINISH_ARTISTIC_DIR`.
+
+
+### Lint the Chip RTL
+
+To lint the chip RTL (`rtl/tinywhisper_top.sv` and `rtl/tinywhisper_core.sv`) with Verilator against the IO cells and the stubs of the macros and logos, once with and once without the power pins, run:
+
+```sh
+make lint-verilog
+```
+
+Verilator cannot read the PDK model of `sg13g2_IOPadAnalog`, whose `pad` and `padres` drive each other, so the IO cells come in as black boxes that Yosys writes from that model, the way LibreLane's own lint step reads them. `rtl/lint_waivers.vlt` waives the unused and undriven signals and file names of the black boxes and the macro stubs, and the case-only difference between the `clk_pad` and `rst_n_pad` instances and their ports. Every other warning fails the target. The run without the power pins leaves the supply pins of the pads unconnected and so waives `PINMISSING`, the run with them checks every pin list. `make all` runs it right after `build-all`. LibreLane lints the same RTL in its first step too, but its warnings do not stop the flow.
 
 
 ### Simulation
@@ -499,8 +517,9 @@ Additional targets are available for different DRC configurations:
 - `make librelane-nodrc` – run LibreLane without DRC checks
 - `make librelane-magicdrc` – run LibreLane with only Magic DRC checks
 - `make librelane-klayoutdrc` – run LibreLane with only KLayout DRC checks
+- `make librelane-synth` – run LibreLane up to synthesis and its checks (Verilator lint, Yosys, unmapped cells), which takes seconds and finds RTL that does not synthesize before a full run
 
-These targets are also available for the digital macros. After the LibreLane flow completes successfully, the generated views are saved under `flow/final/`.
+These targets are also available for the digital macros. After the LibreLane flow completes successfully, the generated views are saved under `flow/final/`. `librelane-synth` saves none, so run the full flow again before the copy targets: `copy-reports` and `add-logo-fill` read the last run and fail on a synthesis-only one, and `copy-gds`, `copy-netlist` and `copy-render` would copy the views of an older run from `flow/final/`.
 
 
 ### View the Design
@@ -522,13 +541,35 @@ These commands are also available for the digital macros.
 
 ### Copy Important Reports
 
-To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, LVS report, and manufacturability report from the latest LibreLane run into `verification/reports/`, run:
+To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, LVS report, manufacturability report, and the metrics of the run (`metrics.json` and `metrics.csv`, every count, slack and area the flow measured) from the latest LibreLane run into `verification/reports/`, run:
 
 ```sh
 make copy-reports
 ```
 
-This only works if the latest run completed without errors. This command is also available for the digital macros.
+This only works if the latest run completed without errors. This command is also available for the digital macros. The two lines of `copy-reports` that copy `drc.magic.rpt` and `drc.klayout.json` are commented out, since `build-top` runs `librelane-nodrc` (see [Build Top](#build-top)), and they work after `librelane`, `librelane-magicdrc` or `librelane-klayoutdrc`, which run the DRC steps.
+
+
+### Record the Build
+
+To record the container image tag, the PDK and its commit, the LibreLane version and the git commit of the chip run in `verification/reports/manifest.txt`, run:
+
+```sh
+make manifest
+```
+
+`make build-top` runs it after `copy-reports`, which deletes that folder. The sources line reads `uncommitted changes` when the `Makefile`, `rtl/` or `flow/` differ from the commit or hold new files, and `committed` otherwise. The views of the macros and IP blocks are left out, since `make all` rebuilds them from unchanged sources into other bytes. It reads the image and the PDK of the shell it runs in, so run it in the container of the run. Git refuses a repository that another user owns, for example one mounted from Windows into the container: the git and sources lines then read `unknown`, and the message of git names the `git config --global --add safe.directory` line that allows it.
+
+
+### Summarize the Run
+
+To summarize the latest LibreLane run with `sak-run-summary.py` in `verification/reports/run_summary.txt` (setup and hold slack per corner, the DRC, LVS, antenna and routing counts, the area, the slowest steps and the final views), run:
+
+```sh
+make run-summary
+```
+
+It fails on a non-zero count, on a setup or hold violation and on a run that wrote no final metrics. A `-` instead of a count means that the run skipped that check (`librelane-nodrc` skips both DRC steps), so a run that LibreLane's `--to` stopped early can pass. `make build-top` runs it last, on the complete run it has just made, so the outputs of a failing run are copied before it stops. `make copy-reports` deletes `verification/reports/` first, so run `run-summary` after it. `--max 0` lists every step, so the slowest steps are those of the whole run and not of its first 20.
 
 
 ### Copy the Final GDS
@@ -538,6 +579,8 @@ To copy and compress the latest GDS from `flow/final/gds/` into `layout/`, run:
 ```sh
 make copy-gds
 ```
+
+`gzip -n` leaves the file name and the date out of the gzip header, so the same GDS gives the same `.gds.gz`.
 
 
 ### Copy the Final Netlist
@@ -648,17 +691,16 @@ All analog macros are included in `build-macros` alongside the digital macros.
 
 ### Build Top
 
-To run LibreLane for the top-level chip and copy the resulting reports, GDS, netlist, and chip render back into the source tree, then add the logo + fill structures and render the final GDS, run:
+To run LibreLane for the top-level chip, including the logo and the fill structures, copy the resulting reports, both GDS, the netlist, and the chip render back into the source tree, record what built it, render the final GDS, and summarize the run, run:
 
 ```sh
 make build-top
 ```
 
-Internally this executes (in order): `librelane-nodrc` -> `copy-reports` -> `copy-gds` -> `copy-netlist` -> `copy-render` -> `add-logo-fill` -> `render-gds`.
+Internally this executes (in order): `librelane-nodrc` -> `copy-reports` -> `manifest` -> `copy-gds` -> `copy-netlist` -> `copy-render` -> `render-gds` -> `run-summary`.
 
 > [!NOTE]
-> `build-top` runs `librelane-nodrc` instead of `librelane` for the same reason the DRC reports are not copied: IHP's `metal1_pin_offgrid` rule trips on the pad ring (see [IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683#issuecomment-4065791975)).
-> Once it is fixed upstream, `Makefile :: build-top` switches back to `librelane`.
+> `build-top` runs `librelane-nodrc` on purpose: the flow's KLayout DRC trips on IHP's `metal1_pin_offgrid` rule on the pad ring ([IHP-Open-PDK#683](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683#issuecomment-4065791975)), and the [DRC targets](#design-rule-check-drc) check the GDS afterwards, with KLayout, gdscheck or Magic.
 
 
 ### Build All
@@ -670,7 +712,7 @@ make build-all
 ```
 
 > [!NOTE]
-> The `make build-all` target does **not** currently call `make build-macros`: the RISC-V CPU is built with nix-shell and the top-level with the `next` IIC-OSIC-TOOLS release (see the TODO in the [Makefile](Makefile)).
+> The `make build-all` target does **not** currently call `make build-macros`: the RISC-V CPU is built with nix-shell and the top-level with the `next` IIC-OSIC-TOOLS release, for the [auto-taper patch](https://github.com/FPGA-Research/heichips25-tapeout/blob/8944926f1f49e382616fbdd150e356bbdcf23b8c/nix/disable_auto_taper.patch#L4).
 > To build specific macros, use `make build-riscv`, `make build-iqmod`, or `make build-macros` to build all enabled macros separately.
 
 This is useful if you want to rebuild the chip from scratch. Clone the repository, enter the IIC-OSIC-TOOLS environment, and run `make build-all`.
@@ -678,16 +720,35 @@ This is useful if you want to rebuild the chip from scratch. Clone the repositor
 
 ### Add Logo and Fill
 
-To add the TinyWhisper logo (PNG -> GDS) and the fill structures on top of the LibreLane output (so the final GDS in `layout/` includes the artwork), run:
+The LibreLane flow adds the TinyWhisper logo and the fill structures itself, with two steps from the plugin [`flow/librelane/plugins/librelane_plugin_chip_finish.py`](flow/librelane/plugins/librelane_plugin_chip_finish.py) in place of `KLayout.Filler`, after the seal ring:
+
+- `ChipFinish.Logo` draws `flow/logo/tinywhisper_logo_mono.png` with [ArtistIC](https://github.com/pulp-platform/artistic) on TopMetal2 and adds nofill rectangles (`134/23`, `126/23`) 20 µm around it. It puts the logo and the contents of the `tinywhisper_top` top cell, its pins and labels with them, into the new top cell `tinywhisper_top_logo_fill`, since the top-level LVS compares pin names only on the top cell.
+- `ChipFinish.Fill` adds the fill with the tool in `FILLER`, checks it and adds the die outline on `189/0` for the density checks. The step fails when fill lies on a layer's drawing or its nofill datatype, metal fill on `NoMetFiller`, or fill outside the seal ring, and when `klayout` or `magic` leave a fill layer empty. `gdsfill` skips a layer that already meets its density target, so for it an empty layer is a warning.
+
+Both steps write `tinywhisper_top_logo_fill.gds`, whose top cell `tinywhisper_top_logo_fill` holds the contents of the `tinywhisper_top` top cell, the logo and the fill. The GDS of the flow stays `tinywhisper_top.gds` without logo and fill, and `make copy-gds` copies both into `layout/`. The `CHIP_FINISH_*` variables in `flow/librelane/config.yaml` set the logo image, its position relative to `CORE_AREA`, the fill layers with their keep-outs and the KLayout fill distances.
+
+The `FILLER` parameter selects the fill tool:
+
+| `FILLER` | Tool | Notes |
+| --- | --- | --- |
+| `klayout` _(default)_ | KLayout filler macros of the PDK | Fill distances from `CHIP_FINISH_KLAYOUT_DISTANCES`, set in copies of the macros. Gives the same layout as the former `scripts/add_logo_fill.sh`. |
+| `magic` | `generate_fill.py` of the PDK | Fixed fill pattern. Needs the `generate_fill.py` of image 2026.12 or later, which carries [IHP-Open-PDK#1382](https://github.com/IHP-GmbH/IHP-Open-PDK/pull/1382): without it, the script also fills the band between the seal ring and the die edge ([IHP-Open-PDK#1381](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1381)), so the step fails. |
+| `gdsfill` | [gdsfill](https://github.com/aesc-silicon/gdsfill) | Fills towards a density target per layer (`CHIP_FINISH_GDSFILL_CONFIG`). Needs gdsfill 0.1.12 or later, which image 2026.12 ships: 0.1.11 fills the nofill layers and `NoMetFiller` ([gdsfill#56](https://github.com/aesc-silicon/gdsfill/issues/56)), so the step fails with it. |
+
+To redo only the logo and the fill on the last LibreLane run, for example with another fill tool, run:
 
 ```sh
 make add-logo-fill
+make add-logo-fill FILLER=gdsfill
 ```
 
-This calls `scripts/add_logo_fill.sh` and writes `layout/tinywhisper_top_logo_fill.gds.gz`. The step is also called from `make build-top`.
+This reruns `ChipFinish.Logo` and `ChipFinish.Fill` on the state of the last LibreLane run in `flow/librelane/runs/`, which has to be a complete run of a `librelane*` target, and copies `tinywhisper_top_logo_fill.gds.gz` into `layout/`. Without such a run, for example on the committed GDS, the two steps run on a given GDS in a new run, which writes `tinywhisper_top_logo_fill.gds` into its `*-chipfinish-fill` step folder:
 
-> [!NOTE]
-> In the future, it is planned to replace this script and Makefile target with a custom LibreLane step.
+```sh
+gzip -dc layout/tinywhisper_top.gds.gz > /tmp/tinywhisper_top.gds
+PYTHONPATH=flow/librelane/plugins librelane flow/librelane/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk \
+    -c CHIP_FINISH_FILLER=klayout --from ChipFinish.Logo --to ChipFinish.Fill -e gds=/tmp/tinywhisper_top.gds
+```
 
 
 ### Design Rule Check (DRC)
@@ -777,48 +838,86 @@ make gdscheck-drc CELL=tinywhisper_top_logo_fill GDSCHECK_DECKS=metal1,via1
 > A flow stops on a violation of any engine it calls, so the flows leave the Magic DRC out until the fixes are in the container: its lines are commented out in `magic-verify`, in the IP `all` and in `make all`, and `magic-drc` still runs it on its own. gdscheck stays in, so it stops `make all` at the chip hits above, and the `make all` of `iqmod` at its cells. To continue meanwhile, run the later steps directly (`bondplan`). Upstream calls gdscheck experimental, so a clean gdscheck run is no sign-off on its own.
 
 
-### Export Schematic Netlist for LVS
+### Top-Level Layout Versus Schematic (LVS)
 
-Exports the schematic netlist for LVS from Xschem and places it in `netlist/schematic/`.
-
-The `EV_PRECISION` parameter sets the number of significant digits used by Xschem's `ev` function when calculating device properties (default: 5). Increase this to avoid LVS mismatches caused by floating-point rounding differences between Xschem and KLayout (see [xschem#465](https://github.com/StefanSchippers/xschem/issues/465)).
-
-The `ntap` and `ptap` substrate contacts are ignored during LVS in both flows. `sak-lvs.sh` runs KLayout LVS with the `--disable_tap_extraction` option so it does not extract `ntap` and `ptap` devices from the layout (matching Magic + Netgen LVS). The schematic uses `lvs_ignore = short` for these devices and conditional net labels (see [xschem#474](https://github.com/StefanSchippers/xschem/issues/474)), which takes effect during schematic netlist export via `set lvs_ignore 1`.
-
-KLayout uses CDL netlists, while Magic uses SPICE netlists. Accordingly, `klayout-lvs-netlist` uses the Xschem commands `set spiceprefix 1`, `set lvs_netlist 1`, `set top_is_subckt 1`, and `set lvs_ignore 1`, while `magic-lvs-netlist` uses `set spiceprefix 1`, `set lvs_netlist 0`, `set top_is_subckt 1`, and `set lvs_ignore 1`. Hence, switching between CDL and SPICE netlists can be done with `lvs_netlist`.
-
-To extract a CDL schematic netlist for KLayout LVS, use:
-```sh
-make klayout-lvs-netlist
-make klayout-lvs-netlist CELL=tinywhisper_top
-make klayout-lvs-netlist EV_PRECISION=5
-```
-
-To extract a SPICE schematic netlist for Magic + Netgen LVS, use:
-```sh
-make magic-lvs-netlist
-make magic-lvs-netlist CELL=tinywhisper_top
-make magic-lvs-netlist EV_PRECISION=5
-```
-
-
-### Layout Versus Schematic (LVS)
-
-Exports the schematic netlist from Xschem, then runs LVS. Compares the GDS layout in `layout/` against the schematic netlist in `netlist/schematic/`. Both flows use `sak-lvs.sh` and write their reports into per-cell run folders: `verification/lvs/<CELL>.magic.lvs/` (Magic + Netgen) and `verification/lvs/<CELL>.klayout.lvs/` (KLayout, `.lvsdb`). The run folders are wiped at the start of each run, so they always reflect the latest run only. The extracted layout netlist is moved to `netlist/layout/`.
-
-**KLayout LVS** uses `sak-lvs.sh` (KLayout mode `-k`), which wraps `run_lvs.py` from the IHP Open-PDK:
+LibreLane's own LVS ([`verification/reports/lvs.netgen.rpt`](verification/reports/lvs.netgen.rpt)) extracts the DEF with every standard cell, pad and macro as its LEF abstract and compares it with the powered Verilog. It never reads the GDS, and it compares no transistor of any macro. The top-level LVS compares the GDS itself with a transistor-level reference netlist of the whole chip, once with KLayout and once with Magic + Netgen:
 
 ```sh
-make klayout-lvs
-make klayout-lvs CELL=tinywhisper_top
+make klayout-lvs                                 # KLayout LVS of layout/tinywhisper_top.gds.gz
+make magic-lvs                                   # Magic + Netgen LVS of layout/tinywhisper_top.gds.gz
+make klayout-lvs CELL=tinywhisper_top_logo_fill  # the same on the delivery GDS with logos and fill
+make magic-lvs CELL=tinywhisper_top_logo_fill
 ```
 
-**Magic + Netgen LVS** uses `sak-lvs.sh` (Magic + Netgen mode `-m`, the default), which extracts the layout netlist with Magic and compares it against the schematic netlist with Netgen, using the Netgen setup from the IHP Open-PDK:
+`make all` runs both engines on `tinywhisper_top_logo_fill`, the GDS that goes to the foundry, after the DRC, and only their results are committed. On a compute server with eight runs sharing it, KLayout took 35 min and Magic + Netgen 23 min on `tinywhisper_top_logo_fill`.
+
+**Reference netlist.** `klayout-lvs-netlist` and `magic-lvs-netlist` build it with [`scripts/lvs_top.py`](scripts/lvs_top.py) from the netlists the GDS was made from, listed in [`flow/lvs/config.yaml`](flow/lvs/config.yaml), and write it to `netlist/schematic/<CELL>_klayout.cdl` and `netlist/schematic/<CELL>_magic.spice`:
+
+| Part of the chip | Netlist (KLayout / Netgen) |
+| --- | --- |
+| Pad ring, glue logic, macro instances | [`netlist/pnl/tinywhisper_top.pnl.v`](netlist/pnl/tinywhisper_top.pnl.v), the powered netlist LibreLane wrote |
+| Digital macro `riscv_top` | [`macros/riscv/final/pnl/riscv_top.pnl.v`](macros/riscv/final/pnl/riscv_top.pnl.v) |
+| Analog macro `iqmod_top` | [`iqmod_top_klayout.cdl`](macros/iqmod/netlist/schematic/iqmod_top_klayout.cdl) / [`iqmod_top_magic.spice`](macros/iqmod/netlist/schematic/iqmod_top_magic.spice), the netlists its own LVS matched |
+| Standard cells | PDK `sg13g2_stdcell.cdl` / `sg13g2_stdcell.spice` |
+| IO cells | PDK `sg13g2_io.cdl` / `sg13g2_io.spice` |
+
+The script turns the Verilog into subcircuit calls with the pins mapped by name and applies the changes `config.yaml` lists. Each one is a fact of the input files, not of the layout:
+
+- `no_devices`: the bondpads and the logos `sg13g2_ip__ce`, `sg13g2_ip__ce_names`, `sg13g2_ip__jku` and `sg13g2_ip__jku_names` hold metal, passivation openings and labels only, so they are left out by their exact name.
+- Taps: the IO cells tie their wells with `ptap1` cards to a global `sub!`. KLayout runs with `--disable_tap_extraction` and Magic extracts no tap devices, so the script removes each tap card and merges its two nets.
+- `pin_alias`: `padbare` of `sg13g2_IOPadAnalog` is the bond pad metal of `pad`. The PDK CDL has no such pin, and the PDK SPICE joins it to `pad` with a 1 mΩ resistor that the layout does not draw, so the script leaves the resistor out.
+- `join`: `VSS` and `IOVSS` are one net in the layout, joined through the substrate.
+- `flatten`: the IO clamps, diodes and three pad types split a net into pieces that only their parent joins. These cells are expanded into their callers, so that the comparer flattens their layout twins too.
+- `magic_flatten`, Netgen only: five small cells inside the IO cells get the implant of a shared diffusion from a neighboring cell. Magic extracts each cell on its own and would short the output enable of the bidir pads to `vdd`, so it reads these cells flat (`sak-lvs.sh -F`).
+- `diode_wl`, Netgen only: Magic writes W and L of a diode in the order of its orientation, so both netlists get the longer side as W (`sak-lvs.sh -D`).
+- The CPU macro's GDS carries its own copy of each standard cell, renamed to `sg13g2_a21o_1$1` and so on when LibreLane merged the GDS, and the GDS of `iqmod_top` names one OTA `iqmod_mfb_lpf_ota_core_hybrid_bm$1`. The reference calls these names where the GDS uses them.
+- KLayout gives a layout cell a pin only for a net that leaves the cell. A port that no instance connects, such as the output of the clock tree's load inverters in the CPU, is therefore left out of that cell for KLayout.
+
+The header of each reference netlist lists every change and the MD5 of every input, so the netlist can be read and checked on its own.
+
+**Reference and schematic.** The reference is digital on top: it starts from the netlist LibreLane placed and routed, so it holds every cell of the layout. The Xschem schematic [`schematic/xschem/tinywhisper_top.sch`](schematic/xschem/tinywhisper_top.sch) is drawn by hand for the simulations (`sim-gl-xschem`) and the documentation and is no LVS reference. It holds every pad and both macros, but not the corner and filler cells of the pad ring or the cells LibreLane adds: delay cells of the hold repair, antenna diodes, decaps and fillers. Only `make check-ports` compares it with the chip, and only the pins of its symbol, so a change of the top-level connections starts in `rtl/` and the schematic follows by hand.
+
+**KLayout** runs `sak-lvs.sh -k`, the PDK's `run_lvs.py` in deep mode with `--disable_tap_extraction`, with `-J VSS,IOVSS` for the joined grounds. **Magic + Netgen** runs `sak-lvs.sh -m -H`: Magic extracts the GDS hierarchically, because a flat comparison of the chip does not finish, and Netgen compares it with the PDK setup, `mm_ok` deleted and the lines of [`flow/lvs/netgen_setup.tcl`](flow/lvs/netgen_setup.tcl) (`-N`), where the IO SPICE writes `R` next to W and L of a poly resistor and Magic does not. `lvs_top.py sak-args` takes the options of both engines from `flow/lvs/`. Both engines compare every cell at device level, the chip has no black box.
+
+**Delivery GDS.** Both engines compare pin names only on the top cell. `ChipFinish.Logo` therefore merges the top cell of `tinywhisper_top`, with its routing, pin shapes and labels, into the new top cell `tinywhisper_top_logo_fill`, which also holds the logo and the fill cells (see [Add Logo and Fill](#add-logo-and-fill)). The run on the delivery GDS checks every pad name as the run on `tinywhisper_top` does, and both references write the chip under the name `tinywhisper_top_logo_fill`. `lvs_top.py` stops on a delivery GDS that still holds `tinywhisper_top` as a cell of its own: there the pad labels sit below the top cell, Netgen pairs the pins of `tinywhisper_top` by their connections, and two swapped pad labels would pass.
+
+**Verdict.** For KLayout, `sak-lvs.sh` decides. With `-J` it judges the `.lvsdb` instead of taking the deck's verdict: every circuit pair has to match (a child that fails turns all its parents `Skipped` without naming a mismatch there), the pair of the checked cell has to be among them, and a report cut off while KLayout writes it fails. Every error KLayout records inside a matched pair fails the run as well, except the port mismatch that follows from `join`: the net of the joined `VSS` and `IOVSS` keeps both labels where the reference has one port (`-J`). The deck counts it as a failed comparison, which is why its own verdict is not used. Without `-J`, as on a chip without `join`, `sak-lvs.sh` takes the deck's verdict, which fails on any port mismatch. `lvs_top.py check` records the exit code of `sak-lvs.sh` with the circuit pairs of the report and each pair that did not match, and fails if the report contradicts an exit code of 0. For Netgen, `sak-lvs.sh` decides too: the report has to end with `Circuits match uniquely.` without property errors, and a cell that is empty in one netlist only, which Netgen then compares by its pins, fails. `lvs_top.py check` records that exit code in the same way, with the final result of the report. The result goes to `verification/lvs/<CELL>.klayout.lvs/<CELL>.lvs.summary` and `verification/lvs/<CELL>.magic.lvs/<CELL>.lvs.summary`. The KLayout database (`<CELL>.lvsdb`, 190 to 300 MB), both extracted netlists, the copy of the reference that Netgen reads and the Netgen setup that `sak-lvs.sh` writes stay in the run folders and are not committed. To see a mismatch, open the `.lvsdb` in KLayout (`Tools > Netlist Browser`, `File > Open`) together with the GDS.
+
+**Negative control.** A pass only counts if a wrong reference fails. `--plant <cell>/<instance>:<pin>,<pin>` swaps two nets in the reference, `--plant <cell>/<instance>:<param>=<value>` changes a device parameter, for example `D` and `RESET_B` of a flip-flop inside the CPU macro:
 
 ```sh
-make magic-lvs
-make magic-lvs CELL=tinywhisper_top
+python3 scripts/lvs_top.py netlist --engine klayout --top tinywhisper_top --cell tinywhisper_top --plant riscv_top/_42997_:D,RESET_B -o /tmp/planted.cdl
+sak-lvs.sh -k -J VSS,IOVSS -w /tmp/planted -s /tmp/planted.cdl -l layout/tinywhisper_top.gds.gz -c tinywhisper_top   # must exit 1
 ```
+
+A wrong label is planted in the GDS instead, by editing a label in the top cell of `tinywhisper_top_logo_fill` in KLayout: swapping `VSS` and `IOVDD` fails both engines.
+
+**Adding a macro.** Add its powered netlist (digital) or its LVS netlists (analog) to `config.yaml`. A cell the chip instantiates that no listed netlist defines stops the script with its name.
+
+**Limits.** Since `VSS` and `IOVSS` are one net here, a metal short between them is invisible to the top-level LVS, and so is a missing label on one of the two. LibreLane's DEF-based LVS keeps them apart and sees it. The top-level LVS checks the chip in `layout/`, the rebuild with the re-hardened CPU, not the `SoC4219` GDS of the March 2026 tapeout.
+
+
+### Logic Equivalence Check (LEC)
+
+To prove the chip netlist `netlist/nl/tinywhisper_top.nl.v` equivalent to the RTL (`rtl/tinywhisper_top.sv` and `rtl/tinywhisper_core.sv`) with [EQY](https://github.com/YosysHQ/eqy), run:
+
+```sh
+make lec
+make lec LEC_NETLIST=<netlist>   # another unpowered netlist
+```
+
+`flow/eqy/tinywhisper_top.eqy` reads the RTL with yosys-slang and the netlist with the cell functions of the Liberty file, the same way as the `lec` of riscv (see [macros/riscv/README.md](macros/riscv/README.md)). It reads the netlist and the PDK views under fixed names, so `make lec` links them into `flow/eqy/` as `gate.nl.v`, `stdcell.lib.gz` and `io.v`. On both sides the macros and the IO cells are black boxes, whose pins become ports: the proof covers the glue logic of `tinywhisper_core`, the tie-offs and every connection to a pin of these black boxes, the analog ones included, and the buffers and the clock tree of the flow. An `inout` pin that the RTL leaves open is not proved open: tied in the netlist to a constant or to another open pin, it passes, and so can a tie to a net that a macro or an IO cell drives, while a tie to a net that a standard cell drives fails. TinyWhisper has eight such pins, `padbare` of the analog pads 0, 1, 6 and 7 and `padres` of the pads 2 to 5. The cells without logic (supply pads, pad ring corners, fillers and power cuts, bondpads, logos) are removed. All of it is one partition, which the chip proves in a few seconds. `make all` runs it after `build-all`, so on the netlist of that build. A new macro adds its stub to the `read_verilog -lib` lines of both sides, and its cell to the `expose -evert` lines.
+
+
+### Check the Macros in the Chip GDS
+
+To XOR each macro and IP block in `layout/tinywhisper_top_logo_fill.gds.gz` against the GDS it comes from (the `final/gds/` view of the macro or IP block), run:
+
+```sh
+make check-macro-xor
+```
+
+It compares the shapes of each cell flat with `sak-gds-xor.py`, layer by layer, and fails on any geometry difference, which it writes to `verification/xor/<cell>.xor.gds` to load over the layout in KLayout. Labels are not compared, the top-level LVS reads the pin names. The cell is found by its name, so it checks the copy of that name in the chip GDS. A difference means that the chip carries another copy of the cell than the one that was verified on its own: a macro rebuilt after the chip run, or a cell the flow changed when it merged the GDS. `MACRO_GDS` in the `Makefile` lists the cells, so a new macro adds its line there. `make all` runs it after `build-all` and `lec`.
 
 
 ### Build Xschem PEX Symbol
@@ -915,7 +1014,7 @@ make klayout-pex CELL=tinywhisper_top EXT_MODE=3
 
 On top of the extraction the target does four things:
 
-- It passes the CDL netlist of `klayout-lvs-netlist` as schematic (`sak-pex.sh -S`), so that kpex checks its own LVS netlist against the device classes and totals of the schematic. A mismatch fails the target in full-RC (`EXT_MODE=3`) and is only a warning in `EXT_MODE=1` and `2`. A cell without a schematic gets a dummy one.
+- It passes the CDL netlist of `klayout-lvs-netlist`, the reference netlist of the top-level LVS, as schematic (`sak-pex.sh -S`), so that kpex checks its own LVS netlist against the device classes and totals of the schematic. A mismatch fails the target in full-RC (`EXT_MODE=3`) and is only a warning in `EXT_MODE=1` and `2`. A cell without a schematic gets a dummy one.
 - It keeps MIM and MOM capacitors as devices with their models (`--blackbox y`), which kpex would otherwise replace by the extracted capacitance of their plates.
 - It reduces the full-RC netlist with TICER (`KPEX_REDUCE`, default `ticer`), which leaves far fewer elements and a faster simulation, and ngspice with `klu` can lose the operating point of an unreduced netlist (resistors below 1 mOhm).
 - It ties the substrate port `sub!` of the 2.5D netlist to `PEX_SUB_NET` (default `VSS`, `sak-pex.sh -g`), as Magic ties the substrate to `VSS`, so the netlist keeps the pins of `<CELL>_pex.sym`.
@@ -967,6 +1066,24 @@ make magic-verify
 ```
 
 
+### Via Redundancy and Current Density
+
+DRC and LVS miss two failures that wear a chip out: a lone via that opens a net when it fails, and a wire or a via that carries more current than the process allows. Two checks of the SAK scripts of IIC-OSIC-TOOLS look for them in `layout/tinywhisper_top_logo_fill.gds.gz`. Both read the conductors and cuts as the KLayout LVS deck derives them, and take the cut rules and the current limits from the SG13G2 process specification and layout rules (11 years at 105 C):
+
+```sh
+make check-via-redundancy      # single cuts whose failure opens a net, a report that never fails
+make check-current-density     # DC current of every wire and cut against its limit, stops above it
+```
+
+**Via redundancy** reports the single vias and contacts that are the only connection between two parts of a net that both reach a device, a pad, a label or a black-box pin, each with a room test for a second cut. It checks the wiring of `tinywhisper_top` with the via cells `VIA_*` that LibreLane writes. Every other cell is a black box of which only its pins stay: the macros run the check on themselves, and the IO cells, the IPs and the library cells are not the chip's own wiring.
+
+**Current density** holds the time-averaged DC current of every wire and cut against its limit: a net below the current of one contact passes, a net whose whole current fits through its narrowest wire and every single cut passes the screen, and every other net gets a resistive solve on a pixel mesh of its metal, from its pads to its loads. Its currents come from the budget [`flow/current_density/tinywhisper_top.yaml`](flow/current_density/tinywhisper_top.yaml): the cells of the chip outside the macros (the leakage of the decap cells and 25 hold buffers at the fast corner, from the library and the chip netlist, since the chip's LibreLane power report also holds riscv), the current view of `riscv`, which the macro writes with `make current-view` to `final/current/riscv_top.yaml` from the power report of its LibreLane run at the fast corner, and the leaf cells of `iqmod` with the average drain currents of [`iqmod_top_tb_current.sch`](macros/iqmod/testbenches/xschem/iqmod_top_tb_current.sch) over one baseband period at `mos_ff`, 1.65 V and 105 C, with its RF outputs into 50 Ohm. These leaf cells are black boxes whose pins are all the metal of their net inside the cell, so the check solves `iqmod` from the pads to its leaf cells, its pin stripes and rings included, and only the rails inside a leaf cell, which join the rows of abutting cells, stay unjudged. The budget also gives the four RF outputs of `iqmod` on `analog_PAD[2]` to `analog_PAD[5]` their RMS current from the same bench, held against the DC limits as a bound. A view records a digest of the macro's GDS, so the chip check refuses a view older than the macro's layout and a chip whose copy of `riscv` differs from it. For each solved net the report lists the current of each pad, its IR drop and the current at which the metal from the pad opening through its IO cell reaches its limit, and it holds the analog pad `sg13g2_IOPadAnalog` to its ratings, 27 mA on `pad` and 0.6 mA on `padres`. The budget's `ir_drop` entries limit the static IR drop at each load, the drop on `VDD` plus the rise on `VSS`, to 75 mV: 5 % of the 1.5 V core supply and half the margin to the slow STA corner at 1.35 V (see [doc/specifications.md](doc/specifications.md)). The chip check takes `riscv` as ideal inside, so it holds `riscv` to 70 mV up to its pins, and the macro's own budget holds the other 5 mV from its pins to its cells. It solves `iqmod` down to its leaf cells, so the 75 mV hold there in full. The drop along the pin stripes of `riscv` lies in neither: the chip feeds each of its 18 stripes at 15 points 75.6 um apart, so at 1.7 mA per stripe that is about 0.01 mV. The method is described in detail in the [ihp-sg13g2 template](https://github.com/iic-jku/ihp-sg13g2-ams-chip-template#via-redundancy-and-current-density).
+
+On this chip, the budget holds `VDD` and `VSS`, which carry 36.5 and 36.4 mA: 21.1 mA on `VDD` and 21.0 mA on `VSS` for the leaf cells of `iqmod`, 15.0 mA for `riscv`, 0.41 mA for the leakage of the decap cells and 4 uA for the 25 hold buffers outside the macros. The power of the IO cells is not in the budget yet. Both fail inside `iqmod`, as in its own check: its 1.0 um Metal3 lines to the filter OTAs carry up to 5.2 mA, 2.61 of their limit, and the 2.0 um Metal5 lines from its right `VSS` pin stripe up to 10.7 mA, 2.67. Its `VDD` pin ring passes, 2.2 um of Metal5 at 0.94 of its limit, but the bottom stripe of its `VSS` ring carries 4.59 mA, 1.04 of the limit of the same 2.2 um, and the two single TopVia2 cuts onto its right `VSS` stripe carry 6.7 and 5.8 mA, 0.67 and 0.58. The seven `VDD` pads carry 1.5 to 9.4 mA each and could deliver 186 to 464 mA each before their IO cell reaches a limit, and the nine `VSS` pads carry 2.9 to 5.4 mA each and could deliver about 54 mA each before the Metal3 of their bond pad does. The static IR drop at the leaf cells of `iqmod` reaches 24.7 mV on `VDD` and 52.7 mV on `VSS`, 77.4 mV, above the 75 mV limit, and at the pins of `riscv` it is 8.0 mV of its 70 mV. Between the opening and the far side of the IO cell the largest drop is 1.8 to 3.3 mV on the `VSS` pads and 0.1 to 0.7 mV on the `VDD` pads. The check takes about 15 minutes and 7.5 GB of memory on a laptop, and the via redundancy check about 80 seconds and 4 GB. The via redundancy check reports 211 single cuts on the chip, all LibreLane signal vias without room for a second cut, and one chip wire that ends on the Metal4 of `iqmod_top` beside its pin shapes, a connection it cannot follow into the black box.
+
+The reports and marker databases go to `verification/via_redundancy/` and `verification/current_density/`. The PDK publishes no limit for RMS or peak currents, so the check holds the time average against the DC limits, and the RMS current of the RF outputs as a bound. The macros check their own inside with the same targets: iqmod from its budget [`macros/iqmod/flow/current_density/iqmod_top.yaml`](macros/iqmod/flow/current_density/iqmod_top.yaml), which gives its leaf cells their currents from its current bench, riscv from its budget [`macros/riscv/flow/current_density/riscv_top.yaml`](macros/riscv/flow/current_density/riscv_top.yaml), which spreads the current of its view over its standard cells. The chip check fails on the supply wiring inside `iqmod` and on its IR drop, as above, and on the four RF nets: their 0.2 um Metal3 routes and two-cut via pairs, and the 0.29 um Metal3 of the `padbare` pin of `sg13g2_IOPadAnalog` where a route lands at its end, carry up to 1.58 times their limit ([#57](https://github.com/iic-jku/TinyWhisper/issues/57)).
+
+
 ### Packaging (Bondplan Generation)
 
 Generates the bondplan fully automatically: the die placed in the package cavity, all bondwires, a pin table, and the filled EUROPRACTICE title block. Inputs are the final chip GDS (`layout/tinywhisper_top_logo_fill.gds.gz`) and the EUROPRACTICE package library, from which the QFN48 drawing sheet is extracted:
@@ -978,7 +1095,7 @@ make bondplan VERSION=2.1.0          # stamp another version on the sheet
 
 The `VERSION` variable is passed to the flow and printed in the title block (`DIE: TINYWHISPER - V.2.0.0`), so the version number is maintained in the Makefile only.
 
-The flow ([packaging/scripts/run_bondplan.py](packaging/scripts/run_bondplan.py)) is driven by [packaging/config.yaml](packaging/config.yaml), which holds the full package-pin-to-die-pad `PINOUT` in a LibreLane-style config format. It detects the die bondpads (`Passiv` openings and `TopMetal2.text` labels), places the die in the package cavity, draws the bondwires, and checks wire lengths, crossings, spacing, lead skew and RF guard clearances. Outputs:
+The flow ([packaging/scripts/run_bondplan.py](packaging/scripts/run_bondplan.py)) is driven by [packaging/config.yaml](packaging/config.yaml), which holds the full package-pin-to-die-pad `PINOUT` in a LibreLane-style config format. `PINOUT` and `GUARDED_PINS` name the pads and package pins of this chip: when a change of the `NUM_*_PADS` in `rtl/tinywhisper_top.sv` removes a pad that `PINOUT` names, the run stops with `pinout requests 1 x pad '<pad>' but the die has 0`, and a new pad shows only in the `unbonded named pads` line of the log. It detects the die bondpads (`Passiv` openings and `TopMetal2.text` labels), places the die in the package cavity, draws the bondwires, and checks wire lengths, crossings, spacing, lead skew and RF guard clearances. Outputs:
 
 - `packaging/layout/tinywhisper_bondplan.gds`: the bondplan GDS
 - [packaging/result.md](packaging/result.md): bond report with summary and bond table
@@ -1008,7 +1125,7 @@ make dashboard
 
 ### Build, Verify and Simulate All
 
-Runs `build-all` first, followed by the regular KLayout and gdscheck DRC of the final `tinywhisper_top_logo_fill`, then the chip simulations (`sim-all`) and finally generates the bondplan (`bondplan`). A violation in the DRC stops the flow, see [Design Rule Check (DRC)](#design-rule-check-drc):
+Runs `build-all` first, then `lint-verilog`, the logic equivalence check `lec` of the chip netlist and `check-macro-xor`, followed by the regular KLayout and gdscheck DRC of the final `tinywhisper_top_logo_fill`, then the via redundancy and current density checks, then the top-level LVS of `tinywhisper_top_logo_fill` with KLayout and with Magic + Netgen, then the chip simulations (`sim-all`, commented out at the moment) and finally generates the bondplan (`bondplan`). A violation in the DRC, a mismatch in the LVS or a current above its limit stops the flow, see [Design Rule Check (DRC)](#design-rule-check-drc), [Top-Level Layout Versus Schematic (LVS)](#top-level-layout-versus-schematic-lvs) and [Via Redundancy and Current Density](#via-redundancy-and-current-density):
 
 ```sh
 make all
@@ -1017,7 +1134,9 @@ make all
 
 ### Release
 
-Copies the final top-level GDS with logo and fill structures from `layout/` to `release/v.<VERSION>/gds/`, copies the generated netlists into `release/v.<VERSION>/netlist/`, and copies the chip renders and the bonding diagram into `release/v.<VERSION>/img/`.
+Copies the final top-level GDS with logo and fill structures from `layout/` to `release/v.<VERSION>/gds/` and writes its MD5 checksum beside it, copies the generated netlists into `release/v.<VERSION>/netlist/`, and copies the chip renders and the bonding diagram into `release/v.<VERSION>/img/`.
+
+`tinywhisper_top_logo_fill.gds.gz.md5`, in the format of `md5sum`, is the checksum to name in a submission, and `cd release/v.<VERSION>/gds && md5sum -c tinywhisper_top_logo_fill.gds.gz.md5` checks a copy. The GDS carries the date it was written, so a rebuild changes the checksum even of an unchanged layout.
 
 The following netlist folders are exported:
 
@@ -1067,14 +1186,16 @@ This target also runs automatically in continuous integration: the [`regression`
 
 To keep the runtime low while still covering the full toolchain, the regression makes the following trade-offs:
 
-- The chip top-level runs `librelane-nodrc`. All DRC checks are skipped to save runtime on the large top-level assembly. The macros and IP blocks are DRC-checked individually beforehand, so this only leaves the top-level routing/fill unchecked.
+- The chip top-level runs `librelane-nodrc`, including the logo and the KLayout fill. All DRC checks are skipped to save runtime on the large top-level assembly. The macros and IP blocks are DRC-checked individually beforehand, so this only leaves the top-level routing/fill unchecked. `copy-gds` then copies both GDS of the run into `layout/`, which overwrites the committed chip GDS when the regression runs locally.
 - KLayout DRC (`sak-drc.sh`) is skipped inside the LibreLane runs, but is still exercised in the bondpad, RF pad and logo IP builds, and in the iqmod `klayout-verify`.
 - Magic DRC (`sak-drc.sh -m`) runs once, as `magic-drc` of the bondpad, which passes it, so a broken Magic fails the regression. gdscheck DRC (`sak-drc.sh -g`) runs in the bondpad, RF pad and logo IP builds.
-- Only **one** logo (`sg13g2_ip__jku`) is regenerated. It is the only step that exercises the PNG to GDS flow. The other logos (`sg13g2_ip__jku_names`, `sg13g2_ip__ce`, `sg13g2_ip__ce_names`) use an identical toolchain and reuse their committed views.
+- The via redundancy runs on iqmod, riscv and the chip, the current view and current density on riscv. The current density checks of iqmod and the chip fail on the committed layouts and stay commented out until their layout is fixed ([#57](https://github.com/iic-jku/TinyWhisper/issues/57)), `make all` still runs them. The iqmod current view, a transient of about 30 min, is commented out with them, since only the budgets take its numbers.
+- Only **one** logo IP (`sg13g2_ip__jku`) is regenerated. It is the only step that exercises the PNG to GDS script of the logo IPs. The other logos (`sg13g2_ip__jku_names`, `sg13g2_ip__ce`, `sg13g2_ip__ce_names`) use an identical toolchain and reuse their committed views.
 - Exactly **one** Xschem testbench (`iqmod_mfb_lpf_tb_ac_cl`) and **one** CACE parameter set (the AC VDD sweep `ac_params` of `iqmod_mfb_lpf.yaml`, no Monte Carlo) are run. Swap `ac_params` for `ac_mc_params` / `ac_mm_params` in the target to also exercise the Monte Carlo flow.
-- In the default `regression` the riscv macro is **not re-hardened**: `librelane-magicdrc` (the full RTL-to-GDS of the CPU, ≈2 h wall clock), the flows that depend on its fresh outputs (`copy-final`, the logic equivalence check `lec` with ≈10 min, the gate-level cocotb simulations `sim-gl-cocotb` and `sim-gl-sdf-cocotb` and the power estimate `sim-gl-power-cocotb` of the test `test_cpu_fibonacci_fast` (`GL_TESTS`), `generate-xspice`, which is called for consistency with the template but skips itself while the riscv RTL carries its stock settings, and the gate-level Xschem simulation `sim-gl-xschem`) and the Icarus RTL testbench (`sim-rtl-verilog`) only run in `regression-full` (`FULL_REGRESSION=1`). In the default variant the riscv macro is covered at RTL (lint + cocotb, which also exercises Icarus as its simulator), and the LibreLane flow itself is still exercised by the chip top-level `librelane-nodrc` run. `make -C macros/riscv sim-gl-cocotb GL_TESTS=` runs all eight tests on the netlist, 1 h 51 min on a laptop.
+- The top-level LVS runs last, on the chip the run built: `copy-netlist` copies the netlists of the chip run into `netlist/`, which overwrites the committed ones when the regression runs locally, and KLayout checks `tinywhisper_top`. `regression-full` checks the delivery GDS `tinywhisper_top_logo_fill` with KLayout and Magic + Netgen instead, as `make all` does, about an hour together on a compute server.
+- In the default `regression` the riscv macro is **not re-hardened**: `librelane-magicdrc` (the full RTL-to-GDS of the CPU, ≈2 h wall clock), the flows that depend on its fresh outputs (`copy-final`, the logic equivalence check `lec` with ≈10 min, the gate-level cocotb simulations `sim-gl-cocotb`, `sim-gl-sdf-cocotb-overclock` (≈21 min) and `sim-gl-sdf-cocotb` and the power estimate `sim-gl-power-cocotb` of the test `test_cpu_fibonacci_fast` (`GL_TESTS`), `generate-xspice`, which is called for consistency with the template but skips itself while the riscv RTL carries its stock settings, and the gate-level Xschem simulation `sim-gl-xschem`) and the Icarus RTL testbench (`sim-rtl-verilog`) only run in `regression-full` (`FULL_REGRESSION=1`). In the default variant the riscv macro is covered at RTL (lint + cocotb, which also exercises Icarus as its simulator), and the LibreLane flow itself is still exercised by the chip top-level `librelane-nodrc` run. `make -C macros/riscv sim-gl-cocotb GL_TESTS=` runs all eight tests on the netlist, 1 h 51 min on a laptop.
 
-The regression runs bottom-up: first the script tests, then the iqmod and riscv macros, then the top-level assembly (submodules, bondpad, RF pad, logo) and finally the chip top-level LibreLane run that integrates the macros and IP. In `regression-full`, `copy-final` copies the freshly hardened `flow/final/` views into `macros/riscv/final/`, so the logic equivalence check (`lec`), the gate-level flows and the chip top-level use the freshly built outputs. In the default `regression` the chip top-level integrates the committed views in `macros/riscv/final/` instead.
+The regression runs bottom-up: first the script tests, then the iqmod and riscv macros, then the top-level assembly (submodules, bondpad, RF pad, logo), the lint of the chip RTL and finally the chip top-level LibreLane run that integrates the macros and IP, whose two GDS `copy-gds` copies into `layout/`, then the XOR of each macro in that GDS against the macro's own GDS, `copy-netlist`, the logic equivalence check of the chip (`lec`) and the top-level LVS of that chip. In `regression-full`, `copy-final` copies the freshly hardened `flow/final/` views into `macros/riscv/final/`, so the logic equivalence check (`lec`), the gate-level flows and the chip top-level use the freshly built outputs. In the default `regression` the chip top-level integrates the committed views in `macros/riscv/final/` instead.
 
 The following tools and flows are checked by both variants:
 
@@ -1090,19 +1211,24 @@ The following tools and flows are checked by both variants:
 | CACE (+ ngspice) | iqmod CACE, single parameter set (`ac_params`) |
 | KLayout DRC (`sak-drc.sh`) + KLayout LVS (`sak-lvs.sh`) + KLayout PEX (`kpex`) | iqmod `klayout-verify CELL=iqmod_top EXT_MODE=2` |
 | Magic extract + Netgen LVS (`sak-lvs.sh`) + Magic PEX (`sak-pex.sh`) | iqmod `magic-verify CELL=iqmod_top` |
+| EQY + yosys-slang (logic equivalence check of the chip netlist against the RTL) | chip `lec`, after `copy-netlist` |
+| Top-level KLayout LVS (`scripts/lvs_top.py` + `sak-lvs.sh -k`) | `klayout-lvs` of `tinywhisper_top` (default) or of `tinywhisper_top_logo_fill` (`regression-full`), on the GDS of the run, after `copy-netlist` |
 | Magic LEF export + LIB + Verilog stub + `sak-render.py` render | iqmod `build-top` |
-| Verilator lint | riscv `lint-verilog-all` |
+| Verilator lint | riscv `lint-verilog-all`, chip `lint-verilog` |
 | cocotb (RTL, Icarus as simulator) | riscv `sim-rtl-cocotb` |
 | LibreLane (OpenROAD / Yosys / KLayout streamout / Netgen LVS) | chip `librelane-nodrc` |
+| `sak-gds-xor.py` (each macro and IP block in the chip GDS against its own GDS) | chip `check-macro-xor` on the `tinywhisper_top_logo_fill.gds.gz` of the run, after `copy-gds` |
+| `sak-via-redundancy.py` | iqmod, riscv and chip `check-via-redundancy` |
+| `sak-current-density.py` (current view from a power report, check of a macro) | riscv `current-view` and `check-current-density` |
 
-The following flows are only covered by `regression-full`:
+The following flows are only covered by `regression-full`, together with the top-level LVS of `tinywhisper_top_logo_fill` with KLayout and Magic + Netgen (`klayout-lvs` and `magic-lvs` in `ihp130/`) in place of the KLayout run on `tinywhisper_top`:
 
 | Tool / flow | Target (in `macros/riscv/`) |
 | --- | --- |
 | Icarus Verilog with the plain SystemVerilog testbench | `sim-rtl-verilog` |
 | LibreLane macro hardening + Magic sign-off DRC (≈2 h) | `librelane-magicdrc` + `copy-final` |
 | EQY + yosys-slang (logic equivalence check of the fresh netlist against the RTL, ≈10 min) | `lec` |
-| cocotb gate-level, without and with the SDF delays | `sim-gl-cocotb`, `sim-gl-sdf-cocotb` (the test `test_cpu_fibonacci_fast`, `GL_TESTS`) |
+| cocotb gate-level, without and with the SDF delays, and the check that they arrive | `sim-gl-cocotb`, `sim-gl-sdf-cocotb-overclock`, `sim-gl-sdf-cocotb` (the test `test_cpu_fibonacci_fast`, `GL_TESTS`) |
 | `fst2vcd` + OpenSTA power from the gate-level waveform (`read_vcd`, `report_power`) | `sim-gl-power-cocotb` (the same test) |
 | `sak-verilog2sym.py` (Xschem symbol check) + `spi2xspice.py` + `sak-pin-reorder.py` (XSPICE model) | `generate-xspice`, **skipped by its guard** while `macros/riscv/rtl/memory.sv` carries its stock settings, so these three are only exercised when the model is regenerated on purpose |
 | Xschem gate-level (ngspice + xspice) | `sim-gl-xschem` |
@@ -1112,15 +1238,15 @@ The FPGA flow (Yosys + nextpnr-ice40 + icepack, riscv `build-fpga`) is not part 
 
 ### Clean
 
-`make clean` deletes everything the chip top-level targets generate. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane and packaging configurations, the custom top-level LVS flow in [`verification/lvs/`](verification/lvs/) (its scripts, reference netlists and `lvs.out`), the EUROPRACTICE package library `packaging/layout/EP_PACKAGES_08022018.gds`, and `render/blender/`. Deleted are:
+`make clean` deletes everything the chip top-level targets generate. The sources stay untouched: the RTL, the schematics, symbols and testbenches, the scripts, the LibreLane, LVS and packaging configurations, the current budget in `flow/current_density/`, the EUROPRACTICE package library `packaging/layout/EP_PACKAGES_08022018.gds`, and `render/blender/`. Deleted are:
 
-- `flow/librelane/runs/` and `flow/final/` (LibreLane run directories and the saved views)
+- `flow/librelane/runs/` and `flow/final/` (LibreLane run directories and the saved views), and in `flow/eqy/` the `work/` folder and the links of `lec`
 - `layout/` (`tinywhisper_top.gds.gz` and `tinywhisper_top_logo_fill.gds.gz`)
 - `netlist/` (schematic, layout, PEX, PnL, NL and SPICE netlists, SPEF and SDC)
 - `render/img/` (the chip renders)
-- `verification/drc/`, `verification/reports/` and the per-cell `klayout-lvs` and `magic-lvs` run folders in `verification/lvs/`
+- `verification/drc/`, `verification/lvs/` (the top-level LVS run folders), `verification/via_redundancy/`, `verification/current_density/`, `verification/xor/` and `verification/reports/`
 - `schematic/xschem/simulations/`, `testbenches/xschem/simulations/` and the `plot_simulations/` outputs (`data/`, `figures/`, `__pycache__/`)
-- `testbenches/cocotb/sim_build/` and the `__pycache__` folders under `scripts/`, `packaging/scripts/` and `testbenches/cocotb/`
+- `testbenches/cocotb/sim_build/` and the `__pycache__` folders under `scripts/`, `packaging/scripts/`, `testbenches/cocotb/` and `flow/librelane/plugins/`
 - the bondplan outputs in `packaging/` (`render/`, `result.md`, and in `layout/` the generated `tinywhisper_bondplan.gds`, `tinywhisper_top_logo_TM2.gds.gz` and the extracted package footprint `OP_QFN48_A4_FIT.gds`)
 
 The macros under [`macros/`](macros/) and the IPs under [`ip/`](ip/) are left alone. `make clean-all` runs `clean` here and then `make clean` in every IP and macro:

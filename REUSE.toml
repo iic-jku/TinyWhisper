@@ -58,12 +58,12 @@ SPDX-FileCopyrightText = "2025-2026 The TinyWhisper Team"
 SPDX-License-Identifier = "Apache-2.0 WITH SHL-2.1"
 
 [[annotations]]
-path = ["ihp130/macros/*/verification/drc/**", "ihp130/macros/*/verification/lvs/**", "ihp130/macros/*/verification/cace/results/**", "ihp130/macros/*/verification/cace/templates/**", "ihp130/macros/*/verification/cace/scripts/*.csv"]
+path = ["ihp130/macros/*/verification/drc/**", "ihp130/macros/*/verification/lvs/**", "ihp130/macros/*/verification/via_redundancy/**", "ihp130/macros/*/verification/current_density/**", "ihp130/macros/*/verification/cace/results/**", "ihp130/macros/*/verification/cace/templates/**", "ihp130/macros/*/verification/cace/scripts/*.csv"]
 SPDX-FileCopyrightText = "2025-2026 The TinyWhisper Team"
 SPDX-License-Identifier = "Apache-2.0 WITH SHL-2.1"
 
 [[annotations]]
-path = ["ihp130/macros/*/verification/*.rpt", "ihp130/macros/*/flow/librelane/pin_order.cfg", "ihp130/macros/*/fpga/README.md"]
+path = ["ihp130/macros/*/verification/*", "ihp130/macros/*/flow/librelane/pin_order.cfg", "ihp130/macros/*/fpga/README.md"]
 SPDX-FileCopyrightText = "2025-2026 The TinyWhisper Team"
 SPDX-License-Identifier = "Apache-2.0 WITH SHL-2.1"
 
@@ -73,11 +73,6 @@ SPDX-FileCopyrightText = "2025-2026 The TinyWhisper Team"
 SPDX-License-Identifier = "Apache-2.0 WITH SHL-2.1"
 
 # Third-party files keep their original copyright and license.
-
-[[annotations]]
-path = ["ihp130/verification/lvs/sg13g2_io.spi", "ihp130/verification/lvs/sg13g2_io.spi.orig", "ihp130/verification/lvs/sg13g2_stdcell.spice"]
-SPDX-FileCopyrightText = "2024-2025 IHP PDK Authors"
-SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
 path = ["ihp130/packaging/layout/EP_PACKAGES_08022018.gds", "ihp130/packaging/layout/OP_QFN48_A4_FIT.gds"]
