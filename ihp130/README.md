@@ -171,9 +171,11 @@
 ├─ 📁 render/
 │  ├─ 📁 blender/
 │  └─ 📁 img/
+│     ├─ tinywhisper_core_rtl.svg
 │     ├─ tinywhisper_top_black.png
 │     ├─ tinywhisper_top_black_TM2.png
 │     ├─ tinywhisper_top_librelane.png
+│     ├─ tinywhisper_top_rtl.svg
 │     └─ tinywhisper_top_white.png
 ├─ 📁 rtl/
 │  ├─ tinywhisper_core.sv
@@ -639,7 +641,7 @@ make render-rtl CELL=tinywhisper_core   # the core, with the two macros as boxes
   </a>
 </p>
 
-The drawings leave out the power pins and every pin without a connection, and put an `inout` pin on the right like an output, or on the left when it is tied to a constant. They read the files of `lint-verilog`, so the stubs of the macros and logos have to exist. They check nothing, so they are not part of `make all`. Run the target again after a change of `rtl/tinywhisper_top.sv`, `rtl/tinywhisper_core.sv` or the ports of a macro. The `riscv` macro has the same target for its own RTL, see [macros/riscv/README.md](macros/riscv/README.md).
+The drawings leave out the power pins and every pin without a connection, and put an `inout` pin on the right like an output, or on the left when it is tied to a constant. They read the files of `lint-verilog`, so the stubs of the macros and logos have to exist. They check nothing, so they are not part of `make all`. Run the target again after a change of `rtl/tinywhisper_top.sv`, `rtl/tinywhisper_core.sv` or the ports of a macro. The script gives its better layout at most 15 s, so a busy machine can place the same RTL in another way. The `riscv` macro has the same target for its own RTL, see [macros/riscv/README.md](macros/riscv/README.md).
 
 
 ### Build Bondpad

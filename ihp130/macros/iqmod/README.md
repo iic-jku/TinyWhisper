@@ -427,7 +427,7 @@ make render-netlist CELL=iqmod_mfb_lpf   # the low-pass filter, with its resisto
   </a>
 </p>
 
-The target exports the netlist with `magic-lvs-netlist` first, so the drawing shows what the LVS compares with the layout. It checks nothing, so it is not part of `make all`. Run it again after a change of the schematic.
+The target exports the netlist with `magic-lvs-netlist` first, so the drawing shows what the LVS compares with the layout. That rewrites the committed `netlist/schematic/<CELL>_magic.spice`. It checks nothing, so it is not part of `make all`. Run it again after a change of the schematic.
 
 
 ### Design Rule Check (DRC)
