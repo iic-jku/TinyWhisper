@@ -10,14 +10,14 @@ How SoC4219, the first TinyWhisper silicon, is brought up and characterized on t
 
 | Function | Requirement | Steps |
 | --- | --- | --- |
-| Bench supply | Two channels, 0 to 12 V, current limit settable in 1 mA steps, and a USB cable with open ends to feed the Pico | 2, 4, 10 |
-| Multimeter | Continuity and diode test, mV and mA range, 4½ digits | 1, 2, 4 |
-| Oscilloscope | 4 channels, 500 MHz or more, 5 GS/s or more, low-capacitance probes. A 0.5 % duty step of the 56 MHz clock is 0.09 ns. | 2, 6, 7 |
+| Bench supply | Two channels, 0 to 12 V, current limit settable in 1 mA steps, over-voltage limit if available, and a USB cable with open ends to feed the Pico | 2, 3, 4, 10 |
+| Multimeter | Continuity and diode test, mV and mA range, 4½ digits | 1, 2, 3, 4, 10 |
+| Oscilloscope | 4 channels, 500 MHz or more, 5 GS/s or more, low-capacitance probes. A 0.5 % duty step of the 56 MHz clock is 0.09 ns. | 2, 6, 7, 8 |
 | Frequency reference and counter | 10 MHz reference shared by counter, spectrum analyzer and generator, 0.1 ppm resolution at 56 MHz | 2, 7, 11 |
 | Spectrum analyzer | 9 kHz to 300 MHz or more, 50 Ω input, resolution bandwidth 1 Hz or less, 10 MHz reference input | 3, 5, 7 to 11 |
 | Function generator | Two channels, 50 Ω output. Sine from 3.5 to 28.2 MHz, sine from 1 kHz to 2 MHz with offset. 56 MHz only to replace the TCXO in step 7. | 3, 7, 8 |
 | Logic analyzer | 8 channels or more, 200 MS/s or more or clocked from `TP1`, SPI, UART and I2C decoders | 2, 5, 6 |
-| Load and attenuators | 50 Ω dummy load and 80 dB of attenuators, the load and the first attenuator (20 dB) rated 0.5 W or more | 3, 10, 11 |
+| Load and attenuators | 50 Ω dummy load and 80 dB of attenuators, the load and the first attenuator rated 0.5 W or more | 3, 10, 11 |
 | WSPR receiver | HF receiver or SDR with USB demodulation and WSJT-X | 11 |
 | PC | Python 3 with `pyserial` and `tqdm` for `software/c_toolchain/program_sram.py`, the RISC-V toolchain of `software/c_toolchain/` | all |
 
@@ -34,8 +34,8 @@ How SoC4219, the first TinyWhisper silicon, is brought up and characterized on t
   | 3-4 | Chip to the preamplifier, the band filters and the antenna SMA `J3` | 10, 11 |
 
 - At `J2` the analyzer's 50 Ω and `R5` load the chip with 1003 Ω, the 1 kΩ load of the bench `iqmod_top_tb_tran` (`Rload=1k`). The analyzer sees 50/1003 of the RF voltage, 26.0 dB less. The power into the 1003 Ω load is the analyzer reading plus 13.0 dB (1003/50 = 20.06).
-- `gpio_out[2]` switches the preamplifier on and `gpio_out[1:0]` selects the band filter, `GP12` to `GP10` of the Pico override them. In steps 4 to 9 pull `JP3`, so that the preamplifier has no supply.
-- **Never switch the preamplifier on without a 50 Ω load or an antenna at `J3`**: at 12 V `U12` then heats up by about 100 °C (calculated).
+- `gpio_out[2]` switches the preamplifier on and `gpio_out[1:0]` selects the band filter, `GP12` to `GP10` of the Pico override them. In steps 4 to 9 pull `JP3`, so that the preamplifier has no supply. The chip's outputs are undefined until `VDD` is up and the clock runs (TW-E25, TW-E31), so with `JP3` fitted the preamplifier may switch on for a moment at every power-up.
+- **Connect a 50 Ω load or an antenna to `J3` before you power the board with `JP3` fitted**: with an open `J3` at 12 V `U12` heats up by about 100 °C (calculated). Change `JP3` and `JP4` and connect `J13` only with the supplies off, and set the supply to 12.0 V before you connect it.
 - Scope and logic analyzer reach the clock at `TP1`, reset at `TP2`, the four RF outputs at `TP5` to `TP8`, the LO and modulator monitor pads at `J8` (I) and `J9` (Q), UART at `J5`, GPIO at `J7` and I2C at `J6`.
 - `JP1` and `JP2` are the left headers of the pairs printed `IOVDD GND` and `VDD GND`. The right ones are the voltage headers `J11` and `J12`: a jumper cap there shorts the rail to ground.
 
@@ -52,7 +52,7 @@ Ask the assembler for the bond diagram of the `SoC4219` lot. Then measure one lo
 | Pin 15 a short, pin 14 a diode in one polarity and open in the other (the `VDD` clamp) | 2026-11-11 | `R7` and `R9` fitted, `R8` and `R10` open (as built) |
 | Pin 14 a short (bond wires and the on-chip `IOVSS` rail), pin 15 a diode in one polarity | older | `R8` and `R10` fitted, `R7` and `R9` removed |
 
-Handle the parts as ESD sensitive: the four RF outputs have primary protection only (TW-E30).
+The short decides, since the `VDD` pin may also conduct in the second polarity through the core. Keep the test current at 1 mA or less. Handle the parts as ESD sensitive: the four RF outputs have primary protection only (TW-E30).
 
 ### 2. Board without the chip
 
@@ -65,10 +65,10 @@ Assemble everything except `U1` and the nine capacitors on the bottom side, and 
 | `+3V3` and `IOVDD` | `J11` with `JP1` fitted | 3.25 to 3.35 V (AP2112K-3.3, ±1.5 %) |
 | `VDD` | `J12` with `JP2` fitted | 1.47 to 1.53 V (LP5907MFX-1.5, ±2 %) |
 | Sequence | Scope on `J11` and `J12`, trigger on `IOVDD` at plug-in | `VDD` starts 140 to 460 ms after `IOVDD` passes 2.93 V (MAX809S: 2.89 to 2.96 V at 25 °C) |
-| Clock | `JP4` on 1-2, counter and scope at `TP1` | 56 MHz within 3.5 ppm (TX0821A: ±1 ppm at 25 °C as received, ±2.5 ppm over temperature). Record the duty at both ends of `RV2`, about 40 and 60 % (calculated), then set 50 %. |
+| Clock | `JP4` on 1-2, counter and scope at `TP1` | 56 MHz within about 1 ppm at 25 °C, 3.5 ppm over temperature (TX0821A). Record the duty at both ends of `RV2`, about 40 and 60 % (calculated), then set 50 %. |
 | Reset | `TP2` against `TP1` | `RST_N` low while `GP3` is low or `SW2` is pressed. With `GP3` high it rises within 7 ns of a rising clock edge (SN74LVC2G74 at 3.3 V). |
-| PSRAM | Pico with `BUS_PICO` high: 150 µs after power, reset enable `0x66` and reset `0x99`, then read ID `0x9F` | Known-good-die byte `0x5D` (APS6404L data sheet, table 4) |
-| PSRAM data | Pico writes all 8 MB with a pseudo-random pattern and reads it back, read command `0x03` at 33 MHz or less | No error |
+| PSRAM | Pico with `BUS_PICO` high: 150 µs after power, reset enable `0x66` and reset `0x99`, then read ID `0x9F` | Known-good-die byte `0x5D` (APS6404L data sheet, table 3) |
+| PSRAM data | Pico writes all 8 MB with a pseudo-random pattern and reads it back, read command `0x03` at 33 MHz or less, each burst shorter than the data sheet's `tCEM` | No error |
 | Bus handover | `BUS_PICO` low, no chip | `CE#` of `U8` stays high: `R42` pulls the chip side of the inverting buffer `U11` low |
 | Encoder | Multimeter from contacts A and B of `SW3` to its common pin, unpowered, at several detents | Open: leave `JP6` and `JP7` as delivered. Closed: cut 1-2 and bridge 2-3 on both, so that `gpio_in[0]` is low at rest (TW-E24). |
 | Display | Read the pin names printed on the module before plugging it into `J6` | `GND VCC SCL SDA`. For `VCC GND SCL SDA` cut 1-2 and bridge 2-3 on both `JP8` and `JP9` first. |
@@ -78,10 +78,12 @@ Assemble everything except `U1` and the nine capacitors on the bottom side, and 
 
 This step finds faults in the transmit path before a chip is at risk.
 
-1. `JP5` on 2-4, `JP3` on 1-2 (USB), `RV1` at the highest output, `J3` through the 20 dB attenuator to the analyzer.
-2. Generator into `J2`: a sine of 0.72 Vpp set for a 50 Ω load (1.1 dBm). With `R5` it acts like the simulated chip, 0.72 V peak behind 1 kΩ.
+1. `JP5` on 2-4, `JP3` on 1-2 (USB), `J3` through 30 dB of attenuation to the analyzer. With less, the analyzer's own harmonics reach the level to be shown: a harmonic that changes against the carrier when the input attenuation goes up by 10 dB comes from the analyzer.
+2. Generator into `J2`: a sine of 0.72 Vpp set for a 50 Ω load (1.1 dBm). With `R5` it acts like the simulated chip, 0.72 V peak behind 1 kΩ. Set `RV1` to the end with the higher output with the generator 20 dB lower, where `U12` does not limit yet.
 3. The Pico selects the band on `GP11` and `GP10` and switches the preamplifier on with `GP12` high. Check that `J3` is silent with `GP12` low.
-4. Per band, read the power and the harmonics at `J3` and the supply current with an ammeter in place of `JP3`. Then repeat with `JP3` on 2-3 and 12.0 V at `J13`, current limit 150 mA. **`J13` takes at most 12.6 V.**
+4. Per band, read the power and the harmonics at `J3` with `JP3` fitted, and record the voltage at `JP3` pin 2 with them. Read the supply current separately with an ammeter in place of `JP3`, since its voltage drop lowers the power.
+5. Repeat with `JP3` on 2-3 and 12.0 V at `J13`, current limit 150 mA. **`J13` takes at most 12.6 V.**
+6. Turn `RV1` down until the power is 3 dB lower on 10 m, once per supply, and note its position. Step 10 uses these two settings.
 
 | Band | Band code `gpio_out[1:0]` | Generator | Power at `J3`, USB (4.8 V) | Power at `J3`, 12 V |
 | --- | --- | --- | --- | --- |
@@ -90,18 +92,20 @@ This step finds faults in the transmit path before a chip is at risk.
 | 20 m | 2 | 14.10 MHz | 10.6 dBm | 21.4 dBm |
 | 10 m | 3 | 28.12 MHz | 10.1 dBm | 20.9 dBm |
 
-All expected values are simulated: harmonics at least 47 dB below the carrier, 23 to 33 mA from USB and 49 to 68 mA from 12 V. Look first at the second harmonic on 80 m at 12 V, where the carrier lifetime of the PIN diodes `D8` to `D15` matters most.
+All expected values are simulated: harmonics at least 47 dB below the carrier, 23 to 33 mA from USB and 49 to 68 mA from 12 V. `U12` limits at these powers, so they follow its supply voltage and not the input level: it starts to limit about 17 dB (USB) and 6 dB (12 V) below the generator level of this step. Look first at the second harmonic on 80 m at 12 V, where the carrier lifetime of the PIN diodes `D8` to `D15` matters most.
 
 ### 4. First power-up with the chip
 
 Solder `U1` with the straps of step 1, then the capacitors on the bottom side. Current-limited bench supplies feed the chip for the first power-up (TW-E31).
 
 1. Unplug the OLED. Pull `JP1`, `JP2` and `JP3`. The chip then gets `IOVDD` through `R119` (1 Ω).
-2. Measure the resistance of `IOVDD` and `VDD` to `GND` again and compare it with step 2.
-3. Channel 1 at 5.0 V to the Pico's USB socket, limit 30 mA above the board current of step 2. Channel 2 at 1.5 V with a 50 mA limit to `J12` (pin 1 `VDD`, pin 2 `GND`). Both off. The multimeter reads mV across `JP1`.
-4. Channel 1 on. `IOVDD` comes up, the clock starts and `U7` holds `rst_n` low.
+2. Inspect the solder joints under a microscope and look for solder bridges with the multimeter, unpowered. `VDD` pins sit next to 3.3 V pins, and a bridge puts 3.3 V on the 1.5 V core.
+   - `IOVDD` and `VDD` to `GND`: compare with step 2.
+   - `VDD` (`J12` pin 1) to each neighbor of a `VDD` pin: `IOVDD` (`J11` pin 1), `SDA` (`J6` pin 4), `gpio_out[3]` (`J7` pin 15), `gpio_in[3]` (`J7` pin 7), `ds_Q_p` (`J9` pin 1), `ds_I_p` (`J8` pin 1), `TP5` and `TP8`, with the older bond plan also `gpio_out[0]` (`J7` pin 9). A bridge reads 0 to 220 Ω in both polarities, because of the series resistors at the headers. Do not power a part that reads less than 1 kΩ in both.
+3. Channel 1 at 5.0 V to the Pico's USB socket, limit 30 mA above the board current of step 2. Channel 2 at 1.5 V with a 50 mA limit to `J12` (pin 1 `VDD`, pin 2 `GND`). Check 1.50 V and the turn-on edge of channel 2 on a resistor before you connect it, and set its over-voltage limit to 1.65 V if it has one. Both off. One multimeter reads mV across `JP1`, a second one the voltage at `J12`.
+4. Channel 1 on. `IOVDD` comes up, the clock starts and `U7` holds `rst_n` low. `VDD` must stay below 0.3 V while channel 2 is off. Otherwise switch channel 1 off and look for the bridge.
 5. Channel 2 on (`VDD`), 500 ms after channel 1, not much later: until `VDD` is up the chip's outputs are undefined (TW-E31).
-6. Read both currents with the chip in reset and the clock running. Stop if a channel reaches its limit.
+6. Check that `TP2` is low, then read both currents with the chip in reset and the clock running. Stop if a channel reaches its limit. The Pico firmware must keep `GP3` low here until it gets a command, since no PC is connected.
 7. Power down in reverse: channel 2, then channel 1.
 
 Do not feed `IOVDD` from outside: `R119` ties it to `+3V3`, so the supply would drive the whole board logic.
@@ -110,13 +114,13 @@ Do not feed `IOVDD` from outside: `R119` ties it to `+3V3`, so the supply would 
 | --- | --- | --- | --- |
 | `VDD` | Transmitting on 10 m | 29.5 mA | 19.8 mW of `riscv_top` at `nom_typ_1p50V_25C` plus 24.4 mW of the IQ modulator (schematic, 10 m) at 1.5 V, `doc/index.qmd` |
 | `IOVDD` | Transmitting on 10 m | About 10 mA, estimate | C·V·f with 10 pF per pin at 3.3 V: `sclk` and the eight monitor pads at 28 MHz give 9 × 0.92 mA = 8.3 mA, plus the board pulls |
-| Both | In reset | No prediction | Record it |
+| Both | In reset | No prediction | Record it. `analog_en` is 1 in reset (`memory.sv`), so `VDD` carries more than leakage. |
 
-The limits sit at 1.7 times (`VDD`) and 3 times (`IOVDD`) the expected values. Once the currents are recorded, refit `JP1` and `JP2` and use the board's regulators for the steps below. For a later reading pull `JP1` and measure the voltage across it, or replace `JP2` by an ammeter.
+The limits sit at 1.7 times (`VDD`) and 3 times (`IOVDD`) the expected values. Once the currents are recorded, refit `JP1` and `JP2` and use the board's regulators for the steps below. For a later `IOVDD` reading pull `JP1` and measure the voltage across it. For `VDD`, switch the board off before you replace `JP2` by an ammeter and check 1.47 V or more at `J12` afterwards: the meter sits behind the regulator `U4`, so its voltage drop lowers `VDD`.
 
 ### 5. Boot and digital interfaces
 
-The Pico loads the program with `BUS_PICO` high and the chip in reset, checks `VDD` (1.47 V or more on `GP26`), sets `BUS_PICO` low and then `RST_REQ_N` high. TW-E02 asks for 150 µs or more of reset after the PSRAM supply is valid, which this order exceeds.
+The Pico loads the program with `BUS_PICO` high and the chip in reset, checks that `VDD` is present (1.35 V or more on `GP26`, the tolerance is checked in step 2), sets `GP16` to `GP19` to inputs, sets `BUS_PICO` low and then `RST_REQ_N` high. The order matters: a Pico pin that still drives the bus works against `U9` to `U11` through only 100 Ω. TW-E02 asks for 150 µs or more of reset after the PSRAM supply is valid, which this order exceeds.
 
 | Test | Firmware | Measurement | Pass |
 | --- | --- | --- | --- |
@@ -147,22 +151,22 @@ Per band, measure:
 - `ds_I_p` against `ds_I_n` and `ds_Q_p` against `ds_Q_n`: complementary 1-bit streams.
 
 The 100 Ω series resistors `R75` to `R82` and the probe slow the edges, so compare pulse widths only between pads with the same probe.
-For external LO or modulator signals, `FREQ_STATUS` bit 3 = 0 (`0x93`) turns the LO pads into inputs and bit 4 = 0 (`0x8B`) the delta-sigma pads, and the IQ modulator then takes its signals from `J8` and `J9` (`memory.sv`, `software/c_toolchain/hardware_test.c`).
+For external LO or modulator signals, `FREQ_STATUS` bit 3 = 0 (`0x93`) turns the LO pads into inputs and bit 4 = 0 (`0x8B`) the delta-sigma pads, and the IQ modulator then takes its signals from `J8` and `J9` (`memory.sv`, `software/c_toolchain/hardware_test.c`). Connect such signals (3.3 V CMOS levels) only after this write, because the pads drive before it.
 
 ### 7. Clock frequency and duty
 
 - **Frequency.** The RF frequency is f_LO + f_IF, and both are derived from the clock, so a clock error of x ppm moves the RF by x ppm. The TCXO may be off by 3.5 ppm, 98 Hz at 28.1261 MHz, plus ±1 ppm of aging in the first year, while WSPR needs the signal within ±100 Hz (3.6 ppm) of the dial frequency plus 1500 Hz. Count `TP1` against the 10 MHz reference and compute the frequency word from the measured clock: `f_c` = (f_target − f_clk/D) × 2^30 × OSR / f_clk, with D = 2, 4, 8 or 16 per band and f_target = dial + 1500 Hz + tone offset (TW-D02). Set `ds_switch` (`FREQ_LO_DIV` bit 7) for the upper sideband (TW-E03). Check of the formula: the reset value 76450417 is 124.6 kHz at OSR 32 and 56 MHz (`memory.sv`).
 - **Duty.** Record the duty at `TP1` and the pulse widths of step 6. TW-E27 predicts about 22 dB image rejection on 10 m at 45 %, about 30 dB at 48 %, and 34 to 41 dB from the LO path skew alone. The clock reaches the chip with a 3.3 V swing, not the 1.5 V that TW-E27 suggests, so the duty inside the chip can differ from the one at `TP1`. The pulse widths of step 6 show it.
-- **Trim.** Turn `RV2` in steps of about 1 % duty at `TP1`, while step 9 reads the image rejection on 10 m. Report the image rejection against duty, its maximum and the duty where it occurs, and leave `RV2` there.
-- **External clock.** With `JP4` on 2-3 the SMA `J1` takes 56 MHz from the generator, 0.8 to 3.3 Vpp into 50 Ω, sine or square, locked to the 10 MHz reference. The input is AC-coupled, so `RV2` still sets the duty. Use it to tell the TCXO's error and phase noise from those of the chip.
+- **Trim.** Turn `RV2` in steps of about 1 % duty at `TP1`, while step 9 reads the image rejection on 10 m. Report the image rejection against duty, its maximum and the duty where it occurs, and leave `RV2` there. Take the probe off `TP1` for the last adjustment, since its capacitance shifts the duty.
+- **External clock.** With `JP4` on 2-3 the SMA `J1` takes 56 MHz from the generator, 0.8 to 3.3 Vpp into 50 Ω, sine or square, locked to the 10 MHz reference. The input is AC-coupled, so `RV2` still sets the duty. Use it to tell the TCXO's error and phase noise from those of the chip. Start the generator before the board and press `SW2` after every interruption of the clock, because without a clock the reset has no effect (TW-E25).
 
 ### 8. MFB filter through the external analog inputs
 
 - **Path.** `FREQ_STATUS` = `0xFB`: bits 6 and 5 (`I_ae`, `Q_ae`) connect the analog pads to the filter inputs instead of the delta-sigma streams, bit 3 keeps the internal LO, bits 1 and 0 run the generator that enables the LO (`memory.sv`, the same value as `hardware_test.c`). Measure on 10 m (`FREQ_LO_DIV[1:0]` = `00`), where products up to 2 MHz from the LO stay clear of the other LO and counter lines.
-- **Drive.** The generator feeds `J10`: `vinp_I`, `vinn_I`, `vinp_Q` and `vinn_Q` on pins 1, 3, 5 and 7. Each input passes 1 kΩ on the board and about 590 Ω in the pad (TW-E30) and is biased to `VCM` (0.75 V) through 100 kΩ. Keep every input between 0 and 1.5 V (TW-E30): a full-scale delta-sigma stream switches between 0 and 1.5 V, so its baseband reaches at most 0.75 V peak around 0.75 V. Switch the generator on only after `IOVDD` and `VDD` are up.
+- **Drive.** The generator feeds `J10`: `vinp_I`, `vinn_I`, `vinp_Q` and `vinn_Q` on pins 1, 3, 5 and 7. Each input passes 1 kΩ on the board and about 590 Ω in the pad (TW-E30) and is biased to `VCM` (0.75 V) through 100 kΩ. Keep every input between 0 and 1.5 V (TW-E30): a full-scale delta-sigma stream switches between 0 and 1.5 V, so its baseband reaches at most 0.75 V peak around 0.75 V. **Set the generator's load to high impedance**: `J10` does not load it, so a 50 Ω setting doubles offset and amplitude, and 2.7 V reach the 1.5 V switches. Check offset and peak with the scope on the open cable first, and set a high-level limit of 1.5 V if the generator has one. Switch the generator on only after `IOVDD` and `VDD` are up, and off before reset and power-down.
 - **Why f_LO ± f_BB.** The passive mixer multiplies the filter output by the LO. A tone f_BB on the I inputs alone gives two products of equal level, at f_LO − f_BB and f_LO + f_BB. The mixer gain does not depend on f_BB while f_BB is far below f_LO, so either product against f_BB, normalized to its level at 1 kHz, is the filter response.
-- **Transfer function.** Sweep f_BB from 1 kHz to 2 MHz on `vinp_I` with `vinn_I` left at `VCM`, then on the Q inputs. Expected: 3 dB down at 401 kHz post-layout, 358 to 519 kHz over 200 Monte Carlo samples (`doc/index.qmd`), and 18.1 dB down at twice the corner for a third-order Butterworth response (10·log10(1 + 2^6)). The board's 1 kΩ and the pad's 590 Ω divide against the filter's input resistance, so only the relative response is measured.
-- **THD.** f_BB = 50 kHz, so that the harmonics up to the fifth stay below the corner, at 0.1, 0.3 and 0.6 V peak. Read the products at f_LO ± k·f_BB for k = 2 to 5 relative to the wanted product. The mixer adds its own distortion, so the result is an upper bound of the filter's THD. No simulated THD is committed to compare with.
+- **Transfer function.** Sweep f_BB from 1 kHz to 2 MHz on `vinp_I`, with the inverted sine at the same offset on `vinn_I`, then on the Q inputs. An open `vinn` would sit behind its 100 kΩ bias resistor, which is not small against the filter's input resistors of about 220 kΩ and changes the response. Expected: 3 dB down at 401 kHz post-layout, 358 to 519 kHz over 200 Monte Carlo samples (`doc/index.qmd`), and 18.1 dB down at twice the corner for a third-order Butterworth response (10·log10(1 + 2^6)). The board's 1 kΩ and the pad's 590 Ω divide against the filter's input resistance, so only the relative response is measured.
+- **THD.** f_BB = 50 kHz, so that the harmonics up to the fifth stay below the corner, at 0.1, 0.3 and 0.6 V peak per input. Read the products at f_LO ± k·f_BB for k = 2 to 5 relative to the wanted product. The mixer adds its own distortion, so the result is an upper bound of the filter's THD. No simulated THD is committed to compare with.
 
 ### 9. RF output per band
 
@@ -183,15 +187,16 @@ For external LO or modulator signals, `FREQ_STATUS` bit 3 = 0 (`0x93`) turns the
 | Delta-sigma noise | More than 400 kHz from the wanted tone | Above the filter corner |
 
 - **CPU activity (TW-E28).** Repeat the spectrum with the CPU running and with it halted in a tight loop, and compare the spur levels.
-- **One output alone.** Remove three of the links `R1` to `R4` to see a single RF output on `J2`. Refit them before step 10.
+- **One output alone.** Remove three of the links `R1` to `R4` to see a single RF output on `J2`, with the board off and ESD protection. Refit them before step 10. While all links are fitted, `TP5` to `TP8` show the same joined signal.
 
 ### 10. Transmit path with the chip
 
-`JP5` on 3-4, `JP3` on 1-2, `RV1` at the highest output, `J3` through the 20 dB attenuator to the analyzer. The chip transmits with the settings of step 9.
+`JP5` on 3-4, `JP3` on 1-2, `J3` through 30 dB of attenuation to the analyzer. The chip transmits with the settings of step 9.
 
 - **Band filter.** The firmware sets `gpio_out[1:0]` to the band code of step 3 and `gpio_out[2]` to 1 for the preamplifier. The band code is the inverse of `FREQ_LO_DIV[1:0]`: `00` (10 m) needs code 3, `11` (80 m) needs code 0. The filter of a higher band lets the harmonics through.
-- **Level and harmonics.** Compare with the table of step 3. A lower level with the same filter loss means that the chip delivers less than the simulated 0.36 V peak into 1 kΩ.
-- **What the filters cannot remove.** They are low-pass filters, so the opposite sideband, the LO feedthrough and the counter lines below the band reach the antenna. Read the products of the table in step 9 again at `J3`, relative to the wanted one.
+- **Full power.** With `RV1` at the end with the higher output, compare power and harmonics with the table of step 3. This says nothing about the chip's level, because `U12` limits: even a chip 10 dB too weak gives nearly full power from USB. The chip's level comes from step 9.
+- **Drive.** With `RV1` at the 3 dB setting of step 3, the power on 10 m shows whether the chip drives `U12` like the generator did.
+- **What the filters cannot remove.** They are low-pass filters, so the opposite sideband, the LO feedthrough and the counter lines below the band reach the antenna. Read the products of the table in step 9 again at `J3`, relative to the wanted one, at full power and at the 3 dB setting. At full power the limiting changes their ratios and adds new products close to the carrier, so the values differ from step 9.
 - **12 V.** Repeat with `JP3` on 2-3 and 12.0 V at `J13`, and record the supply current. Lower the output with `RV1` if the harmonics at full power are too high.
 
 ### 11. WSPR
@@ -210,7 +215,7 @@ The firmware uses `software/c_toolchain/wspr.c` with the fixes of TW-D02, among 
 
 ## Open points
 
-- The Pico bring-up firmware does not exist yet: PSRAM load, bus handover, reset release, `VDD` check, UART bridge, override of band and preamplifier for step 3, and the time for WSPR. Reusing the serial protocol of `program_sram.py` keeps that script.
+- The Pico bring-up firmware does not exist yet: PSRAM load, bus handover, reset release, `VDD` check, UART bridge, override of band and preamplifier for step 3, `GP12` low until the reset release, a mode that keeps the chip in reset until a command for step 4, and the time for WSPR. Reusing the serial protocol of `program_sram.py` keeps that script.
 - The chip firmware needs the constant fixes of TW-D02 before steps 5 and 11.
 - The chip firmware needs the band code before step 10: `demo.c` writes 255 to `GPIO_OUT` while it sends on 40 m, which switches the preamplifier on with the 10 m filter.
 - The bond diagram of the `SoC4219` lot (TW-D03).
