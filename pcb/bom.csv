@@ -1,0 +1,101 @@
+refs,n,value,mpn,mfr,lcsc,footprint,fit,assembly,descr
+A1,1,Raspberry Pi Pico H,SC0917,Raspberry Pi,,RaspberryPi_Pico_H_Sockets,yes,by hand,"RP2040 module on two 1x20 sockets: PSRAM loader, reset and bus control, UART bridge, time for WSPR, board power from its USB"
+C1,1,390p,CC0603JRNPO9BN391,Yageo,C107050,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"80 m filter, C0G 5 %"
+C2,1,270p,CC0603JRNPO9BN271,Yageo,C107046,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"80 m filter, C0G 5 %"
+C3,1,1n,CC0603JRNPO9BN102,Yageo,C106246,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"80 m filter, C0G 5 %"
+C4,1,91p,CC0603JRNPO9BN910,Yageo,C282075,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"80 m filter, C0G 5 %"
+C5,1,470p,CC0603JRNPO9BN471,Yageo,C106211,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"80 m filter, C0G 5 %"
+"C6, C13",2,240p,CC0603JRNPO9BN241,Yageo,C519400,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"40 m filter, C0G 5 %"
+"C7, C18",2,120p,CC0603JRNPO9BN121,Yageo,C107035,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"40 m filter, C0G 5 %"
+C8,1,510p,CC0603JRNPO9BN511,Yageo,C107052,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"40 m filter, C0G 5 %"
+C9,1,56p,CL10C560JB8NNNC,Samsung,C39148,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"40 m filter, C0G 5 %"
+C10,1,180p,CC0603JRNPO9BN181,Yageo,C107041,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"40 m filter, C0G 5 %"
+C11,1,39p,CC0603JRNPO9BN390,Yageo,C107049,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"20 m filter, C0G 5 %"
+C12,1,68p,CL10C680JB8NNNC,Samsung,C28262,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"20 m filter, C0G 5 %"
+C14,1,16p,0603CG160J500NT,Fenghua,C1646,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"20 m filter, C0G 5 %"
+C15,1,100p,CL10C101JB8NNNC,Samsung,C14858,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"20 m filter, C0G 5 %"
+"C16, C20",2,43p,CC0603JRNPO9BN430,Yageo,C282069,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"10 m filter, C0G 5 %"
+C17,1,36p,CC0603JRNPO9BN360,Yageo,C134070,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"10 m filter, C0G 5 %"
+C19,1,10p,CL10C100JB8NNNC,Samsung,C1634,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"10 m filter, C0G 5 %"
+"C21, C22, C25 to C28, C30, C40, C44, C49, C52 to C56, C58 to C60, C63 to C65, C69 to C72, C74 to C76",28,100n,CC0603KRX7R9BB104,Yageo,C14663,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,DC block: the outputs sit at about 0.75 V (TW-E30)
+"C23, C24",2,220n,GRM188R71H224KAC4D,Murata,C669503,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,
+"C29, C31 to C38",9,100n,CC0603KRX7R9BB104,Yageo,C14663,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,by hand,VDD decoupling at pin 8
+"C39, C48, C73",3,10u,CL31A106KBHNNNE,Samsung,C13585,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,yes,JLCPCB,
+"C41, C42, C47",3,4u7,CL21A475KAQNNNE,Samsung,C1779,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,yes,JLCPCB,
+"C43, C66, C68",3,10u,CL21A106KAYNNNE,Samsung,C15850,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,yes,JLCPCB,
+"C45, C46, C57, C67",4,1u,CL10A105KB8NNNC,Samsung,C15849,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,
+"C50, C51",2,1n,CL10B102KB8NNNC,Samsung,C1588,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,
+"C61, C62",2,10n,0603B103K500NT,Fenghua,C57112,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,
+D1 to D5,5,green,APT1608LZGCK,Kingbright,C5246833,LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder,yes,JLCPCB,
+D6,1,PGB1010603,PGB1010603MR,Littelfuse,C142698,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"ESD suppressor, 0.06 pF, no conduction below 24 V"
+D7,1,B5819W,B5819W SL,JSCJ,C8598,D_SOD-123,yes,JLCPCB,"reverse polarity protection of J13, 40 V, 1 A"
+D8 to D15,8,BAP64-03,BAP64-03,Shikues,C475615,D_SOD-323_HandSoldering,yes,JLCPCB,PIN diode before the 80 m filter
+FB1,1,600R@100MHz,BLM18KG601SN1D,Murata,C85833,L_0603_1608Metric_Pad1.05x0.95mm_HandSolder,yes,JLCPCB,
+J1 to J3,3,CLK_EXT,132289,Amphenol RF,,SMA_Amphenol_132289_EdgeMount,yes,by hand,"external 56 MHz clock, 50 Ohm, 0.8 to 3.3 Vpp, sine or square"
+J4,1,GPS,,,,PinHeader_1x05_P2.54mm_Vertical,yes,by hand,"GPS module, optional, pins as on the module: 1 VCC 3.3 V, 2 GND, 3 TX of the module, 4 RX of the module, 5 pulse per second"
+J5,1,UART,,,,PinHeader_1x03_P2.54mm_Vertical,yes,by hand,"chip UART through 220 Ohm: 1 tx out, 2 rx in, 3 GND; host sends 2 stop bits (TW-E07)"
+J6,1,OLED,,,,PinSocket_1x04_P2.54mm_Vertical,yes,by hand,"I2C display module (SSD1306 or SH1106, Fast mode, no clock stretching, TW-E14 and TW-E15)"
+J7,1,GPIO,,,,PinHeader_2x08_P2.54mm_Vertical,yes,by hand,"odd pins: gpio_in[0..3] through 220R, gpio_out[0..3] through 100R, even pins GND"
+J8,1,MON_I,,,,PinHeader_2x04_P2.54mm_Vertical,yes,by hand,"LO phases and modulator bit streams of the I path, odd pins signal, even pins GND"
+J9,1,MON_Q,,,,PinHeader_2x04_P2.54mm_Vertical,yes,by hand,"LO phases and modulator bit streams of the Q path, odd pins signal, even pins GND"
+J10,1,ANALOG_IN,,,,PinHeader_2x04_P2.54mm_Vertical,yes,by hand,"external analog inputs, 0 to 1.5 V, never driven with the chip unpowered (TW-E30); odd pins signal, even GND"
+J11,1,IOVDD_U,,,,PinHeader_1x02_P2.54mm_Vertical,yes,by hand,IOVDD voltage header
+J12,1,VDD_U,,,,PinHeader_1x02_P2.54mm_Vertical,yes,by hand,VDD voltage header
+J13,1,5-12V max,1715721,Phoenix Contact,,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",yes,by hand,"external supply of the preamp, 5 to 12 V, at most 12.6 V: 13 V destroys U12"
+JP1,1,IOVDD_I,,,,PinHeader_1x02_P2.54mm_Vertical,yes,by hand,"IOVDD current jumper: in place for normal use. Pulled, the chip runs through R119 and 1 mV across the two pins is 1 mA"
+JP2,1,VDD_I,,,,PinHeader_1x02_P2.54mm_Vertical,yes,by hand,"VDD current jumper: remove for an ammeter, or feed a bench supply into pin 2 after IOVDD"
+JP3,1,PA_SUPPLY,,,,PinHeader_1x03_P2.54mm_Vertical,yes,by hand,"supply of U12: 1-2 = 5 V from USB, 2-3 = J13. Ammeter instead of the jumper for its current"
+JP4,1,CLK_SEL,,,,PinHeader_1x03_P2.54mm_Vertical,yes,by hand,"clock source: 1-2 = TCXO X1, 2-3 = SMA J1"
+JP5,1,RF_PATH,,,,PinHeader_2x02_P2.54mm_Vertical,yes,by hand,"3-4 = chip to preamp, 1-3 = chip to J2, 2-4 = J2 to preamp"
+JP6,1,POL_A,,,,SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm,yes,,"polarity of encoder contact A: 1-2 as delivered, 2-3 if gpio_in[0] is high at rest (TW-E24)"
+JP7,1,POL_B,,,,SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm,yes,,"polarity of encoder contact B: 1-2 as delivered, 2-3 if gpio_in[1] is high at rest (TW-E24)"
+JP8,1,OLED_1,,,,SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm,yes,,pin 1 of the display: 1-2 as delivered for modules marked GND VCC SCL SDA. For VCC GND SCL SDA cut 1-2 and bridge 2-3 on JP8 and JP9
+JP9,1,OLED_2,,,,SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm,yes,,pin 2 of the display: 1-2 as delivered for modules marked GND VCC SCL SDA. For VCC GND SCL SDA cut 1-2 and bridge 2-3 on JP8 and JP9
+L1,1,1.8u,1008CS-182XGLC,Coilcraft,C40228699,L_1008_2520Metric_Pad1.43x2.20mm_HandSolder,yes,JLCPCB,"80 m filter, 5 %"
+L2,1,2.2u,LQW2UAS2R2J00L,Murata,C703712,L_1008_2520Metric_Pad1.43x2.20mm_HandSolder,yes,JLCPCB,"80 m filter, 5 %"
+"L3, L4",2,1u,LQW2UAS1R0J00L,Murata,C703715,L_1008_2520Metric_Pad1.43x2.20mm_HandSolder,yes,JLCPCB,"40 m filter, 5 %"
+L5,1,470n,1008CS-471XGLC,Coilcraft,C19191640,L_1008_2520Metric_Pad1.43x2.20mm_HandSolder,yes,JLCPCB,"20 m filter, 5 %"
+L6,1,680n,1008CS-681XGRC,Coilcraft,C6037029,L_1008_2520Metric_Pad1.43x2.20mm_HandSolder,yes,JLCPCB,"20 m filter, 5 %"
+L7,1,220n,LQW2UASR22J00L,Murata,C162665,L_1008_2520Metric_Pad1.43x2.20mm_HandSolder,yes,JLCPCB,"10 m filter, 5 %"
+L8,1,270n,LQW2UASR27J00L,Murata,C703705,L_1008_2520Metric_Pad1.43x2.20mm_HandSolder,yes,JLCPCB,"10 m filter, 5 %"
+L9 to L14,6,47u,LQH32CN470K23L,Murata,C701189,L_1210_3225Metric_Pad1.42x2.65mm_HandSolder,yes,JLCPCB,"bias choke, about 1 kOhm at 3.5 MHz"
+"Q1, Q2",2,BSS138,BSS138LT1G,onsemi,C82045,SOT-23,yes,JLCPCB,pulls A0 and A1 of U12 low: shutdown
+"R1 to R4, R7, R9",6,0R,0603WAF0000T5E,Uniroyal,C21189,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"joins pin 29 to the RF node (TW-E03), remove to measure one output"
+R5,1,953R,0603WAF9530T5E,Uniroyal,C93622,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,1 kOhm load of the chip with a 50 Ohm analyzer at J2: 26 dB below the voltage at the chip
+"R6, R13",2,10R,0603WAF100JT5E,Uniroyal,C22859,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,isolates the filter capacitance from U12
+"R8, R10, R32, R33",4,0R,RC0603JR-070RL,Yageo,,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,no,not fitted,pin 14 was IOVSS before 2026-11-11: fit instead of R7
+R11,1,2k2,0603WAF2201T5E,Uniroyal,C4190,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,
+R12,1,4R7,RC1206FR-074R7L,Yageo,C137258,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,yes,JLCPCB,"damps the ringing of the supply leads with C48, so that plugging in 12 V does not overshoot 13 V"
+R14,1,49R9,0603WAF499JT5E,Uniroyal,C23185,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,50 Ohm termination of J1
+"R15, R42, R83 to R90, R95 to R98, R107, R118",16,100k,0603WAF1003T5E,Uniroyal,C25803,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,self-bias of U6: holds the duty cycle near 50 %
+R16,1,470k,0603WAF4703T5E,Uniroyal,C23178,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,
+"R17, R20, R39 to R41, R43",6,33R,0603WAF330JT5E,Uniroyal,C23140,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,series termination of the chip clock
+"R18, R21, R23, R31, R34, R59 to R66, R91 to R94, R108 to R110",20,1k,0603WAF1001T5E,Uniroyal,C21190,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,lets the RESET button override the Pico
+"R19, R22, R35 to R38, R44, R49 to R58, R99, R100, R111",20,10k,0603WAF1002T5E,Uniroyal,C25804,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,reset held while the Pico pin GP3 is an input
+"R24 to R30, R45 to R48, R67 to R72, R75 to R82, R104, R106",27,100R,0603WAF1000T5E,Uniroyal,C22775,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"the Pico overrides gpio_in[0], U13 drives it through 1k"
+"R73, R74, R101, R102, R114 to R117",8,4k7,0603WAF4701T5E,Uniroyal,C23162,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,
+"R103, R105",2,402R,0603WAF4020T5E,Uniroyal,C23049,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"feedback of the first half, at the pins"
+"R112, R113, R120 to R127",10,220R,0603WAF2200T5E,Uniroyal,C22962,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,sets about 14 mA through the PIN diode
+R119,1,1R,0603WAF100KT5E,Uniroyal,C22936,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"across JP1: measures the IOVDD current and keeps the chip supplied while JP1 is open, so that no logic input feeds it"
+RV1,1,1k,TC33X-2-102E,Bourns,C719174,Potentiometer_Bourns_TC33X_Vertical,yes,JLCPCB,"output power, and the 1 kOhm load of the chip"
+RV2,1,10k,TC33X-2-103E,Bourns,C719176,Potentiometer_Bourns_TC33X_Vertical,yes,JLCPCB,duty cycle trim: sets the image rejection on 10 m (TW-E27)
+"SW1, SW2, SW4",3,PICO RUN,B3F-1000,Omron,,SW_TH_Tactile_Omron_B3F-100x,yes,by hand,
+SW3,1,encoder,PEC11R-4220F-S0024,Bourns,,RotaryEncoder_Bourns_PEC11R-4xxxF-Sxxxx_Vertical,yes,by hand,"rotary encoder, 24 detents, 24 pulses, with push switch"
+TP1 to TP11,11,CLK,5000,Keystone,,TestPoint_Keystone_5000-5004_Miniature,yes,by hand,chip clock: frequency and duty (TW-E27)
+U1,1,SoC4219,,IHP open MPW 2026-03,,QFN-48-1EP_7x7mm_P0.5mm_EP5.1x5.1mm_OpenPak_HandSolder,yes,by hand,"TinyWhisper SoC4219, IHP SG13G2, QFN-48 open-molded 7 x 7 mm, pins as in ihp130/packaging/config.yaml"
+U2,1,AP2112K-3.3,AP2112K-3.3TRG1,Diodes,C51118,SOT-23-5,yes,JLCPCB,"3.3 V board rail: Pico interface, PSRAM, buffers, clock, reset flip-flop, OLED, IOVDD and VDD"
+U3,1,MAX809S,MAX809STRG,onsemi,C9965,SOT-23,yes,JLCPCB,"IOVDD supervisor: PG_IO high at least 140 ms after IOVDD exceeds 2.93 V, push-pull output (TW-E31)"
+U4,1,LP5907MFX-1.5,LP5907MFX-1.5/NOPB,Texas Instruments,C133570,SOT-23-5,yes,JLCPCB,"1.5 V core supply, low noise, enabled by PG_IO so VDD follows IOVDD, output discharge so it falls first (TW-E28, TW-E31)"
+U5,1,74LS145,SN74LS145DR,Texas Instruments,C60829,SOIC-16_3.9x9.9mm_P1.27mm,yes,JLCPCB,"band driver: pulls the bias line of the selected filter low, open-collector outputs up to 15 V"
+U6,1,74LVC1GX04,SN74LVC1GX04DBVR,Texas Instruments,C507247,SOT-23-6,yes,JLCPCB,"turns the sine of the TCXO into a square wave: unbuffered inverter X1 to X2, buffered inverter X2 to Y"
+U7,1,74LVC2G74,SN74LVC2G74DCTRE6,Texas Instruments,C1850266,SSOP-8_2.95x2.8mm_P0.65mm,yes,JLCPCB,"reset flip-flop: rst_n follows RST_REQ_N on a rising clock edge, cleared while PG_IO is low"
+U8,1,APS6404L-3SQR,APS6404L-3SQR-SN,AP Memory,C5333729,SOIC-8_3.9x4.9mm_P1.27mm,yes,JLCPCB,"64 Mbit SPI PSRAM, 3.3 V: program and data memory of the CPU"
+"U9, U10",2,74LVC1G125,SN74LVC1G125DBVR,Texas Instruments,C23654,SOT-23-5,yes,JLCPCB,"chip-side bus buffer, enabled while BUS_PICO is low"
+U11,1,74LVC1G240,SN74LVC1G240DBVR,Texas Instruments,C7837,SOT-23-5,yes,JLCPCB,"chip-side bus buffer, enabled while BUS_PICO is low, inverts the active-high sram_ce (TW-E01)"
+U12,1,OPA2674I-14D,OPA2674I-14D,Texas Instruments,,SOIC-14_3.9x8.7mm_P1.27mm,yes,by hand,"dual line driver, both halves in series with a gain of 5 each, 28 dB in total. Supply 5 to 12.6 V, 13 V destroys it"
+U13,1,74LVC14A,SN74LVC14ADR,Texas Instruments,C133541,SOIC-14_3.9x8.7mm_P1.27mm,yes,JLCPCB,"Schmitt inverters: clean edges for gpio_in, high while pressed or closed"
+X1,1,56MHz TCXO,TX0821A,TST (Taisaw),,TCXO_TST_2.0x1.6mm_6Pin_HandSolder,yes,by hand,"56.000 MHz TCXO, 2.5 ppm, 3.3 V, clipped sine 0.8 Vpp into 10 kOhm and 10 pF, 2.05 x 1.65 mm, contacts 5 and 6 are not connected"
+for A1,2,"pin socket 1 x 20, for the Pico",PPTC201LFBN-RC,Sullins,,,plugged on,by hand,
+for JP1 to JP5,5,jumper cap 2.54 mm,,,,,plugged on,by hand,
+for J6,1,"OLED display 0.96 inch, SSD1306, I2C, 4 pins","AZDelivery B074N9VLZX (Amazon, set of 3)",AZDelivery,,,plugged on,by hand,
+for J4,1,"GPS module, optional, pins VCC GND TX RX PPS, 3.3 V",ATGM336H board,,,,plugged on,by hand,

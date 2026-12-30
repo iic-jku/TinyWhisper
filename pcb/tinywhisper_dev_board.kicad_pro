@@ -133,7 +133,23 @@
       },
       {
         "netclass": "Power",
+        "pattern": "VPA"
+      },
+      {
+        "netclass": "Power",
         "pattern": "/Power/VDD_LDO"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Power/VEXT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Power/VEXT_D"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/Power/VEXT_IN"
       }
     ]
   },

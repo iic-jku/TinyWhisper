@@ -5,16 +5,226 @@
 	(uuid "ec96b844-6bad-5bed-aa67-cf662a970185")
 	(paper "A3")
 	(title_block
-		(title "TinyWhisper dev board: 5 V, 3.3 V, IOVDD and VDD")
-		(date "2026-11-24")
-		(rev "0.1")
+		(title "TinyWhisper dev board: supplies")
+		(date "2026-12-30")
+		(rev "0.2")
 		(company "Johannes Kepler University Linz")
-		(comment 1 "Bring-up board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
+		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
 		(comment 2 "Pin map: ihp130/packaging/config.yaml, errata: ihp130/doc/errata.md (TW-Exx)")
 		(comment 3 "SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
 		(comment 4 "SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1")
 	)
 	(lib_symbols
+		(symbol "Connector:Screw_Terminal_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Screw_Terminal_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "screw terminal"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TerminalBlock*:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Screw_Terminal_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.5334 0.3302)
+						(xy 0.3302 -0.508)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.5334 -2.2098)
+						(xy 0.3302 -3.048)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 0.508)
+						(xy 0.508 -0.3302)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 -2.032)
+						(xy 0.508 -2.8702)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -2.54)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -313,6 +523,181 @@
 					(at 0 -3.81 90)
 					(length 2.794)
 					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:D_Schottky"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Schottky"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Schottky diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode Schottky"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Schottky_0_1"
+				(polyline
+					(pts
+						(xy -1.905 0.635)
+						(xy -1.905 1.27)
+						(xy -1.27 1.27)
+						(xy -1.27 -1.27)
+						(xy -0.635 -1.27)
+						(xy -0.635 -0.635)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27)
+						(xy 1.27 -1.27)
+						(xy -1.27 0)
+						(xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0)
+						(xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Schottky_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1011,6 +1396,211 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Jumper:Jumper_3_Bridged12"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at -2.54 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Jumper_3_Bridged12"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Jumper, 3-pole, pins 1+2 closed/bridged"
+				(at 0 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Jumper SPDT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jumper* TestPoint*3Pads* TestPoint*Bridge*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Jumper_3_Bridged12_0_0"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_3_Bridged12_0_1"
+				(arc
+					(start -2.032 0.508)
+					(mid -1.143 0.8155)
+					(end -0.254 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27)
+						(xy 0 -0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_3_Bridged12_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1966,6 +2556,18 @@
 		)
 		(uuid "f9fba2b2-b268-517b-943a-e02995d78a82")
 	)
+	(rectangle
+		(start 20.32 185.42)
+		(end 276.86 256.54)
+		(stroke
+			(width 0.254)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "dc74d5b8-9fe1-59f4-ab4c-42a97e5f96f6")
+	)
 	(text "5 V from the Pico USB, 3.3 V board rail, IOVDD with its supervisor"
 		(exclude_from_sim no)
 		(at 21.59 34.29 0)
@@ -1978,7 +2580,7 @@
 		)
 		(uuid "d7e605a4-8b73-5ddc-999e-0d179c0a0695")
 	)
-	(text "JP201 bridged: IOVDD from the 3.3 V board rail. Pull it for an ammeter, or feed a\ncurrent-limited bench supply into JP201 pin 2 (IOVDD) with GND on J201 pin 2.\nU202 raises PG_IO 200 ms after IOVDD exceeds 2.93 V: it enables the VDD regulator\nand releases the reset flip-flop (TW-E31)."
+	(text "JP1 bridged: IOVDD from the 3.3 V board rail. JP1 pulled: the chip runs through R119, 1 mV across JP1 is 1 mA.\nR119 stays in place, so the 3.3 V logic never feeds an unpowered chip through its inputs (TW-E30, TW-E31).\nU3 raises PG_IO 140 ms or more after IOVDD exceeds 2.93 V: it enables the VDD regulator\nand releases the reset flip-flop (TW-E31)."
 		(exclude_from_sim no)
 		(at 22.86 86.36 0)
 		(effects
@@ -1987,7 +2589,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "2608cdd7-cac4-506b-ad25-0e847aadaecb")
+		(uuid "cc375d9e-74a4-576c-9bc1-901a41dfec0c")
 	)
 	(text "VDD 1.5 V: low-noise LDO, on after IOVDD, discharged when IOVDD drops"
 		(exclude_from_sim no)
@@ -2001,7 +2603,7 @@
 		)
 		(uuid "c1fe19ac-974b-5bb7-898e-cab6cfcff67e")
 	)
-	(text "JP202 bridged: VDD from the LP5907. Pull it for an ammeter, or feed a bench supply into JP202 pin 2\nafter IOVDD is up (TW-E31). Capacitance on the LP5907 output: C208 + C209 + C101 to C107 = 6.4 uF (10 uF max).\nCPU and IQ modulator share VDD on the die: keep it quiet (TW-E28)."
+	(text "JP2 bridged: VDD from the LP5907. Pull it for an ammeter, or feed a bench supply into JP2 pin 2\nafter IOVDD is up (TW-E31). Capacitance on the LP5907 output: C46 + C47 + C29 to C35 = 6.4 uF (10 uF max).\nCPU and IQ modulator share VDD on the die: keep it quiet (TW-E28)."
 		(exclude_from_sim no)
 		(at 22.86 160.02 0)
 		(effects
@@ -2010,13 +2612,36 @@
 			)
 			(justify left top)
 		)
-		(uuid "17d3029b-177b-5ee0-b2f8-574569a3c644")
+		(uuid "73788236-485a-5b90-affc-37b0d1c47fc2")
+	)
+	(text "Supply of the preamp U12: 5 V from USB or 5 to 12 V from J13"
+		(exclude_from_sim no)
+		(at 21.59 186.69 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "e926731f-6e89-56aa-91d7-a038e5335952")
+	)
+	(text "REGULATED SUPPLY ONLY, AT MOST 12.6 V AT J13: 13 V destroys U12. No 13.8 V radio supply, no car battery, no unregulated adapter.\nJP3 1-2: USB, about 10 mW at the antenna. JP3 2-3: J13, up to about 120 mW at 12 V. D7 protects against wrong polarity,\nR12 damps the ringing of the supply leads. Jumper pulled: an ammeter between pin 2 and pin 1 or 3 reads the current of U12."
+		(exclude_from_sim no)
+		(at 22.86 236.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "36d90770-9492-5089-a3b2-85b405a9773c")
 	)
 	(junction
-		(at 60.96 55.88)
+		(at 58.42 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6704100e-0da4-5894-b38b-ca990b641a1d")
+		(uuid "e046028e-d1f5-56cd-8b5c-aee94c29f047")
 	)
 	(junction
 		(at 68.58 55.88)
@@ -2047,6 +2672,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d77ac4b7-9185-5a33-b02a-5d9af7d3526e")
+	)
+	(junction
+		(at 170.18 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e7c8d596-8840-55b9-b96c-1aa2ec3c4849")
+	)
+	(junction
+		(at 185.42 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "00d75aa8-83ee-5d3e-b9cb-e1ea7751570e")
 	)
 	(junction
 		(at 195.58 55.88)
@@ -2084,13 +2721,19 @@
 		(color 0 0 0 0)
 		(uuid "606201cf-feca-596e-b632-06444cbcbc08")
 	)
+	(junction
+		(at 93.98 208.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2d4182dc-29e0-5e6e-8fe2-adbc05c55b1c")
+	)
 	(no_connect
 		(at 144.78 58.42)
-		(uuid "56e09ada-1879-5216-b6a8-e3d43b22eed7")
+		(uuid "74f27d5e-3dda-53c0-a6f1-1e81803a4a8f")
 	)
 	(no_connect
 		(at 144.78 139.7)
-		(uuid "52742fb0-9763-5bb3-89f2-90a14046d17e")
+		(uuid "45943adb-5bd8-5218-b1d7-70b7dfe55264")
 	)
 	(wire
 		(pts
@@ -2117,24 +2760,24 @@
 	(wire
 		(pts
 			(xy 53.34 55.88)
-			(xy 60.96 55.88)
+			(xy 58.42 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bc5bc446-6d71-5c0b-9743-829fce9247f7")
+		(uuid "867a57c0-126b-5083-9aab-e00011a74fce")
 	)
 	(wire
 		(pts
-			(xy 60.96 55.88)
+			(xy 58.42 55.88)
 			(xy 68.58 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d6defda3-29d2-5367-b000-6c7156ca4f30")
+		(uuid "3bba6039-2356-51e2-8120-0a05c8dd0070")
 	)
 	(wire
 		(pts
@@ -2193,14 +2836,14 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 63.5)
-			(xy 60.96 66.04)
+			(xy 58.42 63.5)
+			(xy 58.42 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "293cd8e8-b4cb-565a-a4f7-265380ec6b91")
+		(uuid "9bd2a9ff-5ad9-57af-9789-fa30daf2e27c")
 	)
 	(wire
 		(pts
@@ -2293,13 +2936,24 @@
 	(wire
 		(pts
 			(xy 165.1 55.88)
+			(xy 170.18 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cae108f-7740-5ead-9b24-4e4aaa698d34")
+	)
+	(wire
+		(pts
+			(xy 170.18 55.88)
 			(xy 172.72 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f6c64448-3e4d-5d58-91ad-63c4fcd00229")
+		(uuid "1538c60a-3dca-58f8-ba86-1ba2d727d503")
 	)
 	(wire
 		(pts
@@ -2314,14 +2968,69 @@
 	)
 	(wire
 		(pts
+			(xy 170.18 55.88)
+			(xy 170.18 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbf365fb-b14c-52a6-8e98-4db791b3feae")
+	)
+	(wire
+		(pts
+			(xy 170.18 64.77)
+			(xy 173.99 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b696ed4-1ef6-5192-acb8-4f33bbb80c08")
+	)
+	(wire
+		(pts
+			(xy 185.42 55.88)
+			(xy 185.42 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5436303-4a11-5bab-8181-5c8414226b17")
+	)
+	(wire
+		(pts
+			(xy 181.61 64.77)
+			(xy 185.42 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ec678ef-a7ec-5797-bb3a-ffed3b944729")
+	)
+	(wire
+		(pts
 			(xy 182.88 55.88)
+			(xy 185.42 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0353e195-210b-54f8-ad91-703648a784e5")
+	)
+	(wire
+		(pts
+			(xy 185.42 55.88)
 			(xy 187.96 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cc39e6e7-9757-5ab6-9d01-69b64864a6b3")
+		(uuid "5b176c9c-5f0f-57b9-ae40-db777199b583")
 	)
 	(wire
 		(pts
@@ -2631,6 +3340,160 @@
 		)
 		(uuid "4ebb412c-ccc2-5d13-9249-1e112c28d981")
 	)
+	(wire
+		(pts
+			(xy 43.18 208.28)
+			(xy 49.53 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af774d02-100d-5a19-861f-4d098c82b403")
+	)
+	(wire
+		(pts
+			(xy 49.53 208.28)
+			(xy 57.15 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "318d5b6c-0f44-5059-8e5e-ba38cfc328ce")
+	)
+	(wire
+		(pts
+			(xy 43.18 210.82)
+			(xy 45.72 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e2867f6-aab0-53e9-a059-c11610e314ba")
+	)
+	(wire
+		(pts
+			(xy 45.72 210.82)
+			(xy 45.72 215.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8f5343c-00b6-5320-a3ce-69c0cb80bd87")
+	)
+	(wire
+		(pts
+			(xy 64.77 208.28)
+			(xy 71.12 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c00358a-8593-5cc6-a922-375239e44885")
+	)
+	(wire
+		(pts
+			(xy 71.12 208.28)
+			(xy 76.2 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "380fc81b-6352-51d9-b05f-444e7e448203")
+	)
+	(wire
+		(pts
+			(xy 83.82 208.28)
+			(xy 93.98 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93fb25c3-5536-5a20-8ad6-83f5276f7b64")
+	)
+	(wire
+		(pts
+			(xy 93.98 208.28)
+			(xy 101.6 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "684506ce-a166-56fa-b0f0-f69e07245c71")
+	)
+	(wire
+		(pts
+			(xy 101.6 208.28)
+			(xy 116.84 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db141351-9abc-5263-985c-ec996cb7b489")
+	)
+	(wire
+		(pts
+			(xy 93.98 215.9)
+			(xy 93.98 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b22d5bf1-1bfe-581f-a039-600e32646eb3")
+	)
+	(wire
+		(pts
+			(xy 116.84 218.44)
+			(xy 116.84 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae52a5be-a0ce-50ca-84cf-4ca7d84b4b17")
+	)
+	(wire
+		(pts
+			(xy 109.22 223.52)
+			(xy 116.84 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14bb03cb-80b9-54f8-b272-4e18d70a93a7")
+	)
+	(wire
+		(pts
+			(xy 120.65 213.36)
+			(xy 149.86 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "116a9d3d-a140-5ca6-9ad6-d009957b087e")
+	)
+	(wire
+		(pts
+			(xy 149.86 213.36)
+			(xy 157.48 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f125aff4-9423-5595-a871-e6acfa63197d")
+	)
 	(global_label "VBUS"
 		(shape bidirectional)
 		(at 33.02 55.88 180)
@@ -2713,6 +3576,36 @@
 		)
 		(uuid "536a869a-c6b7-5139-8597-eb5bc76c6a1a")
 	)
+	(label "VEXT_IN"
+		(at 49.53 208.28 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf6cef4e-a617-5f05-ab10-ac3e58737274")
+	)
+	(label "VEXT_D"
+		(at 71.12 208.28 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7355f415-7567-585e-b0d7-17aeafcd713f")
+	)
+	(label "VEXT"
+		(at 101.6 208.28 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cdfa0146-42e1-5bc3-9989-b27ff032d241")
+	)
 	(symbol
 		(lib_id "Device:FerriteBead")
 		(at 41.91 55.88 90)
@@ -2723,9 +3616,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "adb997be-b8bf-58b9-a85f-38f3eb7cec55")
-		(property "Reference" "FB201"
-			(at 41.91 53.34 90)
+		(uuid "a633072e-75b0-5c78-be1d-2e21af50e68b")
+		(property "Reference" "FB1"
+			(at 41.91 52.07 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2735,7 +3628,7 @@
 			)
 		)
 		(property "Value" "600R@100MHz"
-			(at 41.91 58.42 90)
+			(at 41.91 59.69 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2799,16 +3692,27 @@
 				)
 			)
 		)
+		(property "LCSC" "C85833"
+			(at 41.91 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "7510fe42-c690-5322-bbda-6907036b6775")
+			(uuid "b0777ce0-0ee3-509c-98e2-e18d676466cf")
 		)
 		(pin "2"
-			(uuid "6ec09a1c-f365-5bfa-81fb-0cce426105e0")
+			(uuid "8a7849ce-0e9e-5d15-ac32-80fb0842f084")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "FB201")
+					(reference "FB1")
 					(unit 1)
 				)
 			)
@@ -2816,7 +3720,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 60.96 59.69 0)
+		(at 58.42 59.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2824,9 +3728,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8ecb3ec0-4c66-5289-89c3-eb517623b9aa")
-		(property "Reference" "C201"
-			(at 63.5 58.42 0)
+		(uuid "ccec2806-e365-593d-92c2-8224f6f7412b")
+		(property "Reference" "C39"
+			(at 60.96 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2837,7 +3741,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 63.5 60.96 0)
+			(at 60.96 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2848,7 +3752,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
-			(at 60.96 59.69 0)
+			(at 58.42 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2859,7 +3763,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 59.69 0)
+			(at 58.42 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2870,7 +3774,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 60.96 59.69 0)
+			(at 58.42 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2880,8 +3784,8 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71E106KA12L"
-			(at 60.96 59.69 0)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 58.42 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2891,8 +3795,19 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
-			(at 60.96 59.69 0)
+		(property "Manufacturer" "Samsung"
+			(at 58.42 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
+			(at 58.42 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2903,15 +3818,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "14687dc5-845e-56fc-885d-4e86af340a16")
+			(uuid "832a0477-382b-5d87-9e3c-f48cb994a62c")
 		)
 		(pin "2"
-			(uuid "a023348f-c4d6-5128-9c17-f3f3a7cfd54c")
+			(uuid "23a4affb-8044-557a-8515-fcabab5d8cea")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "C201")
+					(reference "C39")
 					(unit 1)
 				)
 			)
@@ -2927,8 +3842,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f24c4a48-8c02-5de4-bb63-5ad1f9b1c1c3")
-		(property "Reference" "C202"
+		(uuid "66f3d158-90c5-5472-bf5c-53299607ecad")
+		(property "Reference" "C40"
 			(at 71.12 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2983,7 +3898,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 68.58 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -2994,7 +3909,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
+			(at 68.58 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 68.58 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3006,15 +3932,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "0ba3205a-fbf0-53ce-88d0-61ee6e08b3f5")
+			(uuid "7f5898fd-58d1-5277-8c60-e182b563d31c")
 		)
 		(pin "2"
-			(uuid "5e2b9455-9b78-5401-9b8f-153687ce547b")
+			(uuid "a9bed514-40b9-53a8-8d67-d3dd1d9e16d9")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "C202")
+					(reference "C40")
 					(unit 1)
 				)
 			)
@@ -3030,8 +3956,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "08d17e8e-ae13-59ea-982d-02949ab3390f")
-		(property "Reference" "R201"
+		(uuid "abe7db9a-affd-5595-8c61-fb53a266ad69")
+		(property "Reference" "R11"
 			(at 81.28 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3086,7 +4012,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-072K2L"
+		(property "MPN" "0603WAF2201T5E"
 			(at 78.74 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3097,7 +4023,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 78.74 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4190"
 			(at 78.74 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3109,15 +4046,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "c7a3c9f5-02d0-53a6-9ce1-f998212a03e1")
+			(uuid "6669e47a-b13d-5634-92fd-420c79d2891e")
 		)
 		(pin "2"
-			(uuid "00cd053a-3cb5-5c66-804d-3d4aa7fe5ce1")
+			(uuid "50fcc2fd-1d76-5463-ba51-e420035c1362")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "R201")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -3133,8 +4070,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ff7e9402-e149-582b-b0ca-4c1e6624f1a1")
-		(property "Reference" "D201"
+		(uuid "2c94caad-1651-576a-b61d-1f54748ffaa8")
+		(property "Reference" "D5"
 			(at 81.28 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3211,16 +4148,27 @@
 				)
 			)
 		)
+		(property "LCSC" "C5246833"
+			(at 78.74 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "a8e3a387-8099-53ff-a049-0d7b34a6e7bf")
+			(uuid "3ca07730-8ce8-59fe-8a67-dd68f9b85d14")
 		)
 		(pin "2"
-			(uuid "afb73e23-0cf0-5055-a160-77978a989e4c")
+			(uuid "b2aa0c18-3a04-542e-b4b0-61f84352e784")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "D201")
+					(reference "D5")
 					(unit 1)
 				)
 			)
@@ -3236,8 +4184,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "28fe98b4-2a01-57ce-8650-369d93a59cd2")
-		(property "Reference" "C203"
+		(uuid "18627667-20aa-564f-be3a-9306f7009ce5")
+		(property "Reference" "C41"
 			(at 116.84 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3292,7 +4240,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B475KOFNNNE"
+		(property "MPN" "CL21A475KAQNNNE"
 			(at 114.3 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3314,16 +4262,27 @@
 				)
 			)
 		)
+		(property "LCSC" "C1779"
+			(at 114.3 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "f6c49043-a4ca-5230-b370-f6a0604ef370")
+			(uuid "2031ec4f-42ce-5a5b-8d78-8fa6fe457804")
 		)
 		(pin "2"
-			(uuid "df2b583c-621c-57e8-b530-d42f00db86e3")
+			(uuid "260c4288-ae02-5fe5-99ef-4e9e1b45df13")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "C203")
+					(reference "C41")
 					(unit 1)
 				)
 			)
@@ -3339,8 +4298,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cf7a7516-a955-50e8-811d-249d71436ff7")
-		(property "Reference" "U201"
+		(uuid "e62e3367-1e2a-50ab-8fbe-b0cf05be3975")
+		(property "Reference" "U2"
 			(at 139.7 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3382,7 +4341,7 @@
 				)
 			)
 		)
-		(property "Description" "3.3 V board rail: Pico interface, PSRAM, buffers, oscillator, reset flip-flop, OLED, IOVDD and VDD"
+		(property "Description" "3.3 V board rail: Pico interface, PSRAM, buffers, clock, reset flip-flop, OLED, IOVDD and VDD"
 			(at 139.7 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3415,25 +4374,36 @@
 				)
 			)
 		)
+		(property "LCSC" "C51118"
+			(at 139.7 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "0e30a669-342f-5fff-bb9c-043d883027b7")
+			(uuid "2e010179-04bf-569f-945a-b56a79208947")
 		)
 		(pin "2"
-			(uuid "fea3a169-5428-5d06-82f6-f71fb096e930")
+			(uuid "df3d38e2-156e-5a94-9183-c250b5837f25")
 		)
 		(pin "3"
-			(uuid "9eabfef8-8126-5b76-9c38-12a335b7329c")
+			(uuid "37d39060-51c1-5b9d-873c-f38c0bc0a626")
 		)
 		(pin "4"
-			(uuid "56d8bdf7-5842-50a8-b603-dfe650860078")
+			(uuid "1a09ee0c-6dbf-522c-992e-0c9e95beaaf9")
 		)
 		(pin "5"
-			(uuid "3e253c03-37ff-5ff3-a0ab-043ae4487a9d")
+			(uuid "ecca8d38-49a0-5b15-8ef1-ad32721a29e3")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "U201")
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -3449,8 +4419,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1cff9b97-7f47-59fa-8058-b5451039642c")
-		(property "Reference" "C204"
+		(uuid "c529df8f-c425-5cc8-bb1a-4703615fc543")
+		(property "Reference" "C42"
 			(at 160.02 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3505,7 +4475,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B475KOFNNNE"
+		(property "MPN" "CL21A475KAQNNNE"
 			(at 157.48 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3527,16 +4497,27 @@
 				)
 			)
 		)
+		(property "LCSC" "C1779"
+			(at 157.48 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "0fcb2947-9de0-5b56-b39e-f85f0def80f8")
+			(uuid "602247aa-4cba-5ba4-9233-0594b6bcb263")
 		)
 		(pin "2"
-			(uuid "8ea3ba82-0921-5d5e-a0a8-d4460a5b328f")
+			(uuid "ac9f4fd7-1628-532b-bea5-98b1d66c7e0d")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "C204")
+					(reference "C42")
 					(unit 1)
 				)
 			)
@@ -3552,8 +4533,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "506ba1c9-e176-5cf3-87cc-4c95ff2f64b6")
-		(property "Reference" "JP201"
+		(uuid "efbaad3b-00d4-54e9-b94a-22b60b3b79b0")
+		(property "Reference" "JP1"
 			(at 177.8 53.975 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3595,7 +4576,7 @@
 				)
 			)
 		)
-		(property "Description" "IOVDD current jumper: remove for an ammeter, or feed a bench supply into pin 2"
+		(property "Description" "IOVDD current jumper: in place for normal use. Pulled, the chip runs through R119 and 1 mV across the two pins is 1 mA"
 			(at 177.8 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -3607,15 +4588,127 @@
 			)
 		)
 		(pin "1"
-			(uuid "00b891eb-5d22-543a-ad3e-b5499698c87a")
+			(uuid "c11a6074-4592-5d82-8b69-b158563aa56d")
 		)
 		(pin "2"
-			(uuid "dd938fcd-06d8-546f-9d86-76b9237aa9bd")
+			(uuid "e0a1124f-e996-5795-a7c6-145e57fef938")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "JP201")
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 177.8 64.77 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cc953cfb-239d-53f0-a55f-fe5218b1cf10")
+		(property "Reference" "R119"
+			(at 177.8 62.23 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1R"
+			(at 177.8 67.31 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 177.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "across JP1: measures the IOVDD current and keeps the chip supplied while JP1 is open, so that no logic input feeds it"
+			(at 177.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF100KT5E"
+			(at 177.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Uniroyal"
+			(at 177.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22936"
+			(at 177.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "acbc1159-3a33-5b02-b9b5-2b218f429479")
+		)
+		(pin "2"
+			(uuid "c7655cd5-be49-5502-b45f-0ad14b634255")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "R119")
 					(unit 1)
 				)
 			)
@@ -3631,8 +4724,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a5abf893-1575-51f8-9419-d894219ca082")
-		(property "Reference" "C205"
+		(uuid "7e8977e5-dd0f-52fd-8397-30a947e44974")
+		(property "Reference" "C43"
 			(at 198.12 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3687,7 +4780,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A106KOQNNNE"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 195.58 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3709,16 +4802,27 @@
 				)
 			)
 		)
+		(property "LCSC" "C15850"
+			(at 195.58 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "d88dba9d-bc54-5c2e-ba6c-45f2eb05c19e")
+			(uuid "44ea47ca-924f-57d2-8773-ee1af24abd78")
 		)
 		(pin "2"
-			(uuid "33cd257f-40c4-5aa5-bd86-e6eaf66532c3")
+			(uuid "07df42ac-930d-559e-afd4-6707beec2066")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "C205")
+					(reference "C43")
 					(unit 1)
 				)
 			)
@@ -3734,8 +4838,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "132d05c5-9dc7-569b-bffe-247a52e102e3")
-		(property "Reference" "J201"
+		(uuid "3c34f061-b274-5cbe-b797-8ca15d547b13")
+		(property "Reference" "J11"
 			(at 218.44 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3789,15 +4893,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "92e4e09d-a430-5236-ba7f-bc91e586a8f3")
+			(uuid "6e7dd729-f23c-5616-bbb3-a6361cb16123")
 		)
 		(pin "2"
-			(uuid "ac447f68-b2a3-5956-b6ba-fe2e84c387b8")
+			(uuid "022fc87a-e43f-501c-bb98-76c94f48352b")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "J201")
+					(reference "J11")
 					(unit 1)
 				)
 			)
@@ -3813,8 +4917,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cb6640cc-83de-543f-a227-f2ac3357633f")
-		(property "Reference" "C206"
+		(uuid "c1293fc1-a8cf-5ffb-9c19-8e7954ab19d1")
+		(property "Reference" "C44"
 			(at 231.14 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3869,7 +4973,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 228.6 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3880,7 +4984,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
+			(at 228.6 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 228.6 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3892,15 +5007,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "503a142c-43cf-5712-b171-0361cbcca0b3")
+			(uuid "840bd23a-a55b-5ff4-b835-358e87c19c91")
 		)
 		(pin "2"
-			(uuid "4cecb127-ac1b-556f-aedb-0b79b70aa15c")
+			(uuid "5fbf87eb-3cfc-5919-990d-5a985c05142a")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "C206")
+					(reference "C44")
 					(unit 1)
 				)
 			)
@@ -3916,8 +5031,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cfac1333-d9b9-5677-b94c-7d40d45e28c5")
-		(property "Reference" "U202"
+		(uuid "7661b475-899b-5b35-be5a-e20480d98046")
+		(property "Reference" "U3"
 			(at 241.3 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3928,7 +5043,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TPS3839K33"
+		(property "Value" "MAX809S"
 			(at 241.3 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3950,7 +5065,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/sbvs193d/sbvs193d.pdf"
+		(property "Datasheet" "~"
 			(at 238.76 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3961,7 +5076,7 @@
 				)
 			)
 		)
-		(property "Description" "IOVDD supervisor: PG_IO high 200 ms after IOVDD exceeds 2.93 V, push-pull output (TW-E31)"
+		(property "Description" "IOVDD supervisor: PG_IO high at least 140 ms after IOVDD exceeds 2.93 V, push-pull output (TW-E31)"
 			(at 238.76 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3972,7 +5087,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments"
+		(property "Manufacturer" "onsemi"
 			(at 238.76 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3983,7 +5098,18 @@
 				)
 			)
 		)
-		(property "MPN" "TPS3839K33DBZR"
+		(property "MPN" "MAX809STRG"
+			(at 238.76 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C9965"
 			(at 238.76 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3995,18 +5121,18 @@
 			)
 		)
 		(pin "1"
-			(uuid "82423656-8d8c-59df-9ecd-52a44918a0b2")
+			(uuid "6117c873-61ca-5232-ab0f-0eb5cc6f8d2e")
 		)
 		(pin "2"
-			(uuid "76baf3cd-52b3-504a-8f29-4ffb27f1baf3")
+			(uuid "5aa8aefb-1ae4-5fbc-9f20-70bd3efd1ee8")
 		)
 		(pin "3"
-			(uuid "437bbe33-ab1e-588d-82c9-2419a598bdd1")
+			(uuid "aebdb129-6297-5f58-b0db-bbebd3a848b2")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "U202")
+					(reference "U3")
 					(unit 1)
 				)
 			)
@@ -4022,8 +5148,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "977e9136-d60b-542e-a3fe-4467a0a5c4ab")
-		(property "Reference" "U203"
+		(uuid "039960f0-fa3a-5948-a559-6289dc62511e")
+		(property "Reference" "U4"
 			(at 139.7 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4098,25 +5224,36 @@
 				)
 			)
 		)
+		(property "LCSC" "C133570"
+			(at 139.7 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "f629ac0b-0bf4-59ec-a496-42e3814579b0")
+			(uuid "d344c604-6405-555d-8402-12c63a417445")
 		)
 		(pin "2"
-			(uuid "b19c3554-bdf5-55b9-91f3-eef42cc65fb8")
+			(uuid "60603607-3176-5262-bf5e-37408dc032fe")
 		)
 		(pin "3"
-			(uuid "8a699d8f-b373-58a3-aead-231647ebc0da")
+			(uuid "80cdf772-b9a4-5850-be0e-582362d0d009")
 		)
 		(pin "4"
-			(uuid "00cb7516-e2ad-5ed5-9e27-990894b33f18")
+			(uuid "0ae16c4f-628f-545d-8135-fd63df5efca1")
 		)
 		(pin "5"
-			(uuid "bde49b8d-c149-561d-b3c0-5a5c4e82fc6a")
+			(uuid "3039cad3-f3cc-5ff2-b749-dba4f0021b07")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "U203")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -4132,8 +5269,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b7ba0296-3fa1-585f-befe-a5da97cf9759")
-		(property "Reference" "C207"
+		(uuid "c80eca0f-8092-537c-92b8-6aea0e7479e4")
+		(property "Reference" "C45"
 			(at 106.68 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4188,7 +5325,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KO8NNNC"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 104.14 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4210,16 +5347,27 @@
 				)
 			)
 		)
+		(property "LCSC" "C15849"
+			(at 104.14 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "0ba89d3e-52fb-518b-8a38-3e8f683dcf23")
+			(uuid "6ccc5a7f-d697-5dee-8c7c-c3c3694c4176")
 		)
 		(pin "2"
-			(uuid "9ed33da6-5f33-59ad-9d4f-c8071a134aca")
+			(uuid "e6bc59a6-c429-5a32-909d-d198ffe852eb")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "C207")
+					(reference "C45")
 					(unit 1)
 				)
 			)
@@ -4235,8 +5383,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8667d488-2389-594d-8255-a9cecd0047e5")
-		(property "Reference" "C208"
+		(uuid "ffaa838d-4a3f-52e2-88da-7238749e0880")
+		(property "Reference" "C46"
 			(at 160.02 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4291,7 +5439,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KO8NNNC"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 157.48 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4313,16 +5461,27 @@
 				)
 			)
 		)
+		(property "LCSC" "C15849"
+			(at 157.48 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "b2514d1e-ed44-58b4-be14-9bc24bbb28be")
+			(uuid "f4d03326-8a6c-50de-8ade-10c75b7967c8")
 		)
 		(pin "2"
-			(uuid "40914e03-7719-5d36-9bcd-9bfc00681a88")
+			(uuid "fc466472-2181-53ae-b963-3a985e5a5d3f")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "C208")
+					(reference "C46")
 					(unit 1)
 				)
 			)
@@ -4338,8 +5497,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "faef49f2-d7f8-53f9-a8cc-16a497e48866")
-		(property "Reference" "JP202"
+		(uuid "4d7ec865-fde8-5afc-bce6-2d22fb22ce43")
+		(property "Reference" "JP2"
 			(at 177.8 135.255 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4393,15 +5552,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "3aae5242-bbf1-541c-bd72-de60875824b7")
+			(uuid "08494e36-41b7-592a-bf1c-917cf6fa0c18")
 		)
 		(pin "2"
-			(uuid "ab4249f1-4a85-5e55-a60b-ddadf66261a8")
+			(uuid "f8226b3f-057f-5b5b-a614-76ecc243e35e")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "JP202")
+					(reference "JP2")
 					(unit 1)
 				)
 			)
@@ -4417,8 +5576,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2e3b2db2-ed48-57b9-841f-61a8c0097401")
-		(property "Reference" "C209"
+		(uuid "f9e36801-21fd-50da-b8d6-131fe9ad688b")
+		(property "Reference" "C47"
 			(at 198.12 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4462,7 +5621,7 @@
 				)
 			)
 		)
-		(property "Description" "VDD bulk: 6.4 uF on the LP5907 output with C208 and C101 to C107 (10 uF max)"
+		(property "Description" "VDD bulk: 6.4 uF on the LP5907 output with C46 and C29 to C35 (10 uF max)"
 			(at 195.58 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4473,7 +5632,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B475KOFNNNE"
+		(property "MPN" "CL21A475KAQNNNE"
 			(at 195.58 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4495,16 +5654,27 @@
 				)
 			)
 		)
+		(property "LCSC" "C1779"
+			(at 195.58 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "38c92023-2e9f-540e-98ba-adea55b85452")
+			(uuid "f80712f4-02a8-5194-bfa5-30ca38242331")
 		)
 		(pin "2"
-			(uuid "a2a2eb2a-6a7d-5716-b1b1-d8181e1d3940")
+			(uuid "1232018b-0c23-57c3-b272-d3ac46b01a76")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "C209")
+					(reference "C47")
 					(unit 1)
 				)
 			)
@@ -4520,8 +5690,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ec047df5-0795-5927-b67a-dedd527be5aa")
-		(property "Reference" "J202"
+		(uuid "7321d20e-1980-5fc2-b70f-e7ad6248b55c")
+		(property "Reference" "J12"
 			(at 218.44 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4575,15 +5745,539 @@
 			)
 		)
 		(pin "1"
-			(uuid "407c8b6f-2148-5ee2-8267-3d9fe006c00f")
+			(uuid "3d92e35b-db88-54cc-85b0-45f8e4adb27a")
 		)
 		(pin "2"
-			(uuid "92e99c31-238a-5fd7-ba08-dbdb5dc564f3")
+			(uuid "137b6fa0-ee0b-518f-a765-d7a3c992d52e")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "J202")
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 38.1 208.28 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5893e10b-3a34-504b-817e-0036a7d886df")
+		(property "Reference" "J13"
+			(at 38.1 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5-12V max"
+			(at 38.1 215.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+			(at 38.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "external supply of the preamp, 5 to 12 V, at most 12.6 V: 13 V destroys U12"
+			(at 38.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 38.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1715721"
+			(at 38.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9ba4cdca-2cb2-5554-a8f3-9fac93b77b52")
+		)
+		(pin "2"
+			(uuid "61ff27fd-ae00-5244-ab77-8e3fd39f125c")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 60.96 208.28 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5c5f2341-1eb2-55ef-8f6a-4359908703f2")
+		(property "Reference" "D7"
+			(at 60.96 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "B5819W"
+			(at 60.96 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 60.96 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "reverse polarity protection of J13, 40 V, 1 A"
+			(at 60.96 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JSCJ"
+			(at 60.96 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B5819W SL"
+			(at 60.96 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8598"
+			(at 60.96 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d55388e1-9852-567a-9941-618bde1173fc")
+		)
+		(pin "2"
+			(uuid "22f499d6-2acd-5d03-a6d7-17d6639990dd")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 80.01 208.28 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "465947a5-951c-5063-a3cc-9d05e5b735e7")
+		(property "Reference" "R12"
+			(at 80.01 205.74 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4R7"
+			(at 80.01 210.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 80.01 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80.01 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "damps the ringing of the supply leads with C48, so that plugging in 12 V does not overshoot 13 V"
+			(at 80.01 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1206FR-074R7L"
+			(at 80.01 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 80.01 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C137258"
+			(at 80.01 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "03a47bf9-1056-507f-b08d-7df3cff33ff7")
+		)
+		(pin "2"
+			(uuid "8a2b0ab5-4b33-5b21-a392-e2225e5345ab")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:Jumper_3_Bridged12")
+		(at 116.84 213.36 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5f476ca8-8894-5e61-833c-9ff6f36b52d7")
+		(property "Reference" "JP3"
+			(at 120.65 208.28 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "PA_SUPPLY"
+			(at 120.65 218.44 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 116.84 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "supply of U12: 1-2 = 5 V from USB, 2-3 = J13. Ammeter instead of the jumper for its current"
+			(at 116.84 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3ba3b0de-95c7-56c6-bd04-3ebb3014f965")
+		)
+		(pin "2"
+			(uuid "bb2b86c0-469f-56e0-9610-087a85a3141f")
+		)
+		(pin "3"
+			(uuid "d032e029-92c8-5d9e-b6cf-4576ae0dc1eb")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 93.98 212.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "473330b3-c451-5f6b-afba-e79d5334a8db")
+		(property "Reference" "C48"
+			(at 96.52 210.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 96.52 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 93.98 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 93.98 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31A106KBHNNNE"
+			(at 93.98 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 93.98 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
+			(at 93.98 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1cd17e7c-25b8-5c40-938d-ab3623bb8d94")
+		)
+		(pin "2"
+			(uuid "d1e2b7bb-6bcf-520a-98f0-1e95ee9d5206")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "C48")
 					(unit 1)
 				)
 			)
@@ -4668,7 +6362,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 60.96 66.04 0)
+		(at 58.42 66.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4676,9 +6370,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a5023745-6585-5a46-a9c9-98af7c269f1f")
-		(property "Reference" "#PWR041"
-			(at 60.96 72.39 0)
+		(uuid "ff3f859a-82ce-5fbd-9274-8c3843b85ffb")
+		(property "Reference" "#PWR039"
+			(at 58.42 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4689,7 +6383,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 60.96 69.85 0)
+			(at 58.42 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4699,7 +6393,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 60.96 66.04 0)
+			(at 58.42 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4710,7 +6404,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 66.04 0)
+			(at 58.42 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4721,7 +6415,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 60.96 66.04 0)
+			(at 58.42 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4732,12 +6426,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "67f74783-ee03-5fdd-b9ec-0f9f2c5fb00a")
+			(uuid "09c071cc-396b-53b6-9d56-19c84d400944")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR041")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -4754,7 +6448,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ce8d5b12-d2ae-5c1f-bed5-9f40d638cad3")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR040"
 			(at 68.58 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -4814,7 +6508,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR042")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -4831,7 +6525,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7c638cf9-1529-57d3-8cb5-28a8ecd03912")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR041"
 			(at 78.74 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -4891,7 +6585,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR043")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -4908,7 +6602,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "129704e7-868d-58cb-b040-a02db12f4434")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR042"
 			(at 88.9 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -4968,7 +6662,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR044")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -4985,7 +6679,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "91165f0d-ce06-5a40-8d2d-09a5b634c602")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR043"
 			(at 114.3 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -5045,7 +6739,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR045")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -5062,7 +6756,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "741567c1-2dc0-550d-baf0-b9529d584f96")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR044"
 			(at 139.7 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -5122,7 +6816,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR046")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -5139,7 +6833,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ca0e5641-ce9b-5335-9fa9-b53d4e007939")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR045"
 			(at 157.48 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -5199,7 +6893,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR047")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -5216,7 +6910,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "24f90dbd-9a32-5414-9ec4-692ae8fa2414")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR046"
 			(at 165.1 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -5276,7 +6970,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR048")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -5370,7 +7064,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4aeb0ba8-1caa-5fb6-a165-75c31a8bebb8")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR048"
 			(at 195.58 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -5430,7 +7124,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR050")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -5447,7 +7141,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c387b1e7-4d95-5bd2-8111-032c0ced6fc8")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR049"
 			(at 203.2 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -5507,7 +7201,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR051")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -5524,7 +7218,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "80c35168-1fcc-515c-93cc-d8166df7167d")
-		(property "Reference" "#PWR052"
+		(property "Reference" "#PWR050"
 			(at 204.47 60.96 90)
 			(hide yes)
 			(show_name no)
@@ -5585,7 +7279,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR052")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -5602,7 +7296,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2bd80a3d-4564-518d-9f1d-2a0539ea9a31")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR051"
 			(at 228.6 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -5662,7 +7356,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR053")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -5679,7 +7373,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "058ade40-0040-5eac-a20a-a478fc558234")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR052"
 			(at 238.76 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -5739,7 +7433,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR054")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -5756,7 +7450,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3e850867-a227-58a0-9b6e-92d024ab7df9")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR053"
 			(at 96.52 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -5816,7 +7510,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR055")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -5833,7 +7527,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0fc5f183-3dba-521a-9590-03757b7d3a54")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR054"
 			(at 104.14 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -5893,7 +7587,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR056")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -5910,7 +7604,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "64e45542-bb46-5010-baff-87731a03af83")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR055"
 			(at 139.7 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -5970,7 +7664,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR057")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -5987,7 +7681,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "eef4950d-95e5-54e2-8c42-3c79da79ee5e")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR056"
 			(at 157.48 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -6047,7 +7741,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR058")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -6141,7 +7835,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3ec05312-77e0-5c68-8dfe-6b0f30ed9f42")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR058"
 			(at 195.58 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -6201,7 +7895,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR060")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -6218,7 +7912,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3cc9d86b-416b-58a6-97ed-2c678a42ba10")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR059"
 			(at 203.2 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -6278,7 +7972,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR061")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -6295,7 +7989,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8d1e4e56-1878-5239-b152-38eb85ae137e")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR060"
 			(at 204.47 142.24 90)
 			(hide yes)
 			(show_name no)
@@ -6356,7 +8050,394 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "#PWR060")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 45.72 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7ec6ca68-9690-5946-82b2-61c070f5a216")
+		(property "Reference" "#PWR061"
+			(at 45.72 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 45.72 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 45.72 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "31aa06d6-5b63-5df3-9e7e-8ff530c75a23")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "#PWR061")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 93.98 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "01385fc9-5baa-5b75-a231-78b82e29feec")
+		(property "Reference" "#PWR062"
+			(at 93.98 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 93.98 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 93.98 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 93.98 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d24711c7-dade-54c0-a610-4e43c4533287")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
 					(reference "#PWR062")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 109.22 223.52 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4a9d70aa-f57a-518a-9b7a-498960e4d8e4")
+		(property "Reference" "#PWR063"
+			(at 113.03 223.52 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 105.791 223.52 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 109.22 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a0a8d06c-6010-5ba8-a58b-a07159ae3072")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "#PWR063")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 149.86 213.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e96fa584-1664-5b41-80b0-cc64893ce6d7")
+		(property "Reference" "#FLG04"
+			(at 149.86 211.455 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 149.86 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 149.86 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1f02bfa2-1710-5b75-8443-406070e8b5d9")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 157.48 213.36 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7a996100-3f0a-5875-b71b-69e3f17eab72")
+		(property "Reference" "#PWR065"
+			(at 153.67 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VPA"
+			(at 160.909 213.36 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 157.48 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d055b3b0-d915-540d-adcc-700b5167f53c")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)

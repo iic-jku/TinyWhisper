@@ -1,8 +1,9 @@
 # TinyWhisper dev board
 
-KiCad 10 project of the bring-up board for SoC4219, the first TinyWhisper silicon, in its open-molded QFN-48.
-Revision 0.1 covers the digital side completely and gives the RF side debug access only: the four RF outputs joined into a 1 kΩ load and an SMA for a spectrum analyzer, with no band-pass filter, no band switching and no power amplifier.
-Every board condition of [`ihp130/doc/errata.md`](../ihp130/doc/errata.md) is built in and cited as `TW-Exx`. [`measurements/README.md`](../measurements/README.md) is the bring-up protocol for this board.
+KiCad 10 project of the dev board for SoC4219, the first TinyWhisper silicon, in its open-molded QFN-48.
+Revision 0.2 serves two purposes: debugging the chip, and sending WSPR on 80, 40, 20 and 10 m at low power. It carries a preamplifier, one low-pass filter per band behind PIN diodes, and an antenna socket.
+Every board condition of [`ihp130/doc/errata.md`](../ihp130/doc/errata.md) is built in and cited as `TW-Exx`.
+The board is not built yet: every power, loss and harmonic figure below is simulated or calculated.
 
 <p align="center">
   <img src="render/board_top.png" alt="Top view of the TinyWhisper dev board" width="48%">
@@ -17,7 +18,7 @@ Every board condition of [`ihp130/doc/errata.md`](../ihp130/doc/errata.md) is bu
 
 ![Block diagram of the TinyWhisper dev board](block_diagram.svg)
 
-The sections below give each block's parts and values. `Exx` in the diagram is the errata entry `TW-Exx`.
+`Exx` in the diagram is the errata entry `TW-Exx`.
 
 ## Files
 
@@ -25,16 +26,20 @@ The sections below give each block's parts and values. `Exx` in the diagram is t
 | --- | --- |
 | `tinywhisper_dev_board.kicad_pro` | Project: net classes (`Default`, `Power`), design rules, track and via presets |
 | `tinywhisper_dev_board.kicad_sch` | Root sheet: chip, decoupling, straps for the two bond plans, mechanics |
-| `power.kicad_sch` | 5 V from the Pico, 3.3 V board rail, `IOVDD` with its supervisor, `VDD` |
-| `host.kicad_sch` | Raspberry Pi Pico H, 56 MHz clock, reset flip-flop, UART, links to the chip |
+| `power.kicad_sch` | 5 V from the Pico, 3.3 V, `IOVDD` with its supervisor, `VDD`, supply of the preamplifier |
+| `host.kicad_sch` | Raspberry Pi Pico H, 56 MHz clock, reset flip-flop, UART, GPS header |
 | `memory.kicad_sch` | PSRAM and the chip-side bus buffers |
-| `user.kicad_sch` | Buttons, LEDs, I2C, GPIO header, monitor pads |
-| `analog.kicad_sch` | External analog inputs, RF debug output |
-| `tinywhisper_dev_board.kicad_pcb` | Board, revision 0.1 |
-| `tinywhisper_dev_board.kicad_dru` | Custom rules: the stricter value of JLCPCB and Aisler per rule, plus house rules |
-| `lib/` | Chip symbol, Pico H symbol, QFN-48 land pattern, Pico socket, SMA and the board-only logos |
+| `user.kicad_sch` | Encoder, button, LEDs, display, GPIO header |
+| `debug.kicad_sch` | LO and modulator monitors, external analog inputs |
+| `preamp.kicad_sch` | RF outputs, path jumper, preamplifier |
+| `filters.kicad_sch` | Band switch, four low-pass filters, antenna |
+| `tinywhisper_dev_board.kicad_pcb` | Board, revision 0.2 |
+| `tinywhisper_dev_board.kicad_dru` | Custom rules: fab limits plus house rules |
+| `tinywhisper_dev_board_schematics.pdf` | All sheets as PDF |
+| `bom.csv` | Parts list with manufacturer part numbers, JLCPCB part numbers (`lcsc`) and who places the part (`assembly`) |
+| `lib/` | Symbols and footprints of this board: chip, Pico, TCXO, encoder, logos |
 | `render/` | Renders of the board |
-| `block_diagram.svg` | Block diagram of revision 0.1, drawn separately from the schematic: update it when a block changes |
+| `block_diagram.svg` | Drawn separately from the schematic: update it when a block changes |
 
 Stock parts use the KiCad 10 libraries, and their 3D models resolve through `${KICAD10_3DMODEL_DIR}`.
 
@@ -43,134 +48,130 @@ Stock parts use the KiCad 10 libraries, and their 3D models resolve through `${K
 | Item | Value |
 | --- | --- |
 | Package | QP Technologies `QP-QFN48-7MM-0.50MM` (dwg 500363 rev A), the EUROPRACTICE `OP_QFN48`: 7 × 7 mm, 0.5 mm pitch, 0.23 mm leads, 5.1 mm exposed pad |
-| Land pattern | 0.25 mm lands from 3.0 to 4.05 mm off the centre (0.55 mm toe for an iron), 5.1 mm exposed pad with a 1.0 mm plated hole for soldering from the bottom |
-| Ground | The exposed pad is the only ground of the die: all 9 `VSS` and 3 `IOVSS` pads are downbonded to the paddle, and the leads 15, 27, 34 and 46 are bonded to it ([`ihp130/packaging/config.yaml`](../ihp130/packaging/config.yaml)). Eight vias in the pad tie it to all four layers. |
-| Orientation | Turned by 270°: pins 1 to 12 (clock, reset, SPI, I2C, UART) face the Pico and the PSRAM, pins 25 to 36 (analog inputs, RF) face the RF SMA |
-| Decoupling | 100 nF 0603 per supply pin on the bottom side, `C101` to `C107` for the `VDD` pins 8, 14, 20, 28, 33, 41, 47 and `C108` to `C110` for the `IOVDD` pins 7, 13, 48. Each supply pin has a fixed escape on `F.Cu` to a via in the supply pad of its own capacitor, 4.75 mm from the chip centre, and each capacitor's ground pad a via on the same axis. Pins 7 and 47 sit next to the supply pins 8 and 48, so their escapes run past those vias to `C108` and `C107` at 9.2 mm. Pin 14 reaches `VDD` through the strap `R101`, with `C102` beside it. |
-| Escapes | Every other signal pin has a straight 0.25 mm stub out to 5.3 mm from the centre, so the autorouter starts outside the ring of supply vias. The vias on the pin axes are 0.45 mm with a 0.25 mm drill and the escapes 0.25 mm wide near the chip, so a neighbouring escape passes a via at the 0.15 mm clearance. |
+| Land pattern | 0.25 mm lands with a 0.55 mm toe for an iron, 5.1 mm exposed pad with a 1.0 mm plated hole for soldering from the bottom |
+| Ground | Every ground pad of the die is bonded to the exposed pad ([`ihp130/packaging/config.yaml`](../ihp130/packaging/config.yaml)), so solder it. The ground pins 15, 27, 34 and 46 bond to it too and are grounded on the board. |
+| Decoupling | 100 nF per supply pin: `C29` to `C35` for `VDD`, `C36` to `C38` for `IOVDD`, all but `C30` on the bottom side. `C35` (pin 47) and `C36` (pin 7) sit 5.7 mm from their pin, since the pin next to each carries the other supply. The other seven sit within 1.3 mm. |
 
-Pins 14 and 15 were swapped in the bond plan of 2026-11-11 (TW-D03). The board straps both variants:
+Pins 14 and 15 were swapped in the bond plan of 2026-11-11 (TW-D03). The board straps both variants, and the wrong pair shorts `VDD` to ground:
 
 | Bond plan | Pin 14 | Pin 15 | Fit |
 | --- | --- | --- | --- |
-| 2026-11-11 (`ihp130/packaging/result.md`, default) | `VDD` | `IOVSS` lead to the cavity | `R101`, `R103` |
-| Before 2026-11-11 | `IOVSS` | `VDD` | `R102`, `R104` instead |
+| 2026-11-11 (`ihp130/packaging/result.md`, default) | `VDD` | `IOVSS` lead to the cavity | `R7`, `R9` |
+| Before 2026-11-11 | `IOVSS` | `VDD` | `R8`, `R10` instead |
 
-Check one loose part before soldering: pin 15 against the exposed pad reads about 0 Ω for the plan of 2026-11-11. Step 1 of [`measurements/README.md`](../measurements/README.md) has the full check.
+Check one loose part before soldering: pin 15 against the exposed pad reads about 0 Ω for the plan of 2026-11-11.
 
 ## Supplies
 
 | Rail | Source | Load |
 | --- | --- | --- |
-| `+5V` | Pico `VBUS` (pin 40) through the ferrite `FB201`, so the Pico's USB powers the board | `U201` |
-| `+3V3` | `U201` AP2112K-3.3, 600 mA | Pico interface, PSRAM, bus buffers, oscillator, reset flip-flop, OLED, `IOVDD`, `VDD` regulator |
-| `IOVDD` | `+3V3` through the current jumper `JP201`, voltage header `J201` | Chip I/O ring (3 pins), the pull-ups on chip inputs |
-| `VDD` | `U203` LP5907MFX-1.5 from `+3V3`, through the current jumper `JP202`, voltage header `J202` | Chip core (7 pins): CPU and IQ modulator share it (TW-E28) |
+| `+5V` | USB of the Pico through the ferrite `FB1` | `U2`, bias of the PIN diodes, preamplifier with `JP3` on 1-2 |
+| `+3V3` | `U2` AP2112K-3.3, 600 mA | All board logic, display, `IOVDD`, regulator of `VDD` |
+| `IOVDD` | `+3V3` through `JP1`, voltage header `J11` | Chip I/O ring, pull-ups on chip inputs |
+| `VDD` | `U4` LP5907MFX-1.5 from `+3V3` through `JP2`, voltage header `J12` | Chip core: CPU and IQ modulator share it (TW-E28) |
+| `VPA` | `JP3`: 1-2 = USB, 2-3 = screw terminal `J13` | Preamplifier `U12` |
 
-Sequencing (TW-E31): the supervisor `U202` (TPS3839K33) raises `PG_IO` 200 ms after `IOVDD` exceeds 2.93 V. `PG_IO` enables `U203`, so `VDD` follows `IOVDD`, and the LP5907 output discharge pulls `VDD` down first when `IOVDD` drops. `PG_IO` also clears the reset flip-flop, so `rst_n` stays low without `IOVDD`.
-The LP5907 sees 6.4 µF on its output (`C208`, `C209` and the seven `VDD` decoupling capacitors), within its 10 µF limit.
-
-Pull `JP201` or `JP202` to measure a current with an ammeter, or to feed a current-limited bench supply into pin 2 of the jumper (the chip side) with `GND` on pin 2 of `J201` or `J202`. With the bench supply, bring up `IOVDD` before `VDD`.
+- **`J13` takes 5 to 12 V, at most 12.6 V.** 13 V destroys `U12`, so never connect a 13.8 V radio supply. `D7` protects against wrong polarity, nothing protects against too much voltage.
+- Sequencing (TW-E31): the supervisor `U3` raises `PG_IO` at least 140 ms after `IOVDD` exceeds 2.93 V. `PG_IO` enables `U4` and releases the reset flip-flop, so `VDD` follows `IOVDD`.
+- `JP1` is a measuring point: `R119` (1 Ω) stays across it, so with the jumper pulled 1 mV between its pins is 1 mA. It keeps the chip supplied, since powered board logic would otherwise drive current into the unpowered I/O ring.
+- `JP2` can be pulled for an ammeter, or to feed `VDD` into pin 2 after `IOVDD` is up.
 
 ## Host
 
-A Raspberry Pi Pico H (RP2040) on two 1x20 sockets loads the program, owns reset and the PSRAM bus, and bridges USB to the chip's UART, as the RP2040 does on pico-ice.
+A Raspberry Pi Pico H on two 1x20 sockets powers the board from its USB, loads the program, owns reset and the PSRAM bus, bridges USB to the chip's UART and starts WSPR on the minute.
 
 | Pico | Net | Function |
 | --- | --- | --- |
-| `GP0` | `UART_RX` through `R310` 1 kΩ | Chip `rx` (pin 11), 10 kΩ pull-up `R311` to `IOVDD` (TW-E29) |
-| `GP1` | `UART_TX` through `R312` 1 kΩ | Chip `tx` (pin 12) |
-| `GP2` | `BUS_PICO`, 10 kΩ pull-up `R326` | High: the Pico owns the PSRAM and the chip-side buffers are off (TW-E02) |
-| `GP3` | `RST_REQ_N` through `R307` 1 kΩ, 10 kΩ pull-down `R308` | Reset request into the flip-flop, low until the firmware releases it |
-| `GP4`, `GP5` | `SDA`, `SCL` through `R321`, `R322` (not fitted) | I2C sniffer, the chip stays the only master (TW-E14) |
-| `GP6` to `GP9` | `gpio_in[0..3]` through 1 kΩ (`R313` to `R316`) | Drive the chip inputs, `gpio_in[0]` is the external interrupt (TW-E24) |
-| `GP10` to `GP13` | `gpio_out[0..3]` through 1 kΩ (`R317` to `R320`) | Read the chip outputs |
-| `GP14` | `CLK_OE`, 10 kΩ pull-up `R301` | Oscillator enable, on while the pin is an input |
-| `GP16` to `GP19` | `PSRAM_SO` (`R411`), `PSRAM_CE_N` (`R408`), `PSRAM_SCLK` (`R409`), `PSRAM_SI` (`R410`), 100 Ω each | SPI0 to the PSRAM: MISO, CS, SCK, MOSI |
-| `GP26` | `VDD` through `R323` 1 kΩ | ADC readback of `VDD` |
-| `GP27` | `IOVDD / 2` (`R324`, `R325`) | ADC readback of `IOVDD` |
-| `GP15`, `GP20` to `GP22`, `GP28` | `J303` | Spare |
-| `RUN` | `SW301` | Pico reset |
+| `GP0`, `GP1` | `UART_RX`, `UART_TX` through 1 kΩ | Chip UART |
+| `GP2` | `BUS_PICO`, 10 kΩ pull-up | High: the Pico owns the PSRAM and the chip-side buffers are off (TW-E02) |
+| `GP3` | `RST_REQ_N`, held low by `R19` | Reset request, the chip stays in reset until the firmware releases it |
+| `GP4`, `GP5` | `SDA`, `SCL` through `R32`, `R33` (not fitted) | I2C sniffer, the chip stays the only master (TW-E14) |
+| `GP6` to `GP9` | `gpio_in[0..3]` through 100 Ω | Override encoder and button |
+| `GP10` to `GP12` | `gpio_out[0..2]` through 100 Ω | Read or override band and preamplifier |
+| `GP13` | `gpio_out[3]` through 1 kΩ | Read |
+| `GP16` to `GP19` | PSRAM through 100 Ω | SPI0: MISO, CS, SCK, MOSI |
+| `GP20`, `GP21`, `GP22` | GPS header `J4` | UART1 TX, UART1 RX, pulse per second |
+| `GP26`, `GP27` | `VDD`, `IOVDD / 2` | ADC readback |
 
-Loading order: with `BUS_PICO` high the Pico writes the program into the PSRAM over SPI0 (150 µs after power-up at the earliest), checks `VDD` on `GP26`, sets `BUS_PICO` low and raises `RST_REQ_N`. The flip-flop then releases `rst_n` on the next rising clock edge.
+`J4` takes an optional 3.3 V GPS module with the pins `VCC GND TX RX PPS`, named as on the module.
+
+The board needs firmware on the Pico: without it the chip stays in reset and the PSRAM bus belongs to the Pico.
 
 ## Clock and reset
 
-- `X301` is a 56 MHz SiT8008 CMOS oscillator at 3.3 V (programmable family, any frequency to order). `R304` (0 Ω, fitted) selects it. For a generator, fit `R305` instead and drive the SMA `J301` with a 3.3 V CMOS square wave. `R303` (49.9 Ω, not fitted) terminates a generator that needs it.
-- The clock passes `R306` (33 Ω) to pin 1 and clocks the reset flip-flop `U301` (74AUP1G74 at 3.3 V, clock input high at 2.0 V or more). On 10 m the clock duty sets the I/Q balance (TW-E27): trim it with a generator on `J301`.
-- `U301` releases `rst_n` (through `R309`, 33 Ω) synchronous to the clock (TW-E25), clears it while `PG_IO` is low (TW-E31), and `SW302` (RESET) pulls its D input low.
-- Test points: `TP301` on `CLK` at the chip, `TP302` on `RST_N`.
+- `X1` is a 56 MHz TCXO (2.5 ppm) with a clipped sine output. `JP4` selects it (1-2) or the SMA `J1` (2-3), which takes 0.8 to 3.3 Vpp into 50 Ω.
+- `U6` turns the sine into a square wave. `RV2` shifts its duty cycle by about 10 % to both sides, which sets the I/Q balance on 10 m (TW-E27).
+- `U7` releases `rst_n` synchronous to the clock (TW-E25). `SW2` resets the chip, `SW1` the Pico.
 
 ## Memory
 
-The CPU fetches from `U401`, an APS6404L-3SQR 64 Mbit SPI PSRAM at 3.3 V.
-The chip's `si`, `sclk` and `sram_ce` drive even in reset and `sclk` runs at 28 MHz without pause (TW-E02), so they reach the PSRAM through the tri-state buffers `U403` (`si`), `U402` (`sclk`) and the inverting `U404` (`sram_ce` is active high, TW-E01), all enabled while `BUS_PICO` is low. `R401` keeps `CE#` high while nobody drives it, and `R405` keeps the inverter input low with the chip unpowered.
-The series resistors `R402` to `R404` and `R406` (33 Ω) sit at the chip pins, and `R407` pulls `so` up (TW-E29).
+The CPU fetches from `U8`, a 64 Mbit SPI PSRAM that is empty after power-up.
+The chip drives its bus pins even in reset (TW-E02), so they reach the PSRAM through the tri-state buffers `U9`, `U10` and the inverting `U11` (`sram_ce` is active high, TW-E01), enabled while `BUS_PICO` is low.
 
-## User I/O
+## Transmit path
+
+| Stage | Parts | Function |
+| --- | --- | --- |
+| RF outputs | `TP5` to `TP8`, `R1` to `R4` | One test point per chip output, 0 Ω links join them (TW-E03). Remove the links to measure one output alone. |
+| Path jumper | `JP5` | 3-4 = chip to preamplifier, 1-3 = chip to the SMA `J2`, 2-4 = `J2` to preamplifier |
+| Power trim | `RV1` | 1 kΩ load of the chip and output power |
+| Preamplifier | `U12` OPA2674I-14D | Both halves in series, 28 dB |
+| Band switch | `D8` to `D15`, `U5` | Two PIN diodes per filter, the band driver biases one filter with about 14 mA per diode |
+| Filters | `C1` to `C20`, `L1` to `L8` | One low-pass per band, C0G capacitors and wirewound coils |
+| Antenna | `J3`, `D6`, `TP4` | 50 Ω SMA with ESD protection |
+
+Control from the chip, with the Pico able to override it:
+
+| `gpio_out[2]` | `gpio_out[1:0]` | Function |
+| --- | --- | --- |
+| 1 | any | Preamplifier on. It stays off in reset and without USB. |
+| any | 0, 1, 2, 3 | 80, 40, 20, 10 m filter |
+
+| Band | Power from USB at 4.8 V | Power from 12 V at `J13` | Filter and diode loss | 2nd harmonic | 3rd harmonic |
+| --- | --- | --- | --- | --- | --- |
+| 80 m | 10.6 mW | 121 mW | 2.1 dB | 43 dB | 50 dB |
+| 40 m | 11.3 mW | 132 mW | 1.7 dB | 42 dB | 59 dB |
+| 20 m | 11.6 mW | 138 mW | 1.3 dB | 51 dB | 43 dB |
+| 10 m | 10.3 mW | 122 mW | 1.1 dB | 50 dB | 39 dB |
+
+The harmonic columns are the attenuation of the filter alone. The simulated harmonics at the antenna are at least 47 dB below the carrier on all bands.
+Connect an antenna or a 50 Ω load before switching the preamplifier on: at 12 V `U12` heats up by about 60 °C, and by about 100 °C with `J3` open.
+
+## User I/O and headers
 
 | Part | Function |
 | --- | --- |
-| `SW501` to `SW504` | Buttons on `gpio_in[0..3]`, 1 kΩ to `IOVDD` (`R513` to `R516`), 10 kΩ pull-downs (`R501` to `R504`, TW-E29) |
-| `D501` to `D504` | LEDs on `gpio_out[0..3]` through 1 kΩ (`R505` to `R508`) |
-| `J501` | I2C display module: 1 `GND`, 2 `+3V3`, 3 `SCL`, 4 `SDA`. The chip drives `SDA` high push-pull, so 100 Ω in series (`R509`, `R510`) and 4.7 kΩ pull-ups to `IOVDD` (`R511`, `R512`). Fast-mode slaves that never stretch the clock (TW-E14, TW-E15). |
-| `J302` | UART: 1 `tx` (chip output), 2 `rx` (chip input), 3 `GND`. The host sends 2 stop bits (TW-E07). |
-| `J303` | Spare Pico pins: 1 `+3V3`, 2 `GP15`, 3 `GP20`, 4 `GP21`, 5 `GP22`, 6 `GP28`, 7 `GND` |
+| `SW3`, `SW4` | Encoder on `gpio_in[0]`, `gpio_in[1]`, its push switch on `gpio_in[2]`, button on `gpio_in[3]`, cleaned by the Schmitt inverters `U13` |
+| `JP6`, `JP7` | Polarity of the encoder contacts, 1-2 as delivered. Measure the first encoder: its data sheet does not say whether the contacts are open or closed at rest. |
+| `D1` to `D4` | LEDs on `gpio_out[0..3]` |
+| `J5` | UART: 1 `tx` (chip output), 2 `rx` (chip input), 3 `GND`. The host sends 2 stop bits (TW-E07). |
+| `J6` | I2C display with 4 pins, `GND VCC SCL SDA` as delivered (TW-E14, TW-E15). For `VCC GND SCL SDA` cut 1-2 and bridge 2-3 on both `JP8` and `JP9` on the bottom side. |
+| `J7` | GPIO: `gpio_in[0..3]` on pins 1, 3, 5, 7 through 220 Ω, `gpio_out[0..3]` on pins 9, 11, 13, 15 through 100 Ω |
+| `J8` | Monitor I: `ds_I_p`, `ds_I_n`, `lo_I`, `lo_Ix` on pins 1, 3, 5, 7 |
+| `J9` | Monitor Q: `ds_Q_p`, `ds_Q_n`, `lo_Q`, `lo_Qx` on pins 1, 3, 5, 7 |
+| `J10` | External analog inputs `vinp_I`, `vinn_I`, `vinp_Q`, `vinn_Q` on pins 1, 3, 5, 7, 0 to 1.5 V, never driven with the chip unpowered (TW-E30) |
 
-`J502` (GPIO) and `J503` (monitor pads) have the signals on the odd pins and `GND` on every even pin:
+The even pins of `J7` to `J10` are `GND`.
+The monitor pads toggle at the LO rate whenever the chip sends (TW-E26). For on-air tests remove `R75` to `R82` at the chip, so that the lines to `J8` and `J9` are dead.
 
-| Pin | `J502` | `J503` |
-| --- | --- | --- |
-| 1 | `gpio_in[0]` | `lo_I` (pin 38) |
-| 3 | `gpio_in[1]` | `lo_Ix` (pin 37) |
-| 5 | `gpio_in[2]` | `lo_Q` (pin 23) |
-| 7 | `gpio_in[3]` | `lo_Qx` (pin 24) |
-| 9 | `gpio_out[0]` through 100 Ω | `ds_I_p` (pin 40) |
-| 11 | `gpio_out[1]` through 100 Ω | `ds_I_n` (pin 39) |
-| 13 | `gpio_out[2]` through 100 Ω | `ds_Q_p` (pin 21) |
-| 15 | `gpio_out[3]` through 100 Ω | `ds_Q_n` (pin 22) |
+## Fabrication and assembly
 
-The eight monitor pads drive 30 mA at the LO rate whenever the internal LO runs (TW-E26). Each reaches `J503` through 100 Ω at the chip (`R517` to `R524`) and has a 100 kΩ pull-down at the pin (`R525` to `R532`), because the reset value of `FREQ_STATUS` makes them inputs (TW-E04).
-
-## Analog inputs and RF debug output
-
-- `J601` brings out the four external analog inputs (1 `vinp_I`, 3 `vinn_I`, 5 `vinp_Q`, 7 `vinn_Q`, even pins `GND`). Each passes 1 kΩ (`R601` to `R604`) and is biased to `VCM` = 0.75 V through 100 kΩ (`R605` to `R608`, divider `R609`, `R610` from `VDD`). Keep them within 0 to 1.5 V and never drive them with the chip unpowered: their clamps go to `IOVDD` (TW-E30).
-- The four RF outputs (pins 29 to 32) are joined through the 0 Ω links `R611` to `R614` into `RF_SUM` (TW-E03, test point `TP601`). `C602` (100 nF) blocks their 0.75 V DC level (TW-E30), and `R615` (953 Ω) feeds the end-launch SMA `J602`. With a 50 Ω analyzer the outputs see 1003 Ω, and the analyzer reads 26.0 dB below the voltage at `RF_SUM`. Remove three links to measure one output alone.
-- There is no filter on this board: the switching mixer puts power at odd LO harmonics. Use `J602` only into an analyzer or through an external low-pass filter.
-
-## Assembly
-
-All passives are 0603 or larger and all ICs leaded or with a land toe (SOT-23, SSOP-8, SOIC-8, the QFN-48 with extended lands), so the board can be soldered by hand. Connectors, buttons and test points are through-hole.
-The QFN-48 exposed pad is soldered from the bottom through its 1.0 mm hole, or on a hot plate. The decoupling capacitors `C101` to `C110` sit on the bottom side under the chip, so solder the chip first.
-The Pico H sits on two 1x20 sockets (Sullins PPTC201LFBN-RC), so it can be replaced and its own pins stay free.
-
-## Markings
-
-- Layer marker below the spare Pico header: `TOP` (`F.Cu`) and `2` (`In1.Cu`) read from the top, `3` (`In2.Cu`) and `BOT` (`B.Cu`), mirrored, from the bottom, in rule areas that forbid only the pour.
-- Write-on field for the part number above the title.
-- Every connector, jumper, button and test point is named by function. The supply jumpers read `IOVDD I` and `VDD I`, their voltage headers `U`, and `TP601` (`RF_SUM`) reads `RF`.
-- JKU, ESD and WEEE logos on the bottom silkscreen, as board-only footprints (no symbol, not in the BOM or the position files).
-
-## Fabrication
-
-The board fits both JLCPCB and Aisler on one rule set, as the SPARX probe board: per rule the stricter value of the two.
-
-| Rule | Value |
+| Item | Value |
 | --- | --- |
-| Track and space | 0.125 mm (signals routed at 0.25 mm, supplies at 0.3 mm with 0.25 mm necks into the QFN-48 lands) |
-| Vias | 0.25 to 0.45 mm drill, 0.1 mm ring, 0.45 mm diameter or more (the board uses 0.3 mm in 0.6 mm, and 0.25 mm in 0.45 mm at the chip supply pins) |
-| Plated through holes | 0.3 mm ring |
-| Hole to hole | 0.45 mm, via to via 0.3 mm |
-| Hole to copper | 0.28 mm, via hole 0.25 mm |
-| Copper to edge | 0.5 mm (house rule), 0.3 mm at the two SMA launches |
-| Silkscreen text | 1.0 mm high, 0.15 mm stroke |
+| Board | 128 × 77 mm, 4 layers, 1.6 mm, ENIG, green |
+| Stackup | JLCPCB `JLC04161H-7628`, in the board file. No line needs a controlled impedance. |
+| Track and space | 0.125 mm or more, signals routed at 0.25 mm |
+| Vias | 0.3 mm hole in a 0.6 mm pad, 0.25 mm in 0.45 mm at the chip supply pins |
 
-The board file carries Aisler's 4-layer stackup: 1.6 mm, ENIG, 35 µm copper, `In1.Cu` and `In2.Cu` solid ground planes, signals on `F.Cu` and `B.Cu`. No line needs a controlled impedance: the fastest signal is the 56 MHz clock, and the RF output stays below 30 MHz.
+`bom.csv` says per part who places it:
+
+- `JLCPCB`: 235 SMD parts on the top side. One-sided placement is the cheaper of the two JLCPCB assembly types.
+- `by hand`: the chip, the TCXO, the preamplifier `U12`, the nine 100 nF on the bottom, and all connectors, switches and test points.
+- `not fitted`: `R8`, `R10` (straps of the older bond plan) and `R32`, `R33` (I2C sniffer).
+
+Solder the chip before the capacitors below it, since its exposed pad is soldered from the bottom through its 1.0 mm hole.
 
 ## Checks
-
-The project is ERC clean, the schematic and the board agree (DRC with `--schematic-parity`), and DRC reports no errors and no unconnected items. One warning class is left: 104 `track_angle`, the house 45° rule at the 48 T-junctions and 2 via joints the autorouter left, each reported at its tracks. No plain corner is below 45°.
-75 of 169 references are hidden on the silkscreen, where no free spot is next to the part, mostly among the 0603 parts around the chip. They stay on the fab layer.
 
 From the repo root:
 
@@ -178,14 +179,13 @@ From the repo root:
 mkdir -p build
 kicad-cli sch erc --severity-all --format json -o build/pcb_erc.json pcb/tinywhisper_dev_board.kicad_sch
 kicad-cli pcb drc --severity-all --schematic-parity --format json -o build/pcb_drc.json pcb/tinywhisper_dev_board.kicad_pcb
-kicad-cli pcb render --quality high --use-board-stackup-colors -o build/board.png pcb/tinywhisper_dev_board.kicad_pcb
 ```
+
+ERC reports nothing. DRC reports no error, no unconnected item and no difference to the schematic. Its warnings are 148 `track_angle` (the house 45° rule at the T-junctions of the autorouted signals) and 2 `lib_footprint_mismatch` (changed silkscreen of `J3` and `J13`).
 
 ## Open points
 
+- The bond diagram of the delivered parts (TW-D03), before the first part is soldered.
+- The QFN-48 land pattern against a real part: the package maker publishes no land pattern.
 - Pico firmware: PSRAM load, bus handover, `VDD` check, reset release, UART bridge, time for WSPR.
-- The bond diagram of the `SoC4219` lot (TW-D03), before the first part is soldered.
-- The QFN-48 land pattern against real parts: QP publishes no land pattern.
-- The orderable part number of `X301` for 56 MHz.
-- A review of the layout: everything outside the chip escapes and the ground fan-out is autorouted (Freerouting) and cleaned up to 45° corners by script.
-- The hidden references: decide which stay hidden, then move or shrink parts for the rest.
+- After the build: output power and harmonics per band, above all on 80 m, where the carrier lifetime of the PIN diodes matters most. If the harmonics are too high, BAR64-03W fits the same footprint.

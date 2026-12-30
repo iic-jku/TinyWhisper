@@ -52,5 +52,5 @@
     (condition "A.Type == 'Track' && A.NetClass == 'Power' && A.intersectsCourtyard('U1')")
     (constraint track_width (min 0.25mm)))
 (rule "board: SMA launch pads at the edge"
-    (condition "A.memberOfFootprint('J301') || A.memberOfFootprint('J602')")
+    (condition "A.memberOfFootprint('J1') || A.memberOfFootprint('J2') || A.memberOfFootprint('J3')")
     (constraint edge_clearance (min 0.3mm)))

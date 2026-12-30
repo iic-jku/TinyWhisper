@@ -24,7 +24,7 @@ When adding or reorganizing a macro, mirror the template layout and its per-macr
 | `software/` | C toolchain for the RISC-V core and the Python WSPR reference (`software/README.md`) |
 | `doc/` | Quarto documentation site |
 | `sky130/` | Legacy sky130 test chip, kept for reference and not maintained |
-| `pcb/` | KiCad 10 project of the dev board: SoC4219 in its QFN-48, Pico host, PSRAM, RF debug output (`pcb/README.md`) |
+| `pcb/` | KiCad 10 project of the dev board: SoC4219 in its QFN-48, Pico host, PSRAM, preamplifier and band filters for WSPR (`pcb/README.md`) |
 | `enclosure/`, `measurements/`, `publications/` | Enclosure, lab material, talks and articles |
 
 Inside a macro, folders exist only where the macro kind needs them:

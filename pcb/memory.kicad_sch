@@ -6,10 +6,10 @@
 	(paper "A3")
 	(title_block
 		(title "TinyWhisper dev board: PSRAM and bus buffers")
-		(date "2026-11-24")
-		(rev "0.1")
+		(date "2026-12-30")
+		(rev "0.2")
 		(company "Johannes Kepler University Linz")
-		(comment 1 "Bring-up board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
+		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
 		(comment 2 "Pin map: ihp130/packaging/config.yaml, errata: ihp130/doc/errata.md (TW-Exx)")
 		(comment 3 "SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
 		(comment 4 "SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1")
@@ -1237,7 +1237,7 @@
 		)
 		(uuid "196dd968-23eb-5710-b457-a978ab1b4620")
 	)
-	(text "R402 to R404 and R406 sit at the chip: sclk runs at 28 MHz without pause, 125 kHz from the 10 m WSPR frequency (TW-E02).\nLoading: BUS_PICO high, the Pico writes the program over SPI0, then sets BUS_PICO low and raises RST_REQ_N.\nThe PSRAM needs 150 us after power-up before its first command."
+	(text "R39 to R41 and R43 sit at the chip: sclk runs at 28 MHz without pause, 125 kHz from the 10 m WSPR frequency (TW-E02).\nLoading: BUS_PICO high, the Pico writes the program over SPI0, then sets BUS_PICO low and raises RST_REQ_N.\nThe PSRAM needs 150 us after power-up before its first command."
 		(exclude_from_sim no)
 		(at 17.78 180.34 0)
 		(effects
@@ -1246,7 +1246,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "fd757a9a-a792-517d-a7c8-1a44b750a590")
+		(uuid "89df7114-cc74-5df3-b37b-3034b06eac2c")
 	)
 	(text "Pico side of the PSRAM, so to the chip, SIO2 and SIO3"
 		(exclude_from_sim no)
@@ -2571,8 +2571,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2d3e3fed-7f92-511d-864f-30964a51bde1")
-		(property "Reference" "U401"
+		(uuid "f6e7426d-22c2-5f33-86ec-68763b4b55a7")
+		(property "Reference" "U8"
 			(at 213.36 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2649,34 +2649,45 @@
 				)
 			)
 		)
+		(property "LCSC" "C5333729"
+			(at 203.2 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "33cdc930-ae5c-5435-8be8-110c9846abd5")
+			(uuid "965cd1c4-0029-53e4-b0d3-b07d95f52420")
 		)
 		(pin "2"
-			(uuid "ee4be003-8c40-56fc-9301-64e279b6232d")
+			(uuid "ee096ce4-3e52-5c04-96b6-d41260448663")
 		)
 		(pin "3"
-			(uuid "d0f8ba80-a5b5-5f92-9b45-4b418b50a3f8")
+			(uuid "5236fdf2-189a-5e07-9c0f-7900a2a52be2")
 		)
 		(pin "4"
-			(uuid "072e1b69-1a1a-50ea-9059-f414b67484ef")
+			(uuid "3dc10f30-f574-5c3e-9c50-9bc56b1163fc")
 		)
 		(pin "5"
-			(uuid "1c0fdecf-10de-5af9-8ed0-ab98919f54dd")
+			(uuid "c28937a8-d3bb-5813-8ecd-ebb3fa7b6182")
 		)
 		(pin "6"
-			(uuid "55a7ccf8-bac8-54c8-99b0-b42ef5fe2c0c")
+			(uuid "b58c1303-50de-5e1e-b843-39aae1ba7791")
 		)
 		(pin "7"
-			(uuid "829ad790-058e-5a00-90e7-831bacff7147")
+			(uuid "a62c76df-edb9-5381-9849-245114f63027")
 		)
 		(pin "8"
-			(uuid "3a01e8fa-61d9-506a-89ab-e081b5b369d6")
+			(uuid "9debc99f-fd2b-53b5-807f-023c4897ddfb")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "U401")
+					(reference "U8")
 					(unit 1)
 				)
 			)
@@ -2692,8 +2703,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5fb9ec28-b6fb-5d58-84c7-654c2dda775d")
-		(property "Reference" "U404"
+		(uuid "2a1f8507-dbb9-53bc-a947-5c528f408a97")
+		(property "Reference" "U11"
 			(at 139.7 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2768,25 +2779,36 @@
 				)
 			)
 		)
+		(property "LCSC" "C7837"
+			(at 137.16 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "64fa44a9-2b10-589a-8bdc-43464f57a98a")
+			(uuid "f453bb9e-29dc-5b91-bdc7-f217a0235f11")
 		)
 		(pin "2"
-			(uuid "aea903d8-777e-5c0f-b80d-25286aa32a3b")
+			(uuid "732dbc56-1b45-59b2-94af-eca2c457dbd0")
 		)
 		(pin "3"
-			(uuid "d846e92d-1c06-5fa1-bfb9-47c06abb066b")
+			(uuid "314ed20c-da1d-53ef-9818-30e8141eb04b")
 		)
 		(pin "4"
-			(uuid "14cc369f-3468-5624-b07a-898472446cd9")
+			(uuid "5c566329-672d-544e-957c-aa660619e623")
 		)
 		(pin "5"
-			(uuid "83b038b0-42da-53af-a65a-673cc71a6792")
+			(uuid "ca3b19a0-64eb-5582-9e2e-dc6d89ef5c73")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "U404")
+					(reference "U11")
 					(unit 1)
 				)
 			)
@@ -2802,8 +2824,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dd205057-e203-5bbf-98cd-a938c8b400aa")
-		(property "Reference" "R404"
+		(uuid "18cc4056-18e5-5bcb-af4a-9d026f111712")
+		(property "Reference" "R41"
 			(at 110.49 55.88 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2856,7 +2878,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 110.49 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -2867,7 +2889,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 110.49 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 110.49 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -2879,15 +2912,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "60a563d7-72ad-54c1-bc1b-c33577fa7256")
+			(uuid "777c5043-9599-54d5-b212-0268d1fef192")
 		)
 		(pin "2"
-			(uuid "6e5f8c49-28fd-5d00-9e92-d4e3aafc97b5")
+			(uuid "9e248877-ddf6-557e-b610-75c49e2c20f8")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R404")
+					(reference "R41")
 					(unit 1)
 				)
 			)
@@ -2903,8 +2936,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ca8efe7f-464a-5e92-911d-9ea0e57942b3")
-		(property "Reference" "R405"
+		(uuid "9ee62c3b-61ed-5dd8-95dd-09523e06aeae")
+		(property "Reference" "R42"
 			(at 121.92 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2959,7 +2992,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 119.38 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -2970,7 +3003,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 119.38 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 119.38 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -2982,15 +3026,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "6feff22f-3e07-5a32-9690-44dfe5476b1e")
+			(uuid "dfd81f20-8d16-54fb-b8db-bcf496af8656")
 		)
 		(pin "2"
-			(uuid "348198be-5b42-5a06-b409-1caff070378b")
+			(uuid "999cc5a1-ad7f-570e-be09-f5bc219092e9")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R405")
+					(reference "R42")
 					(unit 1)
 				)
 			)
@@ -3006,8 +3050,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cc603e8b-68c6-5b37-8e0b-606316d6c2ba")
-		(property "Reference" "U402"
+		(uuid "4691d0c7-b363-5086-ba76-ddf296fc09e4")
+		(property "Reference" "U9"
 			(at 127 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3082,25 +3126,36 @@
 				)
 			)
 		)
+		(property "LCSC" "C23654"
+			(at 137.16 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "daeb0419-8c2b-5ce3-a749-35ee43bb7b41")
+			(uuid "319239c6-98ff-5da8-a1e2-ede0aae33886")
 		)
 		(pin "2"
-			(uuid "e38cd123-be5d-5961-bb4d-c97b0bec2c84")
+			(uuid "d1041190-7538-50ac-8d21-65b7f1e8aa8f")
 		)
 		(pin "3"
-			(uuid "f1ef2a7e-aa6b-5cfa-8ad7-7f56bbd509dd")
+			(uuid "2a2df145-19a1-58b0-86ce-9411c323a629")
 		)
 		(pin "4"
-			(uuid "b03069d2-2e6e-5bac-b171-b80054ff4d01")
+			(uuid "fabfdb77-4183-563d-87dd-55fd2e951f65")
 		)
 		(pin "5"
-			(uuid "fefe8271-63ce-583e-a2db-7d93bc7b7198")
+			(uuid "671238d2-2db3-5643-9150-e707b49f3ecf")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "U402")
+					(reference "U9")
 					(unit 1)
 				)
 			)
@@ -3116,8 +3171,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "48feb3e9-dca6-5d6b-9312-8cd19263be93")
-		(property "Reference" "R402"
+		(uuid "08dbb522-fa70-5b64-9d00-748cf5463e08")
+		(property "Reference" "R39"
 			(at 110.49 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3170,7 +3225,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 110.49 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -3181,7 +3236,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 110.49 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 110.49 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -3193,15 +3259,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "b98bd8ef-aacf-58d9-8f2f-1daccad943a8")
+			(uuid "4281d889-8ece-5881-8a37-41a1a2f63639")
 		)
 		(pin "2"
-			(uuid "1437631f-1883-5b14-9df7-e562345f01c2")
+			(uuid "94f1548f-38df-5b79-ae33-1af703fd732e")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R402")
+					(reference "R39")
 					(unit 1)
 				)
 			)
@@ -3217,8 +3283,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "63eb92b5-ef66-5438-af6a-87595b5cc555")
-		(property "Reference" "U403"
+		(uuid "cf681254-5015-5663-b57f-859daa610a3e")
+		(property "Reference" "U10"
 			(at 127 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3293,25 +3359,36 @@
 				)
 			)
 		)
+		(property "LCSC" "C23654"
+			(at 137.16 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "112debf5-14cb-57df-9ea1-30dc24e0616b")
+			(uuid "54f098c7-3843-53fb-8696-b29815aeaec5")
 		)
 		(pin "2"
-			(uuid "52a0ebcf-5d0b-5b90-b14d-1d2531e95dda")
+			(uuid "e2302621-6659-5d60-9369-a51c79c62b77")
 		)
 		(pin "3"
-			(uuid "b550733e-dffa-599a-90ce-e2649ac759c3")
+			(uuid "e13efaa6-081c-5e8a-b1f8-bb4324eb3d98")
 		)
 		(pin "4"
-			(uuid "794f023d-db33-5725-972b-1965fde3ae23")
+			(uuid "aa150050-0eb9-503a-985e-ef7dc3003828")
 		)
 		(pin "5"
-			(uuid "fd7b52d7-a75b-5dbd-ad6f-ae8d1596fd65")
+			(uuid "7f06fbea-e325-5e13-94ae-2f2553baa072")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "U403")
+					(reference "U10")
 					(unit 1)
 				)
 			)
@@ -3327,8 +3404,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c3909423-dfc1-58ae-bedc-cd0cab8d5e8d")
-		(property "Reference" "R403"
+		(uuid "8a51f6b2-faaa-5b24-b0cb-74bb28b7fb30")
+		(property "Reference" "R40"
 			(at 110.49 137.16 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3381,7 +3458,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 110.49 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -3392,7 +3469,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 110.49 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 110.49 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -3404,15 +3492,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "dfb65f30-c75f-5c44-9712-99d30a93ce82")
+			(uuid "c8b507c5-5392-53ad-b3d3-fdb517feb1fa")
 		)
 		(pin "2"
-			(uuid "73a3723e-387c-5c59-8a74-1185b1c3864a")
+			(uuid "209a1e35-c326-597e-ac6a-80cd3d93557c")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R403")
+					(reference "R40")
 					(unit 1)
 				)
 			)
@@ -3428,8 +3516,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bc6629c5-5e1e-5a97-a86b-3576dd1c0ce8")
-		(property "Reference" "R401"
+		(uuid "c9ddf726-95ba-5399-bcd6-7474e607f3ab")
+		(property "Reference" "R38"
 			(at 190.5 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3484,7 +3572,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 187.96 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -3495,7 +3583,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 187.96 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 187.96 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -3507,15 +3606,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "7c57a624-c6a9-5981-89ac-74819185153f")
+			(uuid "2ab6dbb5-a529-5893-adb7-842350201f74")
 		)
 		(pin "2"
-			(uuid "9c76df1a-96e0-5d8c-8496-2c5881c7be4f")
+			(uuid "aa27c024-175e-575d-8ab6-e818ba9e775f")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R401")
+					(reference "R38")
 					(unit 1)
 				)
 			)
@@ -3531,8 +3630,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cc525fde-46f1-5f13-8c32-39d4ba6d8f32")
-		(property "Reference" "C401"
+		(uuid "c54b4e96-d51c-5501-a41a-e8718b454743")
+		(property "Reference" "C56"
 			(at 236.22 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3587,7 +3686,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 233.68 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3598,7 +3697,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
+			(at 233.68 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 233.68 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3610,15 +3720,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "e1b2e99a-a57d-5b7d-8c5e-6a29f9f8dbc3")
+			(uuid "0b12bf24-03a1-5ba3-80b7-e3db4b02d2ae")
 		)
 		(pin "2"
-			(uuid "583e3fa0-b416-5c47-9f65-7a0528182d7b")
+			(uuid "d7837911-9598-5f17-99a2-51ef835499e8")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "C401")
+					(reference "C56")
 					(unit 1)
 				)
 			)
@@ -3634,8 +3744,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1f19c4a1-b885-51b9-a1dd-26d2b1923e3b")
-		(property "Reference" "C402"
+		(uuid "c0fb0778-8e79-5e03-8f08-e3c046dab4e8")
+		(property "Reference" "C57"
 			(at 246.38 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3690,7 +3800,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KO8NNNC"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 243.84 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3712,16 +3822,27 @@
 				)
 			)
 		)
+		(property "LCSC" "C15849"
+			(at 243.84 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "066e1203-3179-5743-9ba0-f9875fb31fa9")
+			(uuid "eb11c9ec-e092-5d93-81a9-ce2488431136")
 		)
 		(pin "2"
-			(uuid "cc6722e2-65fe-58b5-88a4-f49db58a1b32")
+			(uuid "eec7ff57-d64d-56e1-8f47-78bd8d415701")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "C402")
+					(reference "C57")
 					(unit 1)
 				)
 			)
@@ -3737,8 +3858,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3ecf147a-e3c9-5a75-ad33-f8a0f4ce13eb")
-		(property "Reference" "C403"
+		(uuid "1325f7d1-b63d-56d3-94d8-a3697db93d01")
+		(property "Reference" "C58"
 			(at 236.22 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3793,7 +3914,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 233.68 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -3804,7 +3925,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
+			(at 233.68 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 233.68 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -3816,15 +3948,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "fca7675e-b3c3-5659-aa28-a4b88048360d")
+			(uuid "6190ba95-0a60-5d6e-af0e-01616fe9334d")
 		)
 		(pin "2"
-			(uuid "f462bace-047e-59a3-95f9-42a6855db255")
+			(uuid "429d8fe7-b719-53fa-b39e-6de966204e2f")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "C403")
+					(reference "C58")
 					(unit 1)
 				)
 			)
@@ -3840,8 +3972,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "82b4292c-9278-5ade-a237-307f790af93b")
-		(property "Reference" "C404"
+		(uuid "76d786bb-7147-52f7-acc1-077b46043cc9")
+		(property "Reference" "C59"
 			(at 246.38 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3896,7 +4028,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 243.84 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -3907,7 +4039,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
+			(at 243.84 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 243.84 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -3919,15 +4062,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "476496ed-ea24-5f0e-9cb2-ff431417f389")
+			(uuid "3a9e5554-f9d4-5460-b4b7-4c8141b274fa")
 		)
 		(pin "2"
-			(uuid "3b8d3c15-be37-5abf-ab95-ec63e683a4fe")
+			(uuid "991c958e-1ad5-5f83-ba0b-eded6306279f")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "C404")
+					(reference "C59")
 					(unit 1)
 				)
 			)
@@ -3943,8 +4086,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "de1df7cb-74de-5503-8e69-6fc80ec3ee7c")
-		(property "Reference" "C405"
+		(uuid "c945b574-d44e-55bd-8f06-ed8a5b729d61")
+		(property "Reference" "C60"
 			(at 256.54 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3999,7 +4142,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B104KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 254 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -4010,7 +4153,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
+			(at 254 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 254 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -4022,15 +4176,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "1777d1a5-e053-564e-8b64-ccd645bcc04a")
+			(uuid "cc379b44-6391-56ff-912c-af880d1044bd")
 		)
 		(pin "2"
-			(uuid "fb8b0aab-a6ec-5da4-a980-bc9638e04470")
+			(uuid "0e5cef58-cd23-58b0-ab0d-14bb326c7076")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "C405")
+					(reference "C60")
 					(unit 1)
 				)
 			)
@@ -4046,8 +4200,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1648b07a-862a-55d3-a1b2-30f84002f643")
-		(property "Reference" "R408"
+		(uuid "81bf0415-02fe-5eed-892f-44dc0e528fa4")
+		(property "Reference" "R45"
 			(at 60.96 213.36 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4100,7 +4254,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100RL"
+		(property "MPN" "0603WAF1000T5E"
 			(at 60.96 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -4111,7 +4265,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 60.96 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
 			(at 60.96 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -4123,15 +4288,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "c69e9f38-fb74-5b57-87cd-4b4f816df9a2")
+			(uuid "55287ebe-2f72-5754-a1bf-d3b67fa19c17")
 		)
 		(pin "2"
-			(uuid "015f99f2-e849-5f1f-866c-845e697fa206")
+			(uuid "c071d748-31f5-5b57-a7a9-78a386f279d7")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R408")
+					(reference "R45")
 					(unit 1)
 				)
 			)
@@ -4147,8 +4312,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1586e0aa-8573-59f1-9ed9-bdf2c24cb646")
-		(property "Reference" "R409"
+		(uuid "97efa42a-c7c6-56b2-9225-c1bf29c46f54")
+		(property "Reference" "R46"
 			(at 60.96 220.98 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4201,7 +4366,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100RL"
+		(property "MPN" "0603WAF1000T5E"
 			(at 60.96 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -4212,7 +4377,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 60.96 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
 			(at 60.96 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -4224,15 +4400,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "f009a2f9-bab3-5ba3-a424-f916e6873242")
+			(uuid "5300cc0c-d335-5201-a18b-7af2a6aad030")
 		)
 		(pin "2"
-			(uuid "2d62381f-1cf5-5e09-a3e8-b768864095cc")
+			(uuid "604d8e38-f49d-5b23-a74f-408f6d49a10b")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R409")
+					(reference "R46")
 					(unit 1)
 				)
 			)
@@ -4248,8 +4424,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0fc7f6b4-eb35-55aa-addf-b3b2bb19f094")
-		(property "Reference" "R410"
+		(uuid "b7103130-f744-5f8b-adf1-dc047e0628d6")
+		(property "Reference" "R47"
 			(at 60.96 228.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4302,7 +4478,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100RL"
+		(property "MPN" "0603WAF1000T5E"
 			(at 60.96 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -4313,7 +4489,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 60.96 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
 			(at 60.96 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -4325,15 +4512,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "8577adf8-d44d-59af-a544-d22870f8a783")
+			(uuid "3ce253f6-3ae3-51f0-8d5c-df985ecdc23c")
 		)
 		(pin "2"
-			(uuid "92a36aaf-3faf-5e5f-be13-b2996321f6c5")
+			(uuid "f1ad4f13-8a96-533a-b8d8-ae1686e25e69")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R410")
+					(reference "R47")
 					(unit 1)
 				)
 			)
@@ -4349,8 +4536,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cb7a09d0-7148-5fd6-bfa4-5c8adec4ddbe")
-		(property "Reference" "R411"
+		(uuid "71e79903-04ac-57d1-ad91-6b28902183f0")
+		(property "Reference" "R48"
 			(at 60.96 236.22 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4403,7 +4590,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100RL"
+		(property "MPN" "0603WAF1000T5E"
 			(at 60.96 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -4414,7 +4601,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 60.96 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
 			(at 60.96 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -4426,15 +4624,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "90866131-53b0-52fa-83e5-f0a8408b7889")
+			(uuid "63ff2cc3-7f64-5bf2-9c7e-999157860bca")
 		)
 		(pin "2"
-			(uuid "80bb8d4a-b01c-5541-80ed-ec0defeee199")
+			(uuid "eae5b236-b2ae-5661-b66b-666a5a81af65")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R411")
+					(reference "R48")
 					(unit 1)
 				)
 			)
@@ -4450,8 +4648,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "59e867ee-aa0d-5c41-81ea-00d20381a86a")
-		(property "Reference" "R406"
+		(uuid "3d9f9e63-1d3b-5fa7-a596-1db5adb64a70")
+		(property "Reference" "R43"
 			(at 147.32 213.36 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4504,7 +4702,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 147.32 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -4515,7 +4713,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 147.32 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 147.32 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -4527,15 +4736,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "e1be25b0-e691-543b-a12b-107c48b91548")
+			(uuid "f337e5a4-b4f6-511b-b4bc-bd9abc74be86")
 		)
 		(pin "2"
-			(uuid "1ec33a51-b89d-50b4-8025-068f902e9f2d")
+			(uuid "260737a3-5205-5d4a-bf15-207f77ce358e")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R406")
+					(reference "R43")
 					(unit 1)
 				)
 			)
@@ -4551,8 +4760,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4abb61bc-3156-5510-884d-7b40cd481091")
-		(property "Reference" "R407"
+		(uuid "36d6f41c-27b7-5a09-ad50-1f444b9a6f63")
+		(property "Reference" "R44"
 			(at 172.72 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4607,7 +4816,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 170.18 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -4618,7 +4827,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 170.18 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 170.18 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -4630,15 +4850,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "62410d31-0157-51d9-982e-f4eabc49d604")
+			(uuid "6e78ec00-ead0-5e09-9f42-babc8f89091f")
 		)
 		(pin "2"
-			(uuid "e38920a7-0cab-5536-b785-f15388f6e696")
+			(uuid "66533037-b854-5b5a-be25-e3d4dc4c0804")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R407")
+					(reference "R44")
 					(unit 1)
 				)
 			)
@@ -4654,8 +4874,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a427544e-fd8f-57d4-aed0-6dec53d78e8b")
-		(property "Reference" "R412"
+		(uuid "e9d633e8-d23b-5a27-883e-be5db9deabac")
+		(property "Reference" "R49"
 			(at 193.04 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4710,7 +4930,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 190.5 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -4721,7 +4941,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 190.5 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 190.5 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -4733,15 +4964,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "f279d097-1be0-5176-bb6c-bd3190cafd86")
+			(uuid "07070b9a-49ae-5e64-98ac-e9ca69edf0ad")
 		)
 		(pin "2"
-			(uuid "568b421c-b501-5c81-9982-d57c36b9360b")
+			(uuid "e5dc0751-5a27-505e-a5ea-a85e1d84c175")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R412")
+					(reference "R49")
 					(unit 1)
 				)
 			)
@@ -4757,8 +4988,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "288b8096-1f77-57ae-aec4-8ad5105e0a33")
-		(property "Reference" "R413"
+		(uuid "2eeff719-a94e-5e8b-a34b-54feede07833")
+		(property "Reference" "R50"
 			(at 213.36 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4813,7 +5044,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 210.82 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -4824,7 +5055,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 210.82 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 210.82 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -4836,15 +5078,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "a71cbc0c-195d-5959-8040-7c6a8e9dbc4a")
+			(uuid "622a58b8-ce5c-5848-aa1d-801679c00872")
 		)
 		(pin "2"
-			(uuid "fa6c9e47-f299-5961-bb10-92c42b451d90")
+			(uuid "ca8fc022-ff14-5d56-938a-80f6edb77b15")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R413")
+					(reference "R50")
 					(unit 1)
 				)
 			)
@@ -4861,7 +5103,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "31a05bc3-128f-5a0d-b06d-546cefaf7ab6")
-		(property "Reference" "#PWR089"
+		(property "Reference" "#PWR099"
 			(at 203.2 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -4921,7 +5163,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR089")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -4938,7 +5180,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d9daf81f-8889-59b9-9283-71d365b15209")
-		(property "Reference" "#PWR090"
+		(property "Reference" "#PWR100"
 			(at 203.2 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -4998,7 +5240,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR090")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -5015,7 +5257,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "34836766-d3dc-5b60-a83c-8b70a7cd720b")
-		(property "Reference" "#PWR091"
+		(property "Reference" "#PWR101"
 			(at 132.08 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5075,7 +5317,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR091")
+					(reference "#PWR101")
 					(unit 1)
 				)
 			)
@@ -5092,7 +5334,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d93ac45e-88f0-5226-9ab0-f2c006d7c289")
-		(property "Reference" "#PWR092"
+		(property "Reference" "#PWR102"
 			(at 132.08 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -5152,7 +5394,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR092")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -5169,7 +5411,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0cc1bad3-3e41-51cd-bbcc-71f14036b156")
-		(property "Reference" "#PWR093"
+		(property "Reference" "#PWR103"
 			(at 119.38 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -5229,7 +5471,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR093")
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -5246,7 +5488,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2dc622e4-3a78-5e7e-9a05-3af934e0f204")
-		(property "Reference" "#PWR094"
+		(property "Reference" "#PWR104"
 			(at 132.08 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -5306,7 +5548,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR094")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -5323,7 +5565,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f583c8bd-3d38-5b85-acc0-df3b21c6cc16")
-		(property "Reference" "#PWR095"
+		(property "Reference" "#PWR105"
 			(at 132.08 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -5383,7 +5625,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR095")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -5400,7 +5642,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3f09deb-6d6b-51ff-a460-f0ff398539d1")
-		(property "Reference" "#PWR096"
+		(property "Reference" "#PWR106"
 			(at 132.08 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -5460,7 +5702,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR096")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
@@ -5477,7 +5719,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9b01baa7-6be2-5570-8ead-03849759ec5d")
-		(property "Reference" "#PWR097"
+		(property "Reference" "#PWR107"
 			(at 132.08 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -5537,7 +5779,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR097")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -5554,7 +5796,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6eae0a55-819e-5832-a693-f4fd2d7f5331")
-		(property "Reference" "#PWR098"
+		(property "Reference" "#PWR108"
 			(at 187.96 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -5614,7 +5856,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR098")
+					(reference "#PWR108")
 					(unit 1)
 				)
 			)
@@ -5631,7 +5873,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e682c862-2070-5eb6-8abb-1ee57b4a7259")
-		(property "Reference" "#PWR099"
+		(property "Reference" "#PWR109"
 			(at 233.68 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -5691,7 +5933,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR099")
+					(reference "#PWR109")
 					(unit 1)
 				)
 			)
@@ -5708,7 +5950,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6eb97c46-e766-584f-8f62-77809af049b4")
-		(property "Reference" "#PWR100"
+		(property "Reference" "#PWR110"
 			(at 233.68 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -5769,7 +6011,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR100")
+					(reference "#PWR110")
 					(unit 1)
 				)
 			)
@@ -5786,7 +6028,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "77f9de6a-19b4-5833-b87b-9b648ec5c137")
-		(property "Reference" "#PWR101"
+		(property "Reference" "#PWR111"
 			(at 243.84 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -5846,7 +6088,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR101")
+					(reference "#PWR111")
 					(unit 1)
 				)
 			)
@@ -5863,7 +6105,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bfb4b402-8ae9-5c6e-adab-7c4f061a63dc")
-		(property "Reference" "#PWR102"
+		(property "Reference" "#PWR112"
 			(at 243.84 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -5924,7 +6166,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR102")
+					(reference "#PWR112")
 					(unit 1)
 				)
 			)
@@ -5941,7 +6183,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "092b5a09-d99a-5154-a601-b8c070dd65b5")
-		(property "Reference" "#PWR103"
+		(property "Reference" "#PWR113"
 			(at 233.68 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6001,7 +6243,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR103")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -6018,7 +6260,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e98ba910-9944-5fbb-aa45-2907fd85afc4")
-		(property "Reference" "#PWR104"
+		(property "Reference" "#PWR114"
 			(at 233.68 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6079,7 +6321,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR104")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -6096,7 +6338,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e479791e-a579-51d3-b8df-d0dbc1d35855")
-		(property "Reference" "#PWR105"
+		(property "Reference" "#PWR115"
 			(at 243.84 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6156,7 +6398,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR105")
+					(reference "#PWR115")
 					(unit 1)
 				)
 			)
@@ -6173,7 +6415,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f1353845-91cb-50b9-8477-f56effd0faee")
-		(property "Reference" "#PWR106"
+		(property "Reference" "#PWR116"
 			(at 243.84 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6234,7 +6476,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR106")
+					(reference "#PWR116")
 					(unit 1)
 				)
 			)
@@ -6251,7 +6493,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "98d0e13d-b3c9-5c82-bf03-18bd3d92ba4c")
-		(property "Reference" "#PWR107"
+		(property "Reference" "#PWR117"
 			(at 254 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6311,7 +6553,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR107")
+					(reference "#PWR117")
 					(unit 1)
 				)
 			)
@@ -6328,7 +6570,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0523a35f-640b-5ac6-a94c-a1336d214775")
-		(property "Reference" "#PWR108"
+		(property "Reference" "#PWR118"
 			(at 254 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6389,7 +6631,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR108")
+					(reference "#PWR118")
 					(unit 1)
 				)
 			)
@@ -6406,7 +6648,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a663dedb-09e1-5cad-a549-57f781db4fde")
-		(property "Reference" "#PWR109"
+		(property "Reference" "#PWR119"
 			(at 170.18 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -6466,7 +6708,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR109")
+					(reference "#PWR119")
 					(unit 1)
 				)
 			)
@@ -6483,7 +6725,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "18356e7d-c5c3-55ef-8d25-6dd775a909ea")
-		(property "Reference" "#PWR110"
+		(property "Reference" "#PWR120"
 			(at 190.5 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -6543,7 +6785,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR110")
+					(reference "#PWR120")
 					(unit 1)
 				)
 			)
@@ -6560,7 +6802,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6d02779c-b996-5d37-9a1f-ed99d0b68b8a")
-		(property "Reference" "#PWR111"
+		(property "Reference" "#PWR121"
 			(at 210.82 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -6620,7 +6862,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR111")
+					(reference "#PWR121")
 					(unit 1)
 				)
 			)
