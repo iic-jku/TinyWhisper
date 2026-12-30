@@ -145,7 +145,7 @@ FLOW_FINAL_DIR  		:= flow/final
 # LibreLane loads the chip finishing steps ChipFinish.Logo and ChipFinish.Fill as a plugin from PYTHONPATH
 LIBRELANE = PYTHONPATH="$(MAKEFILE_DIR)/$(LIBRELANE_DIR)/plugins$${PYTHONPATH:+:$$PYTHONPATH}" librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk
 
-# Pad and macro Verilog views the lint needs beside rtl/
+# Pad and macro Verilog views the lint and render-rtl need beside rtl/
 PAD_VERILOG     		:= $(PDK_ROOT)/$(PDK)/libs.ref/sg13g2_io/verilog/sg13g2_io.v
 LINT_VERILOG_FILES		:= $(SRC_DIR)/tinywhisper_top.sv $(SRC_DIR)/tinywhisper_core.sv \
 	$(MACROS_DIR)/riscv/final/vh/riscv_top.vh $(MACROS_DIR)/iqmod/final/vh/iqmod_top.vh \
@@ -406,12 +406,21 @@ copy-render: ## Copy chip render from the last LibreLane run (no logo & fillers)
 # ================================================================================================
 
 
-# Render Target
+# Render Targets
 render-gds: ## Render images from the final GDS (with logo and filler) using sak-render.py
 	mkdir -p $(RENDER_IMG_DIR)/
 	sak-render.py -t ihp-sg13g2 -w 2048 -s 4 -o $(RENDER_IMG_DIR)/$(TOP) $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
 	sak-render.py -t ihp-sg13g2 -w 2048 -s 4 -b black -l tm2,tv2,TopMetal2.filler,passiv -o $(RENDER_IMG_DIR)/$(TOP)_black_TM2 $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
 .PHONY: render-gds
+
+render-rtl: RENDER_RTL_FILES = $(filter $(SRC_DIR)/$(TOP).sv $(SRC_DIR)/$(CELL).sv,$(LINT_VERILOG_FILES))
+render-rtl: ## Draw the RTL of CELL cell (tinywhisper_top or tinywhisper_core) as a schematic in render/img/<CELL>_rtl.svg using sak-net2svg.py (usage: make render-rtl [CELL=<cellname>])
+	mkdir -p $(RENDER_IMG_DIR)/ $(XSCHEM_TB_DIR)/simulations
+# sak-net2svg.py reads one HDL file, and `celldefine makes a source a box with its plain cell name
+	printf '%s\n' $(patsubst %,'`include "%"',$(abspath $(RENDER_RTL_FILES))) $(patsubst %,'`celldefine' '`include "%"',$(abspath $(filter-out $(RENDER_RTL_FILES),$(LINT_VERILOG_FILES)) $(PAD_VERILOG))) > $(XSCHEM_TB_DIR)/simulations/$(CELL)_rtl.sv
+# tinywhisper_core has parameters without defaults, so it is taken out of tinywhisper_top, where Yosys names it after its instance
+	sak-net2svg.py $(XSCHEM_TB_DIR)/simulations/$(CELL)_rtl.sv $(RENDER_IMG_DIR)/$(CELL)_rtl.svg $(TOP) $(if $(filter-out $(TOP),$(CELL)),-- --top '$(CELL)$$$(TOP).i_$(CELL)')
+.PHONY: render-rtl
 # ================================================================================================
 
 
@@ -745,6 +754,7 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(MACROS_DIR)/iqmod klayout-verify CELL=iqmod_top EXT_MODE=2
 	$(MAKE) -C $(MACROS_DIR)/iqmod magic-verify CELL=iqmod_top
 	$(MAKE) -C $(MACROS_DIR)/iqmod build-top
+	$(MAKE) -C $(MACROS_DIR)/iqmod render-netlist
 # 	Via redundancy of the iqmod_top layout. Its current density check fails, so it stays out until the layout is fixed
 # 	(#57), and with it the current view, a transient of about 30 min whose numbers the budgets take.
 	$(MAKE) -C $(MACROS_DIR)/iqmod check-via-redundancy
@@ -754,6 +764,8 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(MACROS_DIR)/riscv lint-verilog-all
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/riscv sim-rtl-verilog)
 	$(MAKE) -C $(MACROS_DIR)/riscv sim-rtl-cocotb
+# 	The schematic of the RTL, so that a broken sak-net2svg.py fails the regression.
+	$(MAKE) -C $(MACROS_DIR)/riscv render-rtl
 #	$(MAKE) -C $(MACROS_DIR)/riscv build-fpga
 # 	librelane-magicdrc: full RTL-to-GDS. KLayout DRC skipped for runtime.
 	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) -C $(MACROS_DIR)/riscv librelane-magicdrc)
@@ -779,6 +791,8 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) build-rfpad
 	$(MAKE) -C $(IP_DIR)/sg13g2_ip__jku all
 	$(MAKE) lint-verilog
+	$(MAKE) render-rtl
+	$(MAKE) render-rtl CELL=tinywhisper_core
 # 	librelane-nodrc: full RTL-to-GDS. DRC is skipped for runtime.
 	$(MAKE) librelane-nodrc
 # 	Both GDS of the run into layout/, over the committed ones.

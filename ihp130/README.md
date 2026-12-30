@@ -171,9 +171,11 @@
 ├─ 📁 render/
 │  ├─ 📁 blender/
 │  └─ 📁 img/
+│     ├─ tinywhisper_core_rtl.svg
 │     ├─ tinywhisper_top_black.png
 │     ├─ tinywhisper_top_black_TM2.png
 │     ├─ tinywhisper_top_librelane.png
+│     ├─ tinywhisper_top_rtl.svg
 │     └─ tinywhisper_top_white.png
 ├─ 📁 rtl/
 │  ├─ tinywhisper_core.sv
@@ -622,6 +624,24 @@ Three images are written to the `render/img/` folder:
 All three images are 2048 px wide and rendered with 4x oversampling. `sak-render.py` reads the layer colours from the PDK's own KLayout layer properties and crops to the drawn geometry, so the images have no border margin.
 
 This only works if the latest run completed without errors. This command is also available for the digital macros.
+
+
+### Draw the Chip RTL
+
+Draws the RTL of the chip as a schematic with `sak-net2svg.py` from the [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) and saves it as `render/img/<CELL>_rtl.svg`, which opens in a browser:
+
+```sh
+make render-rtl                         # tinywhisper_top, with the pads, the logos and the core as boxes
+make render-rtl CELL=tinywhisper_core   # the core, with the two macros as boxes
+```
+
+<p align="center">
+  <a href="render/img/tinywhisper_core_rtl.svg">
+    <img src="render/img/tinywhisper_core_rtl.svg" alt="Schematic of the tinywhisper_core RTL: the riscv and the iqmod macro as boxes, wired to the ports that lead to the pads" width=100%>
+  </a>
+</p>
+
+The drawings leave out the power pins and every pin without a connection, and put an `inout` pin on the right like an output, or on the left when it is tied to a constant. They read the files of `lint-verilog`, so the stubs of the macros and logos have to exist. They check nothing, so they are not part of `make all`. Run the target again after a change of `rtl/tinywhisper_top.sv`, `rtl/tinywhisper_core.sv` or the ports of a macro. The script gives its better layout at most 15 s, so a busy machine can place the same RTL in another way. The `riscv` macro has the same target for its own RTL, see [macros/riscv/README.md](macros/riscv/README.md).
 
 
 ### Build Bondpad
@@ -1217,6 +1237,7 @@ The following tools and flows are checked by both variants:
 | Magic LEF export + LIB + Verilog stub + `sak-render.py` render | iqmod `build-top` |
 | Verilator lint | riscv `lint-verilog-all`, chip `lint-verilog` |
 | cocotb (RTL, Icarus as simulator) | riscv `sim-rtl-cocotb` |
+| netlistsvg (`sak-net2svg.py`) | iqmod `render-netlist`, riscv `render-rtl`, chip `render-rtl` of `tinywhisper_top` and `tinywhisper_core` |
 | LibreLane (OpenROAD / Yosys / KLayout streamout / Netgen LVS) | chip `librelane-nodrc` |
 | `sak-gds-xor.py` (each macro and IP block in the chip GDS against its own GDS) | chip `check-macro-xor` on the `tinywhisper_top_logo_fill.gds.gz` of the run, after `copy-gds` |
 | `sak-via-redundancy.py` | iqmod, riscv and chip `check-via-redundancy` |
@@ -1244,7 +1265,7 @@ The FPGA flow (Yosys + nextpnr-ice40 + icepack, riscv `build-fpga`) is not part 
 - `flow/librelane/runs/` and `flow/final/` (LibreLane run directories and the saved views), and in `flow/eqy/` the `work/` folder and the links of `lec`
 - `layout/` (`tinywhisper_top.gds.gz` and `tinywhisper_top_logo_fill.gds.gz`)
 - `netlist/` (schematic, layout, PEX, PnL, NL and SPICE netlists, SPEF and SDC)
-- `render/img/` (the chip renders)
+- `render/img/` (the chip renders and the drawings of the RTL)
 - `verification/drc/`, `verification/lvs/` (the top-level LVS run folders), `verification/via_redundancy/`, `verification/current_density/`, `verification/xor/` and `verification/reports/`
 - `schematic/xschem/simulations/`, `testbenches/xschem/simulations/` and the `plot_simulations/` outputs (`data/`, `figures/`, `__pycache__/`)
 - `testbenches/cocotb/sim_build/` and the `__pycache__` folders under `scripts/`, `packaging/scripts/`, `testbenches/cocotb/` and `flow/librelane/plugins/`
@@ -1262,6 +1283,12 @@ make clean-all    # chip top-level, IPs and macros
 ```sh
 make clean-all
 make all
+# the drawings of the RTL and of the netlists are not part of make all
+make render-rtl
+make render-rtl CELL=tinywhisper_core
+make -C macros/riscv render-rtl
+make -C macros/iqmod render-netlist
+make -C macros/iqmod render-netlist CELL=iqmod_mfb_lpf
 ```
 
 > [!WARNING]

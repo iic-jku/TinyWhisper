@@ -11,7 +11,7 @@ When adding or reorganizing a macro, mirror the template layout and its per-macr
 
 - Run every flow inside the IIC-OSIC-TOOLS container (https://github.com/iic-jku/IIC-OSIC-TOOLS), tag `2026.12` or later (`README.md`), whose SAK scripts `check-via-redundancy` and `check-current-density` need. CI uses `hpretl/iic-osic-tools:latest`.
 - The PDK is `ihp-sg13g2`. `.designinit` exports `PDK` and the related variables, and `sak-pdk ihp-sg13g2` switches a running shell.
-- The chip, macro and IP Makefiles check `$PDK` when they are parsed: every target except `help`, the clean targets and `run-summary` aborts if it is not `ihp-sg13g2`. Fix the PDK instead of passing `REQUIRED_PDK=`. A new target that does not read the PDK goes into `PDK_FREE_GOALS`, every other target inherits the guard.
+- The chip, macro and IP Makefiles check `$PDK` when they are parsed: every target except `help`, the clean targets, `run-summary` and `render-rtl` of riscv aborts if it is not `ihp-sg13g2`. Fix the PDK instead of passing `REQUIRED_PDK=`. A new target that does not read the PDK goes into `PDK_FREE_GOALS`, every other target inherits the guard.
 - After cloning, run `make init-submodules` in `ihp130/`. It fetches `ihp130/flow/artistic` (ArtistIC) and the two submodules under `software/c_toolchain/`.
 
 ## Repository layout
@@ -55,6 +55,8 @@ Run from `ihp130/`. These are the narrow targets for checking a change. The risc
 ```sh
 make help                                           # targets of the chip Makefile
 make lint-verilog                                   # Verilator lint of the chip RTL against the IO cells and the macro stubs
+make render-rtl CELL=<cell>                         # schematic of the chip RTL (tinywhisper_top or tinywhisper_core) in render/img/, not part of make all
+make -C macros/iqmod render-netlist CELL=<cell>     # drawing of the schematic netlist in render/img/, not part of make all
 make sim-rtl-cocotb                                 # chip RTL simulation (cocotb, Icarus)
 make sim-gl-cocotb                                  # chip gate-level simulation
 make sim-gl-power-cocotb                            # OpenSTA power of the chip from the gate-level cocotb waveform
