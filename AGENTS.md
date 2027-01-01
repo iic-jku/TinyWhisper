@@ -73,6 +73,7 @@ make check-macro-xor                                # XOR of each macro and IP b
 make klayout-lvs CELL=tinywhisper_top_logo_fill     # top-level KLayout LVS of the delivery GDS, up to an hour
 make magic-lvs CELL=tinywhisper_top_logo_fill       # the same with Magic + Netgen, about 35 min
 make regression                                     # tool/flow smoke test, reuses the committed riscv views, overwrites the committed chip GDS and netlists
+make regression-chip                                # only its chip part, with the committed macros (regression-macros is the other part)
 ```
 
 ## CI

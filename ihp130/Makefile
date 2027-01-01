@@ -734,7 +734,17 @@ release: ## Copy the gds, netlist files and chip renders to the release folder a
 # Override with: make regression FULL_REGRESSION=1
 FULL_REGRESSION ?= 0
 
-regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression [FULL_REGRESSION=1])
+# Number of checks of the built chip that regression-chip runs at the same time. Each LVS run needs several GB.
+# Override with: make regression-chip REGRESSION_JOBS=<n>
+REGRESSION_JOBS ?= 1
+
+# The parts of the regression, which a CI can run on separate machines. Each part works on a fresh clone.
+regression: ## Regression test target for IIC-OSIC-TOOLS, all parts one after the other (usage: make regression [FULL_REGRESSION=1] [REGRESSION_JOBS=<n>])
+	$(MAKE) regression-macros
+	$(MAKE) regression-chip
+.PHONY: regression
+
+regression-macros: ## Part of the regression: the iqmod and the riscv macro (usage: make regression-macros [FULL_REGRESSION=1])
 # 	Script tests: a text I/O without encoding="utf-8" fails, as it breaks on a cp1252 Windows locale.
 	python3 $(SCRIPTS_DIR)/test_gen_dashboard.py
 # 	Analog macro: iqmod (Xschem + CACE + DRC/LVS/PEX + build-top)
@@ -771,7 +781,10 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) -C $(MACROS_DIR)/riscv check-via-redundancy
 	$(MAKE) -C $(MACROS_DIR)/riscv current-view
 	$(MAKE) -C $(MACROS_DIR)/riscv check-current-density
-# 	Top-level assembly
+.PHONY: regression-macros
+
+# Run on its own, this part takes the committed views of the macros. In regression, it takes the ones built before.
+regression-chip: ## Part of the regression: build the chip and check it (usage: make regression-chip [FULL_REGRESSION=1] [REGRESSION_JOBS=<n>])
 	$(MAKE) init-submodules
 	$(MAKE) build-bondpad
 # 	Magic DRC of a cell it passes, so that a broken Magic fails the regression.
@@ -783,18 +796,12 @@ regression: ## Regression test target for IIC-OSIC-TOOLS (usage: make regression
 	$(MAKE) librelane-nodrc
 # 	Both GDS of the run into layout/, over the committed ones.
 	$(MAKE) copy-gds
-	$(MAKE) check-macro-xor
-# 	Via redundancy and current density of that chip GDS, the latter from the view of riscv and the leaf-cell
-# 	currents of iqmod in the budget.
-	$(MAKE) check-via-redundancy
-# 	The chip fails the current density check, so it stays out until its layout is fixed (#57).
-#	$(MAKE) check-current-density
-# 	Top-level LVS of the chip this run built, against the netlists of the same run. Both engines on the delivery GDS, as in make all, take about an hour on a compute server, so the default regression runs KLayout on $(TOP) only.
 	$(MAKE) copy-netlist
-	$(MAKE) lec
-	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) klayout-lvs CELL=$(TOP)_logo_fill,$(MAKE) klayout-lvs)
-	$(if $(filter 1,$(FULL_REGRESSION)),$(MAKE) magic-lvs CELL=$(TOP)_logo_fill)
-.PHONY: regression
+# 	The checks read only the GDS and the netlists of the chip this run built, so they can run at the same time. The longest ones come first.
+# 	Both LVS engines on the delivery GDS, as in make all, take about an hour on a compute server, so the default regression runs KLayout on $(TOP) only.
+# 	The chip fails check-current-density, so it stays out until its layout is fixed (#57).
+	$(MAKE) -j$(REGRESSION_JOBS) $(if $(filter 1,$(FULL_REGRESSION)),CELL=$(TOP)_logo_fill magic-lvs,CELL=$(TOP)) klayout-lvs check-via-redundancy check-macro-xor lec
+.PHONY: regression-chip
 
 regression-full: ## Full regression test target for CI (usage: make regression-full)
 	$(MAKE) regression FULL_REGRESSION=1
