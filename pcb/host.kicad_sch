@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "TinyWhisper dev board: Pico, clock, reset, UART, links")
-		(date "2027-01-01")
+		(date "2026-12")
 		(rev "0.2")
 		(company "Johannes Kepler University Linz")
 		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
@@ -3741,7 +3741,7 @@
 		)
 		(uuid "364df3fe-ec86-5f98-99dc-ffa148bd37b3")
 	)
-	(text "GP0/GP1 UART to the chip, GP2 BUS_PICO, GP3 RST_REQ_N, GP6-9 gpio_in, GP10-13 gpio_out,\nGP16-19 SPI0 to the PSRAM, GP20-22 GPS, GP26 VDD, GP27 IOVDD / 2, GP4/5 I2C (links not fitted)."
+	(text "GP0/GP1 UART to the chip, GP2 BUS_PICO, GP3 RST_REQ_N, GP6-9 gpio_in, GP10-13 gpio_out,\nGP16-19 SPI0 to the PSRAM, GP20-22 GPS, GP26 VDD, GP27 IOVDD / 2, GP28 output stage, GP4/5 I2C."
 		(exclude_from_sim no)
 		(at 17.78 143.51 0)
 		(effects
@@ -3935,10 +3935,6 @@
 	(no_connect
 		(at 45.72 121.92)
 		(uuid "987a5529-5d4b-5ba2-89cf-168c4c4d7cb8")
-	)
-	(no_connect
-		(at 91.44 116.84)
-		(uuid "9a4ab5d5-f3b0-537e-8c78-9fcea1e6d40f")
 	)
 	(no_connect
 		(at 91.44 106.68)
@@ -4227,6 +4223,17 @@
 			(type default)
 		)
 		(uuid "542058bd-e34c-53ae-9071-3d718c10ddbf")
+	)
+	(wire
+		(pts
+			(xy 91.44 116.84)
+			(xy 104.14 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25154133-5fd4-51c7-8628-d5bbc41241b6")
 	)
 	(wire
 		(pts
@@ -5440,6 +5447,28 @@
 	)
 	(wire
 		(pts
+			(xy 259.08 236.22)
+			(xy 271.78 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f54720b-0cf8-5224-9f55-c66120b2fef7")
+	)
+	(wire
+		(pts
+			(xy 271.78 243.84)
+			(xy 271.78 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55ab1dbd-751c-5030-b4c7-b4b437f9db70")
+	)
+	(wire
+		(pts
 			(xy 320.04 137.16)
 			(xy 332.74 137.16)
 		)
@@ -5858,6 +5887,30 @@
 			(justify left bottom)
 		)
 		(uuid "2aeb8ee0-7e15-504c-87f3-c923df9a1949")
+	)
+	(global_label "PA_SENSE"
+		(shape bidirectional)
+		(at 104.14 116.84 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "803f394d-c7c5-5404-aa4c-8df9a4b3a7f8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 104.14 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "VBUS"
 		(shape bidirectional)
@@ -6590,6 +6643,30 @@
 			(justify left bottom)
 		)
 		(uuid "1f6b4474-348f-549a-9721-5f946cfbfb00")
+	)
+	(global_label "PA_SENSE"
+		(shape bidirectional)
+		(at 259.08 236.22 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f492abf5-7383-5954-b89c-a86c6ff7a961")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 259.08 236.22 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(global_label "BUS_PICO"
 		(shape bidirectional)
@@ -11785,6 +11862,120 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 271.78 240.03 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8fb50098-5971-5a54-b6b6-839a64ea5c71")
+		(property "Reference" "C83"
+			(at 274.32 238.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 274.32 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 271.78 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "at GP28: current reading of the output stage"
+			(at 271.78 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 271.78 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 271.78 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 271.78 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b35d950-6be8-5a2e-a80f-cda4d4e22e4e")
+		)
+		(pin "2"
+			(uuid "0e8bd226-3720-52ad-b85e-99e7b82e1649")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/ba27ea5f-47e4-55d3-b82d-6a338cf54d14"
+					(reference "C83")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 320.04 133.35 0)
 		(unit 1)
@@ -14529,6 +14720,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 271.78 246.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b5533130-c1d7-5859-b146-f3d852250eca")
+		(property "Reference" "#PWR096"
+			(at 271.78 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 271.78 250.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 271.78 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 271.78 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5f996c91-b57c-5c68-9de5-fd097c8730a3")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/ba27ea5f-47e4-55d3-b82d-6a338cf54d14"
+					(reference "#PWR096")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 320.04 127 0)
 		(unit 1)
@@ -14539,7 +14807,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e57f8b04-0a06-5336-92b1-fe08e7de0fbc")
-		(property "Reference" "#PWR096"
+		(property "Reference" "#PWR097"
 			(at 320.04 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -14599,7 +14867,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/ba27ea5f-47e4-55d3-b82d-6a338cf54d14"
-					(reference "#PWR096")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -14616,7 +14884,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "26cfc1be-7a53-5930-9723-87481d8721a8")
-		(property "Reference" "#PWR097"
+		(property "Reference" "#PWR098"
 			(at 379.73 134.62 90)
 			(hide yes)
 			(show_name no)
@@ -14677,7 +14945,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/ba27ea5f-47e4-55d3-b82d-6a338cf54d14"
-					(reference "#PWR097")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -14694,7 +14962,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e57ac045-21ac-592b-b710-cb88f500fce0")
-		(property "Reference" "#PWR098"
+		(property "Reference" "#PWR099"
 			(at 361.95 137.16 90)
 			(hide yes)
 			(show_name no)
@@ -14755,7 +15023,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/ba27ea5f-47e4-55d3-b82d-6a338cf54d14"
-					(reference "#PWR098")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)

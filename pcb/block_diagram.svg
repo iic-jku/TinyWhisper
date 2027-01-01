@@ -44,8 +44,8 @@
 <text x="355.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">12 to 13.8 V, 14 V max</text>
 <polyline points="440,153 490,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <rect x="490" y="128" width="170" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
-<text x="575.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">D7</text>
-<text x="575.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">against wrong polarity</text>
+<text x="575.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">F1, D7</text>
+<text x="575.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">1 A fuse, polarity</text>
 <polyline points="660,153 720,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <rect x="720" y="124" width="150" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="795.0" y="140.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">JP3</text>
@@ -53,7 +53,7 @@
 <text x="795.0" y="174.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">and current</text>
 <polyline points="870,153 1160,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <text x="880" y="145" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">to the output stage and the idle PIN diodes</text>
-<text x="880" y="171" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">about 0.18 A at 1 W, only while sending</text>
+<text x="880" y="171" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">about 0.16 A at 1 W, only while sending</text>
 <polyline points="228,77 228,202 795,202 795,182" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <text x="500" y="197" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">+5 V from USB</text>
 <rect x="24" y="246" width="202" height="330" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>

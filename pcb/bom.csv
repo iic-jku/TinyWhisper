@@ -14,10 +14,11 @@ C11,1,39p,CC0603JRNPO9BN390,Yageo,C107049,C_0603_1608Metric_Pad1.08x0.95mm_HandS
 C12,1,68p,CL10C680JB8NNNC,Samsung,C28262,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"20 m filter, C0G 5 %"
 C14,1,16p,0603CG160J500NT,Fenghua,C1646,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"20 m filter, C0G 5 %"
 C15,1,100p,CL10C101JB8NNNC,Samsung,C14858,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"20 m filter, C0G 5 %"
-"C16, C20",2,43p,CC0603JRNPO9BN430,Yageo,C282069,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"10 m filter, C0G 5 %"
+C16,1,43p,GRM1885C1H430JA01D,Murata,,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,no,not fitted,not fitted: the capacitance of Q4 and Q5 takes its place
 C17,1,36p,CC0603JRNPO9BN360,Yageo,C134070,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"10 m filter, C0G 5 %"
 C19,1,10p,CL10C100JB8NNNC,Samsung,C1634,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"10 m filter, C0G 5 %"
-"C21, C22, C25 to C28, C30, C40, C44, C48, C49, C52 to C56, C58 to C60, C63 to C65, C69 to C72, C74 to C77, C79 to C81",33,100n,CC0603KRX7R9BB104,Yageo,C14663,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,DC block: the outputs sit at about 0.75 V (TW-E30)
+C20,1,43p,CC0603JRNPO9BN430,Yageo,C282069,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,"10 m filter, C0G 5 %"
+"C21, C22, C25 to C28, C30, C40, C44, C48, C49, C52 to C56, C58 to C60, C63 to C65, C69 to C72, C74 to C77, C79 to C83",35,100n,CC0603KRX7R9BB104,Yageo,C14663,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,DC block: the outputs sit at about 0.75 V (TW-E30)
 "C23, C24",2,220n,GRM188R71H224KAC4D,Murata,C669503,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,
 "C29, C31 to C38",9,100n,CC0603KRX7R9BB104,Yageo,C14663,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,by hand,VDD decoupling at pin 8
 "C39, C73, C78",3,10u,CL31A106KBHNNNE,Samsung,C13585,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,yes,JLCPCB,
@@ -30,6 +31,7 @@ D1 to D5,5,green,APT1608LZGCK,Kingbright,C5246833,LED_0603_1608Metric_Pad1.05x0.
 D6,1,PGB1010603,PGB1010603MR,Littelfuse,C142698,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"ESD suppressor, 0.06 pF, no conduction below 24 V"
 D7,1,B5819W,B5819W SL,JSCJ,C8598,D_SOD-123,yes,JLCPCB,"reverse polarity protection of J13, 40 V, 1 A"
 D8 to D15,8,BAP64-03,BAP64-03,Shikues,C475615,D_SOD-323_HandSoldering,yes,JLCPCB,PIN diode before the 80 m filter
+F1,1,0.5A 30V,1812L050/30PR,Littelfuse,C151168,Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,yes,JLCPCB,"resettable fuse of J13: carries 0.5 A, trips at 1 A, 0.15 to 1 Ohm, resets with the supply off"
 FB1,1,600R@100MHz,BLM18KG601SN1D,Murata,C85833,L_0603_1608Metric_Pad1.05x0.95mm_HandSolder,yes,JLCPCB,
 J1 to J3,3,CLK_EXT,132289,Amphenol RF,,SMA_Amphenol_132289_EdgeMount,yes,by hand,"external 56 MHz clock, 50 Ohm, 0.8 to 3.3 Vpp, sine or square"
 J4,1,GPS,,,,PinHeader_1x05_P2.54mm_Vertical,yes,by hand,"GPS module, optional, pins as on the module: 1 VCC 3.3 V, 2 GND, 3 TX of the module, 4 RX of the module, 5 pulse per second"
@@ -73,7 +75,7 @@ R14,1,49R9,0603WAF499JT5E,Uniroyal,C23185,R_0603_1608Metric_Pad0.98x0.95mm_HandS
 "R15, R42, R83 to R90, R95 to R98, R107, R118",16,100k,0603WAF1003T5E,Uniroyal,C25803,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,self-bias of U6: holds the duty cycle near 50 %
 R16,1,470k,0603WAF4703T5E,Uniroyal,C23178,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,
 "R17, R20, R39 to R41, R43",6,33R,0603WAF330JT5E,Uniroyal,C23140,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,series termination of the chip clock
-"R18, R21, R23, R31, R34, R59 to R66, R91 to R94, R108 to R110, R135",21,1k,0603WAF1001T5E,Uniroyal,C21190,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,lets the RESET button override the Pico
+"R18, R21, R23, R31, R34, R59 to R66, R91 to R94, R108 to R110, R135, R137, R138",23,1k,0603WAF1001T5E,Uniroyal,C21190,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,lets the RESET button override the Pico
 "R19, R22, R35 to R38, R44, R49 to R58, R99, R100, R111, R136",21,10k,0603WAF1002T5E,Uniroyal,C25804,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,reset held while the Pico pin GP3 is an input
 "R24 to R30, R45 to R48, R67 to R72, R75 to R82, R104, R106",27,100R,0603WAF1000T5E,Uniroyal,C22775,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"the Pico overrides gpio_in[0], U13 drives it through 1k"
 "R32, R33, R120 to R127, R129",11,220R,0603WAF2200T5E,Uniroyal,C22962,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"the Pico listens, or sets the gate bias DAC while no chip is on the bus. The chip wins over 220 ohm (TW-E14)"
@@ -81,8 +83,8 @@ R16,1,470k,0603WAF4703T5E,Uniroyal,C23178,R_0603_1608Metric_Pad0.98x0.95mm_HandS
 "R103, R105",2,402R,0603WAF4020T5E,Uniroyal,C23049,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"feedback of the first half, at the pins"
 "R112, R113",2,82R,1206W4F820JT5E,Uniroyal,C17980,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,yes,JLCPCB,sets about 30 mA through the PIN diode
 R119,1,1R,0603WAF100KT5E,Uniroyal,C22936,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"across JP1: measures the IOVDD current and keeps the chip supplied while JP1 is open, so that no logic input feeds it"
-"R128, R130, R131",3,4R7,0603WAF470KT5E,Uniroyal,C23164,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"gate drive, isolates the gate capacitance from U12"
-"R132, R133",2,0R33,0603WAF330LT5E,Uniroyal,C23410,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,shares the current between Q4 and Q5
+"R128, R132, R133",3,2R2,0603WAF220KT5E,Uniroyal,C22939,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"gate drive, isolates the gate capacitance from U12"
+"R130, R131",2,4R7,0603WAF470KT5E,Uniroyal,C23164,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,gate stopper of Q4
 RV1,1,1k,TC33X-2-102E,Bourns,C719174,Potentiometer_Bourns_TC33X_Vertical,yes,JLCPCB,"output power, and the 1 kOhm load of the chip"
 RV2,1,10k,TC33X-2-103E,Bourns,C719176,Potentiometer_Bourns_TC33X_Vertical,yes,JLCPCB,duty cycle trim: sets the image rejection on 10 m (TW-E27)
 "SW1, SW2, SW4",3,PICO RUN,B3F-1000,Omron,,SW_TH_Tactile_Omron_B3F-100x,yes,by hand,

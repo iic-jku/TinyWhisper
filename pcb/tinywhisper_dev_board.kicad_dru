@@ -47,6 +47,12 @@
     (condition "A.Layer == '?.Silkscreen'")
     (constraint text_height (min 1.0mm))
     (constraint text_thickness (min 0.15mm)))
+(rule "house: ground areas to tracks and vias"
+    (condition "A.Type == 'Zone' && B.Type != 'Pad'")
+    (constraint clearance (min 0.15mm)))
+(rule "house: ground areas to pads"
+    (condition "A.Type == 'Zone' && B.Type == 'Pad'")
+    (constraint clearance (min 0.2mm)))
 # Board rules
 (rule "board: supply necks into the QFN-48 lands"
     (condition "A.Type == 'Track' && A.NetClass == 'Power' && A.intersectsCourtyard('U1')")

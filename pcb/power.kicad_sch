@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "TinyWhisper dev board: supplies")
-		(date "2027-01-01")
+		(date "2026-12")
 		(rev "0.2")
 		(company "Johannes Kepler University Linz")
 		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
@@ -1083,6 +1083,175 @@
 					(at 3.81 0 180)
 					(length 2.54)
 					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:Polyfuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Polyfuse"
+				(at 2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*polyfuse* *PTC*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Polyfuse_0_1"
+				(polyline
+					(pts
+						(xy -1.524 2.54)
+						(xy -1.524 1.524)
+						(xy 1.524 -1.524)
+						(xy 1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 2.54)
+					(end 0.762 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Polyfuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2626,7 +2795,7 @@
 		)
 		(uuid "68136d72-ac94-5c97-968f-6f119300eab4")
 	)
-	(text "J13: 12 to 13.8 V, at most 14 V, because the band driver U5 takes 15 V. D7 protects against wrong polarity, there is no fuse:\nuse a bench supply with its current limit at 0.3 A. U12 always runs from the 5 V of the USB, J13 feeds the output stage only.\nJP3 1-2: USB. JP3 2-3: J13. Jumper pulled: an ammeter between pin 2 and pin 1 or 3 reads the current of the output stage."
+	(text "J13: 12 to 13.8 V, at most 14 V, because the band driver U5 takes 15 V. D7 protects against wrong polarity.\nF1 trips at 1 A and resets with the supply off. It does not protect Q4 and Q5 from a wrong gate bias: set the current limit of the supply to 0.3 A.\nU12 always runs from the 5 V of the USB, J13 feeds the output stage only.\nJP3 1-2: USB. JP3 2-3: J13. Jumper pulled: an ammeter between pin 2 and pin 1 or 3 reads the current of the output stage."
 		(exclude_from_sim no)
 		(at 22.86 236.22 0)
 		(effects
@@ -2722,10 +2891,10 @@
 		(uuid "606201cf-feca-596e-b632-06444cbcbc08")
 	)
 	(junction
-		(at 81.28 208.28)
+		(at 86.36 208.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "62e8b02f-65f6-5a98-a6d1-f70c0d6ee566")
+		(uuid "2aa4ed47-e1ed-54b4-a53d-e6c062c14fb4")
 	)
 	(no_connect
 		(at 144.78 58.42)
@@ -3343,24 +3512,46 @@
 	(wire
 		(pts
 			(xy 43.18 208.28)
-			(xy 49.53 208.28)
+			(xy 45.72 208.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "af774d02-100d-5a19-861f-4d098c82b403")
+		(uuid "32965bfb-4dbb-5e68-af77-f583086d6222")
 	)
 	(wire
 		(pts
-			(xy 49.53 208.28)
-			(xy 57.15 208.28)
+			(xy 45.72 208.28)
+			(xy 53.34 208.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "318d5b6c-0f44-5059-8e5e-ba38cfc328ce")
+		(uuid "a2df715d-32b1-51b3-8496-e4a03bfe4356")
+	)
+	(wire
+		(pts
+			(xy 60.96 208.28)
+			(xy 66.04 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6cf25ca2-9a0f-57fe-9c49-398121b69450")
+	)
+	(wire
+		(pts
+			(xy 66.04 208.28)
+			(xy 69.85 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6cd04aa-2379-5075-b54c-b8a28c4c1d25")
 	)
 	(wire
 		(pts
@@ -3386,25 +3577,25 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 208.28)
-			(xy 81.28 208.28)
+			(xy 77.47 208.28)
+			(xy 86.36 208.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "78b94b06-d2af-5dfe-a76e-d9872b53df2e")
+		(uuid "0679272c-f2da-5eaa-b771-4675801a046d")
 	)
 	(wire
 		(pts
-			(xy 81.28 208.28)
+			(xy 86.36 208.28)
 			(xy 93.98 208.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "014fced7-a6bf-57f7-a7ff-c7e83d45e661")
+		(uuid "85d18753-762d-598f-9d7e-342e59264d4a")
 	)
 	(wire
 		(pts
@@ -3419,14 +3610,14 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 215.9)
-			(xy 81.28 218.44)
+			(xy 86.36 215.9)
+			(xy 86.36 218.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2297764a-b6fd-57df-88c3-b30afa0f9fc9")
+		(uuid "2d5c6f13-d393-5a21-9055-1164f8b80760")
 	)
 	(wire
 		(pts
@@ -3555,14 +3746,24 @@
 		(uuid "536a869a-c6b7-5139-8597-eb5bc76c6a1a")
 	)
 	(label "VEXT_IN"
-		(at 49.53 208.28 90)
+		(at 45.72 208.28 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "bf6cef4e-a617-5f05-ab10-ac3e58737274")
+		(uuid "5bee5c93-cbff-5212-966e-7106abe38456")
+	)
+	(label "VEXT_F"
+		(at 66.04 208.28 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "639bddc6-b9c8-53b5-9a8a-4b9895e626d0")
 	)
 	(label "VEXT"
 		(at 93.98 208.28 90)
@@ -5830,8 +6031,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 60.96 208.28 180)
+		(lib_id "Device:Polyfuse")
+		(at 57.15 208.28 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5839,9 +6040,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5c5f2341-1eb2-55ef-8f6a-4359908703f2")
-		(property "Reference" "D7"
-			(at 60.96 203.2 0)
+		(uuid "ad0a3cd3-661f-51e7-8e97-0f0aac3dd7be")
+		(property "Reference" "F1"
+			(at 57.15 203.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5850,8 +6051,8 @@
 				)
 			)
 		)
-		(property "Value" "B5819W"
-			(at 60.96 205.74 0)
+		(property "Value" "0.5A 30V"
+			(at 57.15 205.74 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5860,8 +6061,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 60.96 208.28 0)
+		(property "Footprint" "tinywhisper_dev_board:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder"
+			(at 57.15 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5872,7 +6073,119 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 208.28 0)
+			(at 57.15 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "resettable fuse of J13: carries 0.5 A, trips at 1 A, 0.15 to 1 Ohm, resets with the supply off"
+			(at 57.15 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 57.15 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1812L050/30PR"
+			(at 57.15 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C151168"
+			(at 57.15 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "beca103a-93f0-5c13-b266-a990492a7d47")
+		)
+		(pin "2"
+			(uuid "7352f4b8-3acd-5c56-992f-a131634dcc2b")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 73.66 208.28 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5c5f2341-1eb2-55ef-8f6a-4359908703f2")
+		(property "Reference" "D7"
+			(at 73.66 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "B5819W"
+			(at 73.66 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 73.66 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5883,7 +6196,7 @@
 			)
 		)
 		(property "Description" "reverse polarity protection of J13, 40 V, 1 A"
-			(at 60.96 208.28 0)
+			(at 73.66 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5894,7 +6207,7 @@
 			)
 		)
 		(property "Manufacturer" "JSCJ"
-			(at 60.96 208.28 0)
+			(at 73.66 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5905,7 +6218,7 @@
 			)
 		)
 		(property "MPN" "B5819W SL"
-			(at 60.96 208.28 0)
+			(at 73.66 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5916,7 +6229,7 @@
 			)
 		)
 		(property "LCSC" "C8598"
-			(at 60.96 208.28 0)
+			(at 73.66 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6027,7 +6340,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 81.28 212.09 0)
+		(at 86.36 212.09 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6037,7 +6350,7 @@
 		(dnp no)
 		(uuid "473330b3-c451-5f6b-afba-e79d5334a8db")
 		(property "Reference" "C48"
-			(at 83.82 210.82 0)
+			(at 88.9 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6048,7 +6361,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 83.82 213.36 0)
+			(at 88.9 213.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6059,7 +6372,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 81.28 212.09 0)
+			(at 86.36 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6070,7 +6383,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 212.09 0)
+			(at 86.36 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6081,7 +6394,7 @@
 			)
 		)
 		(property "Description" "kept small, so that plugging in J13 does not charge it above the supply"
-			(at 81.28 212.09 0)
+			(at 86.36 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6092,7 +6405,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 81.28 212.09 0)
+			(at 86.36 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6103,7 +6416,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 81.28 212.09 0)
+			(at 86.36 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6114,7 +6427,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 81.28 212.09 0)
+			(at 86.36 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7991,7 +8304,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 81.28 218.44 0)
+		(at 86.36 218.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7999,9 +8312,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dcb9ce1e-a181-5d1c-a225-3031090fd837")
+		(uuid "64f8ac77-462b-593d-82d1-f72671c0456e")
 		(property "Reference" "#PWR062"
-			(at 81.28 224.79 0)
+			(at 86.36 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8012,7 +8325,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 81.28 222.25 0)
+			(at 86.36 222.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8022,7 +8335,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 81.28 218.44 0)
+			(at 86.36 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8033,7 +8346,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 218.44 0)
+			(at 86.36 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8044,7 +8357,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 81.28 218.44 0)
+			(at 86.36 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8055,7 +8368,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "32a5543d-d35c-5c4c-ba68-84f464a293c3")
+			(uuid "18a68b14-5555-54e2-804e-e17abd742d2f")
 		)
 		(instances
 			(project "tinywhisper_dev_board"

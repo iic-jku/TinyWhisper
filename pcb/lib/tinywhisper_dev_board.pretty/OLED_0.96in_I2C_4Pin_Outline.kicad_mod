@@ -1,0 +1,108 @@
+(footprint "OLED_0.96in_I2C_4Pin_Outline"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Outline of a 0.96 inch OLED module, 27.5 x 27.0 mm, on a 1x4 socket")
+	(tags "OLED display outline")
+	(property "Reference" "REF**"
+		(at 0 8 0)
+		(layer "F.Fab")
+		(uuid "ec3713b2-c92e-57c8-8ef5-480238ab2992")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "OLED_0.96in_I2C_4Pin_Outline"
+		(at 0 10 0)
+		(layer "F.Fab")
+		(uuid "3bb0ba4e-1953-50a8-87d6-66e566ea5164")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8181118e-d4cc-5244-9c55-64e96ab15d6b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cdd01dcd-62f0-546f-b51c-3cf04e80dc69")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -13.75 -1.9)
+		(end 13.75 -1.9)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ea4c3097-52f2-55c5-9cb3-84e45eaa2e7e")
+	)
+	(fp_line
+		(start 13.75 -1.9)
+		(end 13.75 25.1)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5849a1aa-bb6c-5206-bcd6-188add19bcdb")
+	)
+	(fp_line
+		(start 13.75 25.1)
+		(end -13.75 25.1)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fd6cd229-7824-533f-935f-1dd2c0915412")
+	)
+	(fp_line
+		(start -13.75 25.1)
+		(end -13.75 -1.9)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4990ce62-bb43-5264-b1d5-971a014cf647")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/oled_0.96in.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

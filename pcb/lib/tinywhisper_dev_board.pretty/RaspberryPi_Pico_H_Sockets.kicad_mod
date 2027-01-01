@@ -959,44 +959,6 @@
 		(layers "*.Cu" "*.Mask")
 	)
 	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu" "In3.Cu" "In4.Cu" "In5.Cu" "F.Paste" "In6.Cu" "B.Paste" "In7.Cu" "In8.Cu" "In9.Cu" "In10.Cu" "In11.Cu" "In12.Cu" "In13.Cu" "In14.Cu" "In15.Cu" "In16.Cu" "In17.Cu" "In18.Cu" "In19.Cu" "In20.Cu" "In21.Cu" "In22.Cu" "In23.Cu" "In24.Cu" "In25.Cu" "In26.Cu" "In27.Cu" "In28.Cu" "In29.Cu" "In30.Cu")
-		(uuid "ebc3178d-5081-4530-8c30-87e92b6d79b8")
-		(name "Antenna Copper Keep Out")
-		(hatch full 0.5)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.254)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads not_allowed)
-			(copperpour not_allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.508)
-			(thermal_bridge_width 0.508)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 6.49 49.119895)
-				(xy 1.79 45.469895)
-				(xy 1.79 41.13)
-				(xy 15.99 41.13)
-				(xy 15.99 45.469895)
-				(xy 11.29 49.119895)
-				(xy 11.29 50.13)
-				(xy 6.49 50.13)
-			)
-		)
-	)
-	(zone
 		(layer "F.CrtYd")
 		(uuid "59b87f8a-0978-48e6-a101-134595838ecf")
 		(name "USB Cable")
@@ -1060,19 +1022,6 @@
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Module.3dshapes/RaspberryPi_Pico_PinSockets_H8.50mm.step"
-		(hide yes)
-		(offset
-			(xyz 8.89 -24.13 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
-	(model "${KICAD10_3DMODEL_DIR}/Module.3dshapes/RaspberryPi_Pico_AddedHeaders_H2.54mm.step"
-		(hide yes)
 		(offset
 			(xyz 8.89 -24.13 0)
 		)
@@ -1085,31 +1034,7 @@
 	)
 	(model "${KICAD10_3DMODEL_DIR}/Module.3dshapes/RaspberryPi_Pico_H.step"
 		(offset
-			(xyz 8.89 -24.13 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
-	(model "${KICAD10_3DMODEL_DIR}/Module.3dshapes/RaspberryPi_Pico_W_AddedHeaders_H2.54mm.step"
-		(hide yes)
-		(offset
-			(xyz 8.89 -24.13 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
-	(model "${KICAD10_3DMODEL_DIR}/Module.3dshapes/RaspberryPi_Pico_WH.step"
-		(hide yes)
-		(offset
-			(xyz 8.89 -24.13 0)
+			(xyz 8.89 -24.13 8.5)
 		)
 		(scale
 			(xyz 1 1 1)

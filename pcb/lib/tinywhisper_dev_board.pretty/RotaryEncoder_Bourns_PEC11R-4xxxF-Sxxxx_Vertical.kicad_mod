@@ -239,7 +239,7 @@
 		(uuid "b51ac496-f5ff-52aa-9026-9cdfefadafb0")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/lib/encoder.wrl"
+	(model "${KIPRJMOD}/lib/encoder_pec11r.step"
 		(offset
 			(xyz 0 0 0)
 		)
