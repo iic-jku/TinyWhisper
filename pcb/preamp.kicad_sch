@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "TinyWhisper dev board: RF outputs, path jumper, preamp")
-		(date "2026-12-30")
+		(date "2027-01-01")
 		(rev "0.2")
 		(company "Johannes Kepler University Linz")
 		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
@@ -2083,7 +2083,7 @@
 		)
 		(uuid "b6b23a49-7ec9-5d46-ae1d-119ea5ad4f7f")
 	)
-	(text "RV1 sets the output power and is the 1 kOhm load of the chip. R101 and R102 bias both halves at half the supply.\nR103 and R105 set the bandwidth of the current-feedback amplifier: keep 402 Ohm, right at the pins.\nSimulated at the antenna: 10 mW from 5 V USB, 120 mW from 12 V. U12 gets 35 to 60 C warmer than the air at 12 V."
+	(text "RV1 sets the drive level and is the 1 kOhm load of the chip. R101 and R102 bias both halves at half the supply.\nR103 and R105 set the bandwidth of the current-feedback amplifier: keep 402 Ohm, right at the pins.\nPA_R goes to the antenna filters with about 10 mW (JP10 1-2), PA_OUT drives the gates of the output stage (sheet Stage)."
 		(exclude_from_sim no)
 		(at 167.64 127 0)
 		(effects
@@ -2092,9 +2092,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "f50679ac-fdb8-5469-85e7-39fc5251b4b5")
+		(uuid "ab02f20c-11c2-5012-99e3-5af83be2b88a")
 	)
-	(text "Preamp on and off: gpio_out[2] high = on. Off after a reset and without board supply"
+	(text "Transmitter on and off: gpio_out[2] high = on. Off after a reset and without board supply"
 		(exclude_from_sim no)
 		(at 16.51 158.75 0)
 		(effects
@@ -2104,9 +2104,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "3c192d1e-1dcb-5260-89b0-0c2a8db18c23")
+		(uuid "3e7339f5-6c5f-5af4-9873-8f5d60220d2a")
 	)
-	(text "Low on A0 and A1 shuts U12 down, open means full power. The Pico overrides PRE_ON through 100 Ohm (R30).\nR107 hangs on the preamp supply: with 12 V at J13 and no USB, U12 stays off."
+	(text "Low on A0 and A1 shuts U12 down, open means full power. The Pico overrides PRE_ON through 100 Ohm (R30).\nPA_OFF also pulls the gate bias of the output stage low (Q3, sheet Stage)."
 		(exclude_from_sim no)
 		(at 17.78 223.52 0)
 		(effects
@@ -2206,12 +2206,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "26e5377f-71b2-5c40-8260-64e0cc86b197")
-	)
-	(junction
-		(at 314.96 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cc007e37-f777-53dd-bf0f-b3e5e13c7005")
 	)
 	(junction
 		(at 73.66 200.66)
@@ -3101,17 +3095,6 @@
 	)
 	(wire
 		(pts
-			(xy 314.96 81.28)
-			(xy 322.58 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fc79d9d-0f70-5531-b517-3ee241d71500")
-	)
-	(wire
-		(pts
 			(xy 358.14 71.12)
 			(xy 358.14 73.66)
 		)
@@ -3578,19 +3561,9 @@
 		)
 		(uuid "d341d4cd-d6cf-543d-ad84-ccd05d650c33")
 	)
-	(label "PA_OUT"
-		(at 289.56 81.28 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "71000467-5350-5eac-9b47-41f2b01587bf")
-	)
-	(global_label "PA_R"
+	(global_label "PA_OUT"
 		(shape bidirectional)
-		(at 322.58 81.28 0)
+		(at 289.56 81.28 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3598,9 +3571,33 @@
 			)
 			(justify left)
 		)
-		(uuid "54735885-b9f2-5e23-b3e1-e0b7769bfcce")
+		(uuid "b5b26334-8f5a-5e8b-b383-2ce405cb2385")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 322.58 81.28 0)
+			(at 289.56 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "PA_R"
+		(shape bidirectional)
+		(at 314.96 81.28 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cb3247e8-15c0-5d1b-9f4b-3e1ac120f7b2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 314.96 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3670,15 +3667,29 @@
 			)
 		)
 	)
-	(label "PA_OFF"
+	(global_label "PA_OFF"
+		(shape bidirectional)
 		(at 144.78 187.96 90)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "c0c78988-78cf-594f-939d-f07d54881f4a")
+		(uuid "a350f656-8cf8-5d43-b0d2-8a05f472e05e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 187.96 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(label "PA_SD_N"
 		(at 157.48 180.34 90)
@@ -5422,7 +5433,7 @@
 				)
 			)
 		)
-		(property "Description" "dual line driver, both halves in series with a gain of 5 each, 28 dB in total. Supply 5 to 12.6 V, 13 V destroys it"
+		(property "Description" "dual line driver, both halves in series with a gain of 5 each, 28 dB in total. Runs from 5 V"
 			(at 233.68 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -6324,7 +6335,7 @@
 				)
 			)
 		)
-		(property "Description" "dual line driver, both halves in series with a gain of 5 each, 28 dB in total. Supply 5 to 12.6 V, 13 V destroys it"
+		(property "Description" "dual line driver, both halves in series with a gain of 5 each, 28 dB in total. Runs from 5 V"
 			(at 271.78 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6768,7 +6779,7 @@
 				)
 			)
 		)
-		(property "Description" "isolates the filter capacitance from U12"
+		(property "Description" "isolates the filter capacitance from U12 on the 10 mW path"
 			(at 303.53 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6822,104 +6833,6 @@
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
 					(reference "R6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 314.96 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "09eba70d-c573-5b6c-afb7-376753094e6c")
-		(property "Reference" "TP3"
-			(at 314.96 74.422 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PA"
-			(at 314.96 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 314.96 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 314.96 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "preamp output before the filters"
-			(at 314.96 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Keystone"
-			(at 314.96 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "5000"
-			(at 314.96 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f13cb402-3691-5315-8488-b513a9a8c2e0")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "TP3")
 					(unit 1)
 				)
 			)
@@ -6980,7 +6893,7 @@
 				)
 			)
 		)
-		(property "Description" "dual line driver, both halves in series with a gain of 5 each, 28 dB in total. Supply 5 to 12.6 V, 13 V destroys it"
+		(property "Description" "dual line driver, both halves in series with a gain of 5 each, 28 dB in total. Runs from 5 V"
 			(at 358.14 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -7441,7 +7354,7 @@
 				)
 			)
 		)
-		(property "Description" "PRE_ON high turns Q1 off and U12 on"
+		(property "Description" "PRE_ON high turns Q1 and Q3 off, so U12 and the output stage on"
 			(at 99.06 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -7789,7 +7702,7 @@
 				)
 			)
 		)
-		(property "Description" "keeps U12 off while the board logic has no supply"
+		(property "Description" "keeps U12 and the output stage off without a signal"
 			(at 124.46 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -8089,7 +8002,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "303f5bc2-0c6f-5295-9c36-34efc9826738")
+		(uuid "b0059b75-9935-5da1-a6ee-a341da91223c")
 		(property "Reference" "#PWR168"
 			(at 175.26 95.25 0)
 			(hide yes)
@@ -8101,7 +8014,7 @@
 				)
 			)
 		)
-		(property "Value" "VPA"
+		(property "Value" "+5V"
 			(at 175.26 87.884 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8145,7 +8058,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "83414ba9-161e-522c-a752-066aa883343b")
+			(uuid "47cd4ead-2457-5e92-9675-95f5c8e7f080")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
@@ -8551,7 +8464,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9fd8c675-a631-50de-9795-195c06d25683")
+		(uuid "cd4f2420-7654-54fb-9b9d-d37cc45122b7")
 		(property "Reference" "#PWR174"
 			(at 358.14 74.93 0)
 			(hide yes)
@@ -8563,7 +8476,7 @@
 				)
 			)
 		)
-		(property "Value" "VPA"
+		(property "Value" "+5V"
 			(at 358.14 67.564 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8607,7 +8520,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5ef90679-5fdb-57a9-86cf-bccefb25acf4")
+			(uuid "07ea4f92-5c21-5cc2-83a0-b8537fe507ef")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
@@ -8705,7 +8618,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a21f752a-9bb0-5264-945a-149f08e46bde")
+		(uuid "e56148b3-cb5f-527a-a276-5e9eb7ed5e17")
 		(property "Reference" "#PWR176"
 			(at 381 81.28 0)
 			(hide yes)
@@ -8717,7 +8630,7 @@
 				)
 			)
 		)
-		(property "Value" "VPA"
+		(property "Value" "+5V"
 			(at 381 73.914 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8761,7 +8674,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "422061e1-7f81-50c4-8f20-4ebec3f46e42")
+			(uuid "4dfd0bbd-b23f-523c-9b81-d80f02a42c31")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
@@ -8860,7 +8773,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b7892d1f-0184-5935-9d0e-010e7d2c5ccb")
+		(uuid "e65a6a23-0deb-5c60-be51-fb52c432724d")
 		(property "Reference" "#PWR178"
 			(at 391.16 81.28 0)
 			(hide yes)
@@ -8872,7 +8785,7 @@
 				)
 			)
 		)
-		(property "Value" "VPA"
+		(property "Value" "+5V"
 			(at 391.16 73.914 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8916,7 +8829,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d4129e62-237e-5130-a71c-3d9d08f21764")
+			(uuid "e378d1db-c41c-599c-a69b-38aa900076e2")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
@@ -9169,7 +9082,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "55502229-1fc0-5e08-af0d-16f6b50dc888")
+		(uuid "9fa3c3be-ad30-5bf4-872d-073b3158dc34")
 		(property "Reference" "#PWR182"
 			(at 124.46 181.61 0)
 			(hide yes)
@@ -9181,7 +9094,7 @@
 				)
 			)
 		)
-		(property "Value" "VPA"
+		(property "Value" "+5V"
 			(at 124.46 174.244 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9225,7 +9138,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "cfeb6853-d028-5ebd-9afa-f13572bf6162")
+			(uuid "95cf8e44-68b3-5e23-b9de-914a4ea539b6")
 		)
 		(instances
 			(project "tinywhisper_dev_board"

@@ -145,11 +145,11 @@
       },
       {
         "netclass": "Power",
-        "pattern": "/Power/VEXT_D"
+        "pattern": "/Power/VEXT_IN"
       },
       {
         "netclass": "Power",
-        "pattern": "/Power/VEXT_IN"
+        "pattern": "/Stage/VDRAIN"
       }
     ]
   },

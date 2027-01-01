@@ -41,19 +41,19 @@
 <text x="1274" y="95" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">to the chip</text>
 <rect x="270" y="128" width="170" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="355.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J13 screw terminal</text>
-<text x="355.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">5 to 12 V, regulated</text>
+<text x="355.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">12 to 13.8 V, 14 V max</text>
 <polyline points="440,153 490,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <rect x="490" y="128" width="170" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
-<text x="575.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">D7, R12</text>
-<text x="575.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">wrong polarity, ringing</text>
+<text x="575.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">D7</text>
+<text x="575.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">against wrong polarity</text>
 <polyline points="660,153 720,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <rect x="720" y="124" width="150" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="795.0" y="140.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">JP3</text>
 <text x="795.0" y="157.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">USB or external</text>
 <text x="795.0" y="174.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">and current</text>
-<polyline points="870,153 1000,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
-<text x="880" y="145" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">to U12</text>
-<text x="880" y="171" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">25 to 35 mA from USB, 50 to 90 mA at 12 V, only while sending</text>
+<polyline points="870,153 1160,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<text x="880" y="145" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">to the output stage and the idle PIN diodes</text>
+<text x="880" y="171" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">about 0.18 A at 1 W, only while sending</text>
 <polyline points="228,77 228,202 795,202 795,182" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <text x="500" y="197" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">+5 V from USB</text>
 <rect x="24" y="246" width="202" height="330" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
@@ -187,13 +187,31 @@
 <rect x="340" y="870" width="110" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="395.0" y="889.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">RV1</text>
 <text x="395.0" y="906.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">1 kΩ trimmer</text>
-<text x="395.0" y="923.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">sets the power</text>
+<text x="395.0" y="923.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">sets the drive</text>
 <text x="395.0" y="940.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">C22 blocks DC</text>
-<rect x="480" y="870" width="250" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
-<text x="605.0" y="889.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U12 preamp</text>
-<text x="605.0" y="906.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">gain and power in one chip</text>
-<text x="605.0" y="923.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">OPA2674, SOIC-14, shutdown pins</text>
-<text x="605.0" y="940.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">R6 and C23 at the output, TP3</text>
+<rect x="480" y="870" width="150" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="555.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U12 preamp</text>
+<text x="555.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">OPA2674, 28 dB</text>
+<text x="555.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">R6 at the output</text>
+<rect x="694" y="870" width="72" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="730.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">JP10</text>
+<text x="730.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">path</text>
+<text x="730.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">TP3, C23</text>
+<rect x="452" y="984" width="206" height="62" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="555.0" y="1002.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">Q4, Q5 output stage</text>
+<text x="555.0" y="1019.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">up to 1 W, supply from JP3</text>
+<text x="555.0" y="1036.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">AO3442, L15, R12, R134</text>
+<rect x="236" y="984" width="170" height="62" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="321.0" y="1002.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U14 DAC</text>
+<text x="321.0" y="1019.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">gate bias: output power</text>
+<text x="321.0" y="1036.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">MCP4728, Q3 switches off</text>
+<polyline points="555,950 555,984" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="658,1015 730,1015 730,950" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="634" y="900" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">10 mW</text>
+<text x="668" y="1006" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">1 W</text>
+<polyline points="406,1015 452,1015" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="60,1015 236,1015" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="60" y="1007" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">sda, scl from U1</text>
 <rect x="790" y="870" width="114" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="847.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">D8 to D11</text>
 <text x="847.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">PIN diodes</text>
@@ -213,7 +231,8 @@
 <polyline points="190,910 216,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
 <polyline points="312,910 340,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
 <polyline points="450,910 480,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
-<polyline points="730,910 790,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="630,910 694,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="766,910 790,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
 <polyline points="1272,910 1292,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
 <polyline points="1368,910 1394,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
 <polyline points="264,870 264,822" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)" marker-start="url(#r)"/>
@@ -245,25 +264,24 @@
 <text x="1240.0" y="754.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">pulls one of four lines low</text>
 <polyline points="1130,733 1044,733 1044,782" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
 <text x="1036" y="750" font-size="12" text-anchor="end" fill="#59636e" font-weight="400">4 lines, one per filter</text>
-<text x="1290" y="788" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">about 14 mA through each diode</text>
+<text x="1290" y="788" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">about 30 mA through each diode</text>
 <text x="1290" y="804" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">of the selected filter,</text>
-<text x="1290" y="820" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">4.7 kΩ pull the others up</text>
+<text x="1290" y="820" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">2.2 kΩ pull the others up</text>
 <polyline points="1100,632 1100,710 520,710 520,870" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
-<text x="640" y="703" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">preamp on or off, through Q1 and Q2 (off without a signal)</text>
+<text x="640" y="703" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">transmitter on or off, through Q1, Q2 and Q3 (off without a signal)</text>
 <polyline points="605,810 605,870" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
-<text x="613" y="822" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">5 to 12 V</text>
-<text x="613" y="840" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">from JP3</text>
+<text x="613" y="822" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">5 V</text>
+<text x="613" y="840" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">from USB</text>
 <line x1="203" y1="916" x2="203" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
 <text x="203" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">−11.9 dBm</text>
 <text x="203" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">in 1 kΩ</text>
-<line x1="760" y1="916" x2="760" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="760" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">+12 dBm from USB</text>
-<text x="760" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">+22 dBm at 12 V</text>
+<line x1="778" y1="916" x2="778" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="778" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">+12 dBm with JP10 1-2</text>
+<text x="778" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to +31 dBm with JP10 2-3</text>
 <line x1="1381" y1="916" x2="1381" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
 <text x="1381" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">10 mW from USB</text>
-<text x="1381" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">120 mW at 12 V</text>
-<text x="24" y="1062" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">Signal level, calculated</text>
-<text x="24" y="1078" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">USB: 8 mW at 4.4 V</text>
+<text x="1381" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to 1 W at 13.8 V</text>
+<text x="24" y="1062" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">Signal level, simulated</text>
 <polyline points="24,1106 60,1106" fill="none" stroke="#1f2328" stroke-width="1.5"/>
 <text x="68" y="1111" font-size="13" text-anchor="start" fill="#59636e" font-weight="400">signal</text>
 <polyline points="141.2,1106 177.2,1106" fill="none" stroke="#1f2328" stroke-width="3.5"/>

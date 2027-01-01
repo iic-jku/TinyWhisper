@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "TinyWhisper dev board: Pico, clock, reset, UART, links")
-		(date "2026-12-30")
+		(date "2027-01-01")
 		(rev "0.2")
 		(company "Johannes Kepler University Linz")
 		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
@@ -3821,7 +3821,7 @@
 		)
 		(uuid "920b6ca3-8636-583e-8970-399763af6941")
 	)
-	(text "Links: a Pico output wins over the 1k of U13 and of the chip. I2C sniffer links not fitted. Supply readback"
+	(text "Links: a Pico output wins over the 1k of U13 and of the chip. Links to SDA and SCL. Supply readback"
 		(exclude_from_sim no)
 		(at 128.27 186.69 0)
 		(effects
@@ -11003,7 +11003,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "d550b353-b634-51e9-8847-ea3f852da3db")
 		(property "Reference" "R32"
 			(at 218.44 195.58 90)
@@ -11015,7 +11015,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "220R"
 			(at 218.44 200.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11047,7 +11047,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C sniffer link, the chip stays the only master (TW-E14)"
+		(property "Description" "the Pico listens, or sets the gate bias DAC while no chip is on the bus. The chip wins over 220 ohm (TW-E14)"
 			(at 218.44 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -11058,7 +11058,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF2200T5E"
 			(at 218.44 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -11069,7 +11069,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 218.44 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22962"
 			(at 218.44 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -11104,7 +11115,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "692425b1-db44-5785-a111-1ae9def2bc7f")
 		(property "Reference" "R33"
 			(at 218.44 203.2 90)
@@ -11116,7 +11127,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "220R"
 			(at 218.44 208.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11148,7 +11159,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C sniffer link"
+		(property "Description" "like R32"
 			(at 218.44 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -11159,7 +11170,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF2200T5E"
 			(at 218.44 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -11170,7 +11181,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Uniroyal"
+			(at 218.44 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22962"
 			(at 218.44 205.74 0)
 			(hide yes)
 			(show_name no)

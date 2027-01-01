@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "TinyWhisper dev board")
-		(date "2026-12-30")
+		(date "2027-01-01")
 		(rev "0.2")
 		(company "Johannes Kepler University Linz")
 		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
@@ -8740,8 +8740,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "19433bbc-01ec-5861-bb05-ac784abed013")
-		(property "Sheetname" "Filters"
+		(uuid "6d981f75-4c50-5bb0-b840-2387b8e80bc2")
+		(property "Sheetname" "Stage"
 			(at 269.24 22.1484 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8752,7 +8752,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "filters.kicad_sch"
+		(property "Sheetfile" "stage.kicad_sch"
 			(at 269.24 36.1446 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8767,6 +8767,51 @@
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e"
 					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 309.88 22.86)
+		(size 30.48 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "19433bbc-01ec-5861-bb05-ac784abed013")
+		(property "Sheetname" "Filters"
+			(at 309.88 22.1484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "filters.kicad_sch"
+			(at 309.88 36.1446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e"
+					(page "9")
 				)
 			)
 		)
