@@ -181,7 +181,7 @@ The monitor pads toggle at the LO rate whenever the chip sends (TW-E26). For on-
 | Ground | one net `GND`: inner layer 1 is one plane with two small windows below the feedback pins of `U12`, the other three layers are filled with it around the tracks. Inner layer 2 also carries an area of `+3V3` and one of `VDD`. |
 | Tracks | signals 0.254 mm, supplies and ground 0.4 mm, transmit path and 12 V entry 0.6 mm |
 | Spacing | 0.254 mm between all copper and from every ground area, 0.2 mm only between the 0.5 mm pitch lands of `U1` and `U14` and the tracks at them |
-| Vias | 380, all with a 0.35 mm hole in a round 0.70 mm pad, through all layers, covered with solder mask |
+| Vias | 377, all with a 0.35 mm hole in a round 0.70 mm pad, through all layers, covered with solder mask |
 | Mounting holes | four for M3, 3.2 mm, not plated, at (28.3, 4), (156, 4), (4, 86) and (156, 86) mm from the top left corner. Use no metal washer at (28.3, 4): a track of `VBUS` runs 3.6 mm from its centre. |
 | Part sizes | 166 x 0603, 28 x 0805, 6 x 1206, 8 x 1008, 7 x 1210, 1 x 1812, no 0402. The capacitors of the filters are 0805, the coils 1008. |
 | USB | the Pico stands flush with the upper edge, so its USB socket reaches 1.2 mm past the board and through the wall of a housing |

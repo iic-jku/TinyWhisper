@@ -1759,7 +1759,7 @@
 		)
 		(uuid "c5f228d3-9eb6-59e5-964d-ba7b8221c6b6")
 	)
-	(text "Board-only items without a symbol:\nTinyWhisper, ESD, WEEE and open source hardware logos,\nlayer marker, write-on field for the part number."
+	(text "Board-only items without a symbol:\nTinyWhisper, JKU, ESD, WEEE and open source hardware logos,\nlayer marker, write-on field for the part number."
 		(exclude_from_sim no)
 		(at 20.32 182.88 0)
 		(effects
