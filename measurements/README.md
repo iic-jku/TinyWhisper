@@ -1,8 +1,8 @@
 # Measurements
 
-How SoC4219, the first TinyWhisper silicon, is brought up and characterized on the dev board, step by step, with the equipment each step needs. Nothing on this page is measured yet.
+How SoC4219, the first TinyWhisper silicon, is brought up and characterized on its board, step by step, with the equipment each step needs. Nothing on this page is measured yet.
 
-- The packaged chip is soldered onto the dev board in [`pcb/`](../pcb/). The board carries the host (a Raspberry Pi Pico H), the PSRAM, the 56 MHz clock, the supplies, debug headers, and the transmit path with preamplifier, output stage and band filters. This protocol is for board revision 1.0. [`pcb/README.md`](../pcb/README.md) is the board contract, and the reference designators below are its own.
+- The packaged chip is soldered onto the board in [`pcb/`](../pcb/). The board carries the host (a Raspberry Pi Pico H), the PSRAM, the 56 MHz clock, the supplies, debug headers, and the transmit path with preamplifier, output stage and band filters. This protocol is for board revision 1.0. [`pcb/README.md`](../pcb/README.md) is the board contract, and the reference designators below are its own.
 - The known deviations of the silicon are listed in [`ihp130/doc/errata.md`](../ihp130/doc/errata.md) and cited here as `TW-Exx` and `TW-Dxx`. Update the status of an entry when a step confirms or clears it.
 - Register names and bits come from `ihp130/macros/riscv/rtl/memory.sv`, the LO divider from `lo_gen.v`.
 
@@ -29,19 +29,19 @@ How SoC4219, the first TinyWhisper silicon, is brought up and characterized on t
 
   | `JP5` | Path | Steps |
   | --- | --- | --- |
-  | 1-3 | Chip to the SMA `J2` (RF TEST) through `R5` (953 Ω) | 5 to 9 |
+  | 1-3 | Chip to the SMA `J2` (RF TEST) through `R5` (1 kΩ) | 5 to 9 |
   | 2-4 | `J2` to the preamplifier, without the chip | 3 |
   | 3-4 | Chip to the preamplifier, the band filters and the antenna SMA `J3` | 10, 11 |
 
-- At `J2` the analyzer's 50 Ω and `R5` load the chip with 1003 Ω, the 1 kΩ load of the bench `iqmod_top_tb_tran` (`Rload=1k`). The analyzer sees 50/1003 of the RF voltage, 26.0 dB less. The power into the 1003 Ω load is the analyzer reading plus 13.0 dB (1003/50 = 20.06).
+- At `J2` the analyzer's 50 Ω and `R5` load the chip with 1050 Ω, close to the 1 kΩ load of the bench `iqmod_top_tb_tran` (`Rload=1k`). The analyzer sees 50/1050 of the RF voltage, 26.4 dB less. The power into the 1050 Ω load is the analyzer reading plus 13.2 dB (1050/50 = 21).
 - `JP10` sets the path behind the preamplifier `U12`, `JP3` the supply of the output stage and the blocking voltage of the PIN diodes:
 
   | Power | `JP10` | `JP3` | Supply | Gate bias |
   | --- | --- | --- | --- | --- |
-  | 23 to 58 mW | One jumper on 2-4, `U12` with `T1` direct | 1-2 | USB | 0 V |
+  | 22 to 58 mW | One jumper on 2-4, `U12` with `T1` direct | 1-2 | USB | 0 V |
   | 200 mW, 1 W | Two jumpers on 1-2 and 3-4, output stage `Q4` | 2-3 | 13.8 V at `J13` | Step 3 |
 
-- The gate bias comes from channel A of the DAC `U14` (`MCP4728`, I2C address `0x60`, on `SDA` and `SCL`), 0 V after power-up as delivered. After every power-up write the byte `0x80` once (reference 3.3 V instead of 2.048 V), then the code is the gate bias in volts times 1365. Without that byte the bias stays at 1.86 V or less, too little for 1 W on 80 and 10 m. A bias of 0 V does not switch the stage off: off means `gpio_out[2]` low. `gpio_out[2]` switches the preamplifier and the output stage on and `gpio_out[1:0]` selects the band filter, `GP12` to `GP10` of the Pico override them.
+- The gate bias comes from channel A of the DAC `U14` (`MCP4728`, I2C address `0x60`, on `SDA` and `SCL`), 0 V after power-up as delivered. After every power-up write the byte `0x80` once (reference 3.3 V instead of 2.048 V), then the code is the gate bias in volts times 1365. Without that byte the bias stays at 1.86 V or less, too little for 1 W on 10 m. A bias of 0 V does not switch the stage off: off means `gpio_out[2]` low. `gpio_out[2]` switches the preamplifier and the output stage on and `gpio_out[1:0]` selects the band filter, `GP12` to `GP10` of the Pico override them.
 - In steps 4 to 9 pull `JP3` and all jumpers of `JP10`, so that nothing reaches `J3`. The chip's outputs are undefined until `VDD` is up and the clock runs (TW-E25, TW-E31), so with the jumpers fitted the transmitter may switch on for a moment at every power-up.
 - **Use the output stage only with a 50 Ω load at `J3`**, and never with an open `J3`. **`J13` takes at most 14 V**: set 13.8 V and a current limit of 0.3 A before you connect it. The fuse `F1` trips at 1 A, which does not protect `Q4`. A short circuit at `J3` raises its heat at 1 W from 0.6 to about 1.4 W while the supply current stays nearly the same, so check the load first. Never fit a jumper on `JP10` 1-3. With the output stage selected `TP3` carries 11 to 13 V DC, so use a 10:1 probe or a DC block there. Change `JP3`, `JP4`, `JP5` and `JP10` and connect `J13` only with the supplies off.
 - Scope and logic analyzer reach the clock at `TP1`, reset at `TP2`, the four RF outputs at `TP5` to `TP8`, the LO and modulator monitor pads at `J8` (I) and `J9` (Q), UART at `J5`, GPIO at `J7` and I2C at `J6`.
@@ -49,16 +49,16 @@ How SoC4219, the first TinyWhisper silicon, is brought up and characterized on t
 
 ## Protocol
 
-### 1. Bond diagram of the packaged parts
+### 1. Bonding of the packaged parts
 
-The parts follow either the bond plan of 2026-11-11 (`ihp130/packaging/result.md`: pin 14 `VDD`, pin 15 an `IOVSS` lead bonded to the cavity) or the older one, in which pin 14 was an `IOVSS` lead wired to an `IOVSS` pad and pin 15 a `VDD` lead (TW-D03). A board strapped for the wrong one shorts `VDD` to ground.
+The board follows the final bond plan (`ihp130/packaging/result.md`): pin 14 `VDD`, pin 15 an `IOVSS` lead bonded to the cavity. In an older plan the two pins were swapped (TW-D03), and a part bonded to it would short `VDD` to ground on this board.
 
-Ask the assembler for the bond diagram of the `SoC4219` lot. Then measure one loose, unpowered part with the multimeter, pins 14 and 15 against the exposed pad, in both polarities:
+Measure one loose, unpowered part with the multimeter, pins 14 and 15 against the exposed pad, in both polarities:
 
-| Reading | Bond plan | Straps on the board |
+| Reading | Bond plan | Links on the board |
 | --- | --- | --- |
-| Pin 15 a short, pin 14 a diode in one polarity and open in the other (the `VDD` clamp) | 2026-11-11 | `R7` and `R9` fitted, `R8` and `R10` open (as built) |
-| Pin 14 a short (bond wires and the on-chip `IOVSS` rail), pin 15 a diode in one polarity | older | `R8` and `R10` fitted, `R7` and `R9` removed |
+| Pin 15 a short, pin 14 a diode in one polarity and open in the other (the `VDD` clamp) | Final | `R7` and `R9` fitted (as built) |
+| Pin 14 a short (bond wires and the on-chip `IOVSS` rail), pin 15 a diode in one polarity | Older | Remove `R7` and `R9` and wire pin 14 to `GND` and pin 15 to `VDD` |
 
 The short decides, since the `VDD` pin may also conduct in the second polarity through the core. Keep the test current at 1 mA or less. Handle the parts as ESD sensitive: the four RF outputs have primary protection only (TW-E30).
 
@@ -77,10 +77,10 @@ Assemble everything except `U1`, and flash the Pico with the bring-up firmware. 
 | Reset | `TP2` against `TP1` | `RST_N` low while `GP3` is low or `SW2` is pressed. With `GP3` high it rises within 7 ns of a rising clock edge (SN74LVC2G74 at 3.3 V). |
 | PSRAM | Pico with `BUS_PICO` high: 150 µs after power, reset enable `0x66` and reset `0x99`, then read ID `0x9F` | Known-good-die byte `0x5D` (APS6404L data sheet, table 3) |
 | PSRAM data | Pico writes all 8 MB with a pseudo-random pattern and reads it back, read command `0x03` at 33 MHz or less, each burst shorter than the data sheet's `tCEM` | No error |
-| Bus handover | `BUS_PICO` low, no chip | `CE#` of `U8` stays high: `R42` pulls the chip side of the inverting buffer `U11` low |
+| Bus default | `BUS_PICO` high, `GP16` to `GP19` as inputs | `CE#` of `U8` high through `R38`. Keep `BUS_PICO` high while no chip is fitted: the inputs of `U9` to `U11` are open then. |
 | Gate bias DAC | Pico as I2C master on `GP4` and `GP5`, `U14` at address `0x60` | Acknowledges. After `0x80` and code 2048 (Fast Write, which leaves the EEPROM as delivered) the gate of `Q4` reads 1.50 V with `GP12` high and 0 V with `GP12` low. Write code 0 again. |
-| Encoder | Multimeter from contacts A and B of `SW3` to its common pin, unpowered, at several detents | Open: leave `JP6` and `JP7` as delivered. Closed: cut 1-2 and bridge 2-3 on both, so that `gpio_in[0]` is low at rest (TW-E24). |
-| Display | Read the pin names printed on the module before plugging it into `J6` | `GND VCC SCL SDA`. For `VCC GND SCL SDA` cut 1-2 and bridge 2-3 on both `JP8` and `JP9` first. |
+| Encoder | Multimeter from contacts A and B of `SW3` to its common pin, unpowered, at several detents | The data sheet does not say which case applies, so the board takes both. Open at rest: leave `JP6` and `JP7` as delivered (1-2). Closed at rest: cut 1-2 and bridge 2-3 on both, so that `gpio_in[0]` is low at rest (TW-E24). Record the case. |
+| Display | Read the pin names printed on the module before plugging it into `J6` | `GND VCC SCL SDA`. A module with `VCC` first does not fit: it gets its supply reversed. |
 | Board current | Pico fed with 5.0 V from the bench supply, `JP1` and `JP2` pulled | Record the supply current and the voltage across `JP1` (1 mV is 1 mA through `R119`) for step 4 |
 
 ### 3. Transmit path without the chip
@@ -92,28 +92,28 @@ This step finds faults in the transmit path before a chip is at risk.
 3. The Pico selects the band on `GP11` and `GP10` and switches the transmitter on with `GP12` high. Check that `J3` is silent with `GP12` low.
 4. Per band, read the power and the harmonics at `J3` and the voltage at `JP3` pin 2.
 5. Supplies off. `JP10` with two jumpers on 1-2 and 3-4, `JP3` on 2-3, 13.8 V at `J13`, current limit 0.3 A, 40 dB of attenuation. The Pico writes the gate bias to `U14` before it switches the transmitter on, starting at 0.4 V.
-6. Per band, raise the gate bias from 0.4 V in steps of 0.05 V, with the supply current and the power in view. At 200 mW and at 1 W keep sending for two minutes, adjust the bias again, and record the warm bias, the supply current and the voltage at `GP28` of the Pico (1.1 V per ampere through `Q4`, minus the reading with the transmitter off). On 10 m at 1 W also measure the tab of `Q4`: about 60 °C is expected in a room at 25 °C, stop above 90 °C. The gate threshold differs between parts by about 0.3 V and falls while the transistor warms up, so the biases in the table are a guide only and the current is the better setting. **Stop at 1 W, at 0.2 A, at 2.3 V, or when a harmonic starts to rise by more than the carrier. Never raise the bias because power is missing: look for the cause first.**
+6. Per band, raise the gate bias from 0.4 V in steps of 0.05 V, with the supply current and the power in view. At 200 mW and at 1 W keep sending for two minutes, adjust the bias again, and record the warm bias, the supply current and the voltage at `GP28` of the Pico (1 V per ampere through `Q4`, minus the reading with the transmitter off). On 10 m at 1 W also measure the tab of `Q4`: about 60 °C is expected in a room at 25 °C, stop above 90 °C. The gate threshold differs between parts by about 0.3 V and falls while the transistor warms up, so the biases in the table are a guide only and the current is the better setting. **Stop at 1 W, at 0.2 A, at 2.3 V, or when a harmonic starts to rise by more than the carrier. Never raise the bias because power is missing: look for the cause first.**
 7. Switch the transmitter off (`GP12` low) before you change the band or the load, and whenever nothing is sent. Then set the bias back to 0.4 V.
 
 | Band | Code `gpio_out[1:0]` | Generator | USB, `JP10` 2-4 | Bias for 200 mW | Bias for 1 W | Harmonics at 1 W |
 | --- | --- | --- | --- | --- | --- | --- |
-| 80 m | 0 | 3.57 MHz | 17.6 dBm | 0.65 V | 1.95 V | −48 dBc |
-| 40 m | 1 | 7.04 MHz | 17.6 dBm | 0.5 V | 1.15 V | −56 dBc |
-| 20 m | 2 | 14.10 MHz | 16.4 dBm | 0.8 V | 1.45 V | −62 dBc |
-| 10 m | 3 | 28.12 MHz | 13.6 dBm | 1.4 V | 2.0 V | −62 dBc |
+| 80 m | 0 | 3.57 MHz | 17.6 dBm | 0.6 V | 1.8 V | −53 dBc |
+| 40 m | 1 | 7.04 MHz | 17.6 dBm | 0.4 V | 1.1 V | −56 dBc |
+| 20 m | 2 | 14.10 MHz | 16.4 dBm | 0.75 V | 1.4 V | −62 dBc |
+| 10 m | 3 | 28.12 MHz | 13.4 dBm | 1.4 V | 2.0 V | −61 dBc |
 
-All expected values are simulated, with a 50 Ω load: harmonics at least 50 dB below the carrier on USB and at least 48 dB at 200 mW, and 0.14 to 0.16 A from 13.8 V at 1 W (0.15 to 0.18 V at `GP28`). `U12` limits at these levels, so the power follows its supply voltage and the gate bias more than the input level.
+All expected values are simulated, with a 50 Ω load: harmonics at least 50 dB below the carrier on USB and at least 48 dB at 200 mW, and 0.14 to 0.15 A from 13.8 V at 1 W (0.14 to 0.15 V at `GP28`). The bias for 80 m gives 0.93 W: at 1.03 W the harmonics already rise to −42 dBc, because the peaks of the carrier turn the idle PIN diodes on. `U12` limits at these levels, so the power follows its supply voltage and the gate bias more than the input level.
 
-The harmonics at 1 W depend on the PIN diodes. The idle diodes block only as much as the supply of the output stage: into 100 Ω the harmonics at full power rise to between −17 and −22 dBc and the outputs of `U5` reach 14.9 of their rated 15 V, while at 0.5 W they stay at −50 dBc. Look first at the second harmonic on 80 m, where the carrier lifetime of the conducting diodes matters most.
+The harmonics at 1 W depend on the PIN diodes. The idle diodes block only as much as the supply of the output stage: into 100 Ω the harmonics at full power rise to between −16 and −22 dBc and the outputs of `U5` reach 14.9 of their rated 15 V, while at 0.5 W they stay at −49 dBc. Look first at the second harmonic on 80 m, where the carrier lifetime of the conducting diodes matters most.
 
 ### 4. First power-up with the chip
 
-Solder `U1` with the straps of step 1, its exposed pad from the bottom through the hole. Current-limited bench supplies feed the chip for the first power-up (TW-E31).
+Solder `U1` with the links of step 1, its exposed pad from the bottom through the hole. Current-limited bench supplies feed the chip for the first power-up (TW-E31).
 
 1. Unplug the OLED. Pull `JP1`, `JP2`, `JP3` and the jumpers of `JP10`. The chip then gets `IOVDD` through `R119` (1 Ω).
 2. Inspect the solder joints under a microscope and look for solder bridges with the multimeter, unpowered. `VDD` pins sit next to 3.3 V pins, and a bridge puts 3.3 V on the 1.5 V core.
    - `IOVDD` and `VDD` to `GND`: compare with step 2.
-   - `VDD` (`J12` pin 1) to each neighbor of a `VDD` pin: `IOVDD` (`J11` pin 1), `SDA` (`J6` pin 4), `gpio_out[3]` (`J7` pin 15), `gpio_in[3]` (`J7` pin 7), `ds_Q_p` (`J9` pin 1), `ds_I_p` (`J8` pin 1), `TP5` and `TP8`, with the older bond plan also `gpio_out[0]` (`J7` pin 9). A bridge reads 0 to 220 Ω in both polarities, because of the series resistors at the headers. Do not power a part that reads less than 1 kΩ in both.
+   - `VDD` (`J12` pin 1) to each neighbor of a `VDD` pin: `IOVDD` (`J11` pin 1), `SDA` (`J6` pin 4), `gpio_out[3]` (the land of `R66` away from `D4`), `gpio_in[3]` (`J7` pin 7), `ds_Q_p` (`J9` pin 1), `ds_I_p` (`J8` pin 1), `TP5` and `TP8`. A bridge reads 0 to 100 Ω in both polarities, because of the series resistors at the headers. Do not power a part that reads less than 1 kΩ in both.
 3. Channel 1 at 5.0 V to the Pico's USB socket, limit 30 mA above the board current of step 2. Channel 2 at 1.5 V with a 50 mA limit to `J12` (pin 1 `VDD`, pin 2 `GND`). Check 1.50 V and the turn-on edge of channel 2 on a resistor before you connect it, and set its over-voltage limit to 1.65 V if it has one. Both off. One multimeter reads mV across `JP1`, a second one the voltage at `J12`.
 4. Channel 1 on. `IOVDD` comes up, the clock starts and `U7` holds `rst_n` low. `VDD` must stay below 0.3 V while channel 2 is off. Otherwise switch channel 1 off and look for the bridge.
 5. Channel 2 on (`VDD`), 500 ms after channel 1, not much later: until `VDD` is up the chip's outputs are undefined (TW-E31).
@@ -208,7 +208,7 @@ For external LO or modulator signals, `FREQ_STATUS` bit 3 = 0 (`0x93`) turns the
 - **Band filter.** The firmware sets `gpio_out[1:0]` to the band code of step 3 and `gpio_out[2]` to 1 for the transmitter. The band code is the inverse of `FREQ_LO_DIV[1:0]`: `00` (10 m) needs code 3, `11` (80 m) needs code 0. The filter of a higher band lets the harmonics through.
 - **USB.** Compare power and harmonics with the table of step 3. This says nothing about the chip's level, because `U12` limits. The chip's level comes from step 9.
 - **What the filters cannot remove.** They are low-pass filters, so the opposite sideband, the LO feedthrough and the counter lines below the band reach the antenna. Read the products of the table in step 9 again at `J3`, relative to the wanted one. The limiting changes their ratios and adds new products close to the carrier, so the values differ from step 9. ITU-R SM.329 allows −13 dBm for each of them: 31 dB below the carrier at 58 mW, 36 dB at 200 mW and 43 dB at 1 W. With 22 to 41 dB of image rejection on 10 m (TW-E27) the power there may have to stay low.
-- **200 mW and 1 W.** `JP10` on 1-2 and 3-4, `JP3` on 2-3, 13.8 V at `J13`. The chip writes `0x80` and then the gate bias recorded in step 3 to `U14` through I2C master 1 (Fast Write, two data bytes). `GP4` and `GP5` of the Pico stay inputs while the chip runs (TW-E14). Start with the 200 mW value, then 1 W. Meanwhile the Pico reads `GP28` and pulls `GP12` low above 0.22 V (0.20 A). Record power, harmonics, products close to the carrier and supply current at each step, at the start and at the end of a transmission of 111 s.
+- **200 mW and 1 W.** `JP10` on 1-2 and 3-4, `JP3` on 2-3, 13.8 V at `J13`. The chip writes `0x80` and then the gate bias recorded in step 3 to `U14` through I2C master 1 (Fast Write, two data bytes). `GP4` and `GP5` of the Pico stay inputs while the chip runs (TW-E14). Start with the 200 mW value, then 1 W. Meanwhile the Pico reads `GP28` and pulls `GP12` low above 0.20 V (0.20 A). Record power, harmonics, products close to the carrier and supply current at each step, at the start and at the end of a transmission of 111 s.
 - **Control from the firmware.** At 1 W, lower the CORDIC amplitude in steps and record the power. Together with the gate bias this gives the table from which the firmware picks a power.
 
 ### 11. WSPR
@@ -227,10 +227,10 @@ The firmware uses `software/c_toolchain/wspr.c` with the fixes of TW-D02, among 
 
 ## Open points
 
-- The Pico bring-up firmware does not exist yet: PSRAM load, bus handover, reset release, `VDD` check, UART bridge, override of band and transmitter and the gate bias for step 3, the reading of `GP28` with the cut-off at 0.22 V, `GP12` low until the reset release, a mode that keeps the chip in reset until a command for step 4, and the time for WSPR. Reusing the serial protocol of `program_sram.py` keeps that script.
+- The Pico bring-up firmware does not exist yet: PSRAM load, bus handover, reset release, `VDD` check, UART bridge, override of band and transmitter and the gate bias for step 3, the reading of `GP28` with the cut-off at 0.20 V, `GP12` low until the reset release, a mode that keeps the chip in reset until a command for step 4, and the time for WSPR. Reusing the serial protocol of `program_sram.py` keeps that script.
 - The chip firmware needs the constant fixes of TW-D02 before steps 5 and 11.
 - The chip firmware needs the band code before step 10: `demo.c` writes 255 to `GPIO_OUT` while it sends on 40 m, which switches the transmitter on with the 10 m filter. For 200 mW and 1 W it also has to write the gate bias to `U14`.
-- The bond diagram of the `SoC4219` lot (TW-D03).
+- The reading of pins 14 and 15 on a loose part (TW-D03), and the contacts of the encoder (`JP6`, `JP7`).
 - No committed simulation gives the absolute RF level into a resistive 1 kΩ load or the THD of the filter, so steps 8 and 9 give the first values.
 
 ## Other TinyWhisper chips
