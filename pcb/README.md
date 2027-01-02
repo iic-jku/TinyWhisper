@@ -112,9 +112,9 @@ The chip drives its bus pins even in reset (TW-E02), so they reach the PSRAM thr
 | RF outputs | `TP5` to `TP8`, `R1` to `R4` | One test point per chip output, 0 Ω links join them (TW-E03). Remove the links to measure one output alone. |
 | Path jumper | `JP5` | 3-4 = chip to preamplifier, 1-3 = chip to the SMA `J2`, 2-4 = `J2` to preamplifier |
 | Drive trim | `RV1` | 1 kΩ load of the chip and drive level |
-| Preamplifier | `U12` OPA2674I-14D, `T1` | Both halves drive the 1:1 transformer `T1` in push-pull, always from 5 V |
+| Preamplifier | `U12` OPA2675, `T1` | Both halves drive the 1:1 transformer `T1` in push-pull, always from 5 V |
 | Output stage | `Q4`, `L15`, `U14` | One PMT280ENEA, up to 1 W. The DAC `U14` sets its gate bias and so the power, and the Pico reads its current. |
-| Output path | `JP10` | One jumper on 2-4 = preamplifier to the filters, 22 to 58 mW from USB, with `JP3` on 1-2: the idle filters block only while `VPA` is fed. Two jumpers on 1-2 and 3-4 = output stage. Never 1-3. |
+| Output path | `JP10` | One jumper on 2-4 = preamplifier to the filters, 21 to 48 mW from USB, with `JP3` on 1-2: the idle filters block only while `VPA` is fed. Two jumpers on 1-2 and 3-4 = output stage. Never 1-3. |
 | Band switch | `D8` to `D15`, `U5` | Two PIN diodes per filter, the band driver biases one filter with about 30 mA per diode |
 | Filters | `C1` to `C20`, `L1` to `L8` | One low-pass per band, C0G capacitors and wirewound coils. `C16` (10 m) stays empty: the capacitance of `Q4` takes its place. |
 | Antenna | `J3`, `D6`, `TP4` | 50 Ω SMA with ESD protection |
@@ -130,36 +130,38 @@ Simulated power at the antenna with a 50 Ω load, and the strongest harmonic bel
 
 | Band | USB, `JP10` 2-4 | 13.8 V, full power | Gate bias for it | 200 mW | 12 V, full power | Heat of `Q4` at full power |
 | --- | --- | --- | --- | --- | --- | --- |
-| 80 m | 58 mW, 51 dB | 0.93 W, 53 dB | 1.8 V | 0.6 V | 0.6 W, 56 dB | 0.37 W |
-| 40 m | 57 mW, 58 dB | 1.0 W, 56 dB | 1.1 V | 0.4 V | 0.7 W, 55 dB | 0.36 W |
-| 20 m | 44 mW, 56 dB | 1.0 W, 62 dB | 1.4 V | 0.75 V | 0.75 W, 62 dB | 0.48 W |
-| 10 m | 22 mW, 50 dB | 1.0 W, 61 dB | 2.0 V | 1.4 V | 0.6 W, 62 dB | 0.63 W |
+| 80 m | 48 mW, 64 dB | 0.94 W, 58 dB | 1.85 V | 0.8 V | 0.6 W, 56 dB | 0.38 W |
+| 40 m | 47 mW, 70 dB | 0.9 W, 56 dB | 1.1 V | 0.5 V | 0.6 W, 55 dB | 0.35 W |
+| 20 m | 38 mW, 61 dB | 1.0 W, 59 dB | 1.4 V | 0.8 V | 0.7 W, 62 dB | 0.49 W |
+| 10 m | 21 mW, 63 dB | 1.0 W, 59 dB | 1.95 V | 1.35 V | 0.5 W, 60 dB | 0.61 W |
+
+On 40 m at 13.8 V the model of the `OPA2675` does not converge at this drive level. That value comes from a run with its predecessor `OPA2674`, which agrees within 10 % at 12 V.
 
 On 80 m stay at or below 1 W: above it the peaks of the carrier turn the idle PIN diodes on, and the harmonics rise to 42 dB below the carrier at 1.03 W.
 
-On USB the amplitude register of the chip (`cordic_I`) lowers the power further, to about 4 mW on 10 m and 17 mW on 80 m at a third of the drive.
+On USB the amplitude register of the chip (`cordic_I`) lowers the power further, to about 2 mW on 10 m and 10 mW on 80 m at a third of the drive.
 
 Setting the power of the output stage (`JP10` on 1-2 and 3-4, `JP3` on 2-3):
 
 - `U14` is an `MCP4728` on the I2C bus at address `0x60`. Channel A sets the gate bias, which is 0.91 times its output voltage (`R135`, `R136`) and 0 V after power-up as delivered.
 - After power-up its reference is the internal 2.048 V, which limits the gate bias to 1.86 V. For 1 W on 10 m first write the single byte `0x80`, which selects the 3.3 V supply as reference. Then the 12-bit code is the gate bias in volts times 1365, written as two data bytes (Fast Write).
 - **A bias of 0 V does not switch the stage off**, since the drive of `U12` alone opens `Q4` on 40 m. Off means `gpio_out[2]` low, which stops `U12` and pulls the gate low through `Q3`.
-- Start at 0.4 V and raise the bias in steps of 0.05 V, once per board and band, with the power meter and the supply current in view (0.15 to 0.16 A at 1 W). The table holds for a typical transistor with a gate threshold of 1.7 V, but the data sheet allows 1.3 to 2.7 V. So never load these values without this ramp, and expect less than 1 W on 10 m from a part near the upper limit. **Never raise the bias because power is missing**: a wrong filter, an open antenna or a wrong jumper then overheats `Q4`. Stay below 2.3 V.
-- The threshold of the gate falls by some millivolts per kelvin, so at a fixed bias the 200 mW setting climbs while `Q4` warms up. The firmware should hold the current instead: the Pico reads it on `GP28` (0.14 to 0.16 V at 1 W, zero measured with the transmitter off) and asks the chip over the UART for a new bias, since only the chip can write `U14` once it is fitted (it drives `SDA` and `SCL` high also in reset). Above 0.20 V, which is 0.20 A, it has to switch the transmitter off.
-- `RV1` stays 8 dB below its end with the higher output, measured at a level where `U12` does not limit. All values above hold for this setting.
-- **1 W only into 50 Ω, at most 0.5 W into an antenna whose match is not known.** The idle PIN diodes block only as much as `VPA`, so a higher RF voltage turns them on. Into 100 Ω the harmonics at full power are only 16 to 22 dB below the carrier, and the outputs of `U5` reach 14.9 of their rated 15 V. At 0.5 W they stay 49 dB below the carrier. An open antenna at full power lifts the outputs of `U5` to 20 V, so never transmit without a load.
+- Start at 0.4 V and raise the bias in steps of 0.05 V, once per board and band, with the power meter and the supply current in view (0.14 to 0.15 A at 1 W). The table holds for a typical transistor with a gate threshold of 1.7 V, but the data sheet allows 1.3 to 2.7 V. So never load these values without this ramp, and expect less than 1 W on 10 m from a part near the upper limit. **Never raise the bias because power is missing**: a wrong filter, an open antenna or a wrong jumper then overheats `Q4`. Stay below 2.3 V.
+- The threshold of the gate falls by some millivolts per kelvin, so at a fixed bias the 200 mW setting climbs while `Q4` warms up. The firmware should hold the current instead: the Pico reads it on `GP28` (0.13 to 0.15 V at 1 W, zero measured with the transmitter off) and asks the chip over the UART for a new bias, since only the chip can write `U14` once it is fitted (it drives `SDA` and `SCL` high also in reset). Above 0.20 V, which is 0.20 A, it has to switch the transmitter off.
+- `RV1` stays 11 dB below its end with the higher output, measured at a level where `U12` does not limit. All values above hold for this setting. Nearer to that end the USB power rises to about 53 mW on 80 m and 27 mW on 10 m.
+- **1 W only into 50 Ω, at most 0.5 W into an antenna whose match is not known.** The idle PIN diodes block only as much as `VPA`, so a higher RF voltage turns them on. Into 100 Ω the harmonics at full power are only 15 to 17 dB below the carrier, and the outputs of `U5` reach 14.9 of their rated 15 V. At 0.4 W they stay at least 48 dB below the carrier. An open antenna at full power lifts the outputs of `U5` to 20 V, so never transmit without a load.
 - With the output stage selected `TP3` is the drain of `Q4` with 11 to 13 V DC on it: 10:1 probe or DC block, never a 50 Ω input.
 - With `JP3` on 1-2 the output stage runs from USB, with much distortion. Use `JP10` 2-4 on USB.
 
-The low-pass filters remove harmonics only. ITU-R SM.329 allows −13 dBm for each unwanted signal, which is 31 dB below the carrier at 58 mW, 36 dB at 200 mW and 43 dB at 1 W. The opposite sideband and the LO feedthrough of the chip (TW-E27) have to meet this as well, so measure them before raising the power on an antenna.
+The low-pass filters remove harmonics only. ITU-R SM.329 allows −13 dBm for each unwanted signal, which is 30 dB below the carrier at 48 mW, 36 dB at 200 mW and 43 dB at 1 W. The opposite sideband and the LO feedthrough of the chip (TW-E27) have to meet this as well, so measure them before raising the power on an antenna.
 
-Connect an antenna or a 50 Ω load before switching the transmitter on. At 1 W `Q4` turns 0.36 W (40 m) to 0.63 W (10 m) into heat and reaches about 65 °C inside on 10 m in a room at 25 °C, `R12` and `R134` together turn 0.3 W into heat. A short circuit at the antenna raises the heat of `Q4` to about 1.4 W, which is 115 °C inside, while the supply current stays nearly the same.
+Connect an antenna or a 50 Ω load before switching the transmitter on. At 1 W `Q4` turns 0.35 W (40 m) to 0.61 W (10 m) into heat and reaches about 65 °C inside on 10 m in a room at 25 °C, `R12` and `R134` together turn 0.3 W into heat. A short circuit at the antenna raises the heat of `Q4` to about 1.4 W, which is 115 °C inside, while the supply current stays nearly the same.
 
 ## User I/O and headers
 
 | Part | Function |
 | --- | --- |
-| `SW3`, `SW4` | Encoder on `gpio_in[0]`, `gpio_in[1]`, its push switch on `gpio_in[2]`, button on `gpio_in[3]`, cleaned by the Schmitt inverters `U13`. The contacts discharge their 100 nF directly (below 1 uJ per click). The data sheet of the encoder shows 10 kΩ in between, which this board leaves out. |
+| `SW3`, `SW4` | Encoder on `gpio_in[0]`, `gpio_in[1]`, its push switch on `gpio_in[2]`, button on `gpio_in[3]`, cleaned by the Schmitt inverters `U13`. The contacts discharge their capacitors directly, 10 nF at contact A and B, 100 nF at the two buttons (below 1 uJ per click). The data sheet of the encoder shows 10 kΩ in between, which this board leaves out. A bounce longer than about 0.1 ms still reaches `gpio_in[0]` and `gpio_in[1]`, so the firmware has to debounce the encoder. |
 | `JP6`, `JP7` | Polarity of the encoder contacts, 1-2 as delivered. Measure the first encoder: its data sheet does not say whether the contacts are open or closed at rest. |
 | `D1` to `D4` | LEDs on `gpio_out[0..3]` |
 | `J5` | UART: 1 `tx` (chip output), 2 `rx` (chip input), 3 `GND`. The host sends 2 stop bits (TW-E07). 3.3 V levels only, and connect the adapter after the board has power: `rx` has only 100 Ω in front of the input clamp of the chip. |
@@ -181,7 +183,7 @@ The monitor pads toggle at the LO rate whenever the chip sends (TW-E26). For on-
 | Ground | one net `GND`: inner layer 1 is one plane with two small windows below the feedback pins of `U12`, the other three layers are filled with it around the tracks. Inner layer 2 also carries an area of `+3V3` and one of `VDD`. |
 | Tracks | signals 0.254 mm, supplies and ground 0.4 mm, transmit path and 12 V entry 0.6 mm |
 | Spacing | 0.254 mm between all copper and from every ground area, 0.2 mm only between the 0.5 mm pitch lands of `U1` and `U14` and the tracks at them |
-| Vias | 377, all with a 0.35 mm hole in a round 0.70 mm pad, through all layers, covered with solder mask |
+| Vias | 376, all with a 0.35 mm hole in a round 0.70 mm pad, through all layers, covered with solder mask |
 | Mounting holes | four for M3, 3.2 mm, not plated, at (28.3, 4), (156, 4), (4, 86) and (156, 86) mm from the top left corner. Use no metal washer at (28.3, 4): a track of `VBUS` runs 3.6 mm from its centre. |
 | Part sizes | 166 x 0603, 28 x 0805, 6 x 1206, 8 x 1008, 7 x 1210, 1 x 1812, no 0402. The capacitors of the filters are 0805, the coils 1008. |
 | USB | the Pico stands flush with the upper edge, so its USB socket reaches 1.2 mm past the board and through the wall of a housing |
@@ -189,7 +191,7 @@ The monitor pads toggle at the LO rate whenever the chip sends (TW-E26). For on-
 `bom.csv` says per part who places it:
 
 - `JLCPCB`: 244 SMD parts, all on the top side. One-sided placement is the cheaper of the two JLCPCB assembly types.
-- `by hand`: the chip, the TCXO, the preamplifier `U12`, and all connectors, switches and test points.
+- `by hand`: the chip, the TCXO, and all connectors, switches and test points.
 - `not fitted`: `C16` (see the transmit path).
 
 The exposed pad of the chip is soldered from the bottom through its 1.0 mm hole. Nothing else stands on the bottom side.
@@ -215,7 +217,7 @@ kicad-cli sch erc --severity-all --format json -o build/pcb_erc.json pcb/tinywhi
 kicad-cli pcb drc --severity-all --schematic-parity --format json -o build/pcb_drc.json pcb/tinywhisper_dev_board.kicad_pcb
 ```
 
-ERC reports nothing. DRC reports no error, no unconnected item and no difference to the schematic. Its warnings are 96 angle warnings where tracks join as a T (each joint counts twice) and 1 for the footprint of the Pico, whose printed outline was trimmed at the board edge.
+ERC reports nothing. DRC reports no error, no unconnected item and no difference to the schematic. Its warnings are 100 angle warnings where tracks join as a T (each joint counts twice) and 1 for the footprint of the Pico, whose printed outline was trimmed at the board edge.
 
 ## Open points
 

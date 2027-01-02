@@ -60,7 +60,7 @@
     (condition "A.Type != 'Zone' && B.Type != 'Zone' && (A.intersectsArea('FINE_U1') || A.intersectsArea('FINE_U14'))")
     (constraint clearance (min 0.2mm)))
 (rule "board: supply tracks at small lands"
-    (condition "A.Type == 'Track' && A.NetClass == 'Power' && (A.intersectsArea('FINE_U1') || A.intersectsArea('FINE_U7') || A.intersectsArea('FINE_U14'))")
+    (condition "A.Type == 'Track' && A.NetClass == 'Power' && (A.intersectsArea('FINE_U1') || A.intersectsArea('FINE_U7') || A.intersectsArea('FINE_U12') || A.intersectsArea('FINE_U14'))")
     (constraint track_width (min 0.254mm)))
 (rule "board: solder jumpers"
     (condition "A.Type != 'Zone' && B.Type != 'Zone' && (A.memberOfFootprint('JP6') || A.memberOfFootprint('JP7'))")

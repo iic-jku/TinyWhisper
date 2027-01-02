@@ -2346,7 +2346,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "OPA2674I-14D"
+	(symbol "OPA2675"
 		(pin_names
 			(offset 0.508)
 		)
@@ -2362,7 +2362,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "OPA2674I-14D"
+		(property "Value" "OPA2675"
 			(at 5.08 3.81 0)
 			(effects
 				(font
@@ -2371,7 +2371,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+		(property "Footprint" "tinywhisper_dev_board:Texas_RGV0016A_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2380,7 +2380,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/opa2674"
+		(property "Datasheet" "https://www.ti.com/lit/gpn/opa2675"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2389,7 +2389,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual wideband current-feedback line driver with power control, 5 to 12 V, SOIC-14"
+		(property "Description" "Dual wideband current-feedback line driver with power control, 4.5 to 13 V, VQFN-16"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2407,7 +2407,7 @@
 				)
 			)
 		)
-		(symbol "OPA2674I-14D_1_1"
+		(symbol "OPA2675_1_1"
 			(polyline
 				(pts
 					(xy -5.08 5.08)
@@ -2427,6 +2427,24 @@
 				(at -7.62 2.54 0)
 				(length 2.54)
 				(name "+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2441,24 +2459,6 @@
 					)
 				)
 			)
-			(pin input line
-				(at -7.62 -2.54 0)
-				(length 2.54)
-				(name "-"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
 			(pin output line
 				(at 7.62 0 180)
 				(length 2.54)
@@ -2469,7 +2469,7 @@
 						)
 					)
 				)
-				(number "14"
+				(number "16"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2478,7 +2478,7 @@
 				)
 			)
 		)
-		(symbol "OPA2674I-14D_2_1"
+		(symbol "OPA2675_2_1"
 			(polyline
 				(pts
 					(xy -5.08 5.08)
@@ -2504,7 +2504,7 @@
 						)
 					)
 				)
-				(number "6"
+				(number "10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2522,7 +2522,7 @@
 						)
 					)
 				)
-				(number "7"
+				(number "11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2540,7 +2540,7 @@
 						)
 					)
 				)
-				(number "8"
+				(number "13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2549,10 +2549,10 @@
 				)
 			)
 		)
-		(symbol "OPA2674I-14D_3_1"
+		(symbol "OPA2675_3_1"
 			(rectangle
 				(start -7.62 7.62)
-				(end 7.62 -7.62)
+				(end 7.62 -12.7)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -2571,7 +2571,7 @@
 						)
 					)
 				)
-				(number "11"
+				(number "14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2580,7 +2580,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0 -10.16 90)
+				(at -5.08 -15.24 90)
 				(length 2.54)
 				(name "-VS"
 					(effects
@@ -2589,7 +2589,43 @@
 						)
 					)
 				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -15.24 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
 				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -15.24 90)
+				(length 2.54)
+				(name "EP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2607,7 +2643,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2625,7 +2661,7 @@
 						)
 					)
 				)
-				(number "5"
+				(number "9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2633,7 +2669,25 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
+				(at 10.16 5.08 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
 				(at 10.16 2.54 180)
 				(length 2.54)
 				(name "NC"
@@ -2643,7 +2697,7 @@
 						)
 					)
 				)
-				(number "9"
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2651,7 +2705,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 10.16 0 180)
 				(length 2.54)
 				(name "NC"
@@ -2661,7 +2715,7 @@
 						)
 					)
 				)
-				(number "10"
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2669,7 +2723,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 10.16 -2.54 180)
 				(length 2.54)
 				(name "NC"
@@ -2687,7 +2741,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 10.16 -5.08 180)
 				(length 2.54)
 				(name "NC"
@@ -2697,7 +2751,7 @@
 						)
 					)
 				)
-				(number "13"
+				(number "15"
 					(effects
 						(font
 							(size 1.27 1.27)

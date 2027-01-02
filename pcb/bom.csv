@@ -58,7 +58,7 @@ L8,1,270n,LQW2UASR27J00L,Murata,C703705,L_1008_2520Metric_Pad1.43x2.20mm_HandSol
 L9 to L14,6,47u,LQH32CN470K23L,Murata,C701189,L_1210_3225Metric_Pad1.42x2.65mm_HandSolder,yes,JLCPCB,"bias choke, about 1 kOhm at 3.5 MHz"
 L15,1,22u,LQH32CN220K23L,Murata,C98013,L_1210_3225Metric_Pad1.42x2.65mm_HandSolder,yes,JLCPCB,"drain choke, 250 mA"
 L16,1,270n,LQW2BASR27J00L,Murata,C162661,L_0805_2012Metric_Pad1.05x1.20mm_HandSolder,yes,JLCPCB,lowers the loss in R6 on 80 and 40 m
-Q1 to Q3,3,BSS138,BSS138LT1G,onsemi,C82045,SOT-23,yes,JLCPCB,pulls A0 and A1 of U12 low: shutdown
+"Q2, Q3",2,BSS138,BSS138LT1G,onsemi,C82045,SOT-23,yes,JLCPCB,PRE_ON high pulls A0 and A1 of U12 low and turns Q3 off: U12 and the output stage on
 Q4,1,PMT280ENEA,PMT280ENEAX,Nexperia,C553077,SOT-223-3_TabPin2,yes,JLCPCB,"output transistor, 100 V, 1.5 A, Coss 13 pF, 10 K/W to its tab"
 "R1 to R4, R7, R9",6,0R,0603WAF0000T5E,Uniroyal,C21189,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"joins pin 29 to the RF node (TW-E03), remove to measure one output"
 "R5, R11, R18, R21, R23, R31, R34, R59 to R66, R91 to R94, R108 to R110, R120, R121, R135",25,1k,0603WAF1001T5E,Uniroyal,C21190,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,1 kOhm load of the chip with a 50 Ohm analyzer at J2: 26 dB below the voltage at the chip
@@ -66,13 +66,13 @@ R6,1,22R,0603WAF220JT5E,Uniroyal,C23345,R_0603_1608Metric_Pad0.98x0.95mm_HandSol
 "R12, R134",2,22R,1206W4F220JT5E,Uniroyal,C17958,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,yes,JLCPCB,with R134 11 Ohm: keeps the drain about 2 V below the blocking voltage of the idle PIN diodes
 "R13, R104, R106",3,10R,0603WAF100JT5E,Uniroyal,C22859,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,supply filter of the TCXO with C49
 R14,1,51R,0603WAF510JT5E,Uniroyal,C23197,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,50 Ohm termination of J1
-"R15, R83 to R90, R95 to R98, R107, R118",15,100k,0603WAF1003T5E,Uniroyal,C25803,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,self-bias of U6: holds the duty cycle near 50 %
+"R15, R83 to R90, R95 to R98, R118",14,100k,0603WAF1003T5E,Uniroyal,C25803,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,self-bias of U6: holds the duty cycle near 50 %
 R16,1,470k,0603WAF4703T5E,Uniroyal,C23178,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,
 "R17, R39 to R41, R43, R129",6,33R,0603WAF330JT5E,Uniroyal,C23140,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,series termination of the chip clock
 "R19, R22, R37, R38, R44, R49, R51 to R54, R99, R100, R111, R131, R136",15,10k,0603WAF1002T5E,Uniroyal,C25804,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,reset held while the Pico pin GP3 is an input
 "R24 to R27, R45 to R48, R71, R72, R75 to R82, R123",19,100R,0603WAF1000T5E,Uniroyal,C22775,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"the Pico or J7 overrides gpio_in[0], U13 drives it through 1k"
 "R32, R33, R103, R105",4,390R,0603WAF3900T5E,Uniroyal,C23151,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"the Pico listens, or sets the gate bias DAC while no chip is on the bus. The chip wins over 390 ohm (TW-E14)"
-"R73, R74, R101, R102, R114 to R117",8,2k2,0603WAF2201T5E,Uniroyal,C4190,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,
+"R73, R74, R101, R102, R107, R114 to R117",9,2k2,0603WAF2201T5E,Uniroyal,C4190,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,
 "R112, R113",2,82R,1206W4F820JT5E,Uniroyal,C17980,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,yes,JLCPCB,sets about 30 mA through the PIN diode
 "R119, R132",2,1R,1206W4F100KT5E,Uniroyal,C17928,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,yes,JLCPCB,"across JP1: measures the IOVDD current and keeps the chip supplied while JP1 is open, so that no logic input feeds it"
 R130,1,2R2,0603WAF220KT5E,Uniroyal,C22939,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,gate stopper of Q4
@@ -91,7 +91,7 @@ U7,1,74LVC2G74,SN74LVC2G74DCTRE6,Texas Instruments,C1850266,SSOP-8_2.95x2.8mm_P0
 U8,1,APS6404L-3SQR,APS6404L-3SQR-SN,AP Memory,C5333729,SOIC-8_3.9x4.9mm_P1.27mm,yes,JLCPCB,"64 Mbit SPI PSRAM, 3.3 V: program and data memory of the CPU"
 "U9, U10",2,74LVC1G125,SN74LVC1G125DBVR,Texas Instruments,C23654,SOT-23-5,yes,JLCPCB,"chip-side bus buffer, enabled while BUS_PICO is low"
 U11,1,74LVC1G240,SN74LVC1G240DBVR,Texas Instruments,C7837,SOT-23-5,yes,JLCPCB,"chip-side bus buffer, enabled while BUS_PICO is low, inverts the active-high sram_ce (TW-E01)"
-U12,1,OPA2674I-14D,OPA2674I-14D,Texas Instruments,,SOIC-14_3.9x8.7mm_P1.27mm,yes,by hand,"dual line driver, both halves against each other into T1, gain 40 (32 dB) from RV1 to T1. Runs from 5 V"
+U12,1,OPA2675,OPA2675RGVR,Texas Instruments,C19711669,Texas_RGV0016A_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm,yes,JLCPCB,"dual line driver, both halves against each other into T1, gain 40 (32 dB) from RV1 to T1. Runs from 5 V"
 U13,1,74LVC14A,SN74LVC14ADR,Texas Instruments,C133541,SOIC-14_3.9x8.7mm_P1.27mm,yes,JLCPCB,"Schmitt inverters: clean edges for gpio_in, high while pressed or closed"
 U14,1,MCP4728,MCP4728-E/UN,Microchip,C108207,MSOP-10_3x3mm_P0.5mm_Pad0.30mm,yes,JLCPCB,"12-bit DAC on the I2C bus, address 0x60: channel A is the gate bias and so the output power. 0 V after power-up as delivered"
 X1,1,56MHz TCXO,TX0821A,TST (Taisaw),,TCXO_TST_2.0x1.6mm_6Pin_HandSolder,yes,by hand,"56.000 MHz TCXO, 2.5 ppm, 3.3 V, clipped sine 0.8 Vpp into 10 kOhm and 10 pF, 2.05 x 1.65 mm, contacts 5 and 6 are not connected"

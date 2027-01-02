@@ -191,7 +191,7 @@
 <text x="395.0" y="940.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">C22 blocks DC</text>
 <rect x="480" y="870" width="150" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="555.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U12 preamp, T1</text>
-<text x="555.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">OPA2674 bridge, 32 dB</text>
+<text x="555.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">OPA2675 bridge, 32 dB</text>
 <text x="555.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">1:1 transformer</text>
 <rect x="694" y="870" width="72" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="730.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">JP10</text>
@@ -207,7 +207,7 @@
 <text x="321.0" y="1036.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">MCP4728, Q3 switches off</text>
 <polyline points="712,950 712,1002 658,1002" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
 <polyline points="658,1030 748,1030 748,950" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
-<text x="634" y="900" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">60 mW</text>
+<text x="634" y="900" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">50 mW</text>
 <text x="700" y="1046" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">1 W</text>
 <polyline points="406,1015 452,1015" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
 <polyline points="60,1015 236,1015" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
@@ -268,7 +268,7 @@
 <text x="1290" y="804" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">of the selected filter,</text>
 <text x="1290" y="820" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">2.2 kΩ pull the others up</text>
 <polyline points="1100,632 1100,710 520,710 520,870" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
-<text x="640" y="703" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">transmitter on or off, through Q1, Q2 and Q3 (off without a signal)</text>
+<text x="640" y="703" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">transmitter on or off, through Q2 and Q3 (off without a signal)</text>
 <polyline points="605,810 605,870" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <text x="613" y="822" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">5 V</text>
 <text x="613" y="840" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">from USB</text>
@@ -276,10 +276,10 @@
 <text x="203" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">−11.9 dBm</text>
 <text x="203" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">in 1 kΩ</text>
 <line x1="778" y1="916" x2="778" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="778" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">+14 to +19 dBm with JP10 2-4</text>
+<text x="778" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">+13 to +17 dBm with JP10 2-4</text>
 <text x="778" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to +31 dBm with 1-2 and 3-4</text>
 <line x1="1381" y1="916" x2="1381" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="1381" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">22 to 58 mW from USB</text>
+<text x="1381" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">21 to 48 mW from USB</text>
 <text x="1381" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to 1 W at 13.8 V</text>
 <text x="24" y="1062" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">Signal level, simulated</text>
 <polyline points="24,1106 60,1106" fill="none" stroke="#1f2328" stroke-width="1.5"/>
