@@ -1,0 +1,173 @@
+(footprint "Transformer_MACOM_SM-22_ETC1-1T"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "MACOM SM-22, 3.81 x 3.81 mm, lands and pin numbers of the ETC1-1T-2TR data sheet")
+	(tags "RF transformer balun")
+	(property "Reference" "REF**"
+		(at 0 -3.4 0)
+		(layer "F.SilkS")
+		(uuid "5484833e-31c8-5795-a987-cf0abf3c864f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Transformer_MACOM_SM-22_ETC1-1T"
+		(at 0 3.4 0)
+		(layer "F.Fab")
+		(uuid "d75f48f1-dbf7-5d6b-827f-4a32ef2cbe85")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://cdn.macom.com/datasheets/ETC1-1T-2TR.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f724f854-7eb3-5512-ba3d-d11666d7e181")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "25128371-810d-5d41-8cf3-9e5091e9770d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" smd rect
+		(at -1.27 -1.715)
+		(size 0.76 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "457ae4a1-86b0-5098-a57b-16d975c777cc")
+	)
+	(pad "2" smd rect
+		(at 0 -1.715)
+		(size 0.76 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "cfdc062d-79d2-5561-b03b-b1ccba3f0464")
+	)
+	(pad "3" smd rect
+		(at 1.27 -1.715)
+		(size 0.76 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2ba364a9-be47-5250-9022-50bf60a59fb0")
+	)
+	(pad "4" smd rect
+		(at 1.27 1.715)
+		(size 0.76 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "91bdc694-afa3-5b2a-89d2-922622c5e98c")
+	)
+	(pad "5" smd rect
+		(at -1.27 1.715)
+		(size 0.76 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f2097af4-344a-5745-a31b-43a720213a1f")
+	)
+	(fp_line
+		(start -2.015 -1.905)
+		(end -2.015 1.905)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0e5a81df-7111-5827-85e7-dd244661ccec")
+	)
+	(fp_line
+		(start 2.015 -1.905)
+		(end 2.015 1.905)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c12e53b6-8fc7-52f5-bd6c-ff7ce6293a99")
+	)
+	(fp_circle
+		(center -2 -2.3)
+		(end -1.9 -2.3)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "989d429c-064d-5e59-8f45-cd6636e1c3e7")
+	)
+	(fp_rect
+		(start -1.905 -1.905)
+		(end 1.905 1.905)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b8e61b98-c37c-5896-ba10-e75e56ed72d1")
+	)
+	(fp_circle
+		(center -1.3 -1.3)
+		(end -1.1 -1.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d4fcbbba-0abe-5b0d-a4f9-5d03f5ca7e6f")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "468045b3-7f1a-57ef-bd0f-43ce5c35bf18")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_rect
+		(start -2.17 -2.67)
+		(end 2.17 2.67)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ce24d379-cc1a-55ca-be11-96472144a0e9")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/transformer_sm22.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

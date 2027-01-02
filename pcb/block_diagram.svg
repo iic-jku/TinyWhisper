@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1140" width="1500" height="1140" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Block diagram of the TinyWhisper board rev 1.0">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="1500" height="1140" fill="#ffffff"/>
+<rect x="10" y="10" width="1480" height="206" rx="10" fill="#fff5f3"/>
+<text x="24" y="32" font-size="15" text-anchor="start" fill="#1f2328" font-weight="700">Supplies</text>
+<rect x="30" y="48" width="140" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="100.0" y="64.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">USB at the Pico</text>
+<text x="100.0" y="81.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">PC, charger or</text>
+<text x="100.0" y="98.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">power bank</text>
+<polyline points="170,77 270,77" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<circle cx="228" cy="77" r="3.5" fill="#b42318"/>
+<text x="180" y="69" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">+5 V</text>
+<rect x="270" y="48" width="150" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="345.0" y="73.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U2 regulator</text>
+<text x="345.0" y="90.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">3.3 V, 600 mA</text>
+<polyline points="420,77 560,77" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<text x="430" y="69" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">+3.3 V</text>
+<text x="430" y="95" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">all board logic</text>
+<circle cx="536" cy="77" r="3.5" fill="#b42318"/>
+<polyline points="536,77 536,34 1030,34 1030,48" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<rect x="560" y="52" width="92" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="606.0" y="73.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">JP1</text>
+<text x="606.0" y="90.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">current, 1 Ω</text>
+<polyline points="652,77 790,77" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<text x="664" y="69" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">IOVDD 3.3 V</text>
+<text x="664" y="95" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">to the chip</text>
+<rect x="790" y="48" width="150" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="865.0" y="73.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U3 supervisor</text>
+<text x="865.0" y="90.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">waits 140 ms (E31)</text>
+<polyline points="940,77 980,77" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="945" y="69" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">OK</text>
+<rect x="980" y="48" width="150" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1055.0" y="73.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U4 regulator</text>
+<text x="1055.0" y="90.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">1.5 V, low noise</text>
+<polyline points="1130,77 1170,77" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<rect x="1170" y="52" width="92" height="50" rx="6" fill="#fff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1216.0" y="73.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">JP2</text>
+<text x="1216.0" y="90.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">current</text>
+<polyline points="1262,77 1390,77" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<text x="1274" y="69" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">VDD 1.5 V</text>
+<text x="1274" y="95" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">to the chip</text>
+<rect x="270" y="128" width="170" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="355.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J13 screw terminal</text>
+<text x="355.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">11.2 to 13.6 V, 14 V max</text>
+<polyline points="440,153 490,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<rect x="490" y="128" width="170" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="575.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">F1, D7, C84</text>
+<text x="575.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">fuse, polarity, 100 µF</text>
+<polyline points="660,153 720,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<rect x="720" y="124" width="150" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="795.0" y="140.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">JP3</text>
+<text x="795.0" y="157.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">USB or external</text>
+<text x="795.0" y="174.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">and current</text>
+<polyline points="870,153 1160,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<text x="880" y="145" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">to the output stage and the idle PIN diodes</text>
+<text x="880" y="171" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">about 0.16 A at 1 W, only while sending</text>
+<polyline points="228,77 228,202 795,202 795,182" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<text x="500" y="197" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">+5 V from USB</text>
+<rect x="24" y="246" width="202" height="330" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="125.0" y="313.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">A1 Raspberry Pi Pico H</text>
+<text x="125.0" y="330.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">on sockets</text>
+<text x="125.0" y="347.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400"></text>
+<text x="125.0" y="364.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">1. Program</text>
+<text x="125.0" y="381.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">loads U8 after power-up,</text>
+<text x="125.0" y="398.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">then releases the reset</text>
+<text x="125.0" y="415.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">2. USB</text>
+<text x="125.0" y="432.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">5 V and serial port</text>
+<text x="125.0" y="449.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">3. Time</text>
+<text x="125.0" y="466.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">starts WSPR on the minute</text>
+<text x="125.0" y="483.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400"></text>
+<text x="125.0" y="500.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">for tests: takes over band and</text>
+<text x="125.0" y="517.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">preamp, measures VDD</text>
+<polyline points="125,576 125,610" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="30" y="610" width="190" height="46" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="125.0" y="629.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J4 GPS module</text>
+<text x="125.0" y="646.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">optional, exact time</text>
+<rect x="300" y="242" width="150" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="375.0" y="263.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">X1 TCXO</text>
+<text x="375.0" y="280.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">56 MHz, ±2.5 ppm</text>
+<rect x="300" y="308" width="150" height="44" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="375.0" y="326.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J1 SMA</text>
+<text x="375.0" y="343.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">external clock</text>
+<polyline points="450,267 490,267" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="450,330 470,330 470,294 490,294" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="490" y="250" width="62" height="60" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="521.0" y="276.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">JP4</text>
+<text x="521.0" y="293.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">select</text>
+<polyline points="552,280 580,280" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="580" y="250" width="128" height="60" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="644.0" y="267.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U6</text>
+<text x="644.0" y="284.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">sine to square</text>
+<text x="644.0" y="301.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">duty trim (E27)</text>
+<polyline points="708,280 790,280" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="740" y="272" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">clk</text>
+<circle cx="724" cy="280" r="3.5" fill="#1f2328"/>
+<polyline points="724,280 724,332 590,332 590,356" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="490" y="356" width="218" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="599.0" y="372.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U7 reset flip-flop</text>
+<text x="599.0" y="389.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">releases rst_n on a clock edge</text>
+<text x="599.0" y="406.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">3.3 V clock, RESET SW2 (E25)</text>
+<polyline points="226,385 490,385" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="236" y="377" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">reset request</text>
+<polyline points="708,385 790,385" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="740" y="377" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">rst_n</text>
+<rect x="300" y="438" width="150" height="66" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="375.0" y="458.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U8 PSRAM</text>
+<text x="375.0" y="475.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">8 MB, program</text>
+<text x="375.0" y="492.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">empty after power-off</text>
+<rect x="490" y="442" width="218" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="599.0" y="458.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U9 to U11 bus buffers</text>
+<text x="599.0" y="475.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">chip or Pico owns the memory</text>
+<text x="599.0" y="492.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">CE inverted (E01, E02)</text>
+<polyline points="226,471 300,471" fill="none" stroke="#1f2328" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="450,471 490,471" fill="none" stroke="#1f2328" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="708,471 790,471" fill="none" stroke="#1f2328" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="740" y="461" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">SPI</text>
+<polyline points="226,518 600,518 600,500" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="236" y="512" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">bus select</text>
+<rect x="490" y="542" width="218" height="46" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="599.0" y="561.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J6 OLED display</text>
+<text x="599.0" y="578.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">I2C (E14), GND VCC SCL SDA</text>
+<polyline points="790,565 708,565" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="716" y="557" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">sda, scl</text>
+<polyline points="790,631 250,631 250,555 226,555" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="490" y="610" width="218" height="42" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="599.0" y="635.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J5 UART header</text>
+<text x="716" y="623" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">rx, tx</text>
+<rect x="790" y="246" width="190" height="410" rx="6" fill="#d6ecff" stroke="#1f2328" stroke-width="2.5"/>
+<text x="885.0" y="404.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U1 TinyWhisper</text>
+<text x="885.0" y="421.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">SoC4219, QFN-48</text>
+<text x="885.0" y="438.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400"></text>
+<text x="885.0" y="455.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">100 nF at every</text>
+<text x="885.0" y="472.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">supply pin,</text>
+<text x="885.0" y="489.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">links R7, R9 at</text>
+<text x="885.0" y="506.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">pins 14 and 15</text>
+<rect x="1080" y="246" width="270" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1215.0" y="262.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J8, J9 monitor headers</text>
+<text x="1215.0" y="279.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">LO and modulator signals</text>
+<text x="1215.0" y="296.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">100 Ω at the chip (E26)</text>
+<polyline points="980,275 1080,275" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="990" y="267" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">monitors</text>
+<rect x="1080" y="322" width="270" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1215.0" y="338.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J10 analog inputs</text>
+<text x="1215.0" y="355.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">1 kΩ, biased to 0.75 V</text>
+<text x="1215.0" y="372.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">0 to 1.5 V only (E30)</text>
+<polyline points="1080,351 980,351" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="990" y="343" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">vin I, Q</text>
+<rect x="1080" y="398" width="270" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1215.0" y="414.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">SW3 encoder, SW4 button</text>
+<text x="1215.0" y="431.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">turn [0], [1], push [2], button [3]</text>
+<text x="1215.0" y="448.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">cleaned by U13, or from the Pico</text>
+<polyline points="1080,427 980,427" fill="none" stroke="#1f2328" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="994" y="417" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">gpio_in</text>
+<rect x="1080" y="474" width="270" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1215.0" y="490.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">D1 to D4 LEDs</text>
+<text x="1215.0" y="507.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">gpio_out[0..3]</text>
+<text x="1215.0" y="524.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">J7 header: all eight GPIO lines</text>
+<polyline points="980,503 1080,503" fill="none" stroke="#1f2328" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="990" y="493" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">gpio_out</text>
+<circle cx="1040" cy="503" r="3.5" fill="#1f2328"/>
+<polyline points="1040,503 1040,594 1080,594" fill="none" stroke="#1f2328" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="1080" y="556" width="270" height="76" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1215.0" y="573.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">Band and preamp control</text>
+<text x="1215.0" y="590.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">gpio_out[1:0]: band, [2]: preamp</text>
+<text x="1215.0" y="607.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">1 kΩ from the chip, so the Pico</text>
+<text x="1215.0" y="624.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">or J7 can take over</text>
+<rect x="10" y="686" width="1480" height="396" rx="10" fill="#fff8ee"/>
+<text x="24" y="712" font-size="15" text-anchor="start" fill="#1f2328" font-weight="700">Transmit path, 1 kΩ up to U12, 50 Ω after it</text>
+<polyline points="840,656 840,674 415,674 415,736 115,736 115,762" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="425" y="706" font-size="13" text-anchor="start" fill="#b45309" font-weight="700">4 RF outputs</text>
+<rect x="40" y="762" width="150" height="66" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="115.0" y="782.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">TP5 to TP8</text>
+<text x="115.0" y="799.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">oscilloscope, one</text>
+<text x="115.0" y="816.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">point at each output</text>
+<polyline points="115,828 115,870" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<rect x="40" y="870" width="150" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="115.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">R1 to R4</text>
+<text x="115.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">join the 4 outputs</text>
+<text x="115.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">C21 blocks DC</text>
+<rect x="216" y="870" width="96" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="264.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">JP5</text>
+<text x="264.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">path jumper</text>
+<text x="264.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">3 positions</text>
+<rect x="216" y="772" width="96" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="264.0" y="793.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J2 SMA</text>
+<text x="264.0" y="810.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">RF test, R5</text>
+<rect x="340" y="870" width="110" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="395.0" y="889.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">RV1</text>
+<text x="395.0" y="906.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">1 kΩ trimmer</text>
+<text x="395.0" y="923.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">sets the drive</text>
+<text x="395.0" y="940.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">C22 blocks DC</text>
+<rect x="480" y="870" width="150" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="555.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U12 preamp, T1</text>
+<text x="555.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">OPA2675 bridge, 32 dB</text>
+<text x="555.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">1:1 transformer</text>
+<rect x="694" y="870" width="72" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="730.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">JP10</text>
+<text x="730.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">path</text>
+<text x="730.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">TP3, C23</text>
+<rect x="452" y="984" width="206" height="62" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="555.0" y="1002.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">Q4 output stage</text>
+<text x="555.0" y="1019.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">up to 1 W, supply from JP3</text>
+<text x="555.0" y="1036.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">PMT280ENEA, L15, R12, R134</text>
+<rect x="236" y="984" width="170" height="62" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="321.0" y="1002.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U14 DAC</text>
+<text x="321.0" y="1019.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">gate bias: output power</text>
+<text x="321.0" y="1036.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">MCP4728, Q3 switches off</text>
+<polyline points="712,950 712,1002 658,1002" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="658,1030 748,1030 748,950" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="634" y="900" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">50 mW</text>
+<text x="700" y="1046" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">1 W</text>
+<polyline points="406,1015 452,1015" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="60,1015 236,1015" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="60" y="1007" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">sda, scl from U1</text>
+<rect x="790" y="870" width="114" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="847.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">D8 to D11</text>
+<text x="847.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">PIN diodes</text>
+<text x="847.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">bias: R112, L13</text>
+<rect x="1164" y="870" width="108" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1218.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">D12 to D15</text>
+<text x="1218.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">PIN diodes</text>
+<text x="1218.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">R113, L14, C24</text>
+<rect x="1292" y="878" width="76" height="64" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1330.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">D6</text>
+<text x="1330.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">ESD</text>
+<text x="1330.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">TP4</text>
+<rect x="1394" y="870" width="84" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1436.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J3</text>
+<text x="1436.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">SMA</text>
+<text x="1436.0" y="931.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">antenna</text>
+<polyline points="190,910 216,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="312,910 340,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="450,910 480,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="630,910 694,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="766,910 790,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="1272,910 1292,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="1368,910 1394,910" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="264,870 264,822" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)" marker-start="url(#r)"/>
+<rect x="962" y="782" width="164" height="52" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1044.0" y="804.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">80 m low-pass, code 0</text>
+<text x="1044.0" y="821.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">C1 to C5, L1, L2, L9</text>
+<polyline points="904,888.0 934,888.0 934,808 962,808" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="1126,808 1154,808 1154,888.0 1164,888.0" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="962" y="854" width="164" height="52" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1044.0" y="876.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">40 m low-pass, code 1</text>
+<text x="1044.0" y="893.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">C6 to C10, L3, L4, L10</text>
+<polyline points="904,902.7 946,902.7 946,880 962,880" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="1126,880 1142,880 1142,902.7 1164,902.7" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="962" y="926" width="164" height="52" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1044.0" y="948.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">20 m low-pass, code 2</text>
+<text x="1044.0" y="965.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">C11 to C15, L5, L6, L11</text>
+<polyline points="904,917.4 946,917.4 946,952 962,952" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="1126,952 1142,952 1142,917.4 1164,917.4" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="962" y="998" width="164" height="52" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1044.0" y="1020.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">10 m low-pass, code 3</text>
+<text x="1044.0" y="1037.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">C16 to C20, L7, L8, L12</text>
+<polyline points="904,932.1 934,932.1 934,1024 962,1024" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="1126,1024 1154,1024 1154,932.1 1164,932.1" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="1240,632 1240,704" fill="none" stroke="#1f2328" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="1250" y="672" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">band code, 2 lines</text>
+<rect x="1130" y="704" width="220" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1240.0" y="720.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U5 band driver</text>
+<text x="1240.0" y="737.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">SN74LS145, SOIC-16</text>
+<text x="1240.0" y="754.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">pulls one of four lines low</text>
+<polyline points="1130,733 1044,733 1044,782" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="1036" y="750" font-size="12" text-anchor="end" fill="#59636e" font-weight="400">4 lines, one per filter</text>
+<text x="1290" y="788" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">about 30 mA through each diode</text>
+<text x="1290" y="804" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">of the selected filter,</text>
+<text x="1290" y="820" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">2.2 kΩ pull the others up</text>
+<polyline points="1100,632 1100,710 520,710 520,870" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="640" y="703" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">transmitter on or off, through Q2 and Q3 (off without a signal)</text>
+<polyline points="605,810 605,870" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
+<text x="613" y="822" font-size="13" text-anchor="start" fill="#b42318" font-weight="700">5 V</text>
+<text x="613" y="840" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">from USB</text>
+<line x1="203" y1="916" x2="203" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="203" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">−11.9 dBm</text>
+<text x="203" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">in 1 kΩ</text>
+<line x1="778" y1="916" x2="778" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="778" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">+13 to +17 dBm with JP10 2-4</text>
+<text x="778" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to +31 dBm with 1-2 and 3-4</text>
+<line x1="1381" y1="916" x2="1381" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1381" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">21 to 48 mW from USB</text>
+<text x="1381" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to 1 W at 13.6 V</text>
+<text x="24" y="1062" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">Signal level, simulated</text>
+<polyline points="24,1106 60,1106" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+<text x="68" y="1111" font-size="13" text-anchor="start" fill="#59636e" font-weight="400">signal</text>
+<polyline points="141.2,1106 177.2,1106" fill="none" stroke="#1f2328" stroke-width="3.5"/>
+<text x="185.2" y="1111" font-size="13" text-anchor="start" fill="#59636e" font-weight="400">bus</text>
+<polyline points="236.79999999999998,1106 272.79999999999995,1106" fill="none" stroke="#b42318" stroke-width="1.5"/>
+<text x="280.79999999999995" y="1111" font-size="13" text-anchor="start" fill="#59636e" font-weight="400">supply</text>
+<polyline points="354.0,1106 390.0,1106" fill="none" stroke="#b45309" stroke-width="3.5"/>
+<text x="398.0" y="1111" font-size="13" text-anchor="start" fill="#59636e" font-weight="400">transmit signal</text>
+<polyline points="536.0,1106 572.0,1106" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="580.0" y="1111" font-size="13" text-anchor="start" fill="#59636e" font-weight="400">optional</text>
+<text x="1476" y="1111" font-size="13" text-anchor="end" fill="#59636e" font-weight="400">Exx: entry TW-Exx in ihp130/doc/errata.md</text>
+</svg>

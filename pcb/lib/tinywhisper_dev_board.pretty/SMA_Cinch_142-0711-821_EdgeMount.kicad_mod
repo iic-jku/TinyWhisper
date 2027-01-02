@@ -1,0 +1,186 @@
+(footprint "SMA_Cinch_142-0711-821_EdgeMount"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Cinch 142-0711-821 SMA jack, end launch, 1.6 mm board, 9.4 mm in front of the edge")
+	(tags "SMA end launch edge")
+	(property "Reference" "REF**"
+		(at -2.2 -6.2 0)
+		(layer "F.SilkS")
+		(uuid "cf9d6833-ef5e-5fa3-9c65-cfa8f00221ed")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SMA_Cinch_142-0711-821_EdgeMount"
+		(at 0 6.2 0)
+		(layer "F.Fab")
+		(uuid "237663e2-d48d-5182-84cc-b9091f77bb33")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.belfuse.com/product/part-details?partn=142-0711-821"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "451f7fc4-4590-5c8f-b5aa-cd7746f6e73c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e7e22f3b-085d-524a-a6cc-ce8bb9a9f781")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" smd rect
+		(at -2.25 0)
+		(size 3.9 1.778)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8b999932-a01a-5a9c-8482-24d88fa1a12d")
+	)
+	(pad "2" smd rect
+		(at -2.25 -3.495)
+		(size 3.9 2.667)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "9c4983fc-d910-57d8-8f07-49a722fd985a")
+	)
+	(pad "2" smd rect
+		(at -2.25 -3.495)
+		(size 3.9 2.667)
+		(layers "B.Cu" "B.Mask" "B.Paste")
+		(uuid "9c4983fc-d910-57d8-8f07-49a722fd985a")
+	)
+	(pad "2" smd rect
+		(at -2.25 3.495)
+		(size 3.9 2.667)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4151cdce-7a9d-5602-a4af-fab11f54d299")
+	)
+	(pad "2" smd rect
+		(at -2.25 3.495)
+		(size 3.9 2.667)
+		(layers "B.Cu" "B.Mask" "B.Paste")
+		(uuid "4151cdce-7a9d-5602-a4af-fab11f54d299")
+	)
+	(fp_rect
+		(start 0 -4.76)
+		(end 1.55 4.76)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "edb9d36a-bc5a-51b1-be6a-dc821f6df275")
+	)
+	(fp_rect
+		(start 1.55 -3.2)
+		(end 9.43 3.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d351facb-fe21-5b42-9d3c-0394720cec61")
+	)
+	(fp_rect
+		(start -4.1 -0.38)
+		(end 0 0.38)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "273eba0c-71f6-59da-9898-09ee4118597f")
+	)
+	(fp_rect
+		(start -4.1 -4.245)
+		(end 0 -2.745)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "cde31605-160d-5573-95b2-0569e9a348e8")
+	)
+	(fp_rect
+		(start -4.1 2.745)
+		(end 0 4.245)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "3d5087e7-d026-5423-ae0a-039aa7b8352a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 4.5 0 0)
+		(layer "F.Fab")
+		(uuid "671bd9e0-bb58-5205-924e-e79c61c805fc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_rect
+		(start -4.5 -5.05)
+		(end 9.7 5.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "bb4751a8-fa06-543d-9ef9-b466c11ee931")
+	)
+	(fp_rect
+		(start -4.5 -5.05)
+		(end 9.7 5.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "0b2f8dde-3528-5b06-a848-35ed486e39a3")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/sma_142-0711-821.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
