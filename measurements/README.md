@@ -217,7 +217,7 @@ The firmware uses `software/c_toolchain/wspr.c` with the fixes of TW-D02, among 
 
 1. **Analyzer.** Four tones 1.4648 Hz apart at the dial frequency plus 1500 Hz, resolution bandwidth 1 Hz or less.
 2. **Local decode.** On USB, from `J3` through 80 dB of attenuation into the receiver (100 dB at 1 W), upper sideband at the dial frequency, WSJT-X in WSPR mode. Pass: callsign, locator and power decoded, frequency within 1400 to 1600 Hz above the dial frequency.
-3. **On air.** Only by a licensed operator under their own callsign, and only on a band whose harmonics and other products of step 10 meet the national limits. Remove `R75` to `R82` first, so that the lines to `J8` and `J9` do not radiate the LO (TW-E26). The antenna goes to `J3`. Start on USB. Use at most 0.5 W until the match of the antenna is measured, and 1 W only into 50 Ω, since a mismatch raises the harmonics (step 3). The power in the message is the measured one in dBm, rounded to 13, 17, 23 or 30. Spots appear on the [WSPRnet map](https://www.wsprnet.org/drupal/wsprnet/map).
+3. **On air.** Only by a licensed operator under their own callsign, and only on a band whose harmonics and other products of step 10 meet the national limits. Remove `R75` to `R82` first, so that the lines to `J8` and `J9` do not radiate the LO (TW-E26). The antenna goes to `J3`. Start on USB. Use at most 0.4 W until the match of the antenna is measured, and 1 W only into 50 Ω, since a mismatch raises the harmonics (step 3). The power in the message is the measured one in dBm, rounded to 13, 17, 23 or 30. Spots appear on the [WSPRnet map](https://www.wsprnet.org/drupal/wsprnet/map).
 
 ## Data
 
