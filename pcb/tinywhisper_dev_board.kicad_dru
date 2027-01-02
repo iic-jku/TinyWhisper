@@ -40,23 +40,31 @@
     (constraint track_angle (min 134)))
 (rule "house: copper to edge"
     (constraint edge_clearance (min 0.5mm)))
+(rule "house: vias 0.70 mm with a 0.35 mm drill"
+    (condition "A.Type == 'Via'")
+    (constraint via_diameter (min 0.7mm) (max 0.7mm))
+    (constraint hole_size (min 0.35mm) (max 0.35mm)))
+(rule "house: track width"
+    (constraint track_width (min 0.254mm)))
 (rule "house: supply tracks"
     (condition "A.Type == 'Track' && A.NetClass == 'Power'")
-    (constraint track_width (min 0.3mm)))
+    (constraint track_width (min 0.4mm)))
+(rule "house: clearance"
+    (constraint clearance (min 0.254mm)))
 (rule "house: silkscreen text"
     (condition "A.Layer == '?.Silkscreen'")
     (constraint text_height (min 1.0mm))
     (constraint text_thickness (min 0.15mm)))
-(rule "house: ground areas to tracks and vias"
-    (condition "A.Type == 'Zone' && B.Type != 'Pad'")
-    (constraint clearance (min 0.15mm)))
-(rule "house: ground areas to pads"
-    (condition "A.Type == 'Zone' && B.Type == 'Pad'")
-    (constraint clearance (min 0.2mm)))
 # Board rules
-(rule "board: supply necks into the QFN-48 lands"
-    (condition "A.Type == 'Track' && A.NetClass == 'Power' && A.intersectsCourtyard('U1')")
-    (constraint track_width (min 0.25mm)))
+(rule "board: clearance at the 0.5 mm pitch lands of U1 and U14"
+    (condition "A.Type != 'Zone' && B.Type != 'Zone' && (A.intersectsArea('FINE_U1') || A.intersectsArea('FINE_U14'))")
+    (constraint clearance (min 0.2mm)))
+(rule "board: supply tracks at small lands"
+    (condition "A.Type == 'Track' && A.NetClass == 'Power' && (A.intersectsArea('FINE_U1') || A.intersectsArea('FINE_U7') || A.intersectsArea('FINE_U14'))")
+    (constraint track_width (min 0.254mm)))
+(rule "board: solder jumpers"
+    (condition "A.Type != 'Zone' && B.Type != 'Zone' && (A.memberOfFootprint('JP6') || A.memberOfFootprint('JP7') || A.memberOfFootprint('JP8') || A.memberOfFootprint('JP9'))")
+    (constraint clearance (min 0.2mm)))
 (rule "board: SMA launch pads at the edge"
     (condition "A.memberOfFootprint('J1') || A.memberOfFootprint('J2') || A.memberOfFootprint('J3')")
     (constraint edge_clearance (min 0.3mm)))

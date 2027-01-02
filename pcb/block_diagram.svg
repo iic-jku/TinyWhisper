@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1140" width="1500" height="1140" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Block diagram of the TinyWhisper dev board rev 0.2">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1140" width="1500" height="1140" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Block diagram of the TinyWhisper dev board rev 1.0">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
 <rect width="1500" height="1140" fill="#ffffff"/>
 <rect x="10" y="10" width="1480" height="206" rx="10" fill="#fff5f3"/>
@@ -190,25 +190,25 @@
 <text x="395.0" y="923.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">sets the drive</text>
 <text x="395.0" y="940.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">C22 blocks DC</text>
 <rect x="480" y="870" width="150" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
-<text x="555.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U12 preamp</text>
-<text x="555.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">OPA2674, 28 dB</text>
-<text x="555.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">R6 at the output</text>
+<text x="555.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U12 preamp, T1</text>
+<text x="555.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">OPA2674 bridge, 32 dB</text>
+<text x="555.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">1:1 transformer</text>
 <rect x="694" y="870" width="72" height="80" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="730.0" y="897.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">JP10</text>
 <text x="730.0" y="914.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">path</text>
 <text x="730.0" y="931.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">TP3, C23</text>
 <rect x="452" y="984" width="206" height="62" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
-<text x="555.0" y="1002.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">Q4, Q5 output stage</text>
+<text x="555.0" y="1002.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">Q4 output stage</text>
 <text x="555.0" y="1019.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">up to 1 W, supply from JP3</text>
-<text x="555.0" y="1036.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">AO3442, L15, R12, R134</text>
+<text x="555.0" y="1036.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">PMT280ENEA, L15, R12, R134</text>
 <rect x="236" y="984" width="170" height="62" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="321.0" y="1002.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">U14 DAC</text>
 <text x="321.0" y="1019.5" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="400">gate bias: output power</text>
 <text x="321.0" y="1036.5" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">MCP4728, Q3 switches off</text>
-<polyline points="555,950 555,984" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
-<polyline points="658,1015 730,1015 730,950" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
-<text x="634" y="900" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">10 mW</text>
-<text x="668" y="1006" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">1 W</text>
+<polyline points="712,950 712,1002 658,1002" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<polyline points="658,1030 748,1030 748,950" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="634" y="900" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">60 mW</text>
+<text x="700" y="1046" font-size="12" text-anchor="start" fill="#b45309" font-weight="700">1 W</text>
 <polyline points="406,1015 452,1015" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
 <polyline points="60,1015 236,1015" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
 <text x="60" y="1007" font-size="13" text-anchor="start" fill="#1f2328" font-weight="400">sda, scl from U1</text>
@@ -276,10 +276,10 @@
 <text x="203" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">−11.9 dBm</text>
 <text x="203" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">in 1 kΩ</text>
 <line x1="778" y1="916" x2="778" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="778" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">+12 dBm with JP10 1-2</text>
-<text x="778" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to +31 dBm with JP10 2-3</text>
+<text x="778" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">+14 to +19 dBm with JP10 2-4</text>
+<text x="778" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to +31 dBm with 1-2 and 3-4</text>
 <line x1="1381" y1="916" x2="1381" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
-<text x="1381" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">10 mW from USB</text>
+<text x="1381" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">23 to 58 mW from USB</text>
 <text x="1381" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to 1 W at 13.8 V</text>
 <text x="24" y="1062" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">Signal level, simulated</text>
 <polyline points="24,1106 60,1106" fill="none" stroke="#1f2328" stroke-width="1.5"/>

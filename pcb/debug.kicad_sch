@@ -7,11 +7,11 @@
 	(title_block
 		(title "TinyWhisper dev board: monitors, analog inputs")
 		(date "2026-12")
-		(rev "0.2")
+		(rev "1.0")
 		(company "Johannes Kepler University Linz")
 		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
 		(comment 2 "Pin map: ihp130/packaging/config.yaml, errata: ihp130/doc/errata.md (TW-Exx)")
-		(comment 3 "SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
+		(comment 3 "Designed by Simon Dorrer. SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
 		(comment 4 "SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1")
 	)
 	(lib_symbols

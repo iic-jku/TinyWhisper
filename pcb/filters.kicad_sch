@@ -7,11 +7,11 @@
 	(title_block
 		(title "TinyWhisper dev board: band switch, filters, antenna")
 		(date "2026-12")
-		(rev "0.2")
+		(rev "1.0")
 		(company "Johannes Kepler University Linz")
 		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
 		(comment 2 "Pin map: ihp130/packaging/config.yaml, errata: ihp130/doc/errata.md (TW-Exx)")
-		(comment 3 "SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
+		(comment 3 "Designed by Simon Dorrer. SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
 		(comment 4 "SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1")
 	)
 	(lib_symbols
@@ -4617,7 +4617,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 99.06 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -4650,7 +4650,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN391"
+		(property "MPN" "CC0805JRNPO9BN391"
 			(at 99.06 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -4672,7 +4672,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107050"
+		(property "LCSC" "C519975"
 			(at 99.06 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -4729,7 +4729,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 114.3 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -4762,7 +4762,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN271"
+		(property "MPN" "CC0805JRNPO9BN271"
 			(at 114.3 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -4784,7 +4784,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107046"
+		(property "LCSC" "C113828"
 			(at 114.3 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -4955,7 +4955,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 124.46 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -4988,7 +4988,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN102"
+		(property "MPN" "CC0805JRNPO9BN102"
 			(at 124.46 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5010,7 +5010,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C106246"
+		(property "LCSC" "C62774"
 			(at 124.46 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5067,7 +5067,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 165.1 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -5100,7 +5100,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN910"
+		(property "MPN" "CC0805JRNPO9BN910"
 			(at 165.1 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -5122,7 +5122,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C282075"
+		(property "LCSC" "C519923"
 			(at 165.1 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -5521,7 +5521,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 177.8 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5554,7 +5554,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN471"
+		(property "MPN" "CC0805JRNPO9BN471"
 			(at 177.8 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5576,7 +5576,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C106211"
+		(property "LCSC" "C62771"
 			(at 177.8 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5859,7 +5859,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 99.06 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5892,7 +5892,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN241"
+		(property "MPN" "CC0805JRNPO9BN241"
 			(at 99.06 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5914,7 +5914,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C519400"
+		(property "LCSC" "C520005"
 			(at 99.06 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5971,7 +5971,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 114.3 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6004,7 +6004,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN121"
+		(property "MPN" "CC0805JRNPO9BN121"
 			(at 114.3 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6026,7 +6026,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107035"
+		(property "LCSC" "C107109"
 			(at 114.3 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6197,7 +6197,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 124.46 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -6230,7 +6230,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN511"
+		(property "MPN" "CC0805JRNPO9BN511"
 			(at 124.46 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -6252,7 +6252,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107052"
+		(property "LCSC" "C309486"
 			(at 124.46 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -6309,7 +6309,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 165.1 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6342,7 +6342,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10C560JB8NNNC"
+		(property "MPN" "CC0805JRNPO9BN560"
 			(at 165.1 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6353,7 +6353,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
 			(at 165.1 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6364,7 +6364,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C39148"
+		(property "LCSC" "C113831"
 			(at 165.1 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6763,7 +6763,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 177.8 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -6796,7 +6796,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN181"
+		(property "MPN" "CC0805JRNPO9BN181"
 			(at 177.8 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -6818,7 +6818,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107041"
+		(property "LCSC" "C113826"
 			(at 177.8 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -7101,7 +7101,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 99.06 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -7134,7 +7134,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN390"
+		(property "MPN" "CC0805JRNPO9BN390"
 			(at 99.06 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -7156,7 +7156,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107049"
+		(property "LCSC" "C107117"
 			(at 99.06 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -7213,7 +7213,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 114.3 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -7246,7 +7246,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10C680JB8NNNC"
+		(property "MPN" "CC0805JRNPO9BN680"
 			(at 114.3 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -7257,7 +7257,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
 			(at 114.3 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -7268,7 +7268,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28262"
+		(property "LCSC" "C107120"
 			(at 114.3 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -7439,7 +7439,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 124.46 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -7472,7 +7472,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN241"
+		(property "MPN" "CC0805JRNPO9BN241"
 			(at 124.46 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -7494,7 +7494,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C519400"
+		(property "LCSC" "C520005"
 			(at 124.46 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -7551,7 +7551,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 165.1 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -7584,7 +7584,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603CG160J500NT"
+		(property "MPN" "CC0805JRNPO9BN160"
 			(at 165.1 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -7595,7 +7595,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Fenghua"
+		(property "Manufacturer" "Yageo"
 			(at 165.1 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -7606,7 +7606,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1646"
+		(property "LCSC" "C519920"
 			(at 165.1 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -8005,7 +8005,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 177.8 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -8038,7 +8038,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10C101JB8NNNC"
+		(property "MPN" "CC0805JRNPO9BN101"
 			(at 177.8 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -8049,7 +8049,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
 			(at 177.8 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -8060,7 +8060,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14858"
+		(property "LCSC" "C62768"
 			(at 177.8 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -8343,7 +8343,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 99.06 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8365,7 +8365,7 @@
 				)
 			)
 		)
-		(property "Description" "not fitted: the capacitance of Q4 and Q5 takes its place"
+		(property "Description" "not fitted: the capacitance of Q4 takes its place"
 			(at 99.06 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8376,7 +8376,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1885C1H430JA01D"
+		(property "MPN" "GRM2165C1H430JA01D"
 			(at 99.06 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8444,7 +8444,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 114.3 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -8477,7 +8477,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN360"
+		(property "MPN" "CC0805JRNPO9BN360"
 			(at 114.3 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -8499,7 +8499,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C134070"
+		(property "LCSC" "C327231"
 			(at 114.3 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -8670,7 +8670,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 124.46 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8703,7 +8703,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN121"
+		(property "MPN" "CC0805JRNPO9BN121"
 			(at 124.46 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8725,7 +8725,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107035"
+		(property "LCSC" "C107109"
 			(at 124.46 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8782,7 +8782,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 165.1 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -8815,7 +8815,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10C100JB8NNNC"
+		(property "MPN" "CC0805JRNPO9BN100"
 			(at 165.1 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -8826,7 +8826,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Yageo"
 			(at 165.1 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -8837,7 +8837,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1634"
+		(property "LCSC" "C107107"
 			(at 165.1 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9236,7 +9236,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 177.8 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -9269,7 +9269,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN430"
+		(property "MPN" "CC0805JRNPO9BN430"
 			(at 177.8 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -9291,7 +9291,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C282069"
+		(property "LCSC" "C519921"
 			(at 177.8 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -10248,7 +10248,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
+		(property "Footprint" "tinywhisper_dev_board:SMA_Cinch_142-0711-821_EdgeMount"
 			(at 281.94 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10281,7 +10281,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Amphenol RF"
+		(property "Manufacturer" "Cinch Connectivity"
 			(at 281.94 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10292,7 +10292,7 @@
 				)
 			)
 		)
-		(property "MPN" "132289"
+		(property "MPN" "142-0711-821"
 			(at 281.94 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10349,7 +10349,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(property "Footprint" "tinywhisper_dev_board:TestPoint_Keystone_5000-5004_Miniature"
 			(at 228.6 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10675,7 +10675,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(property "Footprint" "tinywhisper_dev_board:TestPoint_Keystone_5000-5004_Miniature"
 			(at 228.6 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -11703,7 +11703,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4cb93af5-ee5e-5d71-b7e4-a055212d4f98")
-		(property "Reference" "#PWR199"
+		(property "Reference" "#PWR198"
 			(at 99.06 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -11763,7 +11763,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR199")
+					(reference "#PWR198")
 					(unit 1)
 				)
 			)
@@ -11780,7 +11780,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "48e266fc-3d1b-5b2f-9be2-5116518d0864")
-		(property "Reference" "#PWR200"
+		(property "Reference" "#PWR199"
 			(at 124.46 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -11840,7 +11840,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR200")
+					(reference "#PWR199")
 					(unit 1)
 				)
 			)
@@ -11857,7 +11857,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f1e7fd5f-9d55-5a2b-b688-377a619fa134")
-		(property "Reference" "#PWR201"
+		(property "Reference" "#PWR200"
 			(at 147.32 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -11917,7 +11917,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR201")
+					(reference "#PWR200")
 					(unit 1)
 				)
 			)
@@ -11934,7 +11934,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6e727090-e1e0-5484-b048-d6d9df72c7d1")
-		(property "Reference" "#PWR202"
+		(property "Reference" "#PWR201"
 			(at 177.8 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -11994,7 +11994,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR202")
+					(reference "#PWR201")
 					(unit 1)
 				)
 			)
@@ -12011,7 +12011,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2369da21-cc98-50fd-b388-62dcd96651f7")
-		(property "Reference" "#PWR203"
+		(property "Reference" "#PWR202"
 			(at 99.06 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12071,7 +12071,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR203")
+					(reference "#PWR202")
 					(unit 1)
 				)
 			)
@@ -12088,7 +12088,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b787c6de-2ca5-5304-83f4-4029ae2ecd93")
-		(property "Reference" "#PWR204"
+		(property "Reference" "#PWR203"
 			(at 124.46 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12148,7 +12148,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR204")
+					(reference "#PWR203")
 					(unit 1)
 				)
 			)
@@ -12165,7 +12165,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "defab003-507b-539e-a7aa-dad4e16ab07a")
-		(property "Reference" "#PWR205"
+		(property "Reference" "#PWR204"
 			(at 147.32 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -12225,7 +12225,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR205")
+					(reference "#PWR204")
 					(unit 1)
 				)
 			)
@@ -12242,7 +12242,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "599f2a75-2176-5eeb-8f7d-45f254291cd3")
-		(property "Reference" "#PWR206"
+		(property "Reference" "#PWR205"
 			(at 177.8 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12302,7 +12302,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR206")
+					(reference "#PWR205")
 					(unit 1)
 				)
 			)
@@ -12319,7 +12319,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0006f655-26c6-5e0a-9202-fbbc4d443249")
-		(property "Reference" "#PWR207"
+		(property "Reference" "#PWR206"
 			(at 99.06 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -12379,7 +12379,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR207")
+					(reference "#PWR206")
 					(unit 1)
 				)
 			)
@@ -12396,7 +12396,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8145abd9-731b-55ef-9b01-f8de7fae8094")
-		(property "Reference" "#PWR208"
+		(property "Reference" "#PWR207"
 			(at 124.46 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -12456,7 +12456,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR208")
+					(reference "#PWR207")
 					(unit 1)
 				)
 			)
@@ -12473,7 +12473,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "20bf7f95-e016-531f-b92e-a49c363a28a8")
-		(property "Reference" "#PWR209"
+		(property "Reference" "#PWR208"
 			(at 147.32 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -12533,7 +12533,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR209")
+					(reference "#PWR208")
 					(unit 1)
 				)
 			)
@@ -12550,7 +12550,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2cb5e430-6eca-5484-8d13-8cc53b0bf4d8")
-		(property "Reference" "#PWR210"
+		(property "Reference" "#PWR209"
 			(at 177.8 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -12610,7 +12610,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR210")
+					(reference "#PWR209")
 					(unit 1)
 				)
 			)
@@ -12627,7 +12627,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "25027927-1487-5561-b6d1-5df71ccd7674")
-		(property "Reference" "#PWR211"
+		(property "Reference" "#PWR210"
 			(at 99.06 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -12687,7 +12687,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR211")
+					(reference "#PWR210")
 					(unit 1)
 				)
 			)
@@ -12704,7 +12704,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4135e5f7-4bcf-5e80-9a96-5247a0a2a586")
-		(property "Reference" "#PWR212"
+		(property "Reference" "#PWR211"
 			(at 124.46 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -12764,7 +12764,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR212")
+					(reference "#PWR211")
 					(unit 1)
 				)
 			)
@@ -12781,7 +12781,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9efd38a7-c3f8-55c0-a67d-67c15b7828de")
-		(property "Reference" "#PWR213"
+		(property "Reference" "#PWR212"
 			(at 147.32 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -12841,7 +12841,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR213")
+					(reference "#PWR212")
 					(unit 1)
 				)
 			)
@@ -12858,7 +12858,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "516c1f3b-6ba8-5eff-8bb5-01acc670f20b")
-		(property "Reference" "#PWR214"
+		(property "Reference" "#PWR213"
 			(at 177.8 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -12918,7 +12918,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR214")
+					(reference "#PWR213")
 					(unit 1)
 				)
 			)
@@ -12935,7 +12935,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8c80ac5f-5e24-5c19-96e4-0b4261f7ecc5")
-		(property "Reference" "#PWR215"
+		(property "Reference" "#PWR214"
 			(at 52.07 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -12995,7 +12995,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR215")
+					(reference "#PWR214")
 					(unit 1)
 				)
 			)
@@ -13012,7 +13012,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "884102be-b461-5ce2-af01-29440a796bc0")
-		(property "Reference" "#PWR216"
+		(property "Reference" "#PWR215"
 			(at 34.29 220.98 90)
 			(hide yes)
 			(show_name no)
@@ -13073,7 +13073,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR216")
+					(reference "#PWR215")
 					(unit 1)
 				)
 			)
@@ -13090,7 +13090,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c3933898-f92f-599d-9dc4-555bcfe35f4f")
-		(property "Reference" "#PWR217"
+		(property "Reference" "#PWR216"
 			(at 227.33 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -13150,7 +13150,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR217")
+					(reference "#PWR216")
 					(unit 1)
 				)
 			)
@@ -13167,7 +13167,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d771e70-25e7-5318-bd6e-2fda31a23709")
-		(property "Reference" "#PWR218"
+		(property "Reference" "#PWR217"
 			(at 245.11 220.98 90)
 			(hide yes)
 			(show_name no)
@@ -13228,7 +13228,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR218")
+					(reference "#PWR217")
 					(unit 1)
 				)
 			)
@@ -13245,7 +13245,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c4064397-0ed1-5eca-a90a-cbde0f646792")
-		(property "Reference" "#PWR219"
+		(property "Reference" "#PWR218"
 			(at 281.94 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -13305,7 +13305,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR219")
+					(reference "#PWR218")
 					(unit 1)
 				)
 			)
@@ -13322,7 +13322,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "981db94b-03b4-5847-9511-a2ac563900a5")
-		(property "Reference" "#PWR220"
+		(property "Reference" "#PWR219"
 			(at 241.3 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13382,7 +13382,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR220")
+					(reference "#PWR219")
 					(unit 1)
 				)
 			)
@@ -13399,7 +13399,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e086e4a3-86c8-5bc5-b08a-19242b6b14a7")
-		(property "Reference" "#PWR221"
+		(property "Reference" "#PWR220"
 			(at 259.08 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13459,7 +13459,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR221")
+					(reference "#PWR220")
 					(unit 1)
 				)
 			)
@@ -13476,7 +13476,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a8817605-7959-58c3-84b1-2d73a889352a")
-		(property "Reference" "#PWR222"
+		(property "Reference" "#PWR221"
 			(at 228.6 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -13536,7 +13536,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR222")
+					(reference "#PWR221")
 					(unit 1)
 				)
 			)
@@ -13553,7 +13553,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4bf5ed29-824f-5b0d-8d15-bba89e5c94d3")
-		(property "Reference" "#PWR223"
+		(property "Reference" "#PWR222"
 			(at 350.52 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -13613,7 +13613,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR223")
+					(reference "#PWR222")
 					(unit 1)
 				)
 			)
@@ -13630,7 +13630,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fc336b04-2215-5a36-b24b-23257025826e")
-		(property "Reference" "#PWR224"
+		(property "Reference" "#PWR223"
 			(at 350.52 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -13690,7 +13690,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR224")
+					(reference "#PWR223")
 					(unit 1)
 				)
 			)
@@ -13707,7 +13707,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "22edd3d9-ffe3-54d8-b2f0-395936592fd8")
-		(property "Reference" "#PWR225"
+		(property "Reference" "#PWR224"
 			(at 332.74 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -13767,7 +13767,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR225")
+					(reference "#PWR224")
 					(unit 1)
 				)
 			)
@@ -13784,7 +13784,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "78eac32a-ad2b-5664-bf96-00de604072b2")
-		(property "Reference" "#PWR226"
+		(property "Reference" "#PWR225"
 			(at 386.08 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -13844,7 +13844,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR226")
+					(reference "#PWR225")
 					(unit 1)
 				)
 			)
@@ -13861,7 +13861,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5425893a-5653-5b0a-97ea-97f97ab81e31")
-		(property "Reference" "#PWR227"
+		(property "Reference" "#PWR226"
 			(at 386.08 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -13922,7 +13922,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR227")
+					(reference "#PWR226")
 					(unit 1)
 				)
 			)
@@ -13939,7 +13939,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a7ef8b83-5dfe-5ae7-a6f2-1fb0d71c1380")
-		(property "Reference" "#PWR228"
+		(property "Reference" "#PWR227"
 			(at 325.12 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -13999,7 +13999,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR228")
+					(reference "#PWR227")
 					(unit 1)
 				)
 			)
@@ -14016,7 +14016,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d3fdbdf-3e7c-5f0a-8414-ee6b4b99de59")
-		(property "Reference" "#PWR229"
+		(property "Reference" "#PWR228"
 			(at 342.9 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -14076,7 +14076,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR229")
+					(reference "#PWR228")
 					(unit 1)
 				)
 			)
@@ -14093,7 +14093,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "03f00b00-4800-507a-b56e-7042c1373a62")
-		(property "Reference" "#PWR230"
+		(property "Reference" "#PWR229"
 			(at 360.68 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -14153,7 +14153,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR230")
+					(reference "#PWR229")
 					(unit 1)
 				)
 			)
@@ -14170,7 +14170,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c5bb3543-5e27-52fa-9382-a30e4b28cc6e")
-		(property "Reference" "#PWR231"
+		(property "Reference" "#PWR230"
 			(at 378.46 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -14230,7 +14230,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/19433bbc-01ec-5861-bb05-ac784abed013"
-					(reference "#PWR231")
+					(reference "#PWR230")
 					(unit 1)
 				)
 			)

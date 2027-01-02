@@ -7,11 +7,11 @@
 	(title_block
 		(title "TinyWhisper dev board: Pico, clock, reset, UART, links")
 		(date "2026-12")
-		(rev "0.2")
+		(rev "1.0")
 		(company "Johannes Kepler University Linz")
 		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
 		(comment 2 "Pin map: ihp130/packaging/config.yaml, errata: ihp130/doc/errata.md (TW-Exx)")
-		(comment 3 "SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
+		(comment 3 "Designed by Simon Dorrer. SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
 		(comment 4 "SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1")
 	)
 	(lib_symbols
@@ -7124,7 +7124,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
+		(property "Footprint" "tinywhisper_dev_board:SMA_Cinch_142-0711-821_EdgeMount"
 			(at 154.94 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -7157,7 +7157,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Amphenol RF"
+		(property "Manufacturer" "Cinch Connectivity"
 			(at 154.94 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -7168,7 +7168,7 @@
 				)
 			)
 		)
-		(property "MPN" "132289"
+		(property "MPN" "142-0711-821"
 			(at 154.94 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -8224,7 +8224,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Potentiometer_SMD:Potentiometer_Bourns_TC33X_Vertical"
+		(property "Footprint" "tinywhisper_dev_board:Potentiometer_Bourns_TC33X_Vertical"
 			(at 205.74 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8565,7 +8565,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(property "Footprint" "tinywhisper_dev_board:TestPoint_Keystone_5000-5004_Miniature"
 			(at 281.94 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -9350,7 +9350,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(property "Footprint" "tinywhisper_dev_board:TestPoint_Keystone_5000-5004_Miniature"
 			(at 276.86 139.7 0)
 			(hide yes)
 			(show_name no)
