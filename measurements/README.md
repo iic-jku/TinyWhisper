@@ -38,7 +38,7 @@ How SoC4219, the first TinyWhisper silicon, is brought up and characterized on i
 
   | Power | `JP10` | `JP3` | Supply | Gate bias |
   | --- | --- | --- | --- | --- |
-  | 22 to 58 mW | One jumper on 2-4, `U12` with `T1` direct | 1-2 | USB | 0 V |
+  | 21 to 48 mW | One jumper on 2-4, `U12` with `T1` direct | 1-2 | USB | 0 V |
   | 200 mW, 1 W | Two jumpers on 1-2 and 3-4, output stage `Q4` | 2-3 | 13.8 V at `J13` | Step 3 |
 
 - The gate bias comes from channel A of the DAC `U14` (`MCP4728`, I2C address `0x60`, on `SDA` and `SCL`), 0 V after power-up as delivered. After every power-up write the byte `0x80` once (reference 3.3 V instead of 2.048 V), then the code is the gate bias in volts times 1365. Without that byte the bias stays at 1.86 V or less, too little for 1 W on 10 m. A bias of 0 V does not switch the stage off: off means `gpio_out[2]` low. `gpio_out[2]` switches the preamplifier and the output stage on and `gpio_out[1:0]` selects the band filter, `GP12` to `GP10` of the Pico override them.
@@ -88,7 +88,7 @@ Assemble everything except `U1`, and flash the Pico with the bring-up firmware. 
 This step finds faults in the transmit path before a chip is at risk.
 
 1. `JP5` on 2-4, one jumper of `JP10` on 2-4, `JP3` on 1-2 (USB), `J3` through 30 dB of attenuation to the analyzer. With less, the analyzer's own harmonics reach the level to be shown: a harmonic that changes against the carrier when the input attenuation goes up by 10 dB comes from the analyzer.
-2. Generator into `J2`: a sine of 0.72 Vpp set for a 50 Ω load (1.1 dBm). With `R5` it acts like the simulated chip, 0.72 V peak behind 1 kΩ. Set `RV1` with the generator 20 dB lower, where `U12` does not limit: find the end with the higher output, then turn back until the output is 8 dB lower. All expected values below hold for this setting. At the end with the higher output the harmonics rise.
+2. Generator into `J2`: a sine of 0.72 Vpp set for a 50 Ω load (1.1 dBm). With `R5` it acts like the simulated chip, 0.72 V peak behind 1 kΩ. Set `RV1` with the generator 20 dB lower, where `U12` does not limit: find the end with the higher output, then turn back until the output is 11 dB lower. All expected values below hold for this setting. At the end with the higher output the harmonics rise.
 3. The Pico selects the band on `GP11` and `GP10` and switches the transmitter on with `GP12` high. Check that `J3` is silent with `GP12` low.
 4. Per band, read the power and the harmonics at `J3` and the voltage at `JP3` pin 2.
 5. Supplies off. `JP10` with two jumpers on 1-2 and 3-4, `JP3` on 2-3, 13.8 V at `J13`, current limit 0.25 A, 40 dB of attenuation. The Pico writes the gate bias to `U14` before it switches the transmitter on, starting at 0.4 V.
@@ -97,14 +97,14 @@ This step finds faults in the transmit path before a chip is at risk.
 
 | Band | Code `gpio_out[1:0]` | Generator | USB, `JP10` 2-4 | Bias for 200 mW | Bias for 1 W | Harmonics at 1 W |
 | --- | --- | --- | --- | --- | --- | --- |
-| 80 m | 0 | 3.57 MHz | 17.6 dBm | 0.6 V | 1.8 V | −53 dBc |
-| 40 m | 1 | 7.04 MHz | 17.6 dBm | 0.4 V | 1.1 V | −56 dBc |
-| 20 m | 2 | 14.10 MHz | 16.4 dBm | 0.75 V | 1.4 V | −62 dBc |
-| 10 m | 3 | 28.12 MHz | 13.4 dBm | 1.4 V | 2.0 V | −61 dBc |
+| 80 m | 0 | 3.57 MHz | 16.8 dBm | 0.8 V | 1.85 V | −58 dBc |
+| 40 m | 1 | 7.04 MHz | 16.7 dBm | 0.5 V | 1.1 V | −56 dBc |
+| 20 m | 2 | 14.10 MHz | 15.8 dBm | 0.8 V | 1.4 V | −59 dBc |
+| 10 m | 3 | 28.12 MHz | 13.2 dBm | 1.35 V | 1.95 V | −59 dBc |
 
-All expected values are simulated, with a 50 Ω load: harmonics at least 50 dB below the carrier on USB and at least 48 dB at 200 mW, and 0.15 to 0.16 A from 13.8 V at 1 W (0.14 to 0.16 V at `GP28`). The bias for 80 m gives 0.93 W: at 1.03 W the harmonics already rise to −42 dBc, because the peaks of the carrier turn the idle PIN diodes on. `U12` limits at these levels, so the power follows its supply voltage and the gate bias more than the input level.
+All expected values are simulated, with a 50 Ω load: harmonics at least 60 dB below the carrier on USB and at least 48 dB at 200 mW, and 0.14 to 0.15 A from 13.8 V at 1 W (0.13 to 0.15 V at `GP28`). The bias for 80 m gives 0.94 W: at 1.03 W the harmonics already rise to −42 dBc, because the peaks of the carrier turn the idle PIN diodes on. `U12` limits at these levels, so the power follows its supply voltage and the gate bias more than the input level.
 
-The harmonics at 1 W depend on the PIN diodes. The idle diodes block only as much as the supply of the output stage: into 100 Ω the harmonics at full power rise to between −16 and −22 dBc and the outputs of `U5` reach 14.9 of their rated 15 V, while at 0.5 W they stay at −49 dBc. Look first at the second harmonic on 80 m, where the carrier lifetime of the conducting diodes matters most.
+The harmonics at 1 W depend on the PIN diodes. The idle diodes block only as much as the supply of the output stage: into 100 Ω the harmonics at full power rise to between −15 and −17 dBc and the outputs of `U5` reach 14.9 of their rated 15 V, while at 0.4 W they stay below −48 dBc. Look first at the second harmonic on 80 m, where the carrier lifetime of the conducting diodes matters most.
 
 ### 4. First power-up with the chip
 
@@ -207,7 +207,7 @@ For external LO or modulator signals, `FREQ_STATUS` bit 3 = 0 (`0x93`) turns the
 
 - **Band filter.** The firmware sets `gpio_out[1:0]` to the band code of step 3 and `gpio_out[2]` to 1 for the transmitter. The band code is the inverse of `FREQ_LO_DIV[1:0]`: `00` (10 m) needs code 3, `11` (80 m) needs code 0. The filter of a higher band lets the harmonics through.
 - **USB.** Compare power and harmonics with the table of step 3. This says nothing about the chip's level, because `U12` limits. The chip's level comes from step 9.
-- **What the filters cannot remove.** They are low-pass filters, so the opposite sideband, the LO feedthrough and the counter lines below the band reach the antenna. Read the products of the table in step 9 again at `J3`, relative to the wanted one. The limiting changes their ratios and adds new products close to the carrier, so the values differ from step 9. ITU-R SM.329 allows −13 dBm for each of them: 31 dB below the carrier at 58 mW, 36 dB at 200 mW and 43 dB at 1 W. With 22 to 41 dB of image rejection on 10 m (TW-E27) the power there may have to stay low.
+- **What the filters cannot remove.** They are low-pass filters, so the opposite sideband, the LO feedthrough and the counter lines below the band reach the antenna. Read the products of the table in step 9 again at `J3`, relative to the wanted one. The limiting changes their ratios and adds new products close to the carrier, so the values differ from step 9. ITU-R SM.329 allows −13 dBm for each of them: 30 dB below the carrier at 48 mW, 36 dB at 200 mW and 43 dB at 1 W. With 22 to 41 dB of image rejection on 10 m (TW-E27) the power there may have to stay low.
 - **200 mW and 1 W.** `JP10` on 1-2 and 3-4, `JP3` on 2-3, 13.8 V at `J13`. The chip writes `0x80` and then the gate bias recorded in step 3 to `U14` through I2C master 1 (Fast Write, two data bytes). `GP4` and `GP5` of the Pico stay inputs while the chip runs (TW-E14). Start with the 200 mW value, then 1 W. Meanwhile the Pico reads `GP28` and pulls `GP12` low above 0.20 V (0.20 A). Record power, harmonics, products close to the carrier and supply current at each step, at the start and at the end of a transmission of 111 s.
 - **Control from the firmware.** At 1 W, lower the CORDIC amplitude in steps and record the power. Together with the gate bias this gives the table from which the firmware picks a power.
 
