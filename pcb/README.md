@@ -180,10 +180,12 @@ The monitor pads toggle at the LO rate whenever the chip sends (TW-E26). For on-
 | --- | --- |
 | Board | 160 × 90 mm, 4 layers, 1.6 mm, ENIG, green |
 | Stackup | JLCPCB `JLC04161H-7628`, in the board file. No line needs a controlled impedance. |
-| Ground | one net `GND`: inner layer 1 is one plane with two small windows below the feedback pins of `U12`, the other three layers are filled with it around the tracks. Inner layer 2 also carries an area of `+3V3` and one of `VDD`. |
+| Ground | one net `GND`: inner layer 1 is one plane with two small windows below the feedback pins of `U12`, the top and bottom layers are filled with it around the tracks, so that ground passes between neighbouring tracks wherever the lands allow it. |
+| Supplies | inner layer 2 is divided into four areas, each named in copper: `3.3V` (`+3V3`), `1.5V` (`VDD`), `5V` (`+5V`) and `11.2V-13.6V` (`VPA`, 5 V with `JP3` on 1-2). The cuts are 0.254 mm wide, without a via or pin in them. |
+| Pads in an area | thermal spokes of 0.4 mm on all pads, solid only on the exposed pads of `U1` and `U12` and in the drain area that cools `Q4` |
 | Tracks | signals 0.254 mm, supplies and ground 0.4 mm, transmit path and 12 V entry 0.6 mm |
 | Spacing | 0.254 mm between all copper and from every ground area, 0.2 mm only between the 0.5 mm pitch lands of `U1` and `U14` and the tracks at them |
-| Vias | 360, all with a 0.35 mm hole in a round 0.70 mm pad, through all layers, covered with solder mask |
+| Vias | 380, all with a 0.35 mm hole in a round 0.70 mm pad, through all layers, covered with solder mask. One carries about 1 A. Where the whole current of a supply or of the output stage passes there are two, and four in the exposed pad of `U12`. |
 | Mounting holes | four for M3, 3.2 mm, not plated, at (28.3, 4), (156, 4), (4, 86) and (156, 86) mm from the top left corner. Use no metal washer at (28.3, 4): a track of `VBUS` runs 3.6 mm from its centre. |
 | Part sizes | 166 x 0603, 28 x 0805, 6 x 1206, 8 x 1008, 7 x 1210, 1 x 1812, no 0402. The capacitors of the filters are 0805, the coils 1008. |
 | USB | the Pico stands flush with the upper edge, so its USB socket reaches 1.2 mm past the board and through the wall of a housing |
@@ -217,7 +219,7 @@ kicad-cli sch erc --severity-all --format json -o build/pcb_erc.json pcb/tinywhi
 kicad-cli pcb drc --severity-all --schematic-parity --format json -o build/pcb_drc.json pcb/tinywhisper_dev_board.kicad_pcb
 ```
 
-ERC reports nothing. DRC reports no error, no unconnected item and no difference to the schematic. Its warnings are 104 angle warnings where tracks join as a T (each joint counts twice) and 1 for the footprint of the Pico, whose printed outline was trimmed at the board edge.
+ERC reports nothing. DRC reports no error, no unconnected item and no difference to the schematic. Its warnings are 124 angle warnings where tracks join as a T (each joint counts twice) and 1 for the footprint of the Pico, whose printed outline was trimmed at the board edge.
 
 ## Open points
 
