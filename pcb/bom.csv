@@ -23,6 +23,7 @@ C20,1,43p,CC0805JRNPO9BN430,Yageo,C519921,C_0805_2012Metric_Pad1.18x1.45mm_HandS
 "C45 to C47, C57, C67",5,1u,CL10A105KB8NNNC,Samsung,C15849,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,
 "C50, C51, C77",3,1n,CC0603JRNPO9BN102,Yageo,C106246,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,
 "C61, C62",2,10n,0603B103K500NT,Fenghua,C57112,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,yes,JLCPCB,debounce with the pull-up
+C84,1,100u 35V,RVE100UF35V67RV0072,KNSCHA,C2836437,CP_Elec_6.3x7.7,yes,JLCPCB,"bulk capacitor of J13, electrolytic, 0.6 Ohm. Its resistance damps the ringing of the supply lead: without it a live plug lifts VEXT to 16 to 21 V, U5 takes 15 V"
 D1 to D5,5,green,APT1608LZGCK,Kingbright,C5246833,LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder,yes,JLCPCB,
 D6,1,PGB1010603,PGB1010603MR,Littelfuse,C142698,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,yes,JLCPCB,"ESD suppressor, 0.06 pF, no conduction below 24 V"
 D7,1,B5819W,B5819W SL,JSCJ,C8598,D_SOD-123,yes,JLCPCB,"reverse polarity protection of J13, 40 V, 1 A"
@@ -39,7 +40,7 @@ J9,1,MON_Q,,,,PinHeader_2x04_P2.54mm_Vertical,yes,by hand,"LO phases and modulat
 J10,1,ANALOG_IN,,,,PinHeader_2x04_P2.54mm_Vertical,yes,by hand,"external analog inputs, 0 to 1.5 V, never driven with the chip unpowered (TW-E30); odd pins signal, even GND"
 J11,1,IOVDD_U,,,,PinHeader_1x02_P2.54mm_Vertical,yes,by hand,IOVDD voltage header
 J12,1,VDD_U,,,,PinHeader_1x02_P2.54mm_Vertical,yes,by hand,VDD voltage header
-J13,1,12-13.8V,1715721,Phoenix Contact,,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",yes,by hand,"external supply of the output stage, 12 to 13.8 V, at most 14 V: U5 takes 15 V"
+J13,1,11.2-13.6V,1715721,Phoenix Contact,,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",yes,by hand,"external supply of the output stage, 11.2 to 13.6 V, at most 14 V: U5 takes 15 V"
 JP1,1,IOVDD_I,,,,PinHeader_1x02_P2.54mm_Vertical,yes,by hand,"IOVDD current jumper: in place for normal use. Pulled, the chip runs through R119 and 1 mV across the two pins is 1 mA"
 JP2,1,VDD_I,,,,PinHeader_1x02_P2.54mm_Vertical,yes,by hand,"VDD current jumper: remove for an ammeter, or feed a bench supply into pin 2 after IOVDD"
 JP3,1,PA_SUPPLY,,,,PinHeader_1x03_P2.54mm_Vertical,yes,by hand,"supply of the output stage and of the idle PIN diodes: 1-2 = 5 V from USB, 2-3 = J13. Ammeter instead of the jumper for its current"

@@ -540,6 +540,185 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:C_Polarized"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_0_1"
+				(rectangle
+					(start -2.286 0.508)
+					(end 2.286 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286)
+						(xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.794)
+						(xy -1.27 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.286 -0.508)
+					(end -2.286 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "C_Polarized_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:D_Schottky"
 			(pin_numbers
 				(hide yes)
@@ -2783,7 +2962,7 @@
 		)
 		(uuid "73788236-485a-5b90-affc-37b0d1c47fc2")
 	)
-	(text "Supply of the output stage: 5 V from USB or 12 to 13.8 V from J13"
+	(text "Supply of the output stage: 5 V from USB or 11.2 to 13.6 V from J13"
 		(exclude_from_sim no)
 		(at 21.59 186.69 0)
 		(effects
@@ -2795,7 +2974,7 @@
 		)
 		(uuid "68136d72-ac94-5c97-968f-6f119300eab4")
 	)
-	(text "J13: 12 to 13.8 V, at most 14 V, because the band driver U5 takes 15 V. D7 protects against wrong polarity.\nF1 trips at 1 A and resets with the supply off. It does not protect Q4 from a wrong gate bias: set the current limit of the supply to 0.25 A.\nU12 always runs from the 5 V of the USB, J13 feeds the output stage only.\nJP3 1-2: USB. JP3 2-3: J13. Jumper pulled: an ammeter between pin 2 and pin 1 or 3 reads the current of the output stage."
+	(text "J13: 11.2 to 13.6 V, at most 14 V, because the band driver U5 takes 15 V. D7 protects against wrong polarity, C84 damps the supply lead when J13 is plugged in live.\nF1 trips at 1 A and resets with the supply off. It does not protect Q4 from a wrong gate bias: set the current limit of the supply to 0.25 A.\nU12 always runs from the 5 V of the USB, J13 feeds the output stage only.\nJP3 1-2: USB. JP3 2-3: J13. Jumper pulled: an ammeter between pin 2 and pin 1 or 3 reads the current of the output stage."
 		(exclude_from_sim no)
 		(at 22.86 236.22 0)
 		(effects
@@ -2804,7 +2983,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "5551fccd-2e90-51ae-9583-575f91f93e01")
+		(uuid "0dbe3179-8611-5fd6-9fef-2afa8e483b19")
 	)
 	(junction
 		(at 58.42 55.88)
@@ -2891,10 +3070,16 @@
 		(uuid "606201cf-feca-596e-b632-06444cbcbc08")
 	)
 	(junction
-		(at 86.36 208.28)
+		(at 83.82 208.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2aa4ed47-e1ed-54b4-a53d-e6c062c14fb4")
+		(uuid "dee2ab13-0064-5863-bf29-21b18d7026b0")
+	)
+	(junction
+		(at 95.25 208.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "656ce4c2-640d-5a38-b772-6a7175ab52be")
 	)
 	(no_connect
 		(at 144.78 58.42)
@@ -3622,46 +3807,68 @@
 	(wire
 		(pts
 			(xy 77.47 208.28)
-			(xy 86.36 208.28)
+			(xy 83.82 208.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0679272c-f2da-5eaa-b771-4675801a046d")
+		(uuid "4462b211-467f-5e44-8561-77d379eb0284")
 	)
 	(wire
 		(pts
-			(xy 86.36 208.28)
-			(xy 93.98 208.28)
+			(xy 83.82 208.28)
+			(xy 95.25 208.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "85d18753-762d-598f-9d7e-342e59264d4a")
+		(uuid "d55a783c-8684-539f-8376-19c376ac25ae")
 	)
 	(wire
 		(pts
-			(xy 93.98 208.28)
+			(xy 95.25 208.28)
+			(xy 101.6 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c5ee1d9-3861-5f4f-88a6-a49da053b307")
+	)
+	(wire
+		(pts
+			(xy 101.6 208.28)
 			(xy 116.84 208.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a95bef59-a150-575e-871d-c908de442407")
+		(uuid "db141351-9abc-5263-985c-ec996cb7b489")
 	)
 	(wire
 		(pts
-			(xy 86.36 215.9)
-			(xy 86.36 218.44)
+			(xy 83.82 215.9)
+			(xy 83.82 218.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2d5c6f13-d393-5a21-9055-1164f8b80760")
+		(uuid "369d1b21-e553-5f73-9ef9-d598ee26a140")
+	)
+	(wire
+		(pts
+			(xy 95.25 215.9)
+			(xy 95.25 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2cfc281-732c-5862-b4e7-ac7465567338")
 	)
 	(wire
 		(pts
@@ -3810,14 +4017,14 @@
 		(uuid "639bddc6-b9c8-53b5-9a8a-4b9895e626d0")
 	)
 	(label "VEXT"
-		(at 93.98 208.28 90)
+		(at 101.6 208.28 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "bb5ae8a9-45d6-5938-9310-4061b82ae7b2")
+		(uuid "cdfa0146-42e1-5bc3-9989-b27ff032d241")
 	)
 	(symbol
 		(lib_id "Device:FerriteBead")
@@ -5994,7 +6201,7 @@
 				)
 			)
 		)
-		(property "Value" "12-13.8V"
+		(property "Value" "11.2-13.6V"
 			(at 38.1 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6026,7 +6233,7 @@
 				)
 			)
 		)
-		(property "Description" "external supply of the output stage, 12 to 13.8 V, at most 14 V: U5 takes 15 V"
+		(property "Description" "external supply of the output stage, 11.2 to 13.6 V, at most 14 V: U5 takes 15 V"
 			(at 38.1 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -6384,7 +6591,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 86.36 212.09 0)
+		(at 83.82 212.09 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6394,7 +6601,7 @@
 		(dnp no)
 		(uuid "473330b3-c451-5f6b-afba-e79d5334a8db")
 		(property "Reference" "C48"
-			(at 88.9 210.82 0)
+			(at 86.36 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6405,7 +6612,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 88.9 213.36 0)
+			(at 86.36 213.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6416,7 +6623,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 86.36 212.09 0)
+			(at 83.82 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6427,7 +6634,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 86.36 212.09 0)
+			(at 83.82 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6437,8 +6644,8 @@
 				)
 			)
 		)
-		(property "Description" "kept small, so that plugging in J13 does not charge it above the supply"
-			(at 86.36 212.09 0)
+		(property "Description" "beside C84, for high frequencies"
+			(at 83.82 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6449,7 +6656,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 86.36 212.09 0)
+			(at 83.82 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6460,7 +6667,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 86.36 212.09 0)
+			(at 83.82 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6471,7 +6678,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 86.36 212.09 0)
+			(at 83.82 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6491,6 +6698,120 @@
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
 					(reference "C48")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 95.25 212.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7acbd099-8bcd-50f7-a3c9-03c6f94cd035")
+		(property "Reference" "C84"
+			(at 97.79 210.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100u 35V"
+			(at 97.79 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
+			(at 95.25 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 95.25 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "bulk capacitor of J13, electrolytic, 0.6 Ohm. Its resistance damps the ringing of the supply lead: without it a live plug lifts VEXT to 16 to 21 V, U5 takes 15 V"
+			(at 95.25 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RVE100UF35V67RV0072"
+			(at 95.25 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KNSCHA"
+			(at 95.25 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2836437"
+			(at 95.25 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d1088976-ded2-50be-854c-430e39674ec7")
+		)
+		(pin "2"
+			(uuid "9bf698e4-ff1b-5fe6-a19a-2d4c5d1995ba")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "C84")
 					(unit 1)
 				)
 			)
@@ -8346,7 +8667,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 86.36 218.44 0)
+		(at 83.82 218.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8354,9 +8675,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "64f8ac77-462b-593d-82d1-f72671c0456e")
+		(uuid "ad83054b-c958-5b67-bff0-23663eaa1840")
 		(property "Reference" "#PWR060"
-			(at 86.36 224.79 0)
+			(at 83.82 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8367,7 +8688,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 86.36 222.25 0)
+			(at 83.82 222.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8377,7 +8698,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 86.36 218.44 0)
+			(at 83.82 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8388,7 +8709,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 86.36 218.44 0)
+			(at 83.82 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8399,7 +8720,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 86.36 218.44 0)
+			(at 83.82 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8410,12 +8731,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "18a68b14-5555-54e2-804e-e17abd742d2f")
+			(uuid "f3760f1a-1438-50e4-b9d3-c39dc821688a")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
 					(reference "#PWR060")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 95.25 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "925fe383-0a87-58aa-9b43-af3c8a47fe81")
+		(property "Reference" "#PWR061"
+			(at 95.25 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 95.25 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 95.25 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 95.25 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 95.25 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "583a3543-4e3e-5bb8-906d-5be947dc99e1")
+		)
+		(instances
+			(project "tinywhisper_dev_board"
+				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -8432,7 +8830,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a9d70aa-f57a-518a-9b7a-498960e4d8e4")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR062"
 			(at 113.03 223.52 90)
 			(hide yes)
 			(show_name no)
@@ -8493,7 +8891,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR061")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -8587,7 +8985,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7a996100-3f0a-5875-b71b-69e3f17eab72")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR064"
 			(at 153.67 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -8648,7 +9046,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/afd31837-50c8-521d-95f4-99381e692356"
-					(reference "#PWR063")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)

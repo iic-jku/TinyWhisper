@@ -41,11 +41,11 @@
 <text x="1274" y="95" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">to the chip</text>
 <rect x="270" y="128" width="170" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="355.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">J13 screw terminal</text>
-<text x="355.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">12 to 13.8 V, 14 V max</text>
+<text x="355.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">11.2 to 13.6 V, 14 V max</text>
 <polyline points="440,153 490,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <rect x="490" y="128" width="170" height="50" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
-<text x="575.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">F1, D7</text>
-<text x="575.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">1 A fuse, polarity</text>
+<text x="575.0" y="149.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">F1, D7, C84</text>
+<text x="575.0" y="166.0" font-size="12" text-anchor="middle" fill="#59636e" font-weight="400">fuse, polarity, 100 µF</text>
 <polyline points="660,153 720,153" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#p)"/>
 <rect x="720" y="124" width="150" height="58" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
 <text x="795.0" y="140.5" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">JP3</text>
@@ -280,7 +280,7 @@
 <text x="778" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to +31 dBm with 1-2 and 3-4</text>
 <line x1="1381" y1="916" x2="1381" y2="1046" stroke="#b45309" stroke-width="1" stroke-dasharray="3 4"/>
 <text x="1381" y="1062" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">21 to 48 mW from USB</text>
-<text x="1381" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to 1 W at 13.8 V</text>
+<text x="1381" y="1078" font-size="12" text-anchor="middle" fill="#b45309" font-weight="400">up to 1 W at 13.6 V</text>
 <text x="24" y="1062" font-size="12" text-anchor="start" fill="#59636e" font-weight="400">Signal level, simulated</text>
 <polyline points="24,1106 60,1106" fill="none" stroke="#1f2328" stroke-width="1.5"/>
 <text x="68" y="1111" font-size="13" text-anchor="start" fill="#59636e" font-weight="400">signal</text>

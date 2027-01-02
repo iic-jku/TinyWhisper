@@ -66,7 +66,7 @@ Check one loose part before soldering: pin 15 against the exposed pad reads abou
 | `VDD` | `U4` LP5907MFX-1.5 from `+3V3` through `JP2`, voltage header `J12` | Chip core: CPU and IQ modulator share it (TW-E28) |
 | `VPA` | `JP3`: 1-2 = USB, 2-3 = screw terminal `J13` | Output stage, blocking voltage of the idle PIN diodes |
 
-- **`J13` takes 12 to 13.8 V, at most 14 V**, because the outputs of the band driver `U5` are rated for 15 V. `D7` protects against wrong polarity. The resettable fuse `F1` carries 0.5 A and trips at 1 A, which covers a short circuit behind `J13`, and it resets with the supply off. It does not protect `Q4` from a gate bias that is too high or from a short circuit at the antenna, and there is no over-voltage protection, so use a bench supply with its current limit at 0.25 A. A battery needs a fuse of 0.315 A in its own cable, since nothing on the board limits the gate bias.
+- **`J13` takes 11.2 to 13.6 V, at most 14 V**, because the outputs of the band driver `U5` are rated for 15 V. `D7` protects against wrong polarity. The electrolytic capacitor `C84` (100 µF, 0.6 Ω) damps the supply lead: plugged in live with only 100 nF behind `D7`, the lead would ring up to 16 to 21 V, above the rating of `U5`. With `C84` it does not rise above the supply voltage. Both are calculated for 0.5 to 2 µH of lead. The resettable fuse `F1` carries 0.5 A and trips at 1 A, which covers a short circuit behind `J13`, and it resets with the supply off. It does not protect `Q4` from a gate bias that is too high or from a short circuit at the antenna, and there is no over-voltage protection, so use a bench supply with its current limit at 0.25 A. A battery needs a fuse of 0.315 A in its own cable, since nothing on the board limits the gate bias.
 - Sequencing (TW-E31): the supervisor `U3` raises `PG_IO` at least 140 ms after `IOVDD` exceeds 2.93 V. `PG_IO` enables `U4` and releases the reset flip-flop, so `VDD` follows `IOVDD`.
 - `JP1` is a measuring point: `R119` (1 Ω) stays across it, so with the jumper pulled 1 mV between its pins is 1 mA. It keeps the chip supplied, since powered board logic would otherwise drive current into the unpowered I/O ring.
 - `JP2` can be pulled for an ammeter, or to feed `VDD` into pin 2 after `IOVDD` is up.
@@ -128,14 +128,15 @@ Control from the chip, with the Pico able to override it:
 
 Simulated power at the antenna with a 50 Ω load, and the strongest harmonic below the carrier:
 
-| Band | USB, `JP10` 2-4 | 13.8 V, full power | Gate bias for it | 200 mW | 12 V, full power | Heat of `Q4` at full power |
+| Band | USB, `JP10` 2-4 | 13.6 V, full power | Gate bias for it | Gate bias for 200 mW | 11.2 V, full power | Heat of `Q4` at 13.6 V |
 | --- | --- | --- | --- | --- | --- | --- |
-| 80 m | 48 mW, 64 dB | 0.94 W, 58 dB | 1.85 V | 0.8 V | 0.6 W, 56 dB | 0.38 W |
-| 40 m | 47 mW, 70 dB | 0.9 W, 56 dB | 1.1 V | 0.5 V | 0.6 W, 55 dB | 0.35 W |
-| 20 m | 38 mW, 61 dB | 1.0 W, 59 dB | 1.4 V | 0.8 V | 0.7 W, 62 dB | 0.49 W |
-| 10 m | 21 mW, 63 dB | 1.0 W, 59 dB | 1.95 V | 1.35 V | 0.5 W, 60 dB | 0.61 W |
+| 80 m | 48 mW, 64 dB | 0.92 W, 59 dB | 1.85 V | 0.8 V | 0.5 W, 55 dB | 0.36 W |
+| 40 m | 47 mW, 70 dB | 0.9 W, 56 dB | 1.1 V | 0.5 V | 0.5 W, 53 dB | 0.34 W |
+| 20 m | 38 mW, 61 dB | 1.0 W, 61 dB | 1.4 V | 0.8 V | 0.6 W, 61 dB | 0.48 W |
+| 10 m | 21 mW, 63 dB | 1.0 W, 59 dB | 1.95 V | 1.35 V | 0.4 W, 61 dB | 0.59 W |
 
-On 40 m at 13.8 V the model of the `OPA2675` does not converge at this drive level. That value comes from a run with its predecessor `OPA2674`, which agrees within 10 % at 12 V.
+On 40 m at 13.6 V the model of the `OPA2675` does not converge at this drive level. That value comes from a run with its predecessor `OPA2674`, which agrees within 10 % at 12 V.
+The values at 11.2 V need a lower gate bias: 1.55, 0.85, 1.2 and 1.6 V.
 
 On 80 m stay at or below 1 W: above it the peaks of the carrier turn the idle PIN diodes on, and the harmonics rise to 42 dB below the carrier at 1.03 W.
 
@@ -155,7 +156,7 @@ Setting the power of the output stage (`JP10` on 1-2 and 3-4, `JP3` on 2-3):
 
 The low-pass filters remove harmonics only. ITU-R SM.329 allows −13 dBm for each unwanted signal, which is 30 dB below the carrier at 48 mW, 36 dB at 200 mW and 43 dB at 1 W. The opposite sideband and the LO feedthrough of the chip (TW-E27) have to meet this as well, so measure them before raising the power on an antenna.
 
-Connect an antenna or a 50 Ω load before switching the transmitter on. At 1 W `Q4` turns 0.35 W (40 m) to 0.61 W (10 m) into heat and reaches about 65 °C inside on 10 m in a room at 25 °C, `R12` and `R134` together turn 0.3 W into heat. A short circuit at the antenna raises the heat of `Q4` to about 1.4 W, which is 115 °C inside, while the supply current stays nearly the same.
+Connect an antenna or a 50 Ω load before switching the transmitter on. At 1 W `Q4` turns 0.34 W (40 m) to 0.59 W (10 m) into heat and reaches about 65 °C inside on 10 m in a room at 25 °C, `R12` and `R134` together turn 0.3 W into heat. A short circuit at the antenna raises the heat of `Q4` to about 1.4 W, which is 115 °C inside, while the supply current stays nearly the same.
 
 ## User I/O and headers
 
@@ -183,16 +184,16 @@ The monitor pads toggle at the LO rate whenever the chip sends (TW-E26). For on-
 | Ground | one net `GND`: inner layer 1 is one plane with two small windows below the feedback pins of `U12`, the top and bottom layers are filled with it around the tracks, so that ground passes between neighbouring tracks wherever the lands allow it. |
 | Supplies | inner layer 2 is divided into four areas, each named in copper: `3.3V` (`+3V3`), `1.5V` (`VDD`), `5V` (`+5V`) and `11.2V-13.6V` (`VPA`, 5 V with `JP3` on 1-2). The cuts are 0.254 mm wide, without a via or pin in them. |
 | Pads in an area | thermal spokes of 0.4 mm on all pads, solid only on the exposed pads of `U1` and `U12` and in the drain area that cools `Q4` |
-| Tracks | signals 0.254 mm, supplies and ground 0.4 mm, transmit path and 12 V entry 0.6 mm |
+| Tracks | signals 0.254 mm, supplies and ground 0.4 mm, transmit path, 5 V and 12 V entry 0.6 mm |
 | Spacing | 0.254 mm between all copper and from every ground area, 0.2 mm only between the 0.5 mm pitch lands of `U1` and `U14` and the tracks at them |
-| Vias | 379, all with a 0.35 mm hole in a round 0.70 mm pad, through all layers, covered with solder mask. One carries about 1 A. Where the whole current of a supply or of the output stage passes there are two, and four in the exposed pad of `U12`. |
+| Vias | 386, all with a 0.35 mm hole in a round 0.70 mm pad, through all layers, covered with solder mask. One carries about 1 A. Where the whole current of a supply or of the output stage passes there are two, and four in the exposed pad of `U12`. |
 | Mounting holes | four for M3, 3.2 mm, not plated, at (28.3, 4), (156, 4), (4, 86) and (156, 86) mm from the top left corner. Use no metal washer at (28.3, 4): a track of `VBUS` runs 3.6 mm from its centre. |
 | Part sizes | 166 x 0603, 28 x 0805, 6 x 1206, 8 x 1008, 7 x 1210, 1 x 1812, no 0402. The capacitors of the filters are 0805, the coils 1008. |
 | USB | the Pico stands flush with the upper edge, so its USB socket reaches 1.2 mm past the board and through the wall of a housing |
 
 `bom.csv` says per part who places it:
 
-- `JLCPCB`: 244 SMD parts, all on the top side. One-sided placement is the cheaper of the two JLCPCB assembly types.
+- `JLCPCB`: 245 SMD parts, all on the top side. One-sided placement is the cheaper of the two JLCPCB assembly types.
 - `by hand`: the chip, the TCXO, and all connectors, switches and test points.
 - `not fitted`: `C16` (see the transmit path).
 
@@ -219,7 +220,7 @@ kicad-cli sch erc --severity-all --format json -o build/pcb_erc.json pcb/tinywhi
 kicad-cli pcb drc --severity-all --schematic-parity --format json -o build/pcb_drc.json pcb/tinywhisper_dev_board.kicad_pcb
 ```
 
-ERC reports nothing. DRC reports no error, no unconnected item and no difference to the schematic. Its warnings are 124 angle warnings where tracks join as a T (each joint counts twice) and 1 for the footprint of the Pico, whose printed outline was trimmed at the board edge.
+ERC reports nothing. DRC reports no error, no unconnected item and no difference to the schematic. Its warnings are 120 angle warnings where tracks join as a T (each joint counts twice) and 1 for the footprint of the Pico, whose printed outline was trimmed at the board edge.
 
 ## Open points
 
