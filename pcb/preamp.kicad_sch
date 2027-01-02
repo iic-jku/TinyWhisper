@@ -5,11 +5,11 @@
 	(uuid "5d506e1f-1d62-581a-b4d3-12df1451dc46")
 	(paper "A3")
 	(title_block
-		(title "TinyWhisper dev board: RF outputs, path jumper, preamp")
+		(title "TinyWhisper board: RF outputs, path jumper, preamp")
 		(date "2026-12")
 		(rev "1.0")
 		(company "Johannes Kepler University Linz")
-		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
+		(comment 1 "Debug and application board (WSPR) for SoC4219, QFN-48")
 		(comment 2 "Pin map: ihp130/packaging/config.yaml, errata: ihp130/doc/errata.md (TW-Exx)")
 		(comment 3 "Designed by Simon Dorrer. SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
 		(comment 4 "SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1")
@@ -2562,7 +2562,7 @@
 		)
 		(uuid "b6b23a49-7ec9-5d46-ae1d-119ea5ad4f7f")
 	)
-	(text "RV1 sets the drive level and is the 1 kOhm load of the chip. R101 and R102 bias both halves at half the supply.\nR103 and R105 set the bandwidth of the current-feedback amplifier: keep 402 Ohm, right at the pins.\nR6 with L16 keeps U12 stable into the capacitors of the filters. C70 and C71 keep DC out of T1.\nPA_OUT goes to the antenna filters (JP10 2-4) or drives the gate of the output stage (JP10 3-4, sheet Stage)."
+	(text "RV1 sets the drive level and is the 1 kOhm load of the chip. R101 and R102 bias both halves at half the supply.\nR103 and R105 set the bandwidth of the current-feedback amplifier: keep 390 Ohm, right at the pins.\nR6 with L16 keeps U12 stable into the capacitors of the filters. C70 and C71 keep DC out of T1.\nPA_OUT goes to the antenna filters (JP10 2-4) or drives the gate of the output stage (JP10 3-4, sheet Stage)."
 		(exclude_from_sim no)
 		(at 167.64 129.54 0)
 		(effects
@@ -2585,7 +2585,7 @@
 		)
 		(uuid "3e7339f5-6c5f-5af4-9873-8f5d60220d2a")
 	)
-	(text "Low on A0 and A1 shuts U12 down, open means full power. The Pico overrides PRE_ON through 100 Ohm (R30).\nPA_OFF also pulls the gate bias of the output stage low (Q3, sheet Stage)."
+	(text "Low on A0 and A1 shuts U12 down, open means full power. The Pico and J7 win over the chip at PRE_ON, which comes through 1k.\nPA_OFF also pulls the gate bias of the output stage low (Q3, sheet Stage)."
 		(exclude_from_sim no)
 		(at 17.78 223.52 0)
 		(effects
@@ -5443,7 +5443,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "953R"
+		(property "Value" "1k"
 			(at 120.65 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5487,7 +5487,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF9530T5E"
+		(property "MPN" "0603WAF1001T5E"
 			(at 118.11 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -5509,7 +5509,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C93622"
+		(property "LCSC" "C21190"
 			(at 118.11 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -6116,7 +6116,7 @@
 				)
 			)
 		)
-		(property "Description" "dual line driver, both halves against each other into T1, gain 41 (32 dB) from RV1 to T1. Runs from 5 V"
+		(property "Description" "dual line driver, both halves against each other into T1, gain 40 (32 dB) from RV1 to T1. Runs from 5 V"
 			(at 233.68 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -6189,7 +6189,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "2k2"
 			(at 177.8 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6233,7 +6233,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 175.26 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -6255,7 +6255,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 175.26 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -6303,7 +6303,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "2k2"
 			(at 177.8 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6347,7 +6347,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 175.26 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -6369,7 +6369,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 175.26 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -6644,7 +6644,7 @@
 				)
 			)
 		)
-		(property "Value" "402R"
+		(property "Value" "390R"
 			(at 233.68 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6687,7 +6687,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4020T5E"
+		(property "MPN" "0603WAF3900T5E"
 			(at 233.68 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -6709,7 +6709,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23049"
+		(property "LCSC" "C23151"
 			(at 233.68 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -6790,7 +6790,7 @@
 				)
 			)
 		)
-		(property "Description" "with R106 sets the gain: 1 + 804 / 20"
+		(property "Description" "with R106 sets the gain: 1 + 780 / 20"
 			(at 220.98 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7133,7 +7133,7 @@
 				)
 			)
 		)
-		(property "Description" "dual line driver, both halves against each other into T1, gain 41 (32 dB) from RV1 to T1. Runs from 5 V"
+		(property "Description" "dual line driver, both halves against each other into T1, gain 40 (32 dB) from RV1 to T1. Runs from 5 V"
 			(at 233.68 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -7205,7 +7205,7 @@
 				)
 			)
 		)
-		(property "Value" "402R"
+		(property "Value" "390R"
 			(at 233.68 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7248,7 +7248,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4020T5E"
+		(property "MPN" "0603WAF3900T5E"
 			(at 233.68 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7270,7 +7270,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23049"
+		(property "LCSC" "C23151"
 			(at 233.68 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7439,7 +7439,7 @@
 				)
 			)
 		)
-		(property "Value" "20R"
+		(property "Value" "22R"
 			(at 260.35 55.88 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7482,7 +7482,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF200JT5E"
+		(property "MPN" "0603WAF220JT5E"
 			(at 260.35 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7493,7 +7493,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "Uniroyal"
 			(at 260.35 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7504,7 +7504,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22950"
+		(property "LCSC" "C23345"
 			(at 260.35 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7663,7 +7663,7 @@
 				)
 			)
 		)
-		(property "Value" "220n"
+		(property "Value" "100n"
 			(at 280.67 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7706,7 +7706,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H224KAC4D"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 280.67 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7717,7 +7717,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 280.67 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7728,7 +7728,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C669503"
+		(property "LCSC" "C14663"
 			(at 280.67 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7809,7 +7809,7 @@
 				)
 			)
 		)
-		(property "Description" "dual line driver, both halves against each other into T1, gain 41 (32 dB) from RV1 to T1. Runs from 5 V"
+		(property "Description" "dual line driver, both halves against each other into T1, gain 40 (32 dB) from RV1 to T1. Runs from 5 V"
 			(at 365.76 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -8022,7 +8022,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 393.7 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8055,7 +8055,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31A106KBHNNNE"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 393.7 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8077,7 +8077,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13585"
+		(property "LCSC" "C15850"
 			(at 393.7 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8156,7 +8156,7 @@
 				)
 			)
 		)
-		(property "Description" "gpio_out[2], the Pico wins through its 100R"
+		(property "Description" "gpio_out[2], the Pico and J7 win over it"
 			(at 54.61 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -8688,7 +8688,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d995572b-be65-5d47-a7ec-8f04c59d2c8f")
-		(property "Reference" "#PWR166"
+		(property "Reference" "#PWR157"
 			(at 135.89 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -8748,7 +8748,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR166")
+					(reference "#PWR157")
 					(unit 1)
 				)
 			)
@@ -8765,7 +8765,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "34033144-7c2a-53a0-a312-2550584f5aaf")
-		(property "Reference" "#PWR167"
+		(property "Reference" "#PWR158"
 			(at 35.56 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -8825,7 +8825,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR167")
+					(reference "#PWR158")
 					(unit 1)
 				)
 			)
@@ -8842,7 +8842,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8989de43-b13b-565b-a5b5-19242751a761")
-		(property "Reference" "#PWR168"
+		(property "Reference" "#PWR159"
 			(at 50.8 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -8902,7 +8902,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR168")
+					(reference "#PWR159")
 					(unit 1)
 				)
 			)
@@ -8919,7 +8919,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0948809c-4801-58de-9fb8-d5baf1fc67cb")
-		(property "Reference" "#PWR169"
+		(property "Reference" "#PWR160"
 			(at 175.26 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -8979,7 +8979,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR169")
+					(reference "#PWR160")
 					(unit 1)
 				)
 			)
@@ -8996,7 +8996,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a603a471-a171-5c0d-894b-d391c181e900")
-		(property "Reference" "#PWR170"
+		(property "Reference" "#PWR161"
 			(at 175.26 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -9056,7 +9056,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR170")
+					(reference "#PWR161")
 					(unit 1)
 				)
 			)
@@ -9073,7 +9073,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a7936b2f-a912-50c5-bcbf-adedf16242ed")
-		(property "Reference" "#PWR171"
+		(property "Reference" "#PWR162"
 			(at 185.42 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -9133,7 +9133,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR171")
+					(reference "#PWR162")
 					(unit 1)
 				)
 			)
@@ -9150,7 +9150,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0a0aefbd-3dfd-5792-9f69-876e2310b541")
-		(property "Reference" "#PWR172"
+		(property "Reference" "#PWR163"
 			(at 208.28 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -9210,7 +9210,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR172")
+					(reference "#PWR163")
 					(unit 1)
 				)
 			)
@@ -9227,7 +9227,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d0ea8d5e-ca6e-5f50-a292-3de8d84d39c0")
-		(property "Reference" "#PWR173"
+		(property "Reference" "#PWR164"
 			(at 323.85 90.17 90)
 			(hide yes)
 			(show_name no)
@@ -9288,7 +9288,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR173")
+					(reference "#PWR164")
 					(unit 1)
 				)
 			)
@@ -9305,7 +9305,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "59d1eb23-9b8f-55e6-ae47-018755ba2751")
-		(property "Reference" "#PWR174"
+		(property "Reference" "#PWR165"
 			(at 365.76 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -9365,7 +9365,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR174")
+					(reference "#PWR165")
 					(unit 1)
 				)
 			)
@@ -9382,7 +9382,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4fbfa0ce-6c30-5207-85b7-6fbb56d3d71f")
-		(property "Reference" "#PWR175"
+		(property "Reference" "#PWR166"
 			(at 365.76 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -9442,7 +9442,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR175")
+					(reference "#PWR166")
 					(unit 1)
 				)
 			)
@@ -9459,7 +9459,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fd36f352-9f35-56ea-bb7f-2a36a8614868")
-		(property "Reference" "#PWR176"
+		(property "Reference" "#PWR167"
 			(at 383.54 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -9519,7 +9519,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR176")
+					(reference "#PWR167")
 					(unit 1)
 				)
 			)
@@ -9536,7 +9536,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "95a80814-844c-5b27-ac88-950f4289fea1")
-		(property "Reference" "#PWR177"
+		(property "Reference" "#PWR168"
 			(at 383.54 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -9597,7 +9597,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR177")
+					(reference "#PWR168")
 					(unit 1)
 				)
 			)
@@ -9614,7 +9614,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b78de8b1-eab8-5191-bdc4-5f1b0e47ec08")
-		(property "Reference" "#PWR178"
+		(property "Reference" "#PWR169"
 			(at 393.7 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -9674,7 +9674,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR178")
+					(reference "#PWR169")
 					(unit 1)
 				)
 			)
@@ -9691,7 +9691,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f4778afc-b090-53b4-8b5d-00b4b177acb5")
-		(property "Reference" "#PWR179"
+		(property "Reference" "#PWR170"
 			(at 393.7 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -9752,7 +9752,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR179")
+					(reference "#PWR170")
 					(unit 1)
 				)
 			)
@@ -9769,7 +9769,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6a68c70c-ffbb-52d8-ad79-7b13d1febb92")
-		(property "Reference" "#PWR180"
+		(property "Reference" "#PWR171"
 			(at 73.66 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -9829,7 +9829,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR180")
+					(reference "#PWR171")
 					(unit 1)
 				)
 			)
@@ -9846,7 +9846,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3a68f45c-c891-5c35-ba1d-188863d181af")
-		(property "Reference" "#PWR181"
+		(property "Reference" "#PWR172"
 			(at 101.6 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -9906,7 +9906,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR181")
+					(reference "#PWR172")
 					(unit 1)
 				)
 			)
@@ -9923,7 +9923,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9fa3c3be-ad30-5bf4-872d-073b3158dc34")
-		(property "Reference" "#PWR182"
+		(property "Reference" "#PWR173"
 			(at 124.46 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -9983,7 +9983,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR182")
+					(reference "#PWR173")
 					(unit 1)
 				)
 			)
@@ -10000,7 +10000,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7aa654c3-be0a-56b8-8d69-94b06680c539")
-		(property "Reference" "#PWR183"
+		(property "Reference" "#PWR174"
 			(at 157.48 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -10060,7 +10060,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/393628b7-9b66-545b-a00c-34d09e4d431f"
-					(reference "#PWR183")
+					(reference "#PWR174")
 					(unit 1)
 				)
 			)

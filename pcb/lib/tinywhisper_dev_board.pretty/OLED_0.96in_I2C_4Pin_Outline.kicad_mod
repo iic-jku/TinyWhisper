@@ -61,7 +61,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "e67b9183-390f-5e8d-a318-cf2f62e067b9")
+		(uuid "ea4c3097-52f2-55c5-9cb3-84e45eaa2e7e")
 	)
 	(fp_line
 		(start 13.75 -1.9)
@@ -71,7 +71,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "a182cfc7-f57b-5c94-9d94-9ff4f8b4cc04")
+		(uuid "fe6dc64e-2bcc-52a0-a2ee-1c136aba76f6")
 	)
 	(fp_line
 		(start 13.75 25.1)
@@ -81,7 +81,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "b974de23-edf5-5eda-b396-0f6cb54cfc55")
+		(uuid "6b0ce86a-864a-57f5-88f6-3d61c6afa80b")
 	)
 	(fp_line
 		(start -13.75 25.1)
@@ -91,7 +91,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "524bcc30-b868-5641-b13b-07c2d31feb14")
+		(uuid "931a0c76-4e0b-5505-a2da-526717373698")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/lib/oled_0.96in.step"

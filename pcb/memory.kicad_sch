@@ -5,11 +5,11 @@
 	(uuid "508e9f2a-0892-5f2e-baf4-d10a0d362954")
 	(paper "A3")
 	(title_block
-		(title "TinyWhisper dev board: PSRAM and bus buffers")
+		(title "TinyWhisper board: PSRAM and bus buffers")
 		(date "2026-12")
 		(rev "1.0")
 		(company "Johannes Kepler University Linz")
-		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
+		(comment 1 "Debug and application board (WSPR) for SoC4219, QFN-48")
 		(comment 2 "Pin map: ihp130/packaging/config.yaml, errata: ihp130/doc/errata.md (TW-Exx)")
 		(comment 3 "Designed by Simon Dorrer. SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
 		(comment 4 "SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1")
@@ -1266,12 +1266,6 @@
 		(color 0 0 0 0)
 		(uuid "57b1a98b-9d9a-511b-8909-edf13d9cb4cb")
 	)
-	(junction
-		(at 119.38 58.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ea22f598-713e-5b35-9af7-077a54c7d7f0")
-	)
 	(wire
 		(pts
 			(xy 203.2 144.78)
@@ -1418,24 +1412,13 @@
 	(wire
 		(pts
 			(xy 118.11 58.42)
-			(xy 119.38 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "12130f52-cde7-51a9-ac40-de56b8104a14")
-	)
-	(wire
-		(pts
-			(xy 119.38 58.42)
 			(xy 121.92 58.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "177d8df6-56e6-5984-ab4c-dced175b1610")
+		(uuid "bcde0b36-8584-58c1-8af6-0bb7d68f6b3e")
 	)
 	(wire
 		(pts
@@ -1447,17 +1430,6 @@
 			(type default)
 		)
 		(uuid "1b589c5b-70b2-5ca6-a83d-5386279e3d81")
-	)
-	(wire
-		(pts
-			(xy 119.38 66.04)
-			(xy 119.38 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f366157-238b-5084-a5c7-a4d5f4f2b013")
 	)
 	(wire
 		(pts
@@ -1965,29 +1937,7 @@
 		)
 		(uuid "03da3b38-ef62-554a-b441-87ac2cde6959")
 	)
-	(wire
-		(pts
-			(xy 210.82 229.87)
-			(xy 210.82 232.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "603187d8-5cad-57c7-8c74-6ee14da25413")
-	)
-	(wire
-		(pts
-			(xy 210.82 240.03)
-			(xy 210.82 242.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bb8f7a8b-26dc-5321-8799-f0749d57772e")
-	)
-	(label "SIO2"
+	(label "SIO23"
 		(at 185.42 162.56 180)
 		(effects
 			(font
@@ -1995,9 +1945,9 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "16423b6d-4ac9-5848-8a86-1a96abad57d0")
+		(uuid "a2bf2e72-af07-5cf3-8685-ae0e6c85e7bb")
 	)
-	(label "SIO3"
+	(label "SIO23"
 		(at 185.42 165.1 180)
 		(effects
 			(font
@@ -2005,7 +1955,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a3e7d353-c720-554d-b0a7-c24487674895")
+		(uuid "346f20c7-6cd0-560f-84c2-3c9833381d0c")
 	)
 	(global_label "BUS_PICO"
 		(shape bidirectional)
@@ -2541,7 +2491,7 @@
 			)
 		)
 	)
-	(label "SIO2"
+	(label "SIO23"
 		(at 190.5 242.57 270)
 		(effects
 			(font
@@ -2549,17 +2499,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e5b9dfcb-b6f6-505f-8e35-1e518d734e6d")
-	)
-	(label "SIO3"
-		(at 210.82 242.57 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "40f53a5f-fa90-502e-951f-59f34ec06543")
+		(uuid "c3f6cfc0-773b-551c-b408-7995ebcbe23b")
 	)
 	(symbol
 		(lib_id "Memory_RAM:APS6404L-3SQRx-SN")
@@ -2921,120 +2861,6 @@
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
 					(reference "R41")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 119.38 62.23 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9ee62c3b-61ed-5dd8-95dd-09523e06aeae")
-		(property "Reference" "R42"
-			(at 121.92 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 121.92 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 119.38 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "CE# inactive with the chip unpowered"
-			(at 119.38 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1003T5E"
-			(at 119.38 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 119.38 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25803"
-			(at 119.38 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dfd81f20-8d16-54fb-b8db-bcf496af8656")
-		)
-		(pin "2"
-			(uuid "999cc5a1-ad7f-570e-be09-f5bc219092e9")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R42")
 					(unit 1)
 				)
 			)
@@ -4919,7 +4745,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "SIO2 and SIO3 are not used in SPI mode, one pull-up for both"
 			(at 190.5 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -4979,120 +4805,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 210.82 236.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2eeff719-a94e-5e8b-a34b-54feede07833")
-		(property "Reference" "R50"
-			(at 213.36 234.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 213.36 237.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 210.82 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 210.82 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 210.82 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 210.82 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 210.82 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "622a58b8-ce5c-5848-aa1d-801679c00872")
-		)
-		(pin "2"
-			(uuid "ca8fc022-ff14-5d56-938a-80f6edb77b15")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "R50")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 203.2 144.78 0)
 		(unit 1)
@@ -5103,7 +4815,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "31a05bc3-128f-5a0d-b06d-546cefaf7ab6")
-		(property "Reference" "#PWR100"
+		(property "Reference" "#PWR095"
 			(at 203.2 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -5163,7 +4875,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR100")
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -5180,7 +4892,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d9daf81f-8889-59b9-9283-71d365b15209")
-		(property "Reference" "#PWR101"
+		(property "Reference" "#PWR096"
 			(at 203.2 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -5240,7 +4952,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR101")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
@@ -5257,7 +4969,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "34836766-d3dc-5b60-a83c-8b70a7cd720b")
-		(property "Reference" "#PWR102"
+		(property "Reference" "#PWR097"
 			(at 132.08 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5317,7 +5029,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR102")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -5334,7 +5046,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d93ac45e-88f0-5226-9ab0-f2c006d7c289")
-		(property "Reference" "#PWR103"
+		(property "Reference" "#PWR098"
 			(at 132.08 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -5394,84 +5106,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR103")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 119.38 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0cc1bad3-3e41-51cd-bbcc-71f14036b156")
-		(property "Reference" "#PWR104"
-			(at 119.38 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 119.38 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 119.38 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 119.38 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a094df98-2582-581c-a9de-f73c2d669366")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR104")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -5488,7 +5123,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2dc622e4-3a78-5e7e-9a05-3af934e0f204")
-		(property "Reference" "#PWR105"
+		(property "Reference" "#PWR099"
 			(at 132.08 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -5548,7 +5183,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR105")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -5565,7 +5200,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f583c8bd-3d38-5b85-acc0-df3b21c6cc16")
-		(property "Reference" "#PWR106"
+		(property "Reference" "#PWR100"
 			(at 132.08 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -5625,7 +5260,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR106")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -5642,7 +5277,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3f09deb-6d6b-51ff-a460-f0ff398539d1")
-		(property "Reference" "#PWR107"
+		(property "Reference" "#PWR101"
 			(at 132.08 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -5702,7 +5337,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR107")
+					(reference "#PWR101")
 					(unit 1)
 				)
 			)
@@ -5719,7 +5354,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9b01baa7-6be2-5570-8ead-03849759ec5d")
-		(property "Reference" "#PWR108"
+		(property "Reference" "#PWR102"
 			(at 132.08 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -5779,7 +5414,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR108")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -5796,7 +5431,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6eae0a55-819e-5832-a693-f4fd2d7f5331")
-		(property "Reference" "#PWR109"
+		(property "Reference" "#PWR103"
 			(at 187.96 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -5856,7 +5491,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR109")
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -5873,7 +5508,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e682c862-2070-5eb6-8abb-1ee57b4a7259")
-		(property "Reference" "#PWR110"
+		(property "Reference" "#PWR104"
 			(at 233.68 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -5933,7 +5568,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR110")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -5950,7 +5585,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6eb97c46-e766-584f-8f62-77809af049b4")
-		(property "Reference" "#PWR111"
+		(property "Reference" "#PWR105"
 			(at 233.68 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6011,7 +5646,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR111")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -6028,7 +5663,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "77f9de6a-19b4-5833-b87b-9b648ec5c137")
-		(property "Reference" "#PWR112"
+		(property "Reference" "#PWR106"
 			(at 243.84 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -6088,7 +5723,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR112")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
@@ -6105,7 +5740,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bfb4b402-8ae9-5c6e-adab-7c4f061a63dc")
-		(property "Reference" "#PWR113"
+		(property "Reference" "#PWR107"
 			(at 243.84 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6166,7 +5801,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR113")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -6183,7 +5818,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "092b5a09-d99a-5154-a601-b8c070dd65b5")
-		(property "Reference" "#PWR114"
+		(property "Reference" "#PWR108"
 			(at 233.68 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6243,7 +5878,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR114")
+					(reference "#PWR108")
 					(unit 1)
 				)
 			)
@@ -6260,7 +5895,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e98ba910-9944-5fbb-aa45-2907fd85afc4")
-		(property "Reference" "#PWR115"
+		(property "Reference" "#PWR109"
 			(at 233.68 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6321,7 +5956,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR115")
+					(reference "#PWR109")
 					(unit 1)
 				)
 			)
@@ -6338,7 +5973,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e479791e-a579-51d3-b8df-d0dbc1d35855")
-		(property "Reference" "#PWR116"
+		(property "Reference" "#PWR110"
 			(at 243.84 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6398,7 +6033,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR116")
+					(reference "#PWR110")
 					(unit 1)
 				)
 			)
@@ -6415,7 +6050,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f1353845-91cb-50b9-8477-f56effd0faee")
-		(property "Reference" "#PWR117"
+		(property "Reference" "#PWR111"
 			(at 243.84 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6476,7 +6111,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR117")
+					(reference "#PWR111")
 					(unit 1)
 				)
 			)
@@ -6493,7 +6128,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "98d0e13d-b3c9-5c82-bf03-18bd3d92ba4c")
-		(property "Reference" "#PWR118"
+		(property "Reference" "#PWR112"
 			(at 254 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6553,7 +6188,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR118")
+					(reference "#PWR112")
 					(unit 1)
 				)
 			)
@@ -6570,7 +6205,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0523a35f-640b-5ac6-a94c-a1336d214775")
-		(property "Reference" "#PWR119"
+		(property "Reference" "#PWR113"
 			(at 254 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6631,7 +6266,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR119")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -6648,7 +6283,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a663dedb-09e1-5cad-a549-57f781db4fde")
-		(property "Reference" "#PWR120"
+		(property "Reference" "#PWR114"
 			(at 170.18 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -6708,7 +6343,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR120")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -6725,7 +6360,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "18356e7d-c5c3-55ef-8d25-6dd775a909ea")
-		(property "Reference" "#PWR121"
+		(property "Reference" "#PWR115"
 			(at 190.5 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -6785,84 +6420,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR121")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 210.82 229.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6d02779c-b996-5d37-9a1f-ed99d0b68b8a")
-		(property "Reference" "#PWR122"
-			(at 210.82 233.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 210.82 226.314 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 210.82 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 210.82 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "07b814a4-1310-5a44-8fad-c69bbf35f636")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/2d5db6c9-71e5-5859-adf2-0b64c69c6bb8"
-					(reference "#PWR122")
+					(reference "#PWR115")
 					(unit 1)
 				)
 			)

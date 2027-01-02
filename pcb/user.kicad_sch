@@ -5,11 +5,11 @@
 	(uuid "a395b5f2-b181-5d26-bf20-1e808f125699")
 	(paper "A3")
 	(title_block
-		(title "TinyWhisper dev board: encoder, button, LEDs, display, GPIO")
+		(title "TinyWhisper board: encoder, button, LEDs, display, GPIO")
 		(date "2026-12")
 		(rev "1.0")
 		(company "Johannes Kepler University Linz")
-		(comment 1 "Debug and WSPR board of SoC4219 (TinyWhisper, IHP SG13G2), QFN-48 open-molded")
+		(comment 1 "Debug and application board (WSPR) for SoC4219, QFN-48")
 		(comment 2 "Pin map: ihp130/packaging/config.yaml, errata: ihp130/doc/errata.md (TW-Exx)")
 		(comment 3 "Designed by Simon Dorrer. SPDX-FileCopyrightText: 2026 The TinyWhisper Team")
 		(comment 4 "SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1")
@@ -3135,7 +3135,7 @@
 		)
 		(uuid "6afc3c72-78b5-5fda-9d3b-a9ee9ce37f83")
 	)
-	(text "Encoder and BACK button: 10k pull-up, RC, Schmitt inverter, 1k. gpio_in is high while a contact is closed"
+	(text "Encoder and BACK button: 10k pull-up, capacitor, Schmitt inverter, 1k. gpio_in is high while a contact is closed"
 		(exclude_from_sim no)
 		(at 16.51 26.67 0)
 		(effects
@@ -3158,7 +3158,7 @@
 		)
 		(uuid "aeb7e161-7ca0-5eb2-9f4c-b665ec375d5d")
 	)
-	(text "LEDs on gpio_out, header taps through 100 Ohm"
+	(text "LEDs on gpio_out"
 		(exclude_from_sim no)
 		(at 16.51 158.75 0)
 		(effects
@@ -3168,7 +3168,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a444fdea-79b3-580b-9332-de7046e5e2fa")
+		(uuid "02b285d3-c270-51b1-8c27-e9120b0826b7")
 	)
 	(text "gpio_out[1:0]: band (0 = 80 m, 1 = 40 m, 2 = 20 m, 3 = 10 m). gpio_out[2]: preamp on. gpio_out[3]: free."
 		(exclude_from_sim no)
@@ -3193,7 +3193,7 @@
 		)
 		(uuid "6abe40ef-9a3f-5fe2-9538-42e62e5932db")
 	)
-	(text "J6: I2C display module on a socket, SSD1306 or SH1106, Fast mode, no clock stretching (TW-E14, TW-E15).\nJP8 and JP9 both 1-2, as delivered: GND, VCC, SCL, SDA. Both 2-3: VCC, GND, SCL, SDA.\nRead with I2C master 1 (TW-E10, TW-E11)."
+	(text "J6: I2C display module on a socket, SSD1306 or SH1106, Fast mode, no clock stretching (TW-E14, TW-E15).\nPins as on the module: GND, VCC, SCL, SDA.\nRead with I2C master 1 (TW-E10, TW-E11)."
 		(exclude_from_sim no)
 		(at 289.56 134.62 0)
 		(effects
@@ -3216,6 +3216,17 @@
 		)
 		(uuid "6c6db197-106e-56c1-929d-e7195c343892")
 	)
+	(text "Same lines as the Pico pins GP6 to GP13: set those\npins as inputs before an external signal drives J7.\nAn external signal wins over the chip: gpio_in\nthrough 100 Ohm, gpio_out arrives through 1k."
+		(exclude_from_sim no)
+		(at 213.36 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "2eed36ae-b834-5861-8fb9-a2286f37a762")
+	)
 	(junction
 		(at 76.2 50.8)
 		(diameter 0)
@@ -3223,10 +3234,10 @@
 		(uuid "485c37ac-e40a-556d-a5f0-480e2dbd18dd")
 	)
 	(junction
-		(at 99.06 50.8)
+		(at 91.44 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4fefa488-5d75-57c0-be1c-4eb35c17c7be")
+		(uuid "bbcb9f6c-4ad8-5593-986f-7a65004e923b")
 	)
 	(junction
 		(at 134.62 50.8)
@@ -3241,10 +3252,10 @@
 		(uuid "7f96d580-79b4-59ae-8865-da16fa0e1219")
 	)
 	(junction
-		(at 99.06 76.2)
+		(at 91.44 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4f88624e-1c5b-5423-a7a6-34aeaa341505")
+		(uuid "fb3e1dd2-cc19-5297-9724-41b0846217ee")
 	)
 	(junction
 		(at 134.62 76.2)
@@ -3259,10 +3270,10 @@
 		(uuid "645bdee5-0f01-5659-ac17-a14da0fb2986")
 	)
 	(junction
-		(at 99.06 101.6)
+		(at 91.44 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "154c369d-156f-5a1a-a71a-8097d009ef0f")
+		(uuid "0597e085-5aa5-5a2a-b530-8158c54cba66")
 	)
 	(junction
 		(at 76.2 127)
@@ -3271,10 +3282,10 @@
 		(uuid "aacf470a-4b7d-5e59-841a-0a07fc275c93")
 	)
 	(junction
-		(at 99.06 127)
+		(at 91.44 127)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f5c48a01-3854-5d4f-abc5-9ec121329323")
+		(uuid "73978c8f-0db0-5816-81dc-0969983637c9")
 	)
 	(junction
 		(at 330.2 50.8)
@@ -3420,6 +3431,17 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 40.64)
+			(xy 76.2 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40fa1896-f8dc-5d90-97d0-3615880b4cc6")
+	)
+	(wire
+		(pts
 			(xy 71.12 50.8)
 			(xy 76.2 50.8)
 		)
@@ -3432,68 +3454,35 @@
 	(wire
 		(pts
 			(xy 76.2 50.8)
-			(xy 83.82 50.8)
+			(xy 91.44 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9783ea7b-37ad-58b7-a62b-4b5b5360581e")
-	)
-	(wire
-		(pts
-			(xy 76.2 40.64)
-			(xy 76.2 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40fa1896-f8dc-5d90-97d0-3615880b4cc6")
+		(uuid "8bc808b4-a707-5835-947e-388c80f19c1f")
 	)
 	(wire
 		(pts
 			(xy 91.44 50.8)
-			(xy 99.06 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c3faed01-0335-56be-b48c-e7de8f3ff2be")
-	)
-	(wire
-		(pts
-			(xy 99.06 50.8)
-			(xy 106.68 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cca07072-4a95-5889-89b3-bff40cf73c52")
-	)
-	(wire
-		(pts
-			(xy 106.68 50.8)
 			(xy 111.76 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0d297f4f-059f-58a7-9e3d-d2633e6e67f3")
+		(uuid "f8b67915-34ff-5e9f-b547-60c67bd7c81b")
 	)
 	(wire
 		(pts
-			(xy 99.06 58.42)
-			(xy 99.06 60.96)
+			(xy 91.44 58.42)
+			(xy 91.44 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "de0187ed-ec42-57b2-a012-f2de72059f01")
+		(uuid "751650d4-03af-59b8-a674-532bb3d7f0c5")
 	)
 	(wire
 		(pts
@@ -3684,6 +3673,17 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 66.04)
+			(xy 76.2 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92b4b4e3-45ce-50e4-9beb-85fb90c1aef3")
+	)
+	(wire
+		(pts
 			(xy 71.12 76.2)
 			(xy 76.2 76.2)
 		)
@@ -3696,68 +3696,35 @@
 	(wire
 		(pts
 			(xy 76.2 76.2)
-			(xy 83.82 76.2)
+			(xy 91.44 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "34ada83a-dabe-5a8c-bd3d-ef5d8b6ea553")
-	)
-	(wire
-		(pts
-			(xy 76.2 66.04)
-			(xy 76.2 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92b4b4e3-45ce-50e4-9beb-85fb90c1aef3")
+		(uuid "fc81a89f-ec76-568f-b57e-c92339c9d43f")
 	)
 	(wire
 		(pts
 			(xy 91.44 76.2)
-			(xy 99.06 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b6476f0-2d7a-55d1-8a43-8d7f2a699da6")
-	)
-	(wire
-		(pts
-			(xy 99.06 76.2)
-			(xy 106.68 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b20f444-7349-537d-b42e-7fc6996d15d0")
-	)
-	(wire
-		(pts
-			(xy 106.68 76.2)
 			(xy 111.76 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cf328eb4-6dae-5eec-bf1d-70996dd7957e")
+		(uuid "6fc39d0f-c2bf-5686-8bef-d99d58789eea")
 	)
 	(wire
 		(pts
-			(xy 99.06 83.82)
-			(xy 99.06 86.36)
+			(xy 91.44 83.82)
+			(xy 91.44 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6054d919-6238-51cd-a861-24c1841434c6")
+		(uuid "2f18a699-b13c-51c8-96a5-350b1743e625")
 	)
 	(wire
 		(pts
@@ -3948,6 +3915,17 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 91.44)
+			(xy 76.2 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a28cb1b-e1cc-54b7-9a04-ac31eee9c0e2")
+	)
+	(wire
+		(pts
 			(xy 71.12 101.6)
 			(xy 76.2 101.6)
 		)
@@ -3960,68 +3938,35 @@
 	(wire
 		(pts
 			(xy 76.2 101.6)
-			(xy 83.82 101.6)
+			(xy 91.44 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2d9e51d2-4546-5a3f-be5b-df66cc51ab6f")
-	)
-	(wire
-		(pts
-			(xy 76.2 91.44)
-			(xy 76.2 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1a28cb1b-e1cc-54b7-9a04-ac31eee9c0e2")
+		(uuid "e79acae3-43e7-5370-9f41-40358dc787d2")
 	)
 	(wire
 		(pts
 			(xy 91.44 101.6)
-			(xy 99.06 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "59874bb0-2a6f-5419-b17c-fe58c6c228c0")
-	)
-	(wire
-		(pts
-			(xy 99.06 101.6)
-			(xy 106.68 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a69e98a4-4f9b-52a2-8d6f-45124301d06b")
-	)
-	(wire
-		(pts
-			(xy 106.68 101.6)
 			(xy 111.76 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4bac9a9d-d274-50de-893f-8762f6e009b3")
+		(uuid "be828c4f-0d5c-5c74-9fc4-49192461d211")
 	)
 	(wire
 		(pts
-			(xy 99.06 109.22)
-			(xy 99.06 111.76)
+			(xy 91.44 109.22)
+			(xy 91.44 111.76)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cd8d5539-9fee-5d6a-b1ad-42c17ea09cee")
+		(uuid "c190196b-8bfb-5220-8568-6c7807f65a73")
 	)
 	(wire
 		(pts
@@ -4058,6 +4003,17 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 116.84)
+			(xy 76.2 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "549f4340-f197-5f9b-b74c-b6508e58305d")
+	)
+	(wire
+		(pts
 			(xy 71.12 127)
 			(xy 76.2 127)
 		)
@@ -4070,68 +4026,35 @@
 	(wire
 		(pts
 			(xy 76.2 127)
-			(xy 83.82 127)
+			(xy 91.44 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "181cef87-3f0b-5f84-95a0-a8a46e1601d2")
-	)
-	(wire
-		(pts
-			(xy 76.2 116.84)
-			(xy 76.2 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "549f4340-f197-5f9b-b74c-b6508e58305d")
+		(uuid "d128a4a0-7d47-5cfd-b92a-bb94ea67f98a")
 	)
 	(wire
 		(pts
 			(xy 91.44 127)
-			(xy 99.06 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4b83eff9-a492-5244-9449-7697f358e151")
-	)
-	(wire
-		(pts
-			(xy 99.06 127)
-			(xy 106.68 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "51f3281a-f813-515f-a7b1-8f82bbc432dd")
-	)
-	(wire
-		(pts
-			(xy 106.68 127)
 			(xy 111.76 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7a47cf79-cad0-5a34-923d-0bdc947f4624")
+		(uuid "49b47f10-4e3d-5c98-895f-5969a3bced6d")
 	)
 	(wire
 		(pts
-			(xy 99.06 134.62)
-			(xy 99.06 137.16)
+			(xy 91.44 134.62)
+			(xy 91.44 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4734e9af-9dd9-5efd-ba4f-5493ffb79eb1")
+		(uuid "1a8a39a2-c39d-5886-910f-302dc4c61edf")
 	)
 	(wire
 		(pts
@@ -4234,28 +4157,6 @@
 	)
 	(wire
 		(pts
-			(xy 52.07 210.82)
-			(xy 54.61 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "00aab728-6bad-54c2-8d50-7af6bf0e2687")
-	)
-	(wire
-		(pts
-			(xy 62.23 210.82)
-			(xy 64.77 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e832954b-4d23-5449-afb9-4b717966be08")
-	)
-	(wire
-		(pts
 			(xy 71.12 175.26)
 			(xy 78.74 175.26)
 		)
@@ -4275,28 +4176,6 @@
 			(type default)
 		)
 		(uuid "c6e50298-73be-5b67-a94e-c5a647168481")
-	)
-	(wire
-		(pts
-			(xy 92.71 210.82)
-			(xy 95.25 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ba626b1-2295-582d-ab40-f21789be6727")
-	)
-	(wire
-		(pts
-			(xy 102.87 210.82)
-			(xy 105.41 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b36f1f80-d00a-5132-9668-8825603e4867")
 	)
 	(wire
 		(pts
@@ -4322,28 +4201,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 210.82)
-			(xy 135.89 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "91365ec9-0d0e-520d-bb3a-5f9a78a14720")
-	)
-	(wire
-		(pts
-			(xy 143.51 210.82)
-			(xy 146.05 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a90d26f-1a05-5591-bc46-a79cd1846b42")
-	)
-	(wire
-		(pts
 			(xy 152.4 175.26)
 			(xy 160.02 175.26)
 		)
@@ -4363,28 +4220,6 @@
 			(type default)
 		)
 		(uuid "23a316b3-cd15-56a0-8d46-39973a1c09f6")
-	)
-	(wire
-		(pts
-			(xy 173.99 210.82)
-			(xy 176.53 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "10f3c5d0-c92d-5a61-bad9-a5b8b18d6425")
-	)
-	(wire
-		(pts
-			(xy 184.15 210.82)
-			(xy 186.69 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "121e208a-5126-50bc-b63b-486f92cddc3f")
 	)
 	(wire
 		(pts
@@ -4476,17 +4311,6 @@
 	)
 	(wire
 		(pts
-			(xy 373.38 96.52)
-			(xy 375.92 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62453357-b2ba-59f8-a1d3-9a8aa3389fa2")
-	)
-	(wire
-		(pts
 			(xy 373.38 99.06)
 			(xy 375.92 99.06)
 		)
@@ -4520,69 +4344,14 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 91.44)
-			(xy 335.28 91.44)
+			(xy 365.76 96.52)
+			(xy 375.92 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "30c4c0c8-6d2a-5e07-a3cc-2f9dab0c57a2")
-	)
-	(wire
-		(pts
-			(xy 340.36 95.25)
-			(xy 340.36 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "60383afe-d411-5bdd-939b-9397f28b0467")
-	)
-	(wire
-		(pts
-			(xy 345.44 91.44)
-			(xy 350.52 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a6c46124-c812-5ff6-be5b-527db14260db")
-	)
-	(wire
-		(pts
-			(xy 330.2 115.57)
-			(xy 335.28 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec51a930-689a-57c0-a44d-00975f8c9190")
-	)
-	(wire
-		(pts
-			(xy 340.36 119.38)
-			(xy 340.36 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8b06329-b76f-52c6-a662-98bbb282f5ff")
-	)
-	(wire
-		(pts
-			(xy 345.44 115.57)
-			(xy 350.52 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ebc228e-0c9f-5cb5-a93c-2fecdd486252")
+		(uuid "d10f0eb2-f418-5935-a88e-329a11a571a4")
 	)
 	(wire
 		(pts
@@ -4608,91 +4377,91 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 176.53)
+			(xy 231.14 176.53)
 			(xy 241.3 176.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "511f8014-e630-59ec-b865-a54c73090785")
+		(uuid "36d48588-e631-576e-94e1-cb2d3e56a80b")
 	)
 	(wire
 		(pts
-			(xy 238.76 179.07)
+			(xy 231.14 179.07)
 			(xy 241.3 179.07)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "387e7e41-0a2d-5f6a-86d8-ef1779e1ddf8")
+		(uuid "ca057d3c-cb3a-56a2-b13a-ebd112811a7d")
 	)
 	(wire
 		(pts
-			(xy 238.76 181.61)
+			(xy 231.14 181.61)
 			(xy 241.3 181.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "91666b1b-a1e4-563a-8a71-20102bf4232d")
+		(uuid "39db6ca5-9c80-5d39-bad6-00cadb7ff6cf")
 	)
 	(wire
 		(pts
-			(xy 238.76 184.15)
+			(xy 231.14 184.15)
 			(xy 241.3 184.15)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fb6e480c-a373-5ded-b44b-8689d639d4a2")
+		(uuid "093bda95-958d-5ef7-9e19-6da81c1bbc9d")
 	)
 	(wire
 		(pts
-			(xy 238.76 186.69)
+			(xy 231.14 186.69)
 			(xy 241.3 186.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a07764d8-682f-5aaa-8bbb-fa80f947fad0")
+		(uuid "f69b16d2-2943-53f3-8e56-c5dac51877c6")
 	)
 	(wire
 		(pts
-			(xy 238.76 189.23)
+			(xy 231.14 189.23)
 			(xy 241.3 189.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c68a39f0-20df-5979-a80b-ce5b49bbffff")
+		(uuid "cf9a58ad-d394-59c3-af9b-afba7fc27345")
 	)
 	(wire
 		(pts
-			(xy 238.76 191.77)
+			(xy 231.14 191.77)
 			(xy 241.3 191.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b20246c3-cd01-5dcc-903a-6e8bab093aad")
+		(uuid "6eadba93-7086-5e9e-8774-e37850033bce")
 	)
 	(wire
 		(pts
-			(xy 238.76 194.31)
+			(xy 231.14 194.31)
 			(xy 241.3 194.31)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "17041407-7536-53d7-a819-91161d17a5aa")
+		(uuid "0b0154fc-ce2d-5dd7-a171-9304f053bdad")
 	)
 	(wire
 		(pts
@@ -4870,94 +4639,6 @@
 		)
 		(uuid "e23b2882-9bf0-5d01-8a5d-2d56d87468e0")
 	)
-	(wire
-		(pts
-			(xy 224.79 208.28)
-			(xy 227.33 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "daf8794d-c23e-54c4-bca4-1168b1b3297a")
-	)
-	(wire
-		(pts
-			(xy 234.95 208.28)
-			(xy 237.49 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd94e398-d6b9-510f-855d-a6ba51b8ffcb")
-	)
-	(wire
-		(pts
-			(xy 260.35 208.28)
-			(xy 262.89 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4adef608-ac16-58d5-8d90-5de2674ac9c9")
-	)
-	(wire
-		(pts
-			(xy 270.51 208.28)
-			(xy 273.05 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19d752d7-b343-58ab-98a8-25e3867f2144")
-	)
-	(wire
-		(pts
-			(xy 224.79 215.9)
-			(xy 227.33 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "25c78ff4-6abe-57af-a334-77ea34eaca41")
-	)
-	(wire
-		(pts
-			(xy 234.95 215.9)
-			(xy 237.49 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0d6f78e7-2b27-5f49-81ad-fb8581128a7e")
-	)
-	(wire
-		(pts
-			(xy 260.35 215.9)
-			(xy 262.89 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ff92548-8745-5d5d-81dd-ef9b746e9ad1")
-	)
-	(wire
-		(pts
-			(xy 270.51 215.9)
-			(xy 273.05 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0a56e918-1b59-546f-88fb-a510050ce3b1")
-	)
 	(label "ENC_A"
 		(at 27.94 55.88 180)
 		(effects
@@ -5007,16 +4688,6 @@
 			(justify right bottom)
 		)
 		(uuid "a3349fae-d236-5467-b06b-94c4def41d0a")
-	)
-	(label "ENC_A_F"
-		(at 106.68 50.8 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e2d31f8b-9bf8-54f2-beb2-1823fd89c07d")
 	)
 	(label "ENC_A_1"
 		(at 139.7 50.8 90)
@@ -5082,16 +4753,6 @@
 		)
 		(uuid "9f59ab1c-a227-5d94-88a2-a8b51def663c")
 	)
-	(label "ENC_B_F"
-		(at 106.68 76.2 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "96fadc4b-edbe-5316-980b-6a7df1381c7b")
-	)
 	(label "ENC_B_1"
 		(at 139.7 76.2 90)
 		(effects
@@ -5156,16 +4817,6 @@
 		)
 		(uuid "fc6b1142-1607-568f-a975-84f8d4d828ef")
 	)
-	(label "ENC_S_F"
-		(at 106.68 101.6 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "80e36569-7b03-5384-baad-1bb313074f86")
-	)
 	(label "ENC_S_1"
 		(at 139.7 101.6 90)
 		(effects
@@ -5209,16 +4860,6 @@
 			(justify right bottom)
 		)
 		(uuid "3b0d8cc1-06e0-5fb2-86d1-72409f3d9a23")
-	)
-	(label "BACK_F"
-		(at 106.68 127 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c7271b3-ae53-52ee-aaf5-d153a8c8d0ff")
 	)
 	(label "BACK_1"
 		(at 139.7 127 90)
@@ -5278,40 +4919,6 @@
 			)
 		)
 	)
-	(global_label "GPIO_O0"
-		(shape bidirectional)
-		(at 52.07 210.82 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d6ba867f-4fce-5bec-a438-691565f1edb0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 52.07 210.82 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "GPO_H0"
-		(at 64.77 210.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ca2258f2-7ba9-5863-9f6e-5bdb4d860bb6")
-	)
 	(global_label "GPIO_O1"
 		(shape bidirectional)
 		(at 71.12 175.26 180)
@@ -5335,40 +4942,6 @@
 				(justify right)
 			)
 		)
-	)
-	(global_label "GPIO_O1"
-		(shape bidirectional)
-		(at 92.71 210.82 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a33de430-793e-58d5-9d63-8dbc8ee6a25c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 92.71 210.82 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "GPO_H1"
-		(at 105.41 210.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9dda556c-883f-5e22-aeab-a0fcbab0e708")
 	)
 	(global_label "GPIO_O2"
 		(shape bidirectional)
@@ -5394,40 +4967,6 @@
 			)
 		)
 	)
-	(global_label "GPIO_O2"
-		(shape bidirectional)
-		(at 133.35 210.82 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8811f63b-81de-5abf-ad21-5b1cc7cc3536")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 133.35 210.82 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "GPO_H2"
-		(at 146.05 210.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3635e04b-ca3f-55bc-835e-1290c1941c60")
-	)
 	(global_label "GPIO_O3"
 		(shape bidirectional)
 		(at 152.4 175.26 180)
@@ -5451,40 +4990,6 @@
 				(justify right)
 			)
 		)
-	)
-	(global_label "GPIO_O3"
-		(shape bidirectional)
-		(at 173.99 210.82 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ef88c22a-4d0e-588d-b8a2-fe9faa366219")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 173.99 210.82 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "GPO_H3"
-		(at 186.69 210.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "46b0e934-7727-51a2-bb77-8923384dd93a")
 	)
 	(global_label "SDA_CHIP"
 		(shape bidirectional)
@@ -5582,26 +5087,6 @@
 			)
 		)
 	)
-	(label "OLED_1"
-		(at 373.38 96.52 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2f74d876-2064-569d-a888-9e03656c9448")
-	)
-	(label "OLED_2"
-		(at 373.38 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8f46c08e-e880-5365-a931-be49a8adbc7c")
-	)
 	(global_label "SCL"
 		(shape bidirectional)
 		(at 365.76 101.6 180)
@@ -5650,129 +5135,19 @@
 			)
 		)
 	)
-	(label "OLED_1"
-		(at 340.36 97.79 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "42452097-df96-5b44-bbaa-3831ee15a475")
-	)
-	(label "OLED_2"
-		(at 340.36 121.92 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "75270e3b-d48b-52a3-ad4a-9ac31b0a08b5")
-	)
-	(label "GPI_H0"
-		(at 238.76 176.53 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cfde8a57-279b-56c0-849c-5f381d1bacf1")
-	)
-	(label "GPI_H1"
-		(at 238.76 179.07 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a7f1b125-8663-5759-8893-b79ff9d9562a")
-	)
-	(label "GPI_H2"
-		(at 238.76 181.61 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2ed145c1-f841-508b-a7e5-9d42f5760c15")
-	)
-	(label "GPI_H3"
-		(at 238.76 184.15 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "66724fa3-63bc-5f59-9d9f-840d12f0ca88")
-	)
-	(label "GPO_H0"
-		(at 238.76 186.69 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2e7ce5ee-491e-5f92-be23-e30583b590ab")
-	)
-	(label "GPO_H1"
-		(at 238.76 189.23 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "574a46ff-f23b-5781-91de-5f838af2245c")
-	)
-	(label "GPO_H2"
-		(at 238.76 191.77 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6d31b832-4e1b-50bc-b93d-17124f1152fa")
-	)
-	(label "GPO_H3"
-		(at 238.76 194.31 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d0c40148-fdfd-5f48-8a3d-559f8943d0f1")
-	)
-	(label "GPI_H0"
-		(at 224.79 208.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b21537ba-2ea1-5bdb-9a4d-fb560f23e3ba")
-	)
-	(global_label "GPIO_I0"
+	(global_label "GP6"
 		(shape bidirectional)
-		(at 237.49 208.28 0)
+		(at 231.14 176.53 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "09cc802f-80ad-50f1-983c-64b248e7820f")
+		(uuid "3107d3fb-03ae-508e-b178-78ccc2ad4fd7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 237.49 208.28 0)
+			(at 231.14 176.53 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5780,33 +5155,23 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
-	(label "GPI_H1"
-		(at 260.35 208.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a3548f31-8fac-51b8-b24b-7cd2cec0f52e")
-	)
-	(global_label "GPIO_I1"
+	(global_label "GP7"
 		(shape bidirectional)
-		(at 273.05 208.28 0)
+		(at 231.14 179.07 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "99eeb98a-2c3c-510b-b3c0-637004e1bce1")
+		(uuid "c98eae59-0641-5f19-8494-44a148c89add")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 273.05 208.28 0)
+			(at 231.14 179.07 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5814,33 +5179,23 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
-	(label "GPI_H2"
-		(at 224.79 215.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cc6631aa-405c-5218-beff-947b2be54fde")
-	)
-	(global_label "GPIO_I2"
+	(global_label "GP8"
 		(shape bidirectional)
-		(at 237.49 215.9 0)
+		(at 231.14 181.61 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "9c59e14c-cf38-54c6-99b4-5a4c165c4079")
+		(uuid "91e6085a-4f7f-57d5-82a1-ed76cc79deee")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 237.49 215.9 0)
+			(at 231.14 181.61 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5848,33 +5203,23 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
-	(label "GPI_H3"
-		(at 260.35 215.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f0832dc4-655e-5385-93b1-d020b5dc47a9")
-	)
-	(global_label "GPIO_I3"
+	(global_label "GP9"
 		(shape bidirectional)
-		(at 273.05 215.9 0)
+		(at 231.14 184.15 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "f6683400-abd9-5a4e-be53-4acd789d35b7")
+		(uuid "ac4f1c77-b641-533e-9470-b5da6199a738")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 273.05 215.9 0)
+			(at 231.14 184.15 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5882,7 +5227,103 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
+			)
+		)
+	)
+	(global_label "BAND0"
+		(shape bidirectional)
+		(at 231.14 186.69 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "725e5f6a-17c7-5955-95ab-7026ec479960")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 186.69 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "BAND1"
+		(shape bidirectional)
+		(at 231.14 189.23 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8d2751d9-5465-5cd7-b39e-216417544adc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 189.23 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "PRE_ON"
+		(shape bidirectional)
+		(at 231.14 191.77 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d442cc7e-0f1f-5906-9ad2-c29157dfae11")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 191.77 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "GP13"
+		(shape bidirectional)
+		(at 231.14 194.31 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9ff74b92-48a2-5332-ade7-e0ba4ae9ca7f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 194.31 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -6096,118 +5537,6 @@
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
 					(reference "SW4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 87.63 50.8 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2bec599e-caec-5b77-a875-687f9c2964cb")
-		(property "Reference" "R55"
-			(at 87.63 48.26 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 87.63 53.34 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 87.63 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 87.63 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 87.63 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 87.63 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 87.63 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7b3833ea-9415-57ee-81fa-09a6b435dd29")
-		)
-		(pin "2"
-			(uuid "435bb607-2705-535d-92d1-2f36979d5cb3")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R55")
 					(unit 1)
 				)
 			)
@@ -6441,7 +5770,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 99.06 54.61 0)
+		(at 91.44 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6451,7 +5780,7 @@
 		(dnp no)
 		(uuid "07d5d318-7f14-5d2d-bd67-14fbf3705b36")
 		(property "Reference" "C61"
-			(at 101.6 53.34 0)
+			(at 93.98 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6462,7 +5791,7 @@
 			)
 		)
 		(property "Value" "10n"
-			(at 101.6 55.88 0)
+			(at 93.98 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6473,7 +5802,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 99.06 54.61 0)
+			(at 91.44 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6484,7 +5813,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 54.61 0)
+			(at 91.44 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6494,8 +5823,8 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 99.06 54.61 0)
+		(property "Description" "debounce with the pull-up"
+			(at 91.44 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6506,7 +5835,7 @@
 			)
 		)
 		(property "MPN" "0603B103K500NT"
-			(at 99.06 54.61 0)
+			(at 91.44 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6517,7 +5846,7 @@
 			)
 		)
 		(property "Manufacturer" "Fenghua"
-			(at 99.06 54.61 0)
+			(at 91.44 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6528,7 +5857,7 @@
 			)
 		)
 		(property "LCSC" "C57112"
-			(at 99.06 54.61 0)
+			(at 91.44 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6863,118 +6192,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 87.63 76.2 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9d63a4f2-60ca-57a0-94ae-a22ebbedb448")
-		(property "Reference" "R56"
-			(at 87.63 73.66 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 87.63 78.74 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 87.63 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 87.63 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 87.63 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 87.63 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 87.63 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3696198d-483a-58de-a23c-069ef0225e3f")
-		)
-		(pin "2"
-			(uuid "ef646072-797f-5ac3-9315-dd89d72e01e4")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R56")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 76.2 72.39 0)
 		(unit 1)
 		(body_style 1)
@@ -7201,7 +6418,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 99.06 80.01 0)
+		(at 91.44 80.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7211,7 +6428,7 @@
 		(dnp no)
 		(uuid "a1d3ae23-d072-5496-81a1-ed3d572337aa")
 		(property "Reference" "C62"
-			(at 101.6 78.74 0)
+			(at 93.98 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7222,7 +6439,7 @@
 			)
 		)
 		(property "Value" "10n"
-			(at 101.6 81.28 0)
+			(at 93.98 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7233,7 +6450,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 99.06 80.01 0)
+			(at 91.44 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7244,7 +6461,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 80.01 0)
+			(at 91.44 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7254,8 +6471,8 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 99.06 80.01 0)
+		(property "Description" "debounce with the pull-up"
+			(at 91.44 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7266,7 +6483,7 @@
 			)
 		)
 		(property "MPN" "0603B103K500NT"
-			(at 99.06 80.01 0)
+			(at 91.44 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7277,7 +6494,7 @@
 			)
 		)
 		(property "Manufacturer" "Fenghua"
-			(at 99.06 80.01 0)
+			(at 91.44 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7288,7 +6505,7 @@
 			)
 		)
 		(property "LCSC" "C57112"
-			(at 99.06 80.01 0)
+			(at 91.44 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7623,118 +6840,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 87.63 101.6 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "76574aab-2a30-56a7-af9b-861bc1e00db1")
-		(property "Reference" "R57"
-			(at 87.63 99.06 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 87.63 104.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 87.63 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 87.63 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 87.63 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 87.63 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 87.63 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "04e131b7-f27d-5b36-8ee5-50738db25cd6")
-		)
-		(pin "2"
-			(uuid "d0328891-08ea-5b5a-b638-087428770dbe")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R57")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 76.2 97.79 0)
 		(unit 1)
 		(body_style 1)
@@ -7961,7 +7066,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 99.06 105.41 0)
+		(at 91.44 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7971,7 +7076,7 @@
 		(dnp no)
 		(uuid "d241b84f-7f9d-53ff-a7ea-8ab5ff2b6e33")
 		(property "Reference" "C63"
-			(at 101.6 104.14 0)
+			(at 93.98 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7982,7 +7087,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 101.6 106.68 0)
+			(at 93.98 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7993,7 +7098,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 99.06 105.41 0)
+			(at 91.44 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8004,7 +7109,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 105.41 0)
+			(at 91.44 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8014,8 +7119,8 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 99.06 105.41 0)
+		(property "Description" "debounce with the pull-up"
+			(at 91.44 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8026,7 +7131,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 99.06 105.41 0)
+			(at 91.44 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8037,7 +7142,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 99.06 105.41 0)
+			(at 91.44 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8048,7 +7153,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 99.06 105.41 0)
+			(at 91.44 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8180,118 +7285,6 @@
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
 					(reference "R61")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 87.63 127 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a06f5a90-f842-5f42-869e-77ec50a1f9aa")
-		(property "Reference" "R58"
-			(at 87.63 124.46 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 87.63 129.54 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 87.63 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 87.63 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 87.63 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 87.63 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 87.63 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "327dc669-b563-50de-b2bd-4c7cc0e5f661")
-		)
-		(pin "2"
-			(uuid "b8c204d9-d951-53e3-a651-6705f04654ac")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R58")
 					(unit 1)
 				)
 			)
@@ -8525,7 +7518,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 99.06 130.81 0)
+		(at 91.44 130.81 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8535,7 +7528,7 @@
 		(dnp no)
 		(uuid "38128337-3aa7-5a07-917a-be7df5873842")
 		(property "Reference" "C64"
-			(at 101.6 129.54 0)
+			(at 93.98 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8546,7 +7539,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 101.6 132.08 0)
+			(at 93.98 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8557,7 +7550,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 99.06 130.81 0)
+			(at 91.44 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8568,7 +7561,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 130.81 0)
+			(at 91.44 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8578,8 +7571,8 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 99.06 130.81 0)
+		(property "Description" "debounce with the pull-up"
+			(at 91.44 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8590,7 +7583,7 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R9BB104"
-			(at 99.06 130.81 0)
+			(at 91.44 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8601,7 +7594,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 99.06 130.81 0)
+			(at 91.44 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8612,7 +7605,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 99.06 130.81 0)
+			(at 91.44 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9205,118 +8198,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 58.42 210.82 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "007b0077-427c-5cdd-9c49-88dd56709e00")
-		(property "Reference" "R67"
-			(at 58.42 208.28 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100R"
-			(at 58.42 213.36 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 58.42 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 58.42 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "header tap of gpio_out"
-			(at 58.42 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1000T5E"
-			(at 58.42 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 58.42 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22775"
-			(at 58.42 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1e7685e4-d251-547f-9ea8-8f9da8afae20")
-		)
-		(pin "2"
-			(uuid "2a218189-bbb8-5907-8b73-870ed6ba5069")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R67")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 78.74 179.07 0)
 		(unit 1)
 		(body_style 1)
@@ -9538,118 +8419,6 @@
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
 					(reference "D2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 99.06 210.82 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "052f3912-81b4-5dd7-8219-1b95618501b7")
-		(property "Reference" "R68"
-			(at 99.06 208.28 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100R"
-			(at 99.06 213.36 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 99.06 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "header tap of gpio_out"
-			(at 99.06 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1000T5E"
-			(at 99.06 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 99.06 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22775"
-			(at 99.06 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "75082255-9e73-5bc3-8848-1eea5727934d")
-		)
-		(pin "2"
-			(uuid "9f119155-f791-5cac-b7a9-5621b2e13019")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R68")
 					(unit 1)
 				)
 			)
@@ -9885,118 +8654,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 139.7 210.82 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3b3b0fbb-ba6c-5667-ae21-7044200b54f8")
-		(property "Reference" "R69"
-			(at 139.7 208.28 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100R"
-			(at 139.7 213.36 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 139.7 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "header tap of gpio_out"
-			(at 139.7 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1000T5E"
-			(at 139.7 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 139.7 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22775"
-			(at 139.7 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "63088ec4-006e-5f11-b30f-6dcb6cd8cb75")
-		)
-		(pin "2"
-			(uuid "3474fe9b-0112-5e83-80cd-2bb8575a2159")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R69")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 160.02 179.07 0)
 		(unit 1)
 		(body_style 1)
@@ -10225,118 +8882,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 180.34 210.82 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "798e8e36-8127-5cf9-8f1c-ad279b33ea9b")
-		(property "Reference" "R70"
-			(at 180.34 208.28 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100R"
-			(at 180.34 213.36 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 180.34 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 180.34 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "header tap of gpio_out"
-			(at 180.34 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1000T5E"
-			(at 180.34 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 180.34 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22775"
-			(at 180.34 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1ebefb18-3417-557d-967a-0dff38c7c89a")
-		)
-		(pin "2"
-			(uuid "3cf8d6fd-2d4e-5fe8-b570-cfd6a2b47bfb")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R70")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 314.96 50.8 90)
 		(unit 1)
 		(body_style 1)
@@ -10469,7 +9014,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "2k2"
 			(at 332.74 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10513,7 +9058,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 330.2 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -10535,7 +9080,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 330.2 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -10695,7 +9240,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "2k2"
 			(at 332.74 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10739,7 +9284,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 330.2 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -10761,7 +9306,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 330.2 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -10840,7 +9385,7 @@
 				)
 			)
 		)
-		(property "Description" "I2C display module (SSD1306 or SH1106, Fast mode, no clock stretching, TW-E14 and TW-E15)"
+		(property "Description" "I2C display module with the pins GND VCC SCL SDA (SSD1306 or SH1106, Fast mode, no clock stretching, TW-E14 and TW-E15)"
 			(at 381 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -10867,170 +9412,6 @@
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
 					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_3_Bridged12")
-		(at 340.36 91.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fe16e86c-dc76-5c04-86a6-cbd3b908fc5a")
-		(property "Reference" "JP8"
-			(at 340.36 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "OLED_1"
-			(at 340.36 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm"
-			(at 340.36 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 340.36 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "pin 1 of the display: 1-2 as delivered for modules marked GND VCC SCL SDA. For VCC GND SCL SDA cut 1-2 and bridge 2-3 on JP8 and JP9"
-			(at 340.36 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "591e7592-c7e7-54d4-b4e7-3641560e7dab")
-		)
-		(pin "2"
-			(uuid "3c52036c-1531-5eba-a79a-8f9619850b71")
-		)
-		(pin "3"
-			(uuid "86a0a34f-673b-5738-9014-657a4122d125")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "JP8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_3_Bridged12")
-		(at 340.36 115.57 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "247bb263-ee4e-5905-be63-901363867b9a")
-		(property "Reference" "JP9"
-			(at 340.36 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "OLED_2"
-			(at 340.36 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm"
-			(at 340.36 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 340.36 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "pin 2 of the display: 1-2 as delivered for modules marked GND VCC SCL SDA. For VCC GND SCL SDA cut 1-2 and bridge 2-3 on JP8 and JP9"
-			(at 340.36 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b70a3198-98e7-5bd4-8f6f-d73d7ba13884")
-		)
-		(pin "2"
-			(uuid "87ac759d-f05e-5afd-bd8b-78e530e1d90b")
-		)
-		(pin "3"
-			(uuid "80c03d7d-c12b-504e-9701-8e6aee6a23e5")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "JP9")
 					(unit 1)
 				)
 			)
@@ -11203,7 +9584,7 @@
 				)
 			)
 		)
-		(property "Description" "odd pins: gpio_in[0..3] through 220R, gpio_out[0..3] through 100R, even pins GND"
+		(property "Description" "odd pins: gpio_in[0..3] through 100R (R24 to R27), gpio_out[0..3] through 1k (R108 to R110, R31), even pins GND. Shared with the Pico pins GP6 to GP13"
 			(at 246.38 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -11272,454 +9653,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 231.14 208.28 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8de5f55c-243e-51e4-8030-3991110d84c2")
-		(property "Reference" "R124"
-			(at 231.14 205.74 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "220R"
-			(at 231.14 210.82 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 231.14 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 231.14 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "protects gpio_in[0] at J7, an external signal still wins over the 1k of U13"
-			(at 231.14 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF2200T5E"
-			(at 231.14 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 231.14 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22962"
-			(at 231.14 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "57e210f1-f60b-5ec3-ae06-01cafed13698")
-		)
-		(pin "2"
-			(uuid "2772243b-27f7-548b-8850-8004544f5385")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R124")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 266.7 208.28 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b2d747a1-8635-51e8-96a5-a23707208779")
-		(property "Reference" "R125"
-			(at 266.7 205.74 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "220R"
-			(at 266.7 210.82 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 266.7 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 266.7 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "protects gpio_in[1] at J7, an external signal still wins over the 1k of U13"
-			(at 266.7 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF2200T5E"
-			(at 266.7 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 266.7 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22962"
-			(at 266.7 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "26719b8f-725d-5db2-9bca-9e02c38c2c3d")
-		)
-		(pin "2"
-			(uuid "bc774987-e458-5e9c-b1c6-35902018091a")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R125")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 231.14 215.9 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3bb2ce0b-d4b9-541d-bea7-751d3efb21a8")
-		(property "Reference" "R126"
-			(at 231.14 213.36 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "220R"
-			(at 231.14 218.44 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 231.14 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 231.14 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "protects gpio_in[2] at J7, an external signal still wins over the 1k of U13"
-			(at 231.14 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF2200T5E"
-			(at 231.14 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 231.14 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22962"
-			(at 231.14 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fc8e9ede-2fac-5e29-9f34-4d827372096b")
-		)
-		(pin "2"
-			(uuid "d9efb21a-d6eb-512b-a354-5d45641acd3f")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R126")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 266.7 215.9 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "db858f93-496c-5492-85d6-0241e0c0042a")
-		(property "Reference" "R127"
-			(at 266.7 213.36 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "220R"
-			(at 266.7 218.44 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 266.7 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 266.7 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "protects gpio_in[3] at J7, an external signal still wins over the 1k of U13"
-			(at 266.7 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF2200T5E"
-			(at 266.7 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Uniroyal"
-			(at 266.7 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22962"
-			(at 266.7 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b9382522-2a76-56eb-a8ef-a38b773cefdc")
-		)
-		(pin "2"
-			(uuid "5c081895-d8b6-5487-bf43-2996b5de298b")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "R127")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 27.94 58.42 270)
 		(unit 1)
@@ -11730,7 +9663,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "27e8a007-0c89-5116-be3a-304c9eb4e88c")
-		(property "Reference" "#PWR123"
+		(property "Reference" "#PWR116"
 			(at 21.59 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -11792,7 +9725,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR123")
+					(reference "#PWR116")
 					(unit 1)
 				)
 			)
@@ -11809,7 +9742,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b6699841-4d05-58a8-9aec-af5ccd8bfe8b")
-		(property "Reference" "#PWR124"
+		(property "Reference" "#PWR117"
 			(at 54.61 60.96 90)
 			(hide yes)
 			(show_name no)
@@ -11871,7 +9804,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR124")
+					(reference "#PWR117")
 					(unit 1)
 				)
 			)
@@ -11888,7 +9821,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8d250b20-fa26-55b8-9a00-30cc7be127b2")
-		(property "Reference" "#PWR125"
+		(property "Reference" "#PWR118"
 			(at 38.1 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -11949,7 +9882,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR125")
+					(reference "#PWR118")
 					(unit 1)
 				)
 			)
@@ -11966,7 +9899,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "eda95e9f-dbab-5964-82e1-11ef7990d0f6")
-		(property "Reference" "#PWR126"
+		(property "Reference" "#PWR119"
 			(at 52.07 124.46 90)
 			(hide yes)
 			(show_name no)
@@ -12027,7 +9960,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR126")
+					(reference "#PWR119")
 					(unit 1)
 				)
 			)
@@ -12044,7 +9977,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fd0fd7a2-a0a4-537c-8926-6b5df6daafc9")
-		(property "Reference" "#PWR127"
+		(property "Reference" "#PWR120"
 			(at 76.2 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -12104,7 +10037,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR127")
+					(reference "#PWR120")
 					(unit 1)
 				)
 			)
@@ -12112,7 +10045,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 99.06 60.96 0)
+		(at 91.44 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12120,9 +10053,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "45049796-3749-5804-aeba-0df289146f7a")
-		(property "Reference" "#PWR128"
-			(at 99.06 67.31 0)
+		(uuid "a692db44-d7a9-56af-8c3d-ea9afbc4ef32")
+		(property "Reference" "#PWR121"
+			(at 91.44 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12133,7 +10066,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 64.77 0)
+			(at 91.44 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12143,7 +10076,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 60.96 0)
+			(at 91.44 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12154,7 +10087,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 60.96 0)
+			(at 91.44 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12165,7 +10098,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 99.06 60.96 0)
+			(at 91.44 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12176,12 +10109,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "26b26032-cac3-5f63-9412-cd8e3e42e05f")
+			(uuid "b3c04ab0-14a2-505c-9fba-cbc0809a7ce6")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR128")
+					(reference "#PWR121")
 					(unit 1)
 				)
 			)
@@ -12198,7 +10131,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d541666-28c2-5040-829d-053e8e518f33")
-		(property "Reference" "#PWR129"
+		(property "Reference" "#PWR122"
 			(at 76.2 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -12258,7 +10191,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR129")
+					(reference "#PWR122")
 					(unit 1)
 				)
 			)
@@ -12266,7 +10199,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 99.06 86.36 0)
+		(at 91.44 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12274,9 +10207,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "439df5be-4505-5092-aa07-e55e1267a7a0")
-		(property "Reference" "#PWR130"
-			(at 99.06 92.71 0)
+		(uuid "456536f3-baaf-5e66-ae32-60b135b045ad")
+		(property "Reference" "#PWR123"
+			(at 91.44 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12287,7 +10220,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 90.17 0)
+			(at 91.44 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12297,7 +10230,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 86.36 0)
+			(at 91.44 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12308,7 +10241,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 86.36 0)
+			(at 91.44 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12319,7 +10252,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 99.06 86.36 0)
+			(at 91.44 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12330,12 +10263,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "70f3ab9d-6269-5a91-9393-9578b6d49661")
+			(uuid "53be6696-1215-5eef-85f8-7c52da369f27")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR130")
+					(reference "#PWR123")
 					(unit 1)
 				)
 			)
@@ -12352,7 +10285,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0201bafa-12bc-5b70-88eb-110c89da5efc")
-		(property "Reference" "#PWR131"
+		(property "Reference" "#PWR124"
 			(at 76.2 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -12412,7 +10345,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR131")
+					(reference "#PWR124")
 					(unit 1)
 				)
 			)
@@ -12420,7 +10353,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 99.06 111.76 0)
+		(at 91.44 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12428,9 +10361,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0e4c6d5a-0104-5436-a8c6-fbb192bf49a6")
-		(property "Reference" "#PWR132"
-			(at 99.06 118.11 0)
+		(uuid "2fc51148-f460-5c49-addf-b16ebc5f3833")
+		(property "Reference" "#PWR125"
+			(at 91.44 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12441,7 +10374,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 115.57 0)
+			(at 91.44 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12451,7 +10384,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 111.76 0)
+			(at 91.44 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12462,7 +10395,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 111.76 0)
+			(at 91.44 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12473,7 +10406,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 99.06 111.76 0)
+			(at 91.44 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12484,12 +10417,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e014d8d9-e275-51b6-8531-bc7e4e9135bb")
+			(uuid "5d7f6d30-aaa0-5ae1-903a-e61e81c8df38")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR132")
+					(reference "#PWR125")
 					(unit 1)
 				)
 			)
@@ -12506,7 +10439,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ddb0a4f2-b7d4-59be-9813-6f6cda22466c")
-		(property "Reference" "#PWR133"
+		(property "Reference" "#PWR126"
 			(at 76.2 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -12566,7 +10499,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR133")
+					(reference "#PWR126")
 					(unit 1)
 				)
 			)
@@ -12574,7 +10507,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 99.06 137.16 0)
+		(at 91.44 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12582,9 +10515,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ee66a88c-af81-5418-94be-96d0aa4befff")
-		(property "Reference" "#PWR134"
-			(at 99.06 143.51 0)
+		(uuid "b4e7d944-9895-585d-9db4-fe652b98fd68")
+		(property "Reference" "#PWR127"
+			(at 91.44 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12595,7 +10528,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 140.97 0)
+			(at 91.44 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12605,7 +10538,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 137.16 0)
+			(at 91.44 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12616,7 +10549,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 137.16 0)
+			(at 91.44 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12627,7 +10560,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 99.06 137.16 0)
+			(at 91.44 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12638,12 +10571,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b83a5db9-b4a2-5913-95bf-ebf06f6c2fb7")
+			(uuid "adcbe3c0-6295-5d59-97ac-a0aceebcaa4c")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR134")
+					(reference "#PWR127")
 					(unit 1)
 				)
 			)
@@ -12660,7 +10593,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4ac6efc7-6030-5cdc-9b1c-9495ec9f7b1a")
-		(property "Reference" "#PWR135"
+		(property "Reference" "#PWR128"
 			(at 259.08 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -12720,7 +10653,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR135")
+					(reference "#PWR128")
 					(unit 1)
 				)
 			)
@@ -12737,7 +10670,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "266e3c40-16e6-5efa-bbfc-21c795a3f5b4")
-		(property "Reference" "#PWR136"
+		(property "Reference" "#PWR129"
 			(at 259.08 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -12797,7 +10730,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR136")
+					(reference "#PWR129")
 					(unit 1)
 				)
 			)
@@ -12814,7 +10747,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5bd870c9-23d1-5c72-98c6-1f1e8c341510")
-		(property "Reference" "#PWR137"
+		(property "Reference" "#PWR130"
 			(at 269.24 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12874,7 +10807,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR137")
+					(reference "#PWR130")
 					(unit 1)
 				)
 			)
@@ -12891,7 +10824,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0bad37e7-6082-56e0-9bfa-66576f32a38b")
-		(property "Reference" "#PWR138"
+		(property "Reference" "#PWR131"
 			(at 269.24 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -12952,7 +10885,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR138")
+					(reference "#PWR131")
 					(unit 1)
 				)
 			)
@@ -12969,7 +10902,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cd82ea72-253d-5847-8846-8b58d99b0f3a")
-		(property "Reference" "#PWR139"
+		(property "Reference" "#PWR132"
 			(at 38.1 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13029,7 +10962,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR139")
+					(reference "#PWR132")
 					(unit 1)
 				)
 			)
@@ -13046,7 +10979,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4e5e9b06-b244-5c75-9edb-0d4fa4cf010c")
-		(property "Reference" "#PWR140"
+		(property "Reference" "#PWR133"
 			(at 78.74 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13106,7 +11039,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR140")
+					(reference "#PWR133")
 					(unit 1)
 				)
 			)
@@ -13123,7 +11056,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1d990869-8f02-582f-abe9-38ca9b1d52f5")
-		(property "Reference" "#PWR141"
+		(property "Reference" "#PWR134"
 			(at 119.38 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13183,7 +11116,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR141")
+					(reference "#PWR134")
 					(unit 1)
 				)
 			)
@@ -13200,7 +11133,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7d07511b-1952-5f47-a429-13ebded0459a")
-		(property "Reference" "#PWR142"
+		(property "Reference" "#PWR135"
 			(at 160.02 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13260,7 +11193,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR142")
+					(reference "#PWR135")
 					(unit 1)
 				)
 			)
@@ -13277,7 +11210,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "10ec217c-5f26-5727-b678-dd55a9136ec6")
-		(property "Reference" "#PWR143"
+		(property "Reference" "#PWR136"
 			(at 330.2 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -13337,7 +11270,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR143")
+					(reference "#PWR136")
 					(unit 1)
 				)
 			)
@@ -13354,7 +11287,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a5014853-74fd-5061-b1c4-e9c6ee8dc3ac")
-		(property "Reference" "#PWR144"
+		(property "Reference" "#PWR137"
 			(at 330.2 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -13414,85 +11347,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR144")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 330.2 91.44 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "327506b3-6a59-5d4c-bd2a-847a839fd172")
-		(property "Reference" "#PWR145"
-			(at 323.85 91.44 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 326.771 91.44 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 330.2 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 330.2 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 330.2 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2c22bb71-f2d5-58db-9413-1ebaa9c57740")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR145")
+					(reference "#PWR137")
 					(unit 1)
 				)
 			)
@@ -13500,7 +11355,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 350.52 91.44 270)
+		(at 373.38 99.06 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13508,9 +11363,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f6b42762-be26-5a07-99ac-3c4350d480e8")
-		(property "Reference" "#PWR146"
-			(at 346.71 91.44 90)
+		(uuid "f1e6e49e-b048-5235-a545-be9cdf3184c8")
+		(property "Reference" "#PWR138"
+			(at 377.19 99.06 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13521,7 +11376,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 353.949 91.44 90)
+			(at 369.951 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13532,7 +11387,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 350.52 91.44 0)
+			(at 373.38 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13543,7 +11398,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 350.52 91.44 0)
+			(at 373.38 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13554,7 +11409,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 350.52 91.44 0)
+			(at 373.38 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13565,90 +11420,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "66682016-018c-50fc-9132-28c0566deab7")
+			(uuid "f1307e0f-93e2-5124-b6bc-95fce5b06f99")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR146")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 330.2 115.57 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ed993352-90fa-5f00-9c23-b1275a177053")
-		(property "Reference" "#PWR147"
-			(at 334.01 115.57 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 326.771 115.57 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 330.2 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 330.2 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 330.2 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "52a42874-a7cb-5899-a661-06ec6d076ced")
-		)
-		(instances
-			(project "tinywhisper_dev_board"
-				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR147")
+					(reference "#PWR138")
 					(unit 1)
 				)
 			)
@@ -13656,7 +11433,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 350.52 115.57 90)
+		(at 365.76 96.52 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13664,9 +11441,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5a7fa00a-1d89-550f-9ad7-726ea3c4054c")
-		(property "Reference" "#PWR148"
-			(at 356.87 115.57 90)
+		(uuid "df5e21d8-8200-5501-ba49-81b43f31054b")
+		(property "Reference" "#PWR139"
+			(at 359.41 96.52 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13677,7 +11454,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 353.949 115.57 90)
+			(at 362.331 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13688,7 +11465,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 350.52 115.57 0)
+			(at 365.76 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13699,7 +11476,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 350.52 115.57 0)
+			(at 365.76 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13710,7 +11487,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 350.52 115.57 0)
+			(at 365.76 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13721,12 +11498,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "377179d5-41c5-5883-9229-5d0c379e6a07")
+			(uuid "cede9c78-afbb-5283-938d-687faad63579")
 		)
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR148")
+					(reference "#PWR139")
 					(unit 1)
 				)
 			)
@@ -13743,7 +11520,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "883ab070-5b1c-51ba-a0b1-b164ec12bb8f")
-		(property "Reference" "#PWR149"
+		(property "Reference" "#PWR140"
 			(at 307.34 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -13803,7 +11580,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR149")
+					(reference "#PWR140")
 					(unit 1)
 				)
 			)
@@ -13820,7 +11597,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5859581f-8007-5bd1-98d6-f1f6567e232e")
-		(property "Reference" "#PWR150"
+		(property "Reference" "#PWR141"
 			(at 307.34 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -13881,7 +11658,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR150")
+					(reference "#PWR141")
 					(unit 1)
 				)
 			)
@@ -13898,7 +11675,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "783ca30a-8018-579c-b41b-d2494d22591c")
-		(property "Reference" "#PWR151"
+		(property "Reference" "#PWR142"
 			(at 256.54 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -13958,7 +11735,7 @@
 		(instances
 			(project "tinywhisper_dev_board"
 				(path "/19589bf4-3ef3-5c31-b418-31a1d3cc588e/bb29107e-3daa-5271-927c-b753ccffdb58"
-					(reference "#PWR151")
+					(reference "#PWR142")
 					(unit 1)
 				)
 			)
