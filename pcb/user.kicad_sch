@@ -9584,7 +9584,7 @@
 				)
 			)
 		)
-		(property "Description" "odd pins: gpio_in[0..3] through 100R (R24 to R27), gpio_out[0..3] through 1k (R108 to R110, R31), even pins GND. Shared with the Pico pins GP6 to GP13"
+		(property "Description" "odd pins: gpio_in[0..3] through 100R (R24 to R27), gpio_out[0..3] through 1k (R108 to R110, R31), even pins GND. Shared with the Pico pins GP6 to GP13, 3.3 V levels only, no jumper caps"
 			(at 246.38 184.15 0)
 			(hide yes)
 			(show_name no)

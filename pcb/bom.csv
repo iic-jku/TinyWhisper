@@ -31,9 +31,9 @@ F1,1,0.5A 30V,1812L050/30PR,Littelfuse,C151168,Fuse_1812_4532Metric_Pad1.30x3.40
 FB1,1,600R@100MHz,BLM18KG601SN1D,Murata,C85833,L_0603_1608Metric_Pad1.05x0.95mm_HandSolder,yes,JLCPCB,
 J1 to J3,3,CLK_EXT,142-0711-821,Cinch Connectivity,,SMA_Cinch_142-0711-821_EdgeMount,yes,by hand,"external 56 MHz clock, 50 Ohm, 0.8 to 3.3 Vpp, sine or square"
 J4,1,GPS,,,,PinHeader_1x05_P2.54mm_Vertical,yes,by hand,"GPS module, optional, pins as on the module: 1 VCC 3.3 V, 2 GND, 3 TX of the module, 4 RX of the module, 5 pulse per second"
-J5,1,UART,,,,PinHeader_1x03_P2.54mm_Vertical,yes,by hand,"chip UART: 1 tx out through R23, 2 rx in through R123, 3 GND; host sends 2 stop bits (TW-E07)"
+J5,1,UART,,,,PinHeader_1x03_P2.54mm_Vertical,yes,by hand,"chip UART: 1 tx out through R23, 2 rx in through R123, 3 GND; host sends 2 stop bits (TW-E07), 3.3 V levels only"
 J6,1,OLED,,,,PinSocket_1x04_P2.54mm_Vertical,yes,by hand,"I2C display module with the pins GND VCC SCL SDA (SSD1306 or SH1106, Fast mode, no clock stretching, TW-E14 and TW-E15)"
-J7,1,GPIO,,,,PinHeader_2x08_P2.54mm_Vertical,yes,by hand,"odd pins: gpio_in[0..3] through 100R (R24 to R27), gpio_out[0..3] through 1k (R108 to R110, R31), even pins GND. Shared with the Pico pins GP6 to GP13"
+J7,1,GPIO,,,,PinHeader_2x08_P2.54mm_Vertical,yes,by hand,"odd pins: gpio_in[0..3] through 100R (R24 to R27), gpio_out[0..3] through 1k (R108 to R110, R31), even pins GND. Shared with the Pico pins GP6 to GP13, 3.3 V levels only, no jumper caps"
 J8,1,MON_I,,,,PinHeader_2x04_P2.54mm_Vertical,yes,by hand,"LO phases and modulator bit streams of the I path, odd pins signal, even pins GND"
 J9,1,MON_Q,,,,PinHeader_2x04_P2.54mm_Vertical,yes,by hand,"LO phases and modulator bit streams of the Q path, odd pins signal, even pins GND"
 J10,1,ANALOG_IN,,,,PinHeader_2x04_P2.54mm_Vertical,yes,by hand,"external analog inputs, 0 to 1.5 V, never driven with the chip unpowered (TW-E30); odd pins signal, even GND"

@@ -1690,7 +1690,7 @@
 		)
 		(uuid "98328f6d-aac3-566c-99ee-3d6b26c73525")
 	)
-	(text "VSS and IOVSS have no pad-to-lead wire: all 12 ground pads are downbonded to the paddle, and the leads 15, 27, 34, 46\nare bonded to it. The exposed pad (49) is the only ground of the die: solid paste and the via field of the footprint."
+	(text "VSS and IOVSS have no pad-to-lead wire: all 12 ground pads are downbonded to the paddle, and the leads 15, 27, 34, 46\nare bonded to it. The exposed pad (49) is the only ground of the die: soldered from the bottom through its 1.0 mm hole."
 		(exclude_from_sim no)
 		(at 129.54 224.79 0)
 		(effects

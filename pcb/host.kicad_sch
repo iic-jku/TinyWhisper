@@ -9674,7 +9674,7 @@
 				)
 			)
 		)
-		(property "Description" "chip UART: 1 tx out through R23, 2 rx in through R123, 3 GND; host sends 2 stop bits (TW-E07)"
+		(property "Description" "chip UART: 1 tx out through R23, 2 rx in through R123, 3 GND; host sends 2 stop bits (TW-E07), 3.3 V levels only"
 			(at 99.06 193.04 0)
 			(hide yes)
 			(show_name no)
